@@ -91,6 +91,11 @@
   \end{align}
   and ${\exp_b}'(e)=1$ for $b=e^{1/e}$.
 \end{proposition}
+\begin{proof}
+  At a fixed point $p$ we have ${\exp_b}'(p)=\ln(b)\,b^p=\ln(b)\,p$. For non-real $p$ its absolute value is $s=\frac{\alpha}{\sin(\alpha)}$ with $\alpha\neq 0$ in the notation of the
+  previous proof. This is bigger than 1 because $\abs{\sin(\alpha)}<\abs{\alpha}$. For real $p$ we have $\ln(b)\,p=\ln(p)$, which is less
+  than, equal to or greater than 1 if $p$ is less than, equal to or greater than $e$, and $b^-<e<b^+$.
+\end{proof}
 
 \begin{proposition}
   Let $b>e^{1/e}$ and let
@@ -103,6 +108,12 @@
     {\exp_b}'(b[k]) &= \ln(b)\, b[k] = \log(b[k])+2\pi i(k-1).
   \end{align*}
 \end{proposition}
+\begin{proof}
+  The function $\log_{b,k-1}$ maps the upper halfplane injectively onto the strip $2(k-1)\pi/\ln(b)<\Im(z)<(2k-1)\pi/\ln(b)$, which is a proper part of
+  the upper halfplane. The fixed point $b[k]$ is in this strip, so $\log_{b,k-1}(b[k])=\log_{b,k-1}(\exp_b(b[k]))=b[k]$. This
+  is the second equation. As $\log_{b,k-1}$ is a holomorphic function of the upper halfplane into itself
+  with a fixed point, but not bijective, its iterates converge to this fixed point by the Schwarz lemma.
+\end{proof}
 The fixed points can in the same way obtained as in knowledge
 \ref{wk:fixedpoint:formula} via the branches of $\sfrt$, $\sfpw$ and
 Lambert $W$, where the last is most important practically, as Lambert
