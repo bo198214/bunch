@@ -219,7 +219,7 @@ In a corresponding way define the
   $f$. 
   We normally identify Abel functions that only differ by a
   constant $\alpha_u \cong \alpha_v+c$. We call 
-  an Abel function $\alpha_{-1}$ of $x\mapsto b^x$ {\em super-logarithm} (although
+  an Abel function $\alpha_1$ of $x\mapsto b^x$ {\em super-logarithm} (although
   it is not a superfunction of the logarithm.)
 \end{definition}
 $\alpha_u(x)$ can be regarded as the number of applications of $f$ applied
@@ -356,12 +356,13 @@ For an iterative logarithm $\lambda$
   \frac{1}{\lambda(\xi)} d\xi
 \end{align}
 is an initialized Abel function. The following left side is an
-iterative logarithm if $\beta$ is an extended iteration of $f$, it
-satisfies the relation on the right side.
+iterative logarithm if $\beta$ is an extended iteration of $f$. If we
+denote by $\lambda_s$ the iterative logarithm of $\beta^s$ that is obtained in this way from the extended
+iteration $t\mapsto\beta^{st}$ of $\beta^s$, it satisfies the relation on the right side.
 %\label{eq:julia_beta} 
 \begin{align}
   \lambda(x) &:= \left.\frac{\partial \beta^t(x)}{\partial t}\right|_{t=0}&
-  \lambda(\beta^t(x))&=t\cdot \lambda(\beta(x)).
+  \lambda_s(x)&=s\cdot \lambda(x).
 \end{align}
 Compare the relations
 \begin{align*}
@@ -672,7 +673,7 @@ We first notice that $(f\circ g)_1 = f_1g_1$
   \label{wk:iteration:powerseries:non-parabolic:real}
   Let $P$ be the set of formal powerseries $f\in\pso$ with $0<{f_1}$
   and $f_1\neq 1$. Then there exists exactly one $\R$-iteration $\beta$
-  of $f$ such that $\beta^t \in P$ for each $t\in\C$ and such
+  of $f$ such that $\beta^t \in P$ for each $t\in\R$ and such
   that $t\mapsto {\beta^t}_1$ is continuous. It is
   called the {\em regular iteration} of $f$ and written as
   $\beta=\regitn{f}$. 
@@ -718,7 +719,7 @@ This proposition can be generalized in the spirit of knowledge
 
 \begin{wellknown}[principal Schröder powerseries]
   Let $f\in \pso$ be a formal powerseries with ${f_1}^n\neq f_1$
-  for all postive integers $n$, then
+  for all integers $n\ge 2$, then
   there exists exactly one formal powerseries $\chi$ with
   $\chi_0=0$ and $\chi_1=1$ such that $\chi\circ f = f_1\cdot\chi$. 
   It is called the {\em principal Schröder powerseries} of $f$.
@@ -730,7 +731,7 @@ The principial Schröder powerseries is recursively given by:
 \end{align}
 The inverse $\chi^{[-1]}$ of the principal Schröder powerseries is recursively given by:
 \begin{align}
-  {\chi^{[-1]}}_1 & = 1 & {\chi^{[-1]}}_n &= \frac{1}{{f_1}^n - f_1}\sum_{m=1}^{n-1}
+  {\chi^{[-1]}}_1 & = 1 & {\chi^{[-1]}}_n &= \frac{1}{{f_1}^n - f_1}\sum_{m=2}^{n}
   f_m {\left(\chi^{[-1]}\right)^m}_n
 \end{align}
 
@@ -801,8 +802,8 @@ $j(x)=1/\alpha'(x)$ can be presented as a powerseries.
 It satisfies the Julia equation, see \eqref{eq:julia_equation}.
 \newcommand{\logit}{\operatorname{logit}}
 \begin{wellknown}[iterative logarithm powerseries]
-  Let $f\in \pso$ such that either $f_1=1$ or $f_1$ not being a
-  primitive root of unity, let $(f-\id)_n=0$ for $n<N$ and
+  Let $f\in \pso$ such that either $f_1=1$ or $f_1\neq 0$ is not
+  a root of unity, let $(f-\id)_n=0$ for $n<N$ and
   $(f-\id)_N\neq 0$ 
   then there is exactly one solution
   $\lambda\in\pso$ with $\lambda_n=0$ for $n<N$ and $\lambda_N=1$
@@ -811,7 +812,7 @@ It satisfies the Julia equation, see \eqref{eq:julia_equation}.
     logarithm powerseries} of $f$ and we write $\lambda=\logit[f]$. 
   In the parabolic case $N\ge 2$ it is given by
   \begin{gather}
-    \lambda_{n} = \sum_{m=0}^{n-1} \frac{s(m,1)}{m!}\sum_{k=0}^m
+    \lambda_{n} = \frac{1}{f_N}\sum_{m=0}^{n-1} \frac{s(m,1)}{m!}\sum_{k=0}^m
     \binom{m}{k} (-1)^{m-k} {f^{[k]}}_n
   \end{gather}
   where $s(m,k)$ is the stirling number of the first kind and in the
@@ -989,8 +990,7 @@ $f'(z_0)\neq 1$ where it will not give the regular itertion/Abel
 function but under the conditions of proposition \ref{hyperbolic_iteration}:
 \begin{align}
   \lim_{n\to\infty}
-  \frac{f^{[n]}(v)-f^{[n]}(z)}{f^{[n+1]}(z)-f^{[n]}(z)}=\left(w+\frac{2\pi i
-    k}{\log \lambda}\right)\frac{1-\lambda^{w;k}}{1-\lambda}
+  \frac{f^{[n]}(v)-f^{[n]}(z)}{f^{[n+1]}(z)-f^{[n]}(z)}=\frac{1-\lambda^{w;k}}{1-\lambda},\quad v=\beta^{w;k}(z).
 \end{align}
 
 \subsection{Application to Exponentials}
@@ -1174,10 +1174,10 @@ I)^N= 0$. This means we do not need to take infinite sums:
 \begin{sdef}
 For matrices of the form \eqref{eq:matrix:simple} we define the
 application of the holomorphic function $f$ with powerseries
-development $f(z)=\sum_{n=0}^\infty f[z_0]_{:n} (z-z_0)^n$ at
-$z_0$ as 
+development $f(z)=\sum_{n=0}^\infty f[\lambda]_{:n} (z-\lambda)^n$ at
+$\lambda$ as 
   \begin{align*}
-    f(A):=\sum_{n=0}^{N-1} f[z_0]_{:n} (A-z_0 I)^n.
+    f(A):=\sum_{n=0}^{N-1} f[\lambda]_{:n} (A-\lambda I)^n.
   \end{align*}
 \end{sdef}
 
@@ -1270,7 +1270,7 @@ powers of a a square matrix.
 
 \begin{proposition}
   Let $f\in\pso$, set $\lambda:=f_1$. If $\lambda^n \neq \lambda$ for all
-  positive integer $n$ or if $\lambda=1$ then the matrix
+  integers $n\ge 2$ or if $\lambda=1$ then the matrix
   power iteration of $f$ is the regular iteration of
   $f$. More exactly:
   \begin{align*}
@@ -1573,31 +1573,22 @@ halfplane and satisfies
 $\tilde{\alpha}(\exp_b(z))=\tilde{\alpha}(z)+1$.
 \subsection{comments}
 \begin{proposition}
-  The inverse Schröder function of a holomorphic self-map $f\colon G\to G$ at
-  (repelling) fixed points $p\in G$ with $\abs{f'(p)}>1$
-  is entire and omits $p$.
+  Let $p$ be a non-real fixed point of $\exp_b$, $b>1$, and let $\chi$ be the 
+  Schröder function at $p$. Then $\chi^{-1}$ is entire and takes the value $p$ infinitely often.
 \end{proposition}
 \begin{proof}
-  Without restriction let $p=0$. By \propref{schroeder_radius}
-  the inverse principal Schröder function has non-zero convergence radius $r$
-  at $0$ and satisfies 
-  $\chi^{-1}(\lambda z)=f(\chi^{-1}(z))$, $\lambda=f'(0)$, inside $\abs{z}<r$. It can
+  Let $\lambda={\exp_b}'(p)$, we have $\abs{\lambda}>1$. By \propref{schroeder_radius}, applied to the local
+  inverse of $\exp_b$ at $p$,
+  the inverse Schröder function has non-zero convergence radius $r$
+  at $0$, where $\chi^{-1}(0)=p$, and satisfies 
+  $\chi^{-1}(\lambda z)=\exp_b(\chi^{-1}(z))$ for $\abs{\lambda z}<r$. It can be
   analytically continued to the whole complex plane by the derived
-  equation $\chi^{-1}(\lambda^nz)=f^{[n]}(\chi^{-1}(z))$.
+  equation $\chi^{-1}(\lambda^nz)=\exp_b^{[n]}(\chi^{-1}(z))$.
 
-  Now consider the local inverse $g=f^{-1}$ at 0 (which exists because
-  $f'(0)\neq 0$) 
-  %with $0<\abs{g'(z)}<1$ 
-  on a vicinity $\abs{z}<r$. 
-  %Then by the Banach fixed point theorem $g^{[n]}(z)\to
-  %0$ for $\abs{z}<r$. Further 
-  $\chi^{-1}(z/\lambda)=g(\chi^{-1}(z))$ and
-  hence $\chi^{-1}(z\lambda^{-n})=g^{[n]}(\chi^{-1}(z))$ for
-  $\abs{\chi^{-1}(z)}<r$.
-  Suppose there was a $z$ with $\chi^{-1}(z)=0$ then
-  $\chi^{-1}(z\lambda^{-n})=0$. Which implies by the identity theorem
-  that $\chi^{-1}(z)=p$ for all $z$ which is not possible as
-  $\chi'(0)=1$.
+  By Picard's theorem the non-constant entire function $\chi^{-1}$ omits at most one
+  value. So for all integers $k\neq 0$, with at most one exception, there is a $z_k$ with
+  $\chi^{-1}(z_k)=p+2\pi\I k/\ln(b)$. Then $\chi^{-1}(\lambda z_k)=\exp_b(p+2\pi\I
+  k/\ln(b))=p$, and the numbers $\lambda z_k$ are different for different $k$.
 \end{proof}
 TODO: Kneser's construction does not work at secondary fixed points.
 \section{The $\mathfrak{I}$ntuitive Abel Function}\label{sec:Intuitive Abel}
@@ -2321,7 +2312,7 @@ Abel function at fixed point 0), then the limit
 \begin{align*}
   \slog_{e,z}(u) = \lim_{n\to\infty} \alpha(\exp^{[n]}(u)) -\alpha(\exp^{[n]}(z))
 \end{align*}
-is an $u$-initialized Abel function of $\exp$. This can be easier seen
+is a $z$-initialized Abel function of $\exp$. This can be easier seen
 when inverting the above formula (using the regular iteration $\beta$ of
 $e^x-1$):
 \begin{align*}
@@ -2333,7 +2324,7 @@ $\spow^{1}(z)=\exp(z)$.
 
 \begin{align*}
   \slog_b(x)&=\slog_a(\mu_{a,b}(x)) = \lim_{n\to\infty} \slog_a(\exp_b^{[n]}(x)) - n\\
-  \slog_{a,u}(x)=\slog_b(x)-\slog_b(u)&= \lim_{n\to\infty}
+  \slog_{b,u}(x)=\slog_b(x)-\slog_b(u)&= \lim_{n\to\infty}
   \slog_a(\exp_b^{[n]}(x))-\slog_a(\exp_b^{[n]}(u))
 \end{align*}
  
@@ -2443,7 +2434,7 @@ must be defined on $(a^+,\infty)$. This is
 not the case for the regular superlogarithm at the {\em lower} fixed point,
 however it is the case for the regular superlogarithm $\ruslog_a$ at
 the {\em upper} fixed point $a^+$! So we concretize our question to:
-Is \begin{align*}\ruslog_b(x) - \mu_{a,b}(\ruslog_a(x))\end{align*} a constant function for all $a,b\in
+Is \begin{align*}\ruslog_a(\mu_{a,b}(x)) - \ruslog_b(x)\end{align*} a constant function for all $a,b\in
 (1,\eta]$? And the answer is ``no'', as the graph of this
 quantity shows in figure \ref{fig:muregdiff}. The deviation from a
 constant is small, however the picture show the typical extending
@@ -2451,7 +2442,7 @@ oscillation one would expect for different Abel functions. If we have
 two Abel functions $\alpha_1$ and $\alpha_2$ then
 $\theta=\alpha_1\circ \alpha_2^{[-1]}-\id$ is an 1-periodic function and we can
 express the difference as
-$\alpha_2-\alpha_1=(\theta+\id)\circ\alpha_1-\alpha_1=\theta\circ\alpha_1$. This
+$\alpha_1-\alpha_2=(\theta+\id)\circ\alpha_2-\alpha_2=\theta\circ\alpha_2$. This
 is an oscillating function with ``extending period''. One full
 oscillation takes place in each interval $(x,f(x))$, in
 our case this is the interval $(x,b^x)$. For example in the picture
@@ -2461,7 +2452,7 @@ you can see the two maxima at $x\approx 5.27$ and $4^{5.27/4}\approx
 \begin{center}
 \includegraphics{muregdiff-4-8}
 \end{center}
-\caption{$y=\ruslog_b(x) - \mu_{a,b}(\ruslog_a(x))$ for $a=8^{1/8}$,
+\caption{$y=\ruslog_a(\mu_{a,b}(x)) - \ruslog_b(x)$ for $a=8^{1/8}$,
   $b=4^{1/4}=\sqrt{2}$ }
 \label{fig:muregdiff}
 \end{figure}
