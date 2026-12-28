@@ -8,11 +8,15 @@ quasiconformal map and the Beltrami equation. Lean and Mathlib v4.37.1. The proo
 |---|---|
 | `Near.exists_abel` (`Abel.lean`) | Proposition 2.5.2 of Shishikura's paper, existence: if F is holomorphic on Q(b₁, b₂), Re b₂ > Re b₁ + 2, \|F(w) − (w+1)\| < 1/4 and \|F′(w) − 1\| < 1/4, then there is an injective holomorphic Φ on Q(b₁, b₂) with Φ(F(w)) = Φ(w) + 1 |
 | `Beltrami.exists_solution` (`Uniform.lean`) | for a coefficient μ with period 1 and \|μ\| ≤ k < 1 whose equation has local solutions, there is a homeomorphism Ψ of ℂ with ∂̄Ψ = μ ∂Ψ and Ψ(w+1) = Ψ(w) + 1 |
+| `exists_unique_abel` (`ExpSickle.lean`) | for every b > e^(1/e): on the region between the line from p̄ to p and its image under b^z, Kneser's Abel function is injective, its values cover ℂ/ℤ, and it is, up to a constant, the only Abel function with the behavior of the regular Abel functions at p and p̄ |
+| `Sickle.unique`, `Sickle.cover` (`Sickle.lean`) | uniqueness up to a constant and covering of ℂ/ℤ for an Abel function on a general region between a curve and its image |
+| `Param.exists_abel` (`Param.lean`) | existence of an injective Abel function on such a region if the region has a smooth quasiconformal parametrization |
 | `weyl` (`Weyl.lean`) | Weyl's lemma: a weakly holomorphic function is holomorphic |
 
 No `sorry`, no additional axioms: `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound`.
 
-**Not proved here:** the uniqueness of Φ up to a constant, the general uniformization theorem, and the general
+**Not proved here:** the uniqueness of Φ in Shishikura's proposition, that the region of an arbitrary
+admissible curve has a quasiconformal parametrization, the general uniformization theorem, and the general
 measurable Riemann mapping theorem. The coefficient μ is continuous and has local smooth solutions; this is the
 case that occurs in the proof.
 
@@ -26,6 +30,9 @@ case that occurs in the proof.
 | `Pole`, `Inj`, `Uniform` | solution with one simple pole, its injectivity, the homeomorphism Ψ |
 | `Strip`, `Glue` | the region Q, injectivity of F, the quasiconformal map h with \|∂̄h\| ≤ (5/7) \|∂h\| |
 | `Abel` | Φ = Ψ ∘ h⁻¹ and its continuation to Q |
+| `Param` | the same for a general quasiconformal parametrization |
+| `Sickle` | maximum principle on the glued region, uniqueness, covering |
+| `KneserInj`, `ExpSickle` | the region for b^z; uses the project [`kneser/lean`](../../kneser/lean) |
 
 ## Checking the proof yourself
 
@@ -42,8 +49,11 @@ The build must end with `Build completed successfully`, and the last command mus
 ```
 'check_shishikura' depends on axioms: [propext, Classical.choice, Quot.sound]
 'check_beltrami' depends on axioms: [propext, Classical.choice, Quot.sound]
+'check_abel_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shishikura.Sickle.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shishikura.Param.exists_abel' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-[`Check.lean`](Check.lean) states the two main theorems only with notions of Mathlib, so nothing can be hidden in
+[`Check.lean`](Check.lean) states the first three theorems only with notions of Mathlib, so nothing can be hidden in
 a definition of this project. Installation and an explanation for readers without knowledge of Lean are in the
 [README of the Kneser proof](../../kneser/lean/README.md#checking-the-proof-yourself).

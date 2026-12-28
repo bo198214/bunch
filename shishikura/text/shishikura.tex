@@ -121,6 +121,51 @@ $L(w+1)=L(w)+2\pi i\,m$ with an integer $m$. If $|m|\ne1$, then a root $Y^{1/n}$
 period $1$, map onto $\C\setminus\{0\}$ and still be injective on the cylinder, which contradicts
 $Y=(Y^{1/n})^n$. So $\Psi=mL/(2\pi i)$ is the solution.\qed
 
+\section*{Abel functions between the fixed points of $b^z$}
+
+Let $b>e^{1/e}$, and let $p$ be the fixed point of $z\mapsto b^z$ with $0<\Im p<\pi/\ln b$. The straight
+line $\gamma$ from $\bar p$ to $p$ is mapped to an arc of the circle $|z|=|p|$. The region between them is
+\[
+  H=\{z:\ \Re z\ge\Re p,\ |z|\le|p|\}\setminus\{p,\bar p\}.
+\]
+Let $\lambda=p\ln b$ be the multiplier at $p$. The regular Abel function at $p$ differs from
+$\log(z-p)/\log\lambda$ by a bounded function near $p$.
+
+\begin{theorem}\label{exp}
+  There is an injective $\Phi$, holomorphic in a neighborhood of $H$, with $\Phi(b^z)=\Phi(z)+1$ on $\gamma$
+  and $\bigcup_{k\in\Z}(\Phi(H)+k)=\C$, such that $\Phi(z)-\log(z-p)/\log\lambda$ is bounded near $p$
+  and $\Phi(z)-\log(z-\bar p)/\overline{\log\lambda}$ is bounded near $\bar p$. Every other
+  Abel function on $H$ with this behavior at $p$ and $\bar p$ is $\Phi+c$. In the strip
+  $|\Im z|<\Im p$, $\Phi$ is Kneser's Abel function.
+\end{theorem}
+In Lean: \lean{exists_unique_abel}. The proof does not use the Riemann surface that arises by gluing.
+
+\paragraph{Uniqueness.}
+Let $\delta$ be the difference of two such functions. It is bounded near $p$ and $\bar p$, and
+$\delta(b^z)=\delta(z)$ near $\gamma$. For $\varepsilon>0$ the modulus of
+$\delta e^{i\varepsilon\Phi}$ is also compatible with the gluing, because $\Phi$ only changes by the
+real number $1$. It tends to $0$ at $p$, where $\Im\Phi\to\infty$. By the maximum principle on the part
+$\Im\Phi\ge0$ it is bounded by the maximum $M$ of $|\delta|$ on the compact set $\Im\Phi=0$. With
+$\varepsilon\to0$ we get $|\delta|\le M$ there, and in the same way for $\Im\Phi\le0$. So $|\delta|$ has a
+maximum on $H$ and $\delta$ is constant. A point on $\gamma$ or on the arc counts as an interior point, since
+either a nearby point or its image belongs to $H$.
+
+\paragraph{Covering.}
+The set $\bigcup_k(\Phi(H)+k)$ is open by the open mapping theorem and closed because
+$\Im\Phi\to\pm\infty$ at the ends.
+
+\paragraph{Existence.}
+Kneser's function $\Phi_0$ from \lean{kneser/lean} is holomorphic for $|\Im z|<\Im p$. If $\Re p<0$ then $H$
+is not contained in this strip. For the remaining $z\in H$ the value $\log_b z$ is in the
+strip and $\Phi(z)=\Phi_0(\log_bz)+1$. The function is injective because $e^{2\pi i\Phi_0}$ determines the
+orbit.
+
+Uniqueness and covering are proved for a general region between a curve and its image
+(\lean{Sickle.unique}, \lean{Sickle.cover}). For such a region Theorem \ref{beltrami} also gives the existence
+of an injective Abel function whose values cover $\C/\Z$, if there is a smooth quasiconformal
+parametrization $h$ with $h(w+1)=F(h(w))$ (\lean{Param.exists_abel}). That every admissible curve has
+such a parametrization is not formalized.
+
 \begin{thebibliography}{9}
 \bibitem{shishikura} M.~Shishikura, \emph{Bifurcation of parabolic fixed points}, in: The Mandelbrot
   Set, Theme and Variations, London Math. Soc. Lecture Note Ser. \textbf{274}, Cambridge University
