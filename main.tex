@@ -1809,7 +1809,7 @@ For $f(x)=b^x$ we have $f(0)=1$, and the condition $\abs{p}>1$ of
 \propref{prop:fox:residue} is satisfied for $\eta<b<e^{\pi/2}$ only, since
 $p=\I$ for $b=e^{\pi/2}\approx 4.81$. For bigger bases one has to choose a
 different development point, or to use \eqref{eq:fox:residue}
-as definition.
+with a suitable branch of $s\circ f$ as definition.
 
 \paragraph{The remaining singularity.} 
 Suppose that the Abel function is Kneser's (section
@@ -1895,10 +1895,12 @@ $\theta$ is singular.
 \begin{proof}
   As $h^{-1}(z+1)=h^{-1}(z)+1$, there is a function $R$ with
   $R(e^{2\pi\I z})=e^{2\pi\I h^{-1}(z)}$. It maps the
-  punctured unit disk biholomorphically to $e^{2\pi\I P}$. The point 0
-  corresponds to $\Im(z)\to\infty$, that is to the fixed point $p$,
-  and $e^{2\pi\I P}\cup\{0\}$ is the simply connected region
-  to which Kneser applies the Riemann mapping theorem. So $R$ extends to a
+  punctured unit disk biholomorphically to $e^{2\pi\I P}$. For
+  $0\le\Re(z)\le 1$ and $\Im(z)\to\infty$ we have $\sigma_p(z)\to p$, so $P$, being
+  invariant under integer shifts, contains a halfplane $\Im(z)>M$ and
+  $e^{2\pi\I P}\cup\{0\}$ is a neighborhood of 0. This is the simply
+  connected region to which Kneser applies the Riemann mapping theorem,
+  with 0 mapped to 0, to obtain $h$. So $R$ extends to a
   biholomorphic map on the unit disk with $R(0)=0$. Hence $R(y)/y$ is
   holomorphic and has no zeros on the unit disk, and there is a
   holomorphic function $u(y)=\sum_{n=0}^\infty a_n y^n$ with
