@@ -186,10 +186,38 @@ If $\delta_n\to0$ then \eqref{rec} gives $\norm{q_n-q^\ast}\to0$, and $\abs{e(z)
 (1) The correction improves the contraction: for $b=e$ the bound for the factor falls from $0.98$ to about $0.49$ (numerical value of $\kappa_1$).
 (2) For fixed $N,Q$ the limit of \eqref{step} is not exactly the solution of \eqref{sys}; both differ from $q^\ast$ by $O(R'^N+\sigma^Q)$.
 (3) The theorem holds for every choice of $N_n,Q_n$. Not proved is that the program's own rule for choosing them, continued without end, makes them unbounded; if it does not, the last statement of the theorem applies. In practice the program stops when
-its observed error reaches the working precision.
+its observed error reaches the working precision; Theorem \ref{thm:posteriori} then bounds the error of the result.
 (4) An error of size at most $\varepsilon$ in the norm, added in each step by rounding, changes the result by at most $\varepsilon/(1-\kappa_1)$.
 (5) For $1.9\le b\le9.26$ the radii are the ones that \texttt{sexpinit(b)} selects itself.
 \end{remark}
+
+\paragraph{The program's rule, and an error bound that does not need it.} The program never decreases $N$. It enlarges $N$ unless
+the computed coefficients already increase at some index $s>40$ which is clearly smaller than $N$; it takes $Q$ from the
+number of digits reached and from the size of one coefficient $c_k$. Whether $N$ and $Q$ stay bounded therefore depends on lower bounds
+for single coefficients, which we do not have. For a computed result the question can be avoided: its error can be read off from the equations.
+
+For a real $p\in\ell^2$ with $Pp=p$, for which the terms below are defined, let $Gp(z)$, $\abs{z-c}=r$, be the right side of the equation $(E)$, $(L)$ or $(\Theta)$ at $z$ (or the conjugate equation), computed from $L+p$,
+minus $L(z)$. In $(\Theta)$ all $c_k$, $k\ge0$, are used, with integrals instead of the sums over $t_i$. Let $\rho=Gp-p$ on the circle.
+
+\begin{theorem}[A posteriori bound]\label{thm:posteriori}
+Let $1.9\le b\le10$, $R=\frac45$, $\varrho=\frac7{10}$, and let $p$ be a real polynomial with $p(c)=0$, $Pp=p$. Then
+\[\norm{p-q^\ast}\le\frac{\sup_{\abs{z-c}=r}\abs{\rho(z)}}{1-\kappa_1},\qquad \kappa_1\le0.867 .\]
+\end{theorem}
+\begin{proof}
+Let $\Pi h=\sum_{m\ge1}h_mx^m$, where $h_m$ are the Fourier coefficients of a bounded function $h$ on the circle with $h(\overline z)=\overline{h(z)}$. The $h_m$ are real,
+$\norm{\Pi h}\le\sup\abs h$ by Parseval, $\Pi p=p$ and $\Pi q^\ast=q^\ast$. By Lemma \ref{lem:exact} $Gq^\ast=q^\ast$. So
+\[p-q^\ast=\Pi(Gp-Gq^\ast)-\Pi\rho .\]
+The function $e=p-q^\ast$ satisfies $\delta(e)=0$, because $\delta(L+p)=\delta(L+q^\ast)=1$. So $P_0e=e$ and $\abs{e(z)}^2\le F(x)\norm e^2$. As in Theorem \ref{thm:sexpinit},
+with $Q\to\infty$ in the $(\Theta)$ term, $\abs{Gp-Gq^\ast}\le\kappa_1\norm e$ on the circle. Hence $\norm e\le\kappa_1\norm e+\sup\abs\rho$.
+\end{proof}
+Nothing is assumed about how $p$ was found, so $N$, $Q$, the stopping rule and the rounding errors made in computing $p$ do not matter; $Pp=p$ is reached by applying $P$ once more. Only $\sup\abs\rho$ has to be enclosed.
+The script \texttt{code/defect.py} evaluates $\rho$ at 400 points of the half circle, with 80 terms $c_k$, without error control:
+\begin{center}\begin{tabular}{lcccc}\toprule
+$b$&2&$e$&5&9\\\midrule
+$\max\abs\rho$&$2.9\cdot10^{-34}$&$1.0\cdot10^{-35}$&$4.1\cdot10^{-35}$&$4.1\cdot10^{-34}$\\
+bound for $\norm{p-q^\ast}$&$2.2\cdot10^{-33}$&$7.6\cdot10^{-35}$&$3.1\cdot10^{-34}$&$3.1\cdot10^{-33}$\\
+difference from a run with 57 digits&$2.1\cdot10^{-34}$&$5.7\cdot10^{-36}$&$1.6\cdot10^{-35}$&$7.2\cdot10^{-35}$\\\bottomrule
+\end{tabular}\end{center}
 
 \section{All bases}
 For large $b$ the circle around $\Re p$ does not fit any more: with $R=\frac45,\varrho=\frac7{10}$ the point $w_0$ still exists for $b=10$, but numerically not for $b=12$. The same
@@ -239,17 +267,17 @@ The mean controls $\norm{T_{N,Q}}$ for large $N$. So the radii $0.8$, $0.7$ shou
 \textbf{Checked in Lean 4} (directory \texttt{levenstein/lean}, no \texttt{sorry}, only the standard axioms): Theorem \ref{thm:contr}; Lemma \ref{lem:exact}; Theorem \ref{thm:main} for $b=e$ without hypotheses, including
 Lemma \ref{lem:geom} for $b=e$ (with the weaker bound $\kappa\le0.99$) and the existence of Kneser's function; Theorem \ref{thm:main} for general $b$ with the estimates of Lemma \ref{lem:geom} as a hypothesis.
 Also Theorem \ref{thm:sexpinit} for $b=e$ without hypotheses, with the weaker factor $0.91$ (\texttt{sexpinit\_convergence\_e}).
-\textbf{Not in Lean:} Lemmas \ref{lem:geom} and \ref{lem:geom2} for $b\ne e$, the statement on the program's rule in Lemma \ref{lem:geom2}, and Theorem \ref{thm:all}. Which settings of \texttt{fatou.gp} are covered is listed in section 1.
+\textbf{Not in Lean:} Lemmas \ref{lem:geom} and \ref{lem:geom2} for $b\ne e$, the statement on the program's rule in Lemma \ref{lem:geom2}, Theorem \ref{thm:posteriori} and Theorem \ref{thm:all}. Which settings of \texttt{fatou.gp} are covered is listed in section 1.
 
 \textbf{Proved here:} Theorem \ref{thm:contr}, Lemma \ref{lem:strip}, Lemma \ref{lem:exact}, Theorem \ref{thm:all}.
-\textbf{Proved with computer assistance:} Lemmas \ref{lem:geom} and \ref{lem:geom2}, and so Theorems \ref{thm:main} and \ref{thm:sexpinit}.
+\textbf{Proved with computer assistance:} Lemmas \ref{lem:geom} and \ref{lem:geom2}, and so Theorems \ref{thm:main}, \ref{thm:sexpinit} and \ref{thm:posteriori}.
 \textbf{Used from elsewhere:} Kneser's function and its $\theta$ form (survey, Proposition 13); for Theorem \ref{thm:all} also Propositions 14 and 15 from pull request 2, which are new and not yet
 refereed; the univalence bounds.
 
 \textbf{To check most carefully:} Lemma \ref{lem:strip}, step 3 of Theorem \ref{thm:all}, and the scripts.
 
 \textbf{Open:} (a) Levenstein's original disk for $\eta<b<1.9$ and $b>10$, and \texttt{sexpinit} with $\varrho=\frac{15}{16}$, i.e.\ $b>9.26$. (b) The shrunken circle that \texttt{matrix\_ir}
-uses when it is called without radii ($\varrho=0.96$); for $b=e$ there $\norm T\approx0.77$ numerically, but Theorem \ref{thm:contr} does not apply. (c) \texttt{kneser.gp}, whose iteration is not linear. (d) Rounding errors. (e) Whether the program's rule makes $N$ and $Q$ unbounded.
+uses when it is called without radii ($\varrho=0.96$); for $b=e$ there $\norm T\approx0.77$ numerically, but Theorem \ref{thm:contr} does not apply. (c) \texttt{kneser.gp}, whose iteration is not linear. (d) A rigorous enclosure of $\sup\abs\rho$ in Theorem \ref{thm:posteriori}, which would cover the rounding errors of a given result. (e) Whether the program's rule makes $N$ and $Q$ unbounded.
 
 \textbf{Origin.} The algorithm, its parameters, the $\theta$ mapping and the observation that errors are propagated linearly are Levenstein's
 (\href{https://tetrationforum.org/showthread.php?tid=1017}{fatou.gp}, \href{https://tetrationforum.org/showthread.php?tid=486}{Why it converges}). On 9 February 2021

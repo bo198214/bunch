@@ -39,5 +39,5 @@ The program applies exp or log repeatedly as long as the distance to the centre 
 theorems use one application. That this gives the same equations is checked with interval arithmetic
 (`../text/verify_sexpinit.py`), not in Lean.
 
-Also not covered: rounding errors, the rule by which the program chooses the numbers of points, Theorem 8
+Also not covered: rounding errors, the rule by which the program chooses the numbers of points, Theorem 8 (a posteriori bound), Theorem 9
 of the draft, and the estimates for bases other than e.

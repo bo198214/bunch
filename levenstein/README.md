@@ -44,7 +44,7 @@ large bases (10^6) `sexpinit` stops with an error, in the original as well; `kne
 
 ## What is proved
 
-Both statements are for exact arithmetic, N coefficients and Q theta terms.
+The first two statements are for exact arithmetic, N coefficients and Q theta terms.
 
 1. **Linear system.** For every even N ≥ 2 and every Q ≥ 1 it has exactly one solution, and for N, Q → ∞
    the solutions converge geometrically, up to an additive constant, to the slog of Kneser's construction.
@@ -52,6 +52,9 @@ Both statements are for exact arithmetic, N coefficients and Q theta terms.
    slog of Kneser's construction from every start, if the numbers N and Q used in the steps tend to
    infinity. In every step the error is multiplied by at most 0.87, plus a term that is geometrically
    small in N and Q.
+3. **Error of a computed result.** For 1.9 ≤ b ≤ 10 and the radii 0.8, 0.7 the error of any approximation is at
+   most 7.6 times the largest violation of the equations on the sampling circle, however it was computed.
+   `code/defect.py` estimates that violation on a grid, not rigorously. This statement is not in Lean.
 
 | Setting | Radii (base e) | Status |
 |---|---|---|
