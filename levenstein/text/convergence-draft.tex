@@ -43,21 +43,20 @@ with coefficients $\frac1N\sum_jg_j\overline{\zeta_j}^{\,m}$, $1\le m\le N$; it 
 (As $\zeta_j^N=-1$, the monomial $x^N$ takes the role of the constant.) With $T=T_{N,Q}=C\circ G$ all equations together are
 \begin{equation}\label{sys} q=Tq+s,\end{equation}
 where $s=s_{N,Q}$ is computed from $L$ and $\alpha_p$. Solving \eqref{sys} directly is what the program does for the call
-\begin{center}\texttt{matrix\_ir(b,N,Q,8/10,7/10)}.\end{center} Iterating $q\leftarrow Tq+s$ with exact arithmetic is an idealization of \texttt{sexpinit}.
+\begin{center}\texttt{matrix\_ir(b,N,Q,8/10,7/10)}.\end{center} The iteration $q\leftarrow Tq+s$ is a simplification of \texttt{sexpinit}; the iteration that \texttt{sexpinit} performs is treated in section \ref{sec:sexpinit}.
 
 \paragraph{What the program does by default, and what is proved.}\label{par:settings} \texttt{fatou.gp} has two solvers, and their defaults differ. For $b=e$:
 \begin{center}\begin{tabular}{p{0.34\textwidth}llp{0.36\textwidth}}\toprule
-call&$R$&$\varrho$&covered by Theorems \ref{thm:contr} and \ref{thm:main}?\\\midrule
-\texttt{matrix\_ir(b,N,Q,8/10,7/10)}, or \texttt{matrixradius=1}&$0.8$&$0.7$&yes, up to rounding: it solves \eqref{sys}\\
-\texttt{sexpinit(b)} (iteration)&$0.8$&$0.7$&the radii yes, but not the correction between the steps\\
+call&$R$&$\varrho$&convergence proved?\\\midrule
+\texttt{matrix\_ir(b,N,Q,8/10,7/10)}, or \texttt{matrixradius=1}&$0.8$&$0.7$&yes, Theorems \ref{thm:contr} and \ref{thm:main}: it solves \eqref{sys}\\
+\texttt{sexpinit(b)} (iteration)&$0.8$&$0.7$&yes, Theorem \ref{thm:sexpinit}, if $N,Q\to\infty$\\
 \texttt{matrix\_ir(b)} without further arguments&$0.5833$&$0.96$&no\\\bottomrule
 \end{tabular}\end{center}
 (1) \texttt{sexpinit} differs from the pure iteration $q\leftarrow Tq+s$: before each step \texttt{renormr} corrects the first two coefficients (and the constant), so that $\alpha(b^{w_0})=\alpha(w_0)+1$ holds exactly, and
-$N$, $Q$ grow. The proof does not treat this correction.
+$N$, $Q$ grow. Section \ref{sec:sexpinit} treats this iteration. All statements are for exact arithmetic.
 (2) \texttt{matrix\_ir} called without radii keeps the inner radius $R\varrho=0.56$ and shrinks the circle to $R=\frac{25}{24}\cdot0.56$, $\varrho=\frac{24}{25}$. As $0.96>1/\sqrt2$, Theorem \ref{thm:contr} gives nothing there.
-(3) The program applies $b^z$ or $\log_b$ repeatedly as long as the distance to $c$ decreases, not only once. For $b=e$ and the radii $0.8$, $0.7$ both rules gave the same equation at all of 20000 test points of the upper half circle; this is a
-numerical observation.
-(4) The automatic choice depends on $b$: \texttt{initsch} takes $\varrho=\frac{15}{16}$ for $\ln\ln b+1>1.8$, i.e.\ $b>9.26$, so for $9.26<b\le10$ Theorem \ref{thm:main} concerns the radii $0.8$, $0.7$ but not the automatic ones.
+(3) The program applies $b^z$ or $\log_b$ repeatedly as long as the distance to $c$ decreases, not only once. For $1.9\le b\le10$ and the radii $0.8$, $0.7$ both rules give the same equation (Lemma \ref{lem:geom2}).
+(4) The automatic choice depends on $b$: \texttt{initsch} takes $\varrho=\frac{15}{16}$ for $\ln\ln b+1>1.8$, i.e.\ $b>9.26$, so for $9.26<b\le10$ the theorems concern the radii $0.8$, $0.7$ but not the automatic ones.
 
 \section{Contraction}
 Let $s_\ast=\max\abs{\eta(z)}$ over the arc where $(\Theta)$ is used, and
@@ -144,7 +143,53 @@ transform with $Q$ points, which contributes at most $2\tau'_Q$ by aliasing. Sin
 \[\norm{q_{N,Q}-t_N}\le\frac{(1+(1-s_\ast^2)^{-1/2})\,\tau_N+2\tau'_Q}{1-\kappa}.\]
 3.\ follows from $\abs{e(z)}\le k(\abs x)\norm e$.
 \end{proof}
-If $N$ and $Q$ increase during the iteration, as in \texttt{sexpinit}, the errors satisfy $\varepsilon_{n+1}\le\kappa\varepsilon_n+\delta_n$ with $\delta_n\to0$, so $\varepsilon_n\to0$ as well.
+\section{The iteration of \texttt{sexpinit}}\label{sec:sexpinit}
+\paragraph{The correction.} Let $w_1=b^{w_0}$, $x_0,x_1$ the coordinates of $w_0,w_1$, and for a power series $e$ let $\delta(e)=e(w_1)-e(w_0)$. For $q\in V_N$ there are unique real $a_1,a_2$ with
+\[\delta(L+q+a_1x+a_2x^2)=1,\qquad\text{if } D:=\Im\bigl(\overline{(x_1-x_0)}\,(x_1^2-x_0^2)\bigr)\neq0.\]
+Let $Pq=q+a_1x+a_2x^2$. This is \texttt{renormr}. (The program also adjusts the constant such that $\alpha(c)=0$; as $q$ and $x,x^2$ vanish at $c$, this adjustment is zero.) One step of \texttt{sexpinit} is
+\begin{equation}\label{step} q_{n+1}=T_{N_n,Q_n}\,Pq_n+s_{N_n,Q_n}\in V_{N_n},\end{equation}
+with numbers $N_n$, $Q_n$ that the program chooses from the error it observes.
+
+\paragraph{The estimate.} Let $\ell^2$ be the space of the $e=\sum_{m\ge1}e_mx^m$ with real $e_m$ and $\sum e_m^2<\infty$. The linear part $P_0$ of $P$ removes the first two coefficients: $P_0x=P_0x^2=0$ and
+$P_0x^m=x^m-A_mx-B_mx^2$ with the real $A_m,B_m$ for which $\delta(P_0x^m)=0$. So by Cauchy--Schwarz $\abs{(P_0e)(z)}^2\le F(x)\norm e^2$ with
+\[F(x)=\sum_{m\ge3}\abs{x^m-A_mx-B_mx^2}^2 .\]
+Here $F$ takes the place of $k^2$, which contains the big terms $m=1,2$. Let
+\[\kappa_1^2=\max\Bigl(\sup F(x'),\ \frac1{1-s_\ast^2}\,\sup_{Q\ge1}\frac1Q\sum_{i=1}^QF(w(t_i))\Bigr),\]
+where $x'$ runs over the coordinates of the arguments $b^z$, $\log_bz$ which occur in $(E)$ and $(L)$ for $\abs{z-c}=r$, $\Im z>0$.
+
+\begin{lemma}[Computer-assisted]\label{lem:geom2}
+Let $1.9\le b\le10$, $R=\frac45$, $\varrho=\frac7{10}$. Then $D\ne0$, $\kappa_1^2\le\frac34$, and the rule of the program (repeat $b^z$, or else $\log_b$, as long as the distance to $c$ decreases) leads to the
+equations $(E)$, $(L)$, $(\Theta)$ of section 1.
+\end{lemma}
+\begin{proof} Interval arithmetic (Arb), with the script \texttt{verify\_sexpinit.py}, which uses the enclosures of \texttt{verify\_interval.py}.\  $F$ is computed with the formula\\ $\sum_{m\ge3}(x\overline y)^m=(x\overline y)^3/(1-x\overline y)$.
+
+Without error control the values are
+\begin{center}\begin{tabular}{lccccccc}\toprule
+$b$&1.9&2&2.3&$e$&5&9&10\\\midrule
+$\sup F(x')$&0.42&0.34&0.23&0.20&0.25&0.56&0.72\\
+$(\Theta)$ term&0.57&0.48&0.34&0.24&0.08&0.04&0.04\\\bottomrule
+\end{tabular}\end{center}\end{proof}
+
+\begin{theorem}[Convergence of \texttt{sexpinit}]\label{thm:sexpinit}
+Let $1.9\le b\le10$, $R=\frac45$, $\varrho=\frac7{10}$, let $N_n$ be even and $Q_n\ge1$, arbitrary otherwise, and let $q_n$ be computed by \eqref{step} from any $q_0\in V_{N}$. With $q^\ast=\Phi-L$, $q^\ast(c)=0$ as in section 3,
+\begin{equation}\label{rec}\norm{q_{n+1}-q^\ast}\le\kappa_1\norm{q_n-q^\ast}+\delta_n,\qquad \kappa_1\le0.867,\quad \delta_n\le K(R'^{N_n}+\sigma^{Q_n}),\end{equation}
+with $K,\sigma$ as in Theorem \ref{thm:main}. Hence, if $N_n\to\infty$ and $Q_n\to\infty$, then $L+q_n$ converges to Kneser's $\Phi$, locally uniformly on $\abs{z-c}<r$. If $N_n\ge N$ and $Q_n\ge Q$ for all $n$, then
+$\limsup\norm{q_n-q^\ast}\le K(R'^N+\sigma^Q)/(1-\kappa_1)$.
+\end{theorem}
+\begin{proof}
+$\Phi(w_1)=\Phi(w_0)+1$ by \eqref{abel}, so $\delta(L+q^\ast)=1$ and $Pq^\ast=q^\ast$, $P$ being defined by the same formula on $\ell^2$. So $Pq_n-q^\ast=P_0(q_n-q^\ast)=:g$. Let $h_j$ be the right side of the equation at $z_j$, computed from $L+Pq_n$, minus $L(z_j)$, so that $q_{n+1}=Ch$. By Lemma \ref{lem:exact}
+$q^\ast(z_j)$ is the same expression computed from $\Phi$ with all $c_k$ instead of the discrete $c_k$, $k<Q_n$. So $h_j=q^\ast(z_j)+u_j+v_j$, where $u_j$ is $(Gg)(z_j)$ and $\abs{v_j}\le2\tau'_{Q_n}$ by aliasing.
+As in Theorem \ref{thm:contr}, now with $F$ instead of $k^2$, $\abs{u_j}\le\kappa_1\norm{q_n-q^\ast}$, and $\norm{Cu}\le\max\abs{u_j}$. Finally $C$ reproduces $t_{N_n}$, so $\norm{C(q^\ast(z_j))_j-q^\ast}\le2\tau_{N_n}$. This is \eqref{rec} with $\delta_n=2\tau_{N_n}+2\tau'_{Q_n}$.
+If $\delta_n\to0$ then \eqref{rec} gives $\norm{q_n-q^\ast}\to0$, and $\abs{e(z)}\le k(\abs x)\norm e$ gives the convergence of the functions.
+\end{proof}
+\begin{remark}
+(1) The correction improves the contraction: for $b=e$ the bound for the factor falls from $0.98$ to about $0.49$ (numerical value of $\kappa_1$).
+(2) For fixed $N,Q$ the limit of \eqref{step} is not exactly the solution of \eqref{sys}; both differ from $q^\ast$ by $O(R'^N+\sigma^Q)$.
+(3) The theorem holds for every choice of $N_n,Q_n$. Not proved is that the program's own rule for choosing them, continued without end, makes them unbounded; if it does not, the last statement of the theorem applies. In practice the program stops when
+its observed error reaches the working precision.
+(4) An error of size at most $\varepsilon$ in the norm, added in each step by rounding, changes the result by at most $\varepsilon/(1-\kappa_1)$.
+(5) For $1.9\le b\le9.26$ the radii are the ones that \texttt{sexpinit(b)} selects itself.
+\end{remark}
 
 \section{All bases}
 For large $b$ the circle around $\Re p$ does not fit any more: with $R=\frac45,\varrho=\frac7{10}$ the point $w_0$ still exists for $b=10$, but numerically not for $b=12$. The same
@@ -193,17 +238,18 @@ The mean controls $\norm{T_{N,Q}}$ for large $N$. So the radii $0.8$, $0.7$ shou
 \section{Status}\label{sec:status}
 \textbf{Checked in Lean 4} (directory \texttt{levenstein/lean}, no \texttt{sorry}, only the standard axioms): Theorem \ref{thm:contr}; Lemma \ref{lem:exact}; Theorem \ref{thm:main} for $b=e$ without hypotheses, including
 Lemma \ref{lem:geom} for $b=e$ (with the weaker bound $\kappa\le0.99$) and the existence of Kneser's function; Theorem \ref{thm:main} for general $b$ with the estimates of Lemma \ref{lem:geom} as a hypothesis.
-\textbf{Not in Lean:} Lemma \ref{lem:geom} for $b\ne e$ and Theorem \ref{thm:all}. Which settings of \texttt{fatou.gp} are covered is listed in section 1.
+Also Theorem \ref{thm:sexpinit} for $b=e$ without hypotheses, with the weaker factor $0.91$ (\texttt{sexpinit\_convergence\_e}).
+\textbf{Not in Lean:} Lemmas \ref{lem:geom} and \ref{lem:geom2} for $b\ne e$, the statement on the program's rule in Lemma \ref{lem:geom2}, and Theorem \ref{thm:all}. Which settings of \texttt{fatou.gp} are covered is listed in section 1.
 
 \textbf{Proved here:} Theorem \ref{thm:contr}, Lemma \ref{lem:strip}, Lemma \ref{lem:exact}, Theorem \ref{thm:all}.
-\textbf{Proved with computer assistance:} Lemma \ref{lem:geom}, and so Theorem \ref{thm:main}.
+\textbf{Proved with computer assistance:} Lemmas \ref{lem:geom} and \ref{lem:geom2}, and so Theorems \ref{thm:main} and \ref{thm:sexpinit}.
 \textbf{Used from elsewhere:} Kneser's function and its $\theta$ form (survey, Proposition 13); for Theorem \ref{thm:all} also Propositions 14 and 15 from pull request 2, which are new and not yet
 refereed; the univalence bounds.
 
-\textbf{To check most carefully:} Lemma \ref{lem:strip}, step 3 of Theorem \ref{thm:all}, and the script.
+\textbf{To check most carefully:} Lemma \ref{lem:strip}, step 3 of Theorem \ref{thm:all}, and the scripts.
 
-\textbf{Open:} (a) Levenstein's original disk for $\eta<b<1.9$ and $b>10$. (b) The shrunken circle that \texttt{matrix\_ir}
-uses when it is called without radii ($\varrho=0.96$); for $b=e$ there $\norm T\approx0.77$ numerically, but Theorem \ref{thm:contr} does not apply. (c) \texttt{kneser.gp}, whose iteration is not linear. (d) Rounding errors. (e) The correction \texttt{renormr} between the steps of \texttt{sexpinit}.
+\textbf{Open:} (a) Levenstein's original disk for $\eta<b<1.9$ and $b>10$, and \texttt{sexpinit} with $\varrho=\frac{15}{16}$, i.e.\ $b>9.26$. (b) The shrunken circle that \texttt{matrix\_ir}
+uses when it is called without radii ($\varrho=0.96$); for $b=e$ there $\norm T\approx0.77$ numerically, but Theorem \ref{thm:contr} does not apply. (c) \texttt{kneser.gp}, whose iteration is not linear. (d) Rounding errors. (e) Whether the program's rule makes $N$ and $Q$ unbounded.
 
 \textbf{Origin.} The algorithm, its parameters, the $\theta$ mapping and the observation that errors are propagated linearly are Levenstein's
 (\href{https://tetrationforum.org/showthread.php?tid=1017}{fatou.gp}, \href{https://tetrationforum.org/showthread.php?tid=486}{Why it converges}). On 9 February 2021
