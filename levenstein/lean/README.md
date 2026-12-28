@@ -19,27 +19,6 @@ Differences between the Lean theorems and the article:
   for every R' with 4/5 < R' < 1. The factor is 0.91 instead of 0.867, and the distance is measured to the truncated
   power series instead of the full one.
 
-## What is proved, on one page
-
-[`Check.lean`](Check.lean) states both main theorems for base e with definitions that use only Mathlib, next to
-the usual mathematical formulation. To know what is proved, read its parts 1 and 3; nothing else in this
-directory is needed. After the build
-
-```
-lake env lean Check.lean
-```
-
-must print
-
-```
-'Check.check_linear_system' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Check.check_sexpinit' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-These are the three standard axioms of Lean. A missing proof would appear as `sorryAx`.
-
-## Files
-
 | File | Content |
 |---|---|
 | Fourier, Parseval | discrete Fourier analysis |
