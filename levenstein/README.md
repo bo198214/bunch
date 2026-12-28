@@ -44,10 +44,10 @@ large bases (10^6) `sexpinit` stops with an error, in the original as well; `kne
 
 ## What is proved
 
-The statement is about the linear system of fatou.gp with N coefficients and Q theta terms: for
-every even N ≥ 2 and every Q ≥ 1 it has exactly one solution, the iteration for fixed N and Q converges
-to it from every start, and for N, Q → ∞ the solutions converge geometrically, up to an additive
-constant, to the slog of Kneser's construction.
+The statement is about the linear system of fatou.gp with N coefficients and Q theta terms. For every
+even N ≥ 2 and every Q ≥ 1 it has exactly one solution, and the iteration for fixed N and Q converges
+to it from every start. For N, Q → ∞ the solutions converge geometrically, up to an additive constant,
+to the slog of Kneser's construction.
 
 | Setting | Radii (base e) | Status |
 |---|---|---|
