@@ -13,10 +13,10 @@ namespace Shishikura
 variable {F : ℂ → ℂ} {p q : ℂ} {H V : Set ℂ}
 
 /-- Two points of `H` that are equal on the glued surface. -/
-def Rel (F : ℂ → ℂ) (H V : Set ℂ) (z w : ℂ) : Prop :=
+def SRel (F : ℂ → ℂ) (H V : Set ℂ) (z w : ℂ) : Prop :=
   z = w ∨ (z ∈ GG F H V ∧ w = F z) ∨ (w ∈ GG F H V ∧ z = F w)
 
-lemma Rel.symm {z w : ℂ} (h : Rel F H V z w) : Rel F H V w z := by
+lemma SRel.symm {z w : ℂ} (h : SRel F H V z w) : SRel F H V w z := by
   rcases h with h | h | h
   exacts [Or.inl h.symm, Or.inr (Or.inr h), Or.inr (Or.inl h)]
 
@@ -24,7 +24,7 @@ namespace Surf
 variable (S : Surf F p q H V)
 include S
 
-lemma rel_iff : ∃ r : ℂ → ℂ, ∀ z ∈ H, ∀ w ∈ H, Rel F H V z w ↔ r z = r w := by
+lemma rel_iff : ∃ r : ℂ → ℂ, ∀ z ∈ H, ∀ w ∈ H, SRel F H V z w ↔ r z = r w := by
   classical
   refine ⟨fun z => if z ∈ F '' V then JJ F V z else z, fun z hz w hw => ?_⟩
   have h1 : ∀ x ∈ V, x ∉ F '' V := by
@@ -56,9 +56,9 @@ lemma notGG_near {z : ℂ} (hz : z ∈ H) (h : z ∉ V) : ∀ᶠ w in 𝓝 z, w 
   filter_upwards [isClosed_closure.isOpen_compl.mem_nhds h1] with w hw h2 using hw (subset_closure h2)
 
 /-- The relation is closed. -/
-lemma sep {a b : ℂ} (ha : a ∈ H) (hb : b ∈ H) (h : ¬ Rel F H V a b) :
-    ∃ U ∈ 𝓝 a, ∃ W ∈ 𝓝 b, ∀ z ∈ U, ∀ w ∈ W, ¬ Rel F H V z w := by
-  have key : ∀ a b, a ∈ H → b ∈ H → ¬ Rel F H V a b →
+lemma sep {a b : ℂ} (ha : a ∈ H) (hb : b ∈ H) (h : ¬ SRel F H V a b) :
+    ∃ U ∈ 𝓝 a, ∃ W ∈ 𝓝 b, ∀ z ∈ U, ∀ w ∈ W, ¬ SRel F H V z w := by
+  have key : ∀ a b, a ∈ H → b ∈ H → ¬ SRel F H V a b →
       ∃ U ∈ 𝓝 a, ∃ W ∈ 𝓝 b, ∀ z ∈ U, ∀ w ∈ W, ¬ (z ∈ GG F H V ∧ w = F z) := by
     intro a b ha hb h
     by_cases haV : a ∈ V
@@ -78,7 +78,7 @@ lemma sep {a b : ℂ} (ha : a ∈ H) (hb : b ∈ H) (h : ¬ Rel F H V a b) :
   · exact h1 z a1 w b1 h'
   · exact h2 w b2 z a2 h'
 
-lemma cls_finite (z : ℂ) : {a | a ∈ H ∧ Rel F H V z a}.Finite := by
+lemma cls_finite (z : ℂ) : {a | a ∈ H ∧ SRel F H V z a}.Finite := by
   refine (Set.toFinite {z, F z, JJ F V z}).subset ?_
   rintro a ⟨-, rfl | ⟨-, rfl⟩ | ⟨h, rfl⟩⟩
   · simp
@@ -86,12 +86,12 @@ lemma cls_finite (z : ℂ) : {a | a ∈ H ∧ Rel F H V z a}.Finite := by
   · simp [S.J_F h.1]
 
 /-- Separation of two points of the surface by neighborhoods of all their representatives. -/
-lemma sep_cls {z w : ℂ} (hz : z ∈ H) (hw : w ∈ H) (h : ¬ Rel F H V z w) :
-    ∃ U W : Set ℂ, (∀ a ∈ H, Rel F H V z a → U ∈ 𝓝 a) ∧ (∀ b ∈ H, Rel F H V w b → W ∈ 𝓝 b) ∧
-      ∀ z' ∈ U, ∀ w' ∈ W, ¬ Rel F H V z' w' := by
+lemma sep_cls {z w : ℂ} (hz : z ∈ H) (hw : w ∈ H) (h : ¬ SRel F H V z w) :
+    ∃ U W : Set ℂ, (∀ a ∈ H, SRel F H V z a → U ∈ 𝓝 a) ∧ (∀ b ∈ H, SRel F H V w b → W ∈ 𝓝 b) ∧
+      ∀ z' ∈ U, ∀ w' ∈ W, ¬ SRel F H V z' w' := by
   obtain ⟨r, hr⟩ := S.rel_iff
-  have h1 : ∀ a b, a ∈ H ∧ Rel F H V z a → b ∈ H ∧ Rel F H V w b →
-      ∃ U ∈ 𝓝 a, ∃ W ∈ 𝓝 b, ∀ z ∈ U, ∀ w ∈ W, ¬ Rel F H V z w := by
+  have h1 : ∀ a b, a ∈ H ∧ SRel F H V z a → b ∈ H ∧ SRel F H V w b →
+      ∃ U ∈ 𝓝 a, ∃ W ∈ 𝓝 b, ∀ z ∈ U, ∀ w ∈ W, ¬ SRel F H V z w := by
     rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
     refine S.sep ha hb fun h2 => h ?_
     rw [hr z hz a ha] at ha'
@@ -99,16 +99,16 @@ lemma sep_cls {z w : ℂ} (hz : z ∈ H) (hw : w ∈ H) (h : ¬ Rel F H V z w) :
     rw [hr a ha b hb] at h2
     rw [hr z hz w hw, ha', h2, hb']
   choose! U hU W hW hUW using h1
-  refine ⟨⋃ a ∈ {a | a ∈ H ∧ Rel F H V z a}, ⋂ b ∈ {b | b ∈ H ∧ Rel F H V w b}, U a b,
-    ⋃ b ∈ {b | b ∈ H ∧ Rel F H V w b}, ⋂ a ∈ {a | a ∈ H ∧ Rel F H V z a}, W a b, ?_, ?_, ?_⟩
+  refine ⟨⋃ a ∈ {a | a ∈ H ∧ SRel F H V z a}, ⋂ b ∈ {b | b ∈ H ∧ SRel F H V w b}, U a b,
+    ⋃ b ∈ {b | b ∈ H ∧ SRel F H V w b}, ⋂ a ∈ {a | a ∈ H ∧ SRel F H V z a}, W a b, ?_, ?_, ?_⟩
   · intro a ha ha'
     refine mem_of_superset ((biInter_mem (S.cls_finite w)).2 fun b hb => hU a b ⟨ha, ha'⟩ hb) ?_
-    exact subset_biUnion_of_mem (u := fun a => ⋂ b ∈ {b | b ∈ H ∧ Rel F H V w b}, U a b)
-      (show a ∈ {a | a ∈ H ∧ Rel F H V z a} from ⟨ha, ha'⟩)
+    exact subset_biUnion_of_mem (u := fun a => ⋂ b ∈ {b | b ∈ H ∧ SRel F H V w b}, U a b)
+      (show a ∈ {a | a ∈ H ∧ SRel F H V z a} from ⟨ha, ha'⟩)
   · intro b hb hb'
     refine mem_of_superset ((biInter_mem (S.cls_finite z)).2 fun a ha => hW a b ha ⟨hb, hb'⟩) ?_
-    exact subset_biUnion_of_mem (u := fun b => ⋂ a ∈ {a | a ∈ H ∧ Rel F H V z a}, W a b)
-      (show b ∈ {b | b ∈ H ∧ Rel F H V w b} from ⟨hb, hb'⟩)
+    exact subset_biUnion_of_mem (u := fun b => ⋂ a ∈ {a | a ∈ H ∧ SRel F H V z a}, W a b)
+      (show b ∈ {b | b ∈ H ∧ SRel F H V w b} from ⟨hb, hb'⟩)
   · intro z' hz' w' hw'
     obtain ⟨a, ha, h2⟩ := mem_iUnion₂.1 hz'
     obtain ⟨b, hb, h3⟩ := mem_iUnion₂.1 hw'
@@ -117,8 +117,8 @@ lemma sep_cls {z w : ℂ} (hz : z ∈ H) (hw : w ∈ H) (h : ¬ Rel F H V z w) :
 /-- A local version of injectivity at points where the derivative does not vanish. -/
 lemma local_inj {Φ : ℂ → ℂ} (ha : ∀ z ∈ H, AnalyticAt ℂ Φ z)
     (hF : ∀ g ∈ GG F H V, ∀ᶠ w in 𝓝 g, Φ (F w) = Φ w + 1) {z w : ℂ} (hz : z ∈ H) (hw : w ∈ H)
-    (hr : Rel F H V z w) (hd : deriv Φ z ≠ 0) : ∃ U ∈ 𝓝 z, ∃ W ∈ 𝓝 w,
-      ∀ z' ∈ U ∩ H, ∀ w' ∈ W ∩ H, ∀ n : ℤ, Φ z' = Φ w' + n → Rel F H V z' w' := by
+    (hr : SRel F H V z w) (hd : deriv Φ z ≠ 0) : ∃ U ∈ 𝓝 z, ∃ W ∈ 𝓝 w,
+      ∀ z' ∈ U ∩ H, ∀ w' ∈ W ∩ H, ∀ n : ℤ, Φ z' = Φ w' + n → SRel F H V z' w' := by
   have key : ∀ z ∈ H, deriv Φ z ≠ 0 → ∃ U ∈ 𝓝 z, ∀ a ∈ U, ∀ b ∈ U, ∀ n : ℤ,
       Φ a = Φ b + n → a = b := by
     intro z hz hd
@@ -139,7 +139,7 @@ lemma local_inj {Φ : ℂ → ℂ} (ha : ∀ z ∈ H, AnalyticAt ℂ Φ z)
     have h3 : |n| < 1 := by exact_mod_cast h2
     rw [h, Int.abs_lt_one_iff.1 h3]; simp
   have key2 : ∀ z ∈ GG F H V, deriv Φ z ≠ 0 → ∃ U ∈ 𝓝 z, ∃ W ∈ 𝓝 (F z),
-      ∀ z' ∈ U ∩ H, ∀ w' ∈ W ∩ H, ∀ n : ℤ, Φ z' = Φ w' + n → Rel F H V z' w' := by
+      ∀ z' ∈ U ∩ H, ∀ w' ∈ W ∩ H, ∀ n : ℤ, Φ z' = Φ w' + n → SRel F H V z' w' := by
     intro z hz hd
     obtain ⟨U, hU, h1⟩ := key z hz.2.1 hd
     have hU' := inter_mem (inter_mem hU (S.opn.mem_nhds hz.1)) (hF z hz)
@@ -177,11 +177,11 @@ theorem injective {Φ : ℂ → ℂ} (hΦ : IsAbel F p q H (GG F H V) Φ) {r₁ 
     (a1 : ∀ ζ : ℂ, r₁ < ζ.im → AnalyticAt ℂ G₁ ζ) (a2 : ∀ ζ, G₁ (ζ + 1) = G₁ ζ)
     (a4 : Tendsto (deriv G₁) (comap Complex.im atTop) (𝓝 0))
     (a5 : ∀ z ∈ E₁, r₁ < (α₁ z).im → Φ z = α₁ z + G₁ (α₁ z) + c₁)
-    {z w : ℂ} (hz : z ∈ H) (hw : w ∈ H) {n : ℤ} (h : Φ z = Φ w + n) : Rel F H V z w := by
+    {z w : ℂ} (hz : z ∈ H) (hw : w ∈ H) {n : ℤ} (h : Φ z = Φ w + n) : SRel F H V z w := by
   have := C.p_end
   have hc : ContinuousOn (fun z => (Φ z).im) H :=
     continuous_im.comp_continuousOn hΦ.an.continuousOn
-  set B : Set ℂ := {ζ | ∃ z ∈ H, ∃ w ∈ H, ¬ Rel F H V z w ∧ ∃ n m : ℤ, Φ z = ζ + n ∧ Φ w = ζ + m}
+  set B : Set ℂ := {ζ | ∃ z ∈ H, ∃ w ∈ H, ¬ SRel F H V z w ∧ ∃ n m : ℤ, Φ z = ζ + n ∧ Φ w = ζ + m}
     with hB
   set Z : Set ℂ := {z | z ∈ H ∧ deriv Φ z = 0} with hZ
   set T : Set ℂ := {ζ | ∃ z ∈ Z, ∃ n : ℤ, Φ z = ζ + n} with hT
@@ -224,7 +224,7 @@ theorem injective {Φ : ℂ → ℂ} (hΦ : IsAbel F p q H (GG F H V) Φ) {r₁ 
       exact mem_iUnion.2 ⟨n, z, hz, by simp only [hn]; ring⟩
     exact (countable_iUnion fun n => hZc.image _).mono this
   -- values near a value are attained near the point
-  have hcov : ∀ z ∈ H, ∀ U : Set ℂ, (∀ a ∈ H, Rel F H V z a → U ∈ 𝓝 a) → ∀ (ζ : ℂ) (n : ℤ),
+  have hcov : ∀ z ∈ H, ∀ U : Set ℂ, (∀ a ∈ H, SRel F H V z a → U ∈ 𝓝 a) → ∀ (ζ : ℂ) (n : ℤ),
       Φ z = ζ + n → ∀ᶠ ζ' in 𝓝 ζ, ∃ z' ∈ H, z' ∈ U ∧ ∃ m : ℤ, Φ z' = ζ' + m := by
     have shift : ∀ (z ζ : ℂ) (n : ℤ), Φ z = ζ + n → ∀ X : Set ℂ, X ∈ 𝓝 (Φ z) →
         ∀ᶠ ζ' : ℂ in 𝓝 ζ, ζ' + n ∈ X := by
@@ -325,7 +325,7 @@ theorem injective {Φ : ℂ → ℂ} (hΦ : IsAbel F p q H (GG F H V) Φ) {r₁ 
     rw [closure_union, hTcl.closure_eq]
     refine union_subset (fun ζ hζ => ?_) subset_union_right
     obtain ⟨𝒰, hB𝒰, h𝒰⟩ := mem_closure_iff_ultrafilter.1 hζ
-    have h1 : ∀ ζ' : ℂ, ∃ z w, ζ' ∈ B → z ∈ H ∧ w ∈ H ∧ ¬ Rel F H V z w ∧
+    have h1 : ∀ ζ' : ℂ, ∃ z w, ζ' ∈ B → z ∈ H ∧ w ∈ H ∧ ¬ SRel F H V z w ∧
         (∃ n : ℤ, Φ z = ζ' + n) ∧ ∃ n : ℤ, Φ w = ζ' + n := by
       intro ζ'
       by_cases h : ζ' ∈ B
@@ -337,7 +337,7 @@ theorem injective {Φ : ℂ → ℂ} (hΦ : IsAbel F p q H (GG F H V) Φ) {r₁ 
       (mem_of_superset hB𝒰 fun ζ' h => ⟨(hfg ζ' h).1, (hfg ζ' h).2.2.2.1⟩)
     obtain ⟨w, hw, h3, m, hm⟩ := hlim ζ 𝒰 h𝒰 g
       (mem_of_superset hB𝒰 fun ζ' h => ⟨(hfg ζ' h).2.1, (hfg ζ' h).2.2.2.2⟩)
-    by_cases hr : Rel F H V z w
+    by_cases hr : SRel F H V z w
     · by_cases hd : deriv Φ z = 0
       · exact Or.inr ⟨z, ⟨hz, hd⟩, n, hn⟩
       exfalso
