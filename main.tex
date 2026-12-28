@@ -897,7 +897,7 @@ coefficients in $\alpha_{-N+1}z^{-N+1} + \dotsb +
 \alpha_{-1}z^{-1} + \alpha_\ast \log(z)$.
 
 
-\begin{proposition}
+\begin{proposition}\label{prop:abel_julia}
   Let $\lambda$ be the iterative logarithm powerseries of
   $f\in\pso$. Let 
   \begin{align*}
@@ -939,12 +939,14 @@ coefficients in $\alpha_{-N+1}z^{-N+1} + \dotsb +
 \subsection{Limit Formulas}
 
 From the last formula \eqref{eq:Abel_Julia} we can already derive a
-limit formula. Considering $\alpha(f^{[n]}(x))=n+\alpha(x)$ and
-$\alpha(z)-\tilde{\alpha}(z)\to 0$ for $z\to 0$ we obtain for
+limit formula. Let $c$ be the constant of \propref{prop:abel_julia}, so that $\alpha=\frac{1}{c}\int\frac{1}{\lambda}$. Considering $\alpha(f^{[n]}(z))=n+\alpha(z)$ and
+$\alpha(z)-\frac{1}{c}\tilde{\alpha}(z)\to 0$ for $z\to 0$ we obtain for
 $0<|f_1|<1$ (attractive fixed point at 0)
 \begin{align}\label{eq:Ecalle}
-  \alpha(x)=\lim_{n\to\infty} \tilde{\alpha}(f^{[n]}(z)) - n
+  \alpha(z)=\lim_{n\to\infty} \frac{1}{c}\,\tilde{\alpha}(f^{[n]}(z)) - n.
 \end{align}
+The same formula is true in the parabolic case, though there the series in \eqref{eq:Abel_Julia} usually
+does not converge, see section \ref{sec:Parabolic limit}.
 
 \subsubsection{Non-Parabolic}
 \label{sec:Non-parabolic limit}
@@ -1010,27 +1012,96 @@ $f=\exp_b$ and real arguments this is the real logarithm.
 
 \subsubsection{Parabolic}
 \label{sec:Parabolic limit}
-TODO Powerseries has usually 0 convergence radius, but asymptotic
-powerseries. How to compute the function with non-converging
-powerseries (Julia-equation). Jabotinksy (better after matrices).
+Let $f(z)=z+f_Nz^N+\dotsb$, $f_N\neq 0$, $N\ge 2$, be holomorphic at 0. The coefficients of the
+regular iterates and of the iterative logarithm are given by
+the formulas in section \ref{sec:Parabolic powerseries}, but these powerseries
+usually have convergence radius 0. For example the regular iterate $f^{\mathfrak{R}:t}$ of $f(z)=e^z-1$
+has positive convergence radius only for integer $t$ (Baker \cite[Satz 17]{Baker:Zusammensetzungen}), and also its iterative
+logarithm diverges \cite[Theorem 3]{Trappmann:expbase}.
+Nevertheless they determine holomorphic functions, not in a full neighborhood of 0, but on
+domains that touch 0. The series are their asymptotic expansions.
 
+By the Leau-Fatou flower theorem there are $N-1$ attracting petals at 0, on which $f^{[n]}(z)\to 0$ along the
+directions where $f_Nz^{N-1}$ is negative, and $N-1$ repelling petals, which are the attracting petals of
+$f^{[-1]}$, see Milnor \cite[Theorem 7.2]{Milnor:lectures}. In the coordinate $W=-\frac{1}{(N-1)f_Nz^{N-1}}$ the function $f$ becomes
+$W\mapsto W+1+O(\abs{W}^{-1/(N-1)})$, and an attracting petal contains a region
+\begin{align}\label{eq:petal}
+  \Re(W)>c_1-c_2\abs{\Im(W)},\quad c_1,c_2>0.
+\end{align}
+
+Let $h_n$ be the coefficients of the reciprocal of the iterative logarithm
+as in \eqref{eq:Abel_Julia}. By \propref{prop:abel_julia} we have $c=f_N$. For $K\ge 0$ we truncate the Abel series after $K$ terms:
+\begin{align}\label{eq:Abel_truncated}
+  \tilde{\alpha}_K(z)=\frac{1}{f_N}\left(\sum_{n=-N}^{-2} h_n\frac{z^{n+1}}{n+1} + h_{-1}
+  \log(z)+\sum_{n=0}^{K-1} h_n\frac{z^{n+1}}{n+1}\right),
+\end{align}
+where we choose a branch of the logarithm on the petal.
+\begin{proposition}[Écalle's limit formula]\label{prop:Ecalle}
+  Let $f$ be as above, and let $z$ be in an attracting petal. Then for each $K\ge 0$ the limit
+  \begin{align}\label{eq:Ecalle:parabolic}
+    \alpha(z)=\lim_{n\to\infty}\tilde{\alpha}_K(f^{[n]}(z))-n
+  \end{align}
+  exists and does not depend on $K$. It is a holomorphic Abel function of
+  $f$. For $z\to 0$ in a region \eqref{eq:petal} we have
+  \begin{align}\label{eq:Ecalle:error}
+    \alpha(z)=\tilde{\alpha}_K(z)+O(\abs{z}^{K+1}),\qquad f_N z^N\alpha'(z)\to 1.
+  \end{align}
+\end{proposition}
+\begin{proof}
+  Let $\gamma=\int\frac{1}{\lambda}$ be the formal series. By \propref{prop:abel_julia} we have
+  $\gamma\circ f-\gamma=f_N$. As $f_N\tilde{\alpha}_K-\gamma$ is a powerseries that starts with $z^{K+1}$ and
+  $f(z)^j-z^j$ starts with $z^{j+N-1}$, the powerseries of
+  \begin{align*}
+    r(z)=\tilde{\alpha}_K(f(z))-\tilde{\alpha}_K(z)-1
+  \end{align*}
+  starts with $z^{K+N}$ or later. But $r$ consists of finitely many
+  powers of $z$ and $f(z)$ and of $\log\frac{f(z)}{z}$, so it is holomorphic at 0 and $r(z)=O(\abs{z}^{K+N})$. Let $z_n=f^{[n]}(z)$. We have
+  \begin{align*}
+    \tilde{\alpha}_K(z_n)-n=\tilde{\alpha}_K(z)+\sum_{j=0}^{n-1}r(z_j).
+  \end{align*}
+  In the coordinate $W$ we have $W_{n+1}=W_n+1+o(1)$, so $\abs{z_n}$ behaves like
+  $((N-1)\abs{f_N}n)^{-1/(N-1)}$. As $\frac{K+N}{N-1}>1$ the sum converges, locally uniformly in $z$. So the limit
+  is holomorphic. It is an Abel function, because replacing $z$ by $f(z)$ is
+  the same as replacing $n$ by $n+1$. For two values of $K$ the
+  difference of the $\tilde{\alpha}_K$ tends to 0 for $z_n\to 0$, so the limit does not
+  depend on $K$.
+
+  In a region \eqref{eq:petal} with big enough $c_1$ we have $\abs{W_j}\ge \eps(\abs{W}+j)$ with some $\eps>0$, thus
+  \begin{align*}
+    \abs{\alpha(z)-\tilde{\alpha}_K(z)}\le\sum_{j=0}^\infty\abs{r(z_j)}
+    =O\left(\sum_{j=0}^\infty (\abs{W}+j)^{-\frac{K+N}{N-1}}\right)=O\left(\abs{W}^{-\frac{K+1}{N-1}}\right)=O(\abs{z}^{K+1}).
+  \end{align*}
+  The last assertion follows from Cauchy's estimate for the
+  derivative of $\alpha-\tilde{\alpha}_0$ in a slightly smaller region and from
+  $f_Nz^N{\tilde{\alpha}_0}'(z)\to h_{-N}=1$.
+\end{proof}
+So $\alpha$ has the formal Abel series as asymptotic expansion. This is what we call the regular Abel
+function on the petal, and $\beta^w(z)=\alpha^{[-1]}(w+\alpha(z))$ are the regular iterates there. $\alpha$ is injective
+on a suitable petal, and up to an additive constant it is the only injective Abel function on it, see
+\cite[Theorem 7.7]{Milnor:lectures}. For real functions
+Szekeres \cite[Theorems 1c, 2c and 3c]{szekeres:regular} shows that the
+iterates are characterized by their asymptotic behaviour at 0, and that they have
+an asymptotic powerseries. For different petals the functions $\alpha$ usually do not continue each other. On a repelling
+petal one applies the proposition to $f^{[-1]}$. This gives
+\begin{align}\label{eq:Ecalle:repelling}
+  \alpha(z)=\lim_{n\to\infty}\tilde{\alpha}_K(f^{[-n]}(z))+n.
+\end{align}
+
+By \eqref{eq:Ecalle:error} the error of \eqref{eq:Ecalle:parabolic} after $n$ steps is $O(n^{-(K+1)/(N-1)})$. So
+one uses a moderate $K$ and increases $n$ for higher precision. To increase $K$ for a fixed $n$ does not help beyond a certain
+point, because the series diverges.
+
+The classic formulas are due to Lévy. With $v=\beta^t(u)$ and initial value $u$ they are
 \begin{align}\label{eq:Levy}
   \beta^t(u)&= \lim_{n\to\infty}f^{[-n]}((1-t)\cdot f^{[n]}(u)+t\cdot f^{[n+1]}(u))=v\\
   \alpha_u(v)&=\lim_{n\to\infty}\frac{f^{[n]}(v) -
-    f^{[n]}(u)}{f^{[n+1]}(u)-f^{[n]}(u)}=t
+    f^{[n]}(u)}{f^{[n+1]}(u)-f^{[n]}(u)}=t\label{eq:Levy:abel}\\
+  \label{eq:Levy2}
+  \alpha_u(v)&=\lim_{n\to\infty}\frac{f^{[n]}(v)-f^{[n]}(u)}{f_N
+    (f^{[n]}(u))^N}=t.
 \end{align}
-\begin{align}\label{eq:Levy2}
-  \alpha(v)&=\lim_{n\to\infty}\frac{f^{[n]}(v)-f^{[n]}(u)}{f_N
-    (f^{[n]}(u))^N},\quad N\ge 2
-\end{align}
-where $N$ is the smallest number where $f$ deviates from $\id$.
-
-The powerseries development of the Abel function can be used despite
-non-convergence in the following way:
-$\tilde{\alpha}=\int \frac{dz}{\lambda(z)}$
-\begin{align}
-  \alpha(z)=\lim_{n\to\infty} \tilde{\alpha}(f^{[n]}(z))-n
-\end{align}
+They do not need the coefficients of the iterative logarithm, but
+converge slowly. We prove them in \propref{prop:Levy2}.
 
 %TODO: regular iteration is invariant to compositional conjugation
 %(that keeps the fixed point)
@@ -1091,11 +1162,10 @@ formulas
   .\end{align}
 \end{proposition}
 \begin{proof}
-  Without restriction let $z_0=0$, and let $f(z)=z+f_Nz^N+\dotsb$ with $f_N\neq 0$. We use the following facts
-  about the regular Abel function $\alpha$ on the petal, see Szekeres \cite{szekeres:regular} or Milnor
-  \cite{milnor:dynamics}. It is holomorphic and injective, the orbits tend to 0 along the
-  attracting direction, which implies $\frac{f^{[n]}(v)}{f^{[n]}(z)}\to 1$, and
-  $f_N\,x^N\alpha'(x)\to 1$ for $x\to 0$ in the petal, compare \eqref{eq:Abel_Julia}.
+  Without restriction let $z_0=0$, and let $f(z)=z+f_Nz^N+\dotsb$ with $f_N\neq 0$. We use the regular
+  Abel function $\alpha$ of \propref{prop:Ecalle}, on a petal on which it is injective. The orbits tend to 0 along
+  the attracting direction with $W_n\sim n$ in the coordinate $W$ of section \ref{sec:Parabolic limit}, which implies
+  $\frac{f^{[n]}(v)}{f^{[n]}(z)}\to 1$, and we have $f_N\,x^N\alpha'(x)\to 1$ for $x\to 0$ by \eqref{eq:Ecalle:error}.
 
   Let $z_n=f^{[n]}(z)$. If $x_n$ is a sequence with $\frac{x_n}{z_n}\to 1$ then 
   \begin{align}\label{eq:Levy:mean}
@@ -1191,8 +1261,10 @@ by knowledge \ref{wk:fixedpoint:formula}.
   \operatorname{rslog}_b(x)=\lim_{n\to\infty} \log_{\ln(b^-)} \frac{\exp_b^{[n]}(x)-b^-}{\exp_b^{[n]}(1)-b^-}
 \end{align}  
 
-The parabolic case occurs for $b=\rme^{1/\rme}$ and fixed point $\rme$. The Lévy formula
-\eqref{eq:Levy2} converges much too slow to be applicable. 
+\subsubsection{The parabolic case $b=\eta$}\label{sec:eta}
+The parabolic case occurs for $b=\eta=\rme^{1/\rme}$ and fixed point $\rme$. It is treated in detail in
+\cite{Trappmann:expbase}. The Lévy formulas \eqref{eq:Levy} and
+\eqref{eq:Levy2} converge much too slow to be applicable, see table \ref{tab:eta}.
 
 Conjugating the fixed point $e$ of $f(x)=\rme^{x/\rme}$ to 0, we obtain:
 \begin{align*}
@@ -1209,27 +1281,99 @@ $\regit{f}{\rme}{w}(z)=\regitO{h_1}{w}(z-\rme)+\rme$, together:
   \regit{f}{\rme}{w}(z)=\rme\regitO{h}{w}\left(\frac{z}{\rme}-1\right)+\rme
 \end{align*}
 
+The iterative logarithm of $h$ is
 \begin{align*}
 \lambda(x)=x^2-\frac{1}{6}x^3+\frac{1}{24}x^4-\frac{1}{90}x^5+\frac{11}{4320}x^6-\frac{1}{3360}x^7+\dots
 \end{align*}
 From this iterative logarithm one can get a description of the regular
-Abel function by $\alpha = \frac{1}{f_2}\int \frac{1}{\lambda}$.
+Abel function by $\alpha = \frac{1}{h_2}\int \frac{1}{\lambda}$ with $h_2=\frac{1}{2}$.
 \begin{align*}
-\alpha'(x)=\frac{1}{\lambda(x)}=x^{-2}+
+\frac{1}{2}\alpha'(x)=\frac{1}{\lambda(x)}=x^{-2}+
 \frac{1}{6}x^{-1}-\frac{1}{72}+\frac{1}{540}x+\frac{1}{5184}x^2-\frac{71}{217728}x^3+\dots
 \end{align*}
-If we integrate this and divide by $f_2=\frac{1}{2}$ to get $\alpha$ the term $x^{-1}$ becomes
-$\ln(x)$ for $x>0$:
+If we integrate this and divide by $h_2$ to get $\alpha$, the term $x^{-1}$ becomes
+$\ln(\pm x)$, with $+$ for $x>0$ and $-$ for $x<0$:
 \begin{align}
-\alpha(x)=\underbrace{-2x^{-1}+\frac{1}{3}\ln(x)}_{\tilde{\alpha}(x)}
+\alpha(x)=\underbrace{-2x^{-1}+\frac{1}{3}\ln(\pm x)}_{\tilde{\alpha}_0(x)}
 -\frac{1}{36}x+ \frac{1}{540}x^2+
 \frac{1}{7776}x^3 -\frac{71}{435456}x^4+
 \dots
 \end{align}
 
-Instead we
-get good results with Écalle's formula \eqref{eq:Ecalle}.
-To use this formula we h
+This series diverges, but we can use its truncations $\tilde{\alpha}_K$ in \propref{prop:Ecalle}. Here $N=2$ and
+$h_2>0$. So $h$ has one attracting petal, which contains the negative real axis near 0, and one repelling petal,
+which contains the positive real axis near 0, and there are two regular Abel functions:
+\begin{align}
+  \alpha_-(x)&=\lim_{n\to\infty}\tilde{\alpha}_K(h^{[n]}(x))-n,\quad x<0,&
+  \alpha_+(x)&=\lim_{n\to\infty}\tilde{\alpha}_K(h^{[-n]}(x))+n,\quad x>0,
+\end{align}
+where $h^{[-1]}(x)=\ln(1+x)$. By the conjugation above the two regular super-logarithms to
+base $\eta$ are, with an arbitrary initial value $u>\rme$ for the second one,
+\begin{align}\label{eq:eta:slog}
+  \rslog_\eta(x)&=\alpha_-\left(\frac{x}{\rme}-1\right)-\alpha_-\left(\frac{1}{\rme}-1\right),\quad x<\rme,&
+  \ruslog_\eta(x)&=\alpha_+\left(\frac{x}{\rme}-1\right)-\alpha_+\left(\frac{u}{\rme}-1\right),\quad x>\rme.
+\end{align}
+To compute the regular tetrational, let $w>-2$ and $\alpha_0=\alpha_-(\frac{1}{\rme}-1)$. We choose $n$ big enough,
+solve $\tilde{\alpha}_K(y)=w+\alpha_0+n$ for $y<0$ close to 0, for
+example by iterating $y\mapsto -2/(w+\alpha_0+n-\tilde{\alpha}_K(y)-\frac{2}{y})$, and obtain
+\begin{align}\label{eq:eta:sexp}
+  \rsexp_\eta(w)\approx\rme\cdot\left(h^{[-n]}(y)+1\right).
+\end{align}
+In the same way $\rusexp_\eta(w)\approx\rme\cdot(h^{[n]}(y)+1)$, where $y>0$ is the solution of
+$\tilde{\alpha}_K(y)=w+\alpha_+(\frac{u}{\rme}-1)-n$. This function is entire and
+tends to $\rme$ for $w\to-\infty$. Both functions are shown in figure \ref{fig:eta}. Some values are
+\begin{align*}
+  \rsexp_\eta(\tfrac{1}{2})&\approx 1.25715307505417, & \rsexp_\eta(-\tfrac{1}{2})&\approx 0.62207798171893,\\
+  \rusexp_\eta(\tfrac{1}{2})&\approx 3.00736224769495, & \rusexp_\eta(-\tfrac{1}{2})&\approx 2.99300053676250.
+\end{align*}
+\begin{table}
+  \centering
+  \begin{tabular}{r|c|c|c|c}
+    & Lévy \eqref{eq:Levy:abel} & \multicolumn{3}{c}{Écalle \eqref{eq:Ecalle:parabolic}}\\
+    $n$ & & $K=0$ & $K=4$ & $K=8$\\ \hline
+    10 & $3\cdot 10^{-1}$ & $5\cdot 10^{-4}$ & $3\cdot 10^{-9}$ & $2\cdot 10^{-13}$\\
+    100 & $3\cdot 10^{-2}$ & $7\cdot 10^{-6}$ & $1\cdot 10^{-14}$ & $1\cdot 10^{-22}$\\
+    1000 & $3\cdot 10^{-3}$ & $8\cdot 10^{-8}$ & $1\cdot 10^{-20}$ & $2\cdot 10^{-32}$
+  \end{tabular}
+  \caption{Absolute error of $\rslog_\eta(-1)\approx -1.42235366773338620339$ after $n$
+    iterations. For Écalle's formula it decreases like $n^{-K-2}$ here, because in the difference of the two values of $\alpha_-$ the leading
+    error terms cancel.}
+  \label{tab:eta}
+\end{table}
+\begin{figure}
+  \centering
+  \sx{1.2}{\begin{picture}(320,185)
+\put(0,0){\includegraphics{e1e/fige1efre}}
+\put( 95,157){\sx{1.}{$y$}}
+\put( 95,129){\sx{1.}{$8$}}
+\put( 95,109){\sx{1.}{$6$}}
+\put( 95, 89){\sx{1.}{$4$}}
+\put( 95, 69){\sx{1.}{$2$}}
+\put( 88, 28){\sx{1.}{$-2$}}
+\put( 88,  8){\sx{1.}{$-4$}}
+\put(-11, 43){\sx{1.}{$-\!10$}}
+\put( 12, 43){\sx{1.}{$-8$}}
+\put( 32, 43){\sx{1.}{$-6$}}
+\put( 52, 43){\sx{1.}{$-4$}}
+\put( 72, 43){\sx{1.}{$-2$}}
+\put(119, 43){\sx{1.}{$2$}}
+\put(139, 43){\sx{1.}{$4$}}
+\put(159, 43){\sx{1.}{$6$}}
+\put(179, 43){\sx{1.}{$8$}}
+\put(195, 43){\sx{1.}{$10$}}
+\put(216, 43){\sx{1.}{$12$}}
+\put(236, 43){\sx{1.}{$14$}}
+\put(256, 43){\sx{1.}{$16$}}
+\put(276, 43){\sx{1.}{$18$}}
+\put(304, 44){\sx{1.}{$x$}}
+\put(302,170){\sx{1.}{$\rusexp_\eta(x)$}}
+\put(304, 80){\sx{1.}{$y\!=\!\rme$}}
+\put(304, 68){\sx{1.}{$\rsexp_\eta(x)$}}
+\end{picture}}
+  \caption{The two regular super-exponentials to base $\eta$ for real arguments,
+    $\rusexp_\eta$ with the initial value $u=3$. The horizontal line is the common asymptote $y=\rme$.}
+  \label{fig:eta}
+\end{figure}
   
 
 \section{${\mathfrak{M}}$atrix power iteration}
