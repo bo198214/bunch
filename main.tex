@@ -1393,51 +1393,73 @@ powers of a a square matrix.
 %\end{proposition}
 
 
-\begin{proposition}
-  Let $f\in\pso$, set $\lambda:=f_1$. If $\lambda^n \neq \lambda$ for all
-  integers $n\ge 2$ or if $\lambda=1$ then the matrix
-  power iteration of $f$ is the regular iteration of
-  $f$. More exactly:
+\begin{proposition}\label{prop:matit}
+  Let $f\in\pso$, set $\lambda:=f_1$. If $\lambda>0$ then the matrix
+  power iteration of $f$ for $k=0$ is the regular iteration of $f$:
   \begin{align*}
-    \regitO{f}{w;k} &= \matitO{f}{w;k}&&\mt{for}\lambda^n \neq \lambda,
-    \forall n\ge 2\\
-    \regitO{f}{w} &= \matitO{f}{w,0}&&\mt{for} \lambda=1
+    \regitO{f}{w} &= \matitO{f}{w;0}.
   \end{align*}
+  More generally let $\lambda^n \neq \lambda$ for all integers $n\ge 2$ and let $k\in\Z$. Then the regular iterate
+  $\regitO{f}{w;k}$ is row 1 of the matrix power of $\carl{f}$, if for the eigenvalue $\lambda^i$ of $\carl{f}$ that branch
+  of the power is chosen that has the value $(\lambda^{w;k})^i$, $i\ge 0$. In both cases the
+  matrix power is the Carleman matrix of the regular iterate.
 \end{proposition}
 \begin{proof}
-  The Carleman matrix of $f$ is upper triangular. For upper
+  The Carleman matrix $A=\carl{f}$ is upper triangular with the diagonal
+  $1,\lambda,\lambda^2,\dots$. For upper
   triangular matrices $S$ and $T$ we have $(TS)|_N=(T|_N)(S|_N)$,
   that's why we can calculate with the infinite upper triangular
-  matrices as with finite matrices.
-  
-  In view of knowledge
-  \ref{wk:iteration:powerseries:non-parabolic:complex}
-  and \ref{wk:iteration:powerseries:parabolic} we first verify
-  that the matrix power iteration $\beta$ of $f$ is an extended
-  iteration which follows from $A=\carl{f}$ satisfying proposition
-  \ref{prop:matrixpower:exponents}.
+  matrices as with finite matrices. Let $A^w$ be the matrix power with the described
+  branches. For $\lambda>0$ and $k=0$ this is $A^{w;0}$, because then
+  $(\lambda^i)^w=(\lambda^w)^i$. As in \propref{prop:matrixpower:exponents} we have
+  $A^1=A$ and $A^{v+w}=A^vA^w$. Let $\beta^w$ be the powerseries with the coefficients in row 1 of $A^w$.
 
-  In the case $\lambda^n \neq \lambda$, $n\ge 2$ all the eigenvalues
-  $\lambda^n|_{n\in\N}$ are different, so all Jordan blocks have size
-  1. Hence each entry of $\carl{f}^{w;k}$ is a sum of products of
-  $(\lambda^{n})^{w,k}$, i.e.\ holomorpic in $w$ and
-  hence matches the uniqueness condition of
-  knowledge \ref{wk:iteration:powerseries:non-parabolic:complex} and so must be
-  the regular iteration.
-
-  In the case $\lambda=1$ we have only one Jordan block $J$ in the Jordan
-  decomposition of $\carlt{f}{N}$. This means that the entries of
+  {\em $A^w$ is the Carleman matrix of $\beta^w$.} By \eqref{eq:powerseries:power} we have to
+  show for all $m,n\ge 0$ that
+  \begin{align}\label{eq:matit:carleman}
+    (A^w)_{m,n} = \sum_{n_1+\dots+n_m=n} (A^w)_{1,n_1}\dotsm (A^w)_{1,n_m}.
+  \end{align}
+  For $w\in\N_0$ this is true because $A^w=\carl{f^{[w]}}$. Consider the case $\lambda\neq 1$. The
+  numbers $\lambda^i$, $i\ge 0$, are pairwise different, since
+  $\lambda^i=\lambda^j$ with $i<j$ would imply $\lambda^{j-i+1}=\lambda$. So $A|_N$ is diagonalizable, and the entries of
+  $A^w$ are polynomials in $s=\lambda^{w;k}$ whose coefficients do not depend on $w$. Hence for given $m,n$ both sides
+  of \eqref{eq:matit:carleman} are polynomials in $s$. They are equal for
+  $s=\lambda^w$, $w\in\N_0$, i.e.\ for infinitely many values, so they are equal for all $s$. In the case
+  $\lambda=1$ the matrix $A|_N-I$ is nilpotent and
   \begin{align*}
-    J^{w;0}=J^w = \sum_{n=0}^N \binom{w}{n} (J-I)^n
+    (A|_N)^w = \sum_{n=0}^{N-1} \binom{w}{n} (A|_N-I)^n.
   \end{align*}
-  are polynomials in $w$ and particularly continuous. This matches
-  the uniqueness condition of 
-  knowledge \ref{wk:iteration:powerseries:parabolic} and so must be
-  the regular iteration.
-\end{proof}
+  So both sides of \eqref{eq:matit:carleman} are polynomials in $w$, which are equal
+  for all $w\in\N_0$ and hence for all $w$.
 
-TODO matrix power with matrix exponential and logarithm. Matrix
-logarithm corresponds to iterative logarithm? 
+  {\em $\beta$ is the regular iteration.} We have $\beta^1=f$, and
+  $\carl{\beta^{v+w}}=A^{v+w}=A^vA^w=\carl{\beta^v}\carl{\beta^w}=\carl{\beta^v\circ\beta^w}$ gives
+  $\beta^{v+w}=\beta^v\circ\beta^w$. So $\beta$ is a $\C$-iteration of $f$. In the case
+  $\lambda\neq 1$ the first coefficient of $\beta^w$ is $\lambda^{w;k}$, and $\beta$ is the regular
+  iteration by \propref{wk:iteration:powerseries:non-parabolic:complex}. In the
+  case $\lambda=1$ the first coefficient is 1 and the coefficients are
+  polynomials in $w$, and $\beta$ is the regular iteration by
+  knowledge \ref{wk:iteration:powerseries:parabolic}.
+\end{proof}
+The choice of the branches matters. If we would take the same branch $z^{w;k}$ with $k\neq 0$ for all
+eigenvalues, then the entry $(0,0)$ of the matrix power would be $1^{w;k}=e^{2\pi\I kw}$, which is not 1 for $w\notin\Q$. 
+So the matrix power would not be a Carleman matrix. 
+
+\paragraph{Matrix logarithm.} In the situation of \propref{prop:matit} the matrix
+$L=\left.\frac{\partial A^w}{\partial w}\right|_{w=0}$ is a logarithm of $A$ and $A^w=\exp(wL)$. Row 1 of $L$ consists
+of the coefficients of
+$j=\left.\frac{\partial\beta^w}{\partial w}\right|_{w=0}$. This is the iterative logarithm of $f$ up to a constant
+factor:
+\begin{align*}
+  j=c\cdot\logit[f],\quad c=\begin{cases}\log(\lambda)+2\pi\I k&\lambda\neq 1\\ f_N &\lambda=1.\end{cases}
+\end{align*}
+For differentiating $\beta^w\circ f=f\circ\beta^w$ by $w$ at $w=0$ gives the Julia
+equation $j\circ f=f'\cdot j$, and $c$ is the first non-zero coefficient of $j$. The other rows of $L$ are
+obtained by differentiating $(\beta^w)^m$, which gives $m x^{m-1}j(x)$, i.e.
+\begin{align*}
+  L_{m,n} = m\, j_{n-m+1},
+\end{align*}
+where $j_i=0$ for $i\le 0$. So the matrix logarithm of the Carleman matrix corresponds to the iterative logarithm.
 
 TODO the matrix power iteration, if converging, depends continuously on the
 development point. Hence Karlin-McGregor, dependence on the
