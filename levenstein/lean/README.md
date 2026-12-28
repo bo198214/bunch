@@ -8,6 +8,27 @@ Main theorems (base e, no hypotheses): `Levenstein.sexpinit_convergence_e` in
 `LevensteinConvergence/Sexpinit.lean` and `Levenstein.levenstein_convergence_e` in `LevensteinConvergence/Final.lean`. Other bases: `Levenstein.levenstein_convergence_of_geometry`, with the geometric
 estimates (`Data.Geometry`, Lemma 2 of `levenstein/text/convergence-draft.tex`) as a hypothesis.
 
+## What is proved, on one page
+
+[`Check.lean`](Check.lean) states both main theorems for base e with definitions that use only Mathlib, next to
+the usual mathematical formulation. To know what is proved, read its parts 1 and 3; nothing else in this
+directory is needed. After the build
+
+```
+lake env lean Check.lean
+```
+
+must print
+
+```
+'Check.check_linear_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.check_sexpinit' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+These are the three standard axioms of Lean. A missing proof would appear as `sorryAx`.
+
+## Files
+
 | File | Content |
 |---|---|
 | Fourier, Parseval | discrete Fourier analysis |

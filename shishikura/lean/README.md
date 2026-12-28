@@ -50,10 +50,10 @@ The build must end with `Build completed successfully`, and the last command mus
 'check_shishikura' depends on axioms: [propext, Classical.choice, Quot.sound]
 'check_beltrami' depends on axioms: [propext, Classical.choice, Quot.sound]
 'check_abel_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Shishikura.Sickle.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Shishikura.Param.exists_abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'check_unique_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'check_exists_param' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-[`Check.lean`](Check.lean) states the first three theorems only with notions of Mathlib, so nothing can be hidden in
-a definition of this project. Installation and an explanation for readers without knowledge of Lean are in the
+[`Check.lean`](Check.lean) states the theorems of the table, except Weyl's lemma, only with notions of Mathlib and
+next to the usual mathematical formulation, so nothing can be hidden in a definition of this project. Installation and an explanation for readers without knowledge of Lean are in the
 [README of the Kneser proof](../../kneser/lean/README.md#checking-the-proof-yourself).
