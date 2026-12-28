@@ -1610,9 +1610,6 @@ development point. Hence Karlin-McGregor, dependence on the
 development point when walking between two fixed points.
 
 \subsection{Application to Exponentials}
-%TODO see also \cite{Aldrovandi:Continuous}
-TODO see also Aldrovandi's unpublished introduction
-
 The development of the Carleman matrix of the exponential $x\mapsto
 b^x$ can be given directly because the series of a power $x\mapsto b^{mx} =
 e^{\ln(b) m x}$ is obtained from the exponential series via some
@@ -1680,13 +1677,15 @@ $f_1=1$.
   \begin{align}\label{eq:newton:disk}
     \abs{x}\le \abs{\chi(z)}\cdot\max(1,\lambda^{\Re(w)})
   \end{align}
-  and $\chi^{[-1]}(\chi(z))=z$, then the series \eqref{eq:ireg:newton} converges to
-  $\chi^{[-1]}(\lambda^w\chi(z))$, i.e.\ to the regular iterate of $f$ at $z_0$.
+  and $\chi^{[-1]}(\lambda^m\chi(z))=f^{[m]}(z)$ for all $m\in\N_0$, then the series \eqref{eq:ireg:newton} converges to
+  $\chi^{[-1]}(\lambda^w\chi(z))$, i.e.\ to the regular iterate of $f$ at $z_0$. If $f$ is entire then it is sufficient to assume
+  $\chi^{[-1]}(\chi(z))=z$.
 \end{proposition}
 \begin{proof}
-  Let $\chi^{[-1]}(x)=z_0+\sum_{j=1}^\infty c_jx^j$, $\zeta=\chi(z)$ and $u=\Re(w)$. By
-  $\chi^{[-1]}(\lambda x)=f(\chi^{[-1]}(x))$ we have
-  $f^{[m]}(z)=\chi^{[-1]}(\lambda^m\zeta)$ for all $m\ge 0$, hence
+  Let $\chi^{[-1]}(x)=z_0+\sum_{j=1}^\infty c_jx^j$, $\zeta=\chi(z)$ and $u=\Re(w)$. If $f$ is entire then the equation
+  $\chi^{[-1]}(\lambda x)=f(\chi^{[-1]}(x))$ is valid on the whole disk by the identity theorem, so
+  $\chi^{[-1]}(\zeta)=z$ implies
+  $\chi^{[-1]}(\lambda^m\zeta)=f^{[m]}(z)$ for all $m\ge 0$. By this equation we have
   \begin{align*}
     \sum_{m=0}^n\binom{n}{m}(-1)^{n-m}f^{[m]}(z) = z_0\delta^0_n+\sum_{j=1}^\infty c_j\zeta^j(\lambda^j-1)^n.
   \end{align*}
@@ -1739,6 +1738,7 @@ $\chi^{[-1]}(x)=\log_b(\chi^{[-1]}(\lambda x))$ as long as $\chi^{[-1]}(\lambda 
 0$. If $\chi^{[-1]}(y)=0$ then $\chi^{[-1]}(\lambda^ny)=\exp_b^{[n]}(0)=\chi^{[-1]}(\lambda^n\chi(0))$ for all $n$,
 and since $\chi^{[-1]}$ is injective near 0 we get $y=\chi(0)$. So $\chi^{[-1]}$ is holomorphic for
 $\abs{x}<\frac{\abs{\chi(0)}}{\lambda}=\frac{\abs{\chi(1)}}{\lambda^2}$, and \eqref{eq:newton:disk} is contained in this disk for $\Re(w)>-2$.
+Further $\chi^{[-1]}(\chi(1))=1$, because $\chi$ is strictly increasing on the real interval $(-\infty,b^-]$.
 
 %where $\exp_a^{[m]}(x)$ is an iterated exponential at point $x$.
 %By Henryk: This is already generally explained for functions $f$
@@ -3002,13 +3002,5 @@ the complex $p$-plane for various values of $b$.
 
 \bibliographystyle{alpha}
 \bibliography{main}
-TODO: keywords: 
-exp b fixed points,
-Kneser Abel function
-Matrix power 
-3-argument Ackermann function
-regular iteration
-Schroeder function
-fractional iteration formal powerseries
 
 \end{document}
