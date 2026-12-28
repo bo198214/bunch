@@ -28,7 +28,7 @@ We prove that this iteration, in exact arithmetic, converges to Kneser's functio
 radii $0.8$ and $0.7$, if the numbers of sample points and of Fourier terms tend to infinity. In each step the error is multiplied
 by at most $0.867$, up to a term that is geometrically small in these numbers. The linear system that the program solves as an alternative
 has a unique solution, which converges to the same function. We also bound the error of a computed result by the amount by which it violates the
-equations. The two convergence theorems are formalized in Lean 4 for $b=e$; for the other bases they depend on inequalities verified with interval arithmetic.
+equations. For every $b>e^{1/e}$ the same method converges in a suitable coordinate; this is an existence statement and does not concern the program. The two convergence theorems are formalized in Lean 4 for $b=e$; for the other bases they depend on inequalities verified with interval arithmetic.
 \end{abstract}
 
 \noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. It has not been refereed. Corrections and comments are welcome, for example as an issue there.
@@ -56,6 +56,8 @@ function, geometrically in $N$ and $Q$ (Theorem \ref{thm:main}).
 (Theorem \ref{thm:sexpinit}).
 \item The error of any approximation, however it was computed, is at most $7.6$ times the largest violation of the equations on the circle, provided the correction was applied to it last (Theorem \ref{thm:posteriori}).
 \end{itemize}
+For every $b>\eta$ there is a polynomial change of the coordinate in which the linear system has the same convergence properties (Theorem \ref{thm:all}). This only says that such a coordinate exists; the program does not use one.
+
 The proof is short. The equations are linear, so errors are propagated by a linear operator, and with the right norm this operator is a contraction by Cauchy--Schwarz and Parseval. Levenstein's
 inner radius $\varrho=0.7$ lies just below the bound $1/\sqrt2$ that this argument needs. His correction of two coefficients removes exactly the two largest terms of the estimate.
 
@@ -73,6 +75,7 @@ Contraction (Theorem \ref{thm:contr})&yes&no&yes\\
 Linear system (Theorem \ref{thm:main})&yes, from Lemma \ref{lem:geom}&Lemma \ref{lem:geom}, $1.9\le b\le10$&yes for $b=e$, with $0.99$ for $0.9803$\\
 \code{sexpinit} (Theorem \ref{thm:sexpinit})&yes, from Lemma \ref{lem:geom2}&Lemma \ref{lem:geom2}, $1.9\le b\le10$&yes for $b=e$, with $0.91$ for $0.867$\\
 A posteriori bound (Theorem \ref{thm:posteriori})&yes, from Lemma \ref{lem:geom2}&Lemma \ref{lem:geom2}, $1.9\le b\le10$&no\\
+All bases (Theorem \ref{thm:all})&yes&no&no\\
 Tables of section \ref{sec:numerics}&no&no&no\\\bottomrule
 \end{tabular}\end{center}
 Open questions are listed in section \ref{sec:open}. Among them are the program's own rule for choosing $N$ and $Q$, the effect of rounding errors, and the default setting of \code{matrix_ir}.
@@ -138,7 +141,7 @@ Call&$R$&$\varrho$&Covered by\\\midrule
 The program applies $\exp_b$ or $\log_b$ not only once but as long as the distance to $c$ decreases. For $1.9\le b\le10$ and the radii $0.8$, $0.7$ this gives the same equations (Lemma \ref{lem:geom2}). It chooses $N_n$ and $Q_n$ during the iteration,
 from the size of the computed coefficients.
 
-\section{Contraction}
+\section{Contraction}\label{sec:contr}
 Let $s_\ast$ be the supremum of $\abs{\varepsilon(z)}$ over the arc of $\abs{z-c}=r$, $\Im z>0$, where $(\Theta)$ is used, and
 \[k(\xi)^2=\sum_{m\ge1}\xi^{2m}=\frac{\xi^2}{1-\xi^2},\qquad M=\sup_{Q\ge1}\frac1Q\sum_{i=1}^Qk\!\left(\frac{\abs{w(t_i)-c}}r\right)^2.\]
 \begin{theorem}\label{thm:contr}
@@ -256,6 +259,50 @@ $\norm e\le\kappa_1\norm e+\sup\abs\rho$. Finally $\kappa_1\le\sqrt{3/4}$ and $1
 \end{proof}
 Nothing is assumed about how $q$ was found, so the choice of $N$ and $Q$, the stopping rule and rounding errors in the computation of $q$ do not matter. The condition $Pq=q$ is reached by applying $P$ once more. For a rigorous error bound $\sup\abs\rho$ has to be enclosed, which we have not done.
 
+\section{All bases}\label{sec:all}
+For large $b$ the circle around $\Re p$ does not fit any more: with $R=\frac45$, $\varrho=\frac7{10}$ the point $w_0$ still exists for $b=10$, but numerically not for $b=12$. For $b$ near $\eta$ the estimates fail. We show that the method itself works for every
+$b>\eta$ if the disk is placed in another coordinate. This is a statement about the existence of a coordinate. It does not concern Levenstein's program, and it does not say how to find the coordinate.
+
+\paragraph{The method in a coordinate $\psi$.} The inverse of $\chi$ near $p$ extends by $E(\lambda Y)=b^{E(Y)}$ to an entire function $E$, and $E(\chi(z))=z$ on $\Hp$. So $\sigma_p(a)=E(e^{a\log\lambda})$ is an entire superfunction, $\sigma_p(a+1)=b^{\sigma_p(a)}$, with $\sigma_p(\alpha_p(z))=z$.
+Let $\psi$ be a polynomial with real coefficients and $\psi'\neq0$ on $\abs x\le1$. We look for a super-logarithm in the coordinate $x$, continued along paths, as $\alpha(x)=\sum_{m\ge1}q_mx^m$ up to a constant. The data of the method are, for a number $\varrho<1$:
+\begin{itemize}
+\item a holomorphic function $\hat\alpha$ with $\sigma_p\circ\hat\alpha=\psi$ on a subset of the disk (the regular Abel function in the coordinate $x$, continued along paths), and a curve $w$ in $\abs x\le\varrho$ with $\hat\alpha(w(t))=\hat\alpha(w(0))+t$, $0\le t\le1$;
+\item for each sample point $\zeta=\zeta_j$ in $\Hp$ either a point $\zeta'$ with $\abs{\zeta'}\le\varrho$ and an integer $n\ne0$ such that $\psi(\zeta')=\exp_b^{[n]}(\psi(\zeta))$ if $n>0$ and $\psi(\zeta)=\exp_b^{[-n]}(\psi(\zeta'))$ if $n<0$, with the equation $\alpha(\zeta)=\alpha(\zeta')-n$ in place of $(E)$, $(L)$; or the equation $(\Theta)$ with $\hat\alpha$ in place of $\alpha_p$.
+\end{itemize}
+This again gives a linear system $q=T_{N,Q}\,q+s_{N,Q}$ on $V_N$, and Theorem \ref{thm:contr} holds with the same proof.
+
+\begin{theorem}\label{thm:all}
+For every $b>\eta$ there are a polynomial $\psi$ and data as above such that $\norm{T_{N,Q}}\le0.58$ for all even $N\ge2$ and all $Q\ge1$. The system has exactly one solution $q_{N,Q}$, the iteration $q\leftarrow T_{N,Q}\,q+s_{N,Q}$ converges to it from every start, and for $N,Q\to\infty$ the solutions converge, geometrically in $N$ and $Q$ and
+locally uniformly on $\abs x<1$, to a function $q^\ast$ with $q^\ast(0)=0$ which is, up to a real constant, the continuation of Kneser's $\Phi\circ\psi$.
+\end{theorem}
+\begin{proof}
+\emph{1. Kneser's superfunction.} Let $\mathcal R\colon W\to\{\abs Y<1\}$ be Kneser's Riemann mapping. As $\mathcal R^{-1}(Y)/Y$ has no zeros, there is a holomorphic $v$ on the unit disk with $\mathcal R^{-1}(Y)=Ye^{2\pi\I v(Y)}$. Put
+\[h(a)=a+v(e^{2\pi\I a}),\qquad \mathcal F(a)=\sigma_p(h(a))\qquad(\Im a>0).\]
+Then $h(a+1)=h(a)+1$, and $h$ is injective, because $e^{2\pi\I h(a)}=\mathcal R^{-1}(e^{2\pi\I a})$. So $\mathcal F(a+1)=b^{\mathcal F(a)}$. Moreover $\mathcal F'\neq0$: we have $E'(0)=1$, and $E(\lambda^nY)=\exp_b^{[n]}(E(Y))$ shows $E'\ne0$ everywhere. For $z\in\Sigma$ the numbers $h(\Phi(z))$ and $\alpha_p(z)$ differ by an integer, which
+is constant and is made $0$ by the choice of $v$. Hence $\mathcal F(\Phi(z))=z$ on $\Sigma$.
+
+At each point of $\R$ the function $\Phi$ has a holomorphic local inverse which is real on $\R$ and has no zeros of the derivative. So $\mathcal F$ continues across $\Phi(\R)$, and by reflection to $\{\Im a<0\}$. Since $\Phi(\exp_b^{[n]}(0))=\Phi(0)+n$, the interval $\Phi(\R)$ contains $[A_0,\infty)$ with $A_0=\Phi(0)$. Thus $\mathcal F$ is holomorphic
+on $\C\setminus(-\infty,A_0]$, real on $(A_0,\infty)$, $\mathcal F'\ne0$, and $\mathcal F(a+1)=b^{\mathcal F(a)}$.
+
+\emph{2. An ideal coordinate.} Choose a number $\mu\ge1$ with $\abs{v(e^{2\pi\I a})-v(0)}\le0.01$ for $\Im a\ge\mu-\frac12$. Let
+\[S=2(\mu+2),\qquad A>A_0+S+1,\qquad \psi_0(x)=\mathcal F(A+Sx).\]
+In the coordinate $a=A+Sx$ the map $\exp_b$ is $a\mapsto a+1$, and $\hat\alpha=h$ for $\Im a>0$. Let $a=A+S\zeta$, $\abs\zeta=1$, $\Im a\ge0$.
+
+If $\Im a\le\mu+1$, we shift $a$ by an integer $n$ to $\abs{\Re a-A}\le\frac12$. The new point has distance at most $\sqrt{(\mu+1)^2+\frac14}<\mu+2=\frac S2$ from $A$. So $n\ne0$, and in the coordinate $x$ the new point has absolute value less than $\frac12$.
+
+If $\Im a>\mu+1$, we use $(\Theta)$ with the curve $a(t)$ given by $h(a(t))=h(a(0))+t$, $a(0)=A-\frac12+\I\mu$. By Rouch\'e's theorem it exists with $\abs{a(t)-a(0)-t}\le0.02$, so its distance from $A$ is less than $\frac S2$ too. Furthermore $\Im h(a)-\Im h(a(0))\ge1-0.02$, hence $\abs\varepsilon\le e^{-2\pi\cdot0.98}<0.003$.
+
+So all inner points satisfy $\abs x\le\varrho$ for some $\varrho<\frac12$, and with $k(\frac12)^2=\frac13$ Theorem \ref{thm:contr} gives $\kappa<0.578$ for $\psi_0$.
+
+\emph{3. A polynomial.} $\psi_0$ is holomorphic on a neighborhood of $\abs x\le1$, real on $\R$, and $\psi_0'\ne0$ there. Let $\psi$ be a Taylor polynomial of $\psi_0$. If its degree is sufficiently high, then by Rouch\'e's theorem $\psi=\psi_0\circ\omega$ with a function $\omega$ which is holomorphic and injective on a neighborhood of the closed disk, real on $\R$ and
+arbitrarily close to the identity. In particular $\psi'\ne0$. We use $a=A+S\omega(x)$ in place of $A+Sx$ and the same choices as in step 2, with $\hat\alpha=h(A+S\omega(x))$. The circle and the inner points move by an arbitrarily small amount, uniformly, and the bounds $\varrho<\frac12$ and $\abs\varepsilon<0.003$ are strict. So $\kappa\le0.58$ for $\psi$. The points $\zeta'$ satisfy
+the required relation because $\mathcal F(a+1)=b^{\mathcal F(a)}$.
+
+\emph{4. The limit.} The function $a(x)=A+S\omega(x)$ is the continuation of $\Phi\circ\psi$, since $\mathcal F(a(x))=\psi(x)$. It is holomorphic on a neighborhood of $\abs x\le1$ and satisfies the equations at all $\zeta_j$ that use a shift. It also satisfies $(\Theta)$ with all $k\ge0$: from $\mathcal R(Y)=Ye^{2\pi\I u(Y)}$ we get
+$a=h(a)+u(e^{2\pi\I h(a)})$, up to an integer constant, for $\Im a>0$, and as in Lemma \ref{lem:exact} $W$ contains a neighborhood of the closed disk bounded by the circle $e^{2\pi\I(h(a(0))+t)}$, so that the $c_k$ decrease geometrically. With $q^\ast=a(x)-a(0)$ the proof of Theorem \ref{thm:main} applies without change.
+\end{proof}
+To use this in practice one needs a rough approximation of the superfunction $\mathcal F$ on a disk.
+
 \section{Numerical observations}\label{sec:numerics}
 The numbers of this section are computed without error control and are not used in the proofs.
 
@@ -264,7 +311,12 @@ The numbers of this section are computed without error control and are not used 
 $N$&$Q$&error&$\norm{T_{N,Q}}$&observed factor per step\\\midrule
 16&4&$5\cdot10^{-11}$&0.451&0.26\\ 32&8&$3\cdot10^{-12}$&0.468&0.26\\ 64&12&$3\cdot10^{-15}$&0.469&0.26\\\bottomrule
 \end{tabular}\end{center}
-The proved factor $0.98$ is far from sharp, because the proof uses the worst sample point instead of the mean over all points in \eqref{eq:Cnorm}.
+The proved factor $0.98$ is far from sharp, because the proof uses the worst sample point instead of the mean over all points in \eqref{eq:Cnorm}. The mean controls $\norm{T_{N,Q}}$ for large $N$. With $R=\frac45$, $\varrho=\frac7{10}$ and repeated application of $\exp_b$ or $\log_b$ as in the program we found on a grid
+\begin{center}\begin{tabular}{lccccccc}\toprule
+$b$&1.45&1.5&1.6&1.8&2&5&10\\\midrule
+worst point, $\kappa^2$&1.86&2.88&1.69&0.955&0.958&0.960&0.952\\
+mean over the circle&0.46&0.46&0.45&0.44&0.38&0.33&0.34\\\bottomrule
+\end{tabular}\end{center}
 
 \paragraph{The error bound.} The script \code{defect.py} runs a Python version of \code{sexpinit} with 38 digits and evaluates $\rho$ at 400 points of the half circle, with 80 terms $c_k$. The last row is the distance to a run with 57 digits.
 \begin{center}\begin{tabular}{lcccc}\toprule
@@ -284,7 +336,7 @@ The two main theorems are for $b=e$, $R=\frac45$, $\varrho=\frac7{10}$, and have
 Both statements include that $\Phi$ is Kneser's function in the sense of Theorem \ref{thm:kneser}. The estimates for $b=e$ (the parts of Lemmas \ref{lem:geom} and \ref{lem:geom2} used there, with weaker constants) are proved by certificates in integer arithmetic that the Lean kernel checks. For all other bases the theorems
 \code{levenstein_convergence_of_geometry} and \code{sexpinit_convergence} hold with these estimates as hypotheses.
 
-Not formalized are Lemmas \ref{lem:geom} and \ref{lem:geom2} for $b\ne e$, the statement in Lemma \ref{lem:geom2} on repeated application of $\exp_b$ and $\log_b$, and Theorem \ref{thm:posteriori}. No program code is verified.
+Not formalized are Lemmas \ref{lem:geom} and \ref{lem:geom2} for $b\ne e$, the statement in Lemma \ref{lem:geom2} on repeated application of $\exp_b$ and $\log_b$, and Theorems \ref{thm:posteriori} and \ref{thm:all}. No program code is verified.
 
 \paragraph{What a reader has to check.} Lean guarantees that the two theorems follow from the definitions. It does not guarantee that the definitions say what is meant. For $b=e$ the proofs therefore need not be read, but the following does:
 \begin{itemize}
@@ -292,20 +344,20 @@ Not formalized are Lemmas \ref{lem:geom} and \ref{lem:geom2} for $b\ne e$, the s
 \item the definitions of the equations and of one iteration step, at the beginning of \code{Algorithm.lean}, and of the correction, in \code{Renorm.lean}, compared with section \ref{sec:algorithm} and with \texttt{fatou.gp};
 \item the definitions \code{Base}, \code{regularAbel} and \code{Kneser} in \texttt{kneser/lean}, compared with Theorem \ref{thm:kneser}.
 \end{itemize}
-For $b\ne e$ the proofs in sections 4 to 7 and the two scripts have to be checked as well.
+For $b\ne e$ the proofs in sections \ref{sec:contr} to \ref{sec:all} and the two scripts have to be checked as well.
 
 \section{Open questions}\label{sec:open}
 \begin{enumerate}
 \item \emph{The program's rule.} Does the rule by which \code{sexpinit} chooses $N$ and $Q$ make them unbounded? See section \ref{sec:posteriori}.
 \item \emph{Rounding.} A rigorous enclosure of $\sup\abs\rho$ in Theorem \ref{thm:posteriori} would give a proved error bound for a given result, including rounding errors.
-\item \emph{Other bases.} For $\eta<b<1.9$ the bounds here are not sufficient; for the linear system with $b=1.5$, for example, $\kappa>1$ at the worst point. Numerically the mean over the circle stays below $1$ down to $b=1.45$. For $b>9.26$ \code{sexpinit} selects $\varrho=\frac{15}{16}>1/\sqrt2$.
+\item \emph{Other bases.} For $\eta<b<1.9$ the bounds here are not sufficient; for the linear system with $b=1.5$, for example, $\kappa>1$ at the worst point. Numerically the mean over the circle stays below $1$ down to $b=1.45$ (section \ref{sec:numerics}). For $b>9.26$ \code{sexpinit} selects $\varrho=\frac{15}{16}>1/\sqrt2$.
 \item \emph{The default of} \code{matrix_ir}. Without radii in the call it uses $R=0.5833$, $\varrho=0.96$ for $b=e$. There $\norm{T}\approx0.77$ numerically, but Theorem \ref{thm:contr} gives nothing.
 \item \emph{The program} \texttt{kneser.gp}. Its iteration is not linear, and our argument does not apply to it.
 \end{enumerate}
 
 \section*{Use of artificial intelligence}
-H.~Trappmann proposed the problem and the formalization in Lean. The proofs of Theorems \ref{thm:contr}, \ref{thm:main}, \ref{thm:sexpinit} and \ref{thm:posteriori}, the interval arithmetic scripts, the Lean code, the Python versions of Levenstein's programs and
-the text were produced by Claude, an AI system by Anthropic. The Lean kernel has checked the parts listed in section \ref{sec:lean}. The proofs for $b\ne e$, the scripts, Theorem \ref{thm:posteriori} and the
+H.~Trappmann proposed the problem and the formalization in Lean. The proofs of Theorems \ref{thm:contr}, \ref{thm:main}, \ref{thm:sexpinit}, \ref{thm:posteriori} and \ref{thm:all}, the interval arithmetic scripts, the Lean code, the Python versions of Levenstein's programs and
+the text were produced by Claude, an AI system by Anthropic. The Lean kernel has checked the parts listed in section \ref{sec:lean}. The proofs for $b\ne e$, the scripts, Theorems \ref{thm:posteriori} and \ref{thm:all} and the
 description of the program in section \ref{sec:algorithm} have so far not been checked independently of Claude.
 
 \begin{thebibliography}{99}

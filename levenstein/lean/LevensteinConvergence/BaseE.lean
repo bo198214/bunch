@@ -1,6 +1,6 @@
 import LevensteinConvergence.GeomE
 
-/-! # Lemma 2 of the draft for base `e`: the structure `Geometry` -/
+/-! # Lemma 3 of the article for base `e`: the structure `Geometry` -/
 
 open Complex Set Metric Filter Topology
 open scoped Real ComplexConjugate

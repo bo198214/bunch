@@ -124,7 +124,7 @@ lemma ep_eq (k : ℕ) (t : ℝ) : ep k t = cexp (t * (2 * π * I)) ^ k := by
   rw [ep, ← Complex.exp_natCast_mul]; congr 1; ring
 
 set_option maxHeartbeats 1000000 in
-/-- **Lemma 4 of the draft.** Kneser's function, normalized by `Φ(c) = L(c)`, satisfies the
+/-- **Lemma 4 of the article.** Kneser's function, normalized by `Φ(c) = L(c)`, satisfies the
 equations of the algorithm exactly, with geometrically decreasing coefficients. -/
 theorem exact_of_kneser (B : Base D.b D.p) (hα : D.αp = regularAbel D.b D.p) {Φ : ℂ → ℂ}
     (K : Kneser D.b D.p Φ) (h0 : Φ D.c = D.Lf D.c) (hr : 0 < D.r) (hR : D.R < 1)
@@ -272,7 +272,7 @@ theorem exact_of_kneser (B : Base D.b D.p) (hα : D.αp = regularAbel D.b D.p) {
 
 end Data
 
-/-- **Theorem 5 of the draft**, for given geometric estimates (`Geometry`, Lemma 2 of the draft) and a
+/-- **Theorem 5 of the article**, for given geometric estimates (`Geometry`, Lemma 3 of the article) and a
 given Kneser function (`Kneser`). `D.approx q` is the approximation `L + q` of the program with `2n`
 sample points on the full circle and `Q` points for the `θ` series.
 
