@@ -1990,16 +1990,17 @@ the error of one step is mapped to the error of the next step
 by a nearly linear map, and gives numerical evidence that this map is
 contracting \cite{Levenstein:kneser}.
 
-\paragraph{Uniqueness.} If the approach converges to a holomorphic
-solution one would expect it to be Kneser's. 
-Let $\alpha_1$ and $\alpha_2$ be two real analytic
-Abel functions obtained from \eqref{eq:theta:super}. Then
-$\alpha_2\circ\alpha_1^{-1}-\id$ is 1-periodic and bounded for
-$\Im(z)\to\pm\infty$. If it is entire then it must be constant. TODO
-show that it is entire, for example by the criterion in
-\cite{Trappmann:uniqueness}, which Kneser's Abel function
-satisfies. See also Paulsen and Cowgill \cite{Paulsen:solving} for conditions 
-under which Kneser's solution is the only one for $b>\eta$.
+\paragraph{Uniqueness.} If the second variant converges to an Abel function
+$\alpha$ that is holomorphic on the region $H$ in \propref{prop:sickle:exp} below, and
+that has the demanded form $\alpha=\alpha_p+\theta_p\circ\alpha_p$ near $p$, then $\alpha$ is Kneser's
+super-logarithm up to a constant. For $\theta_p\circ\alpha_p$ is bounded near $p$, 
+because $\Im(\alpha_p(z))\to\infty$ for $z\to p$ in $H$, and by complex conjugation
+the same is true at $\overline{p}$. So \propref{prop:sickle}
+(\ref{item:sickle:uniqueness}) applies. The same is true for the first variant if the
+limit $\sexp_b$ has an inverse function that is holomorphic on $H$. Compare
+also the criterion in \cite{Trappmann:uniqueness} and Paulsen and Cowgill
+\cite{Paulsen:solving} for conditions under which Kneser's solution is
+the only one for $b>\eta$.
 
 \paragraph{Bases $b\le\eta$.} For $1<b<\eta$ both fixed points are real. If one
 starts the first variant with the regular superfunction at the upper
@@ -2008,6 +2009,297 @@ super-exponential at the lower fixed point \cite{Levenstein:kneser}. The second
 variant, using both fixed points, gives a function that is not real on the
 real axis \cite{Levenstein:understanding}. For $b=\eta$ both fixed points
 coincide and the approach is not applicable.
+
+\section{Perturbed Fatou Coordinates}\label{sec:Fatou}
+In complex dynamics an Abel function is called a {\em Fatou coordinate}.
+Shishikura \cite{Shishikura:bifurcation} shows existence and uniqueness of
+Fatou coordinates between two fixed points, not
+for a single function but for all functions in a neighborhood of a function with
+a parabolic fixed point. We first describe his result, then apply it to $b^x$ 
+for $b$ slightly above $\eta$, and then show that the central idea works
+for every base $b>\eta$.
+
+\subsection{Shishikura's theorem}
+Let $f_0(z)=z+z^2+\dots$ be holomorphic at its parabolic fixed point 0. A
+function $f$ close to $f_0$ has two fixed points near 0. We assume that they are
+distinct, and move one of them to 0 by a translation; let $q$ be the other one. Write
+\begin{align*}
+  f'(0)=e^{2\pi\I\nu},\quad -\tfrac{1}{2}<\Re(\nu)\le\tfrac{1}{2}.
+\end{align*}
+Here ``close'' means uniformly close on a compact subset of the domain
+of $f_0$. The considered class of functions is given by the condition
+\begin{align}\label{eq:fatou:class}
+  \abs{\arg(\nu)}<\frac{\pi}{4}.
+\end{align}
+It means that the multiplier $f'(0)$ approaches 1 rather along the unit circle than
+along the real axis. Then the orbits can pass through the gap between both
+fixed points. 
+
+\begin{wellknown}[{Shishikura \cite[Proposition 3.2.2]{Shishikura:bifurcation}}]
+  \label{wk:shishikura}
+  For every $f_0$ as above there is a neighborhood of $f_0$ such that
+  for each $f$ in this neighborhood that satisfies \eqref{eq:fatou:class}
+  there are closed Jordan domains $S_-$, $S_+$ and functions $\Phi_-$, $\Phi_+$ with:
+  \begin{enumerate}
+  \item $S_\pm$ is bounded by a curve $\ell_\pm$, which joins the two
+    fixed points 0 and $q$, and its image $f(\ell_\pm)$. These curves, and also
+    $S_-$ and $S_+$, have only the two fixed points in common.
+  \item $\Phi_\pm$ is a holomorphic and injective Abel function of $f$
+    in a neighborhood of $S_\pm\setminus\{0,q\}$.
+  \item For $z\in S_-\setminus\{0,q\}$ there is an $n\ge 1$ with
+    $f^{[n]}(z)\in S_+$, and for the smallest such $n$ we have
+    $\Phi_+(f^{[n]}(z))=\Phi_-(z)-\frac{1}{\nu}+n$.
+  \item For $f\to f_0$ the functions $\Phi_-$ and $\Phi_+$ converge to
+    the regular Abel functions of $f_0$ on the attracting and on the
+    repelling petal, respectively.
+  \end{enumerate}
+\end{wellknown}
+For families $f_s$ that depend holomorphically on a parameter $s$, the functions $\Phi_\pm$ do
+so too \cite[Proposition A.1]{Shishikura:bifurcation}.
+
+The proof uses the coordinate $w$ given by
+\begin{align}\label{eq:fatou:tau}
+  z=\tau(w)=\frac{q}{1-e^{-2\pi\I\nu w}}.
+\end{align}
+The map $\tau$ is a universal covering of the sphere without 0 and $q$, it has period
+$1/\nu$, and $f$ becomes a function $F$ close to $w\mapsto w+1$. 
+Existence and uniqueness are then contained in the following statement, where
+\begin{align*}
+  Q(b_1,b_2)=\{w\in\C\colon \Re(w-b_1)>-\abs{\Im(w-b_1)},\;
+  \Re(w-b_2)<\abs{\Im(w-b_2)}\}.
+\end{align*}
+
+\begin{wellknown}[{\cite[Proposition 2.5.2]{Shishikura:bifurcation}}]
+  \label{wk:shishikura:strip}
+  Let $\Re(b_2)>\Re(b_1)+2$ and let $F$ be holomorphic on $Q=Q(b_1,b_2)$ with
+  \begin{align}\label{eq:fatou:quarter}
+    \abs{F(w)-(w+1)}<\frac{1}{4},\quad \abs{F'(w)-1}<\frac{1}{4},\quad w\in Q.
+  \end{align}
+  Then there is an injective holomorphic function $\Phi$ on $Q$ with
+  $\Phi(F(w))=\Phi(w)+1$ whenever both sides are defined, and $\Phi$ is
+  unique up to an additive constant.
+\end{wellknown}
+The idea of the proof: Take a vertical line $\ell$ in $Q$ and identify each point
+$w\in\ell$ with $F(w)\in F(\ell)$. The strip between $\ell$ and $F(\ell)$ becomes a
+cylinder. Shishikura shows with quasiconformal maps that this cylinder is
+conformally equivalent to $\C/\Z$. The equivalence, lifted to the strip, is the
+Abel function. If $\Phi_1$ and $\Phi_2$ are two such functions then
+$\Phi_2\circ\Phi_1^{-1}$ and its inverse extend to entire functions
+which commute with $w\mapsto w+1$. So $\Phi_2\circ\Phi_1^{-1}$
+is a translation. This is the same argument as in
+\cite{Trappmann:uniqueness}.
+
+\subsection{Bases slightly above $\eta$}
+We apply this to $f(z)=c(b^{p+z/c}-p)$, where $p=b[1]$ is the primary
+fixed point in the upper halfplane and $c=\frac{1}{2\rme}$, so that
+$f_0(z)=z+z^2+\dots$ for $b=\eta$. Again let
+$\lambda=\log(p)={\exp_b}'(p)$, so that $\nu=\frac{\log(\lambda)}{2\pi\I}$. 
+From $\ln(b)=\lambda e^{-\lambda}$ we get with $\lambda=1+\I v+O(v^2)$
+\begin{align*}
+  \ln(b)&=\frac{1}{\rme}\left(1+\frac{v^2}{2}+O(v^3)\right), &
+  \nu&=\frac{v}{2\pi}\left(1-\frac{\I v}{6}+O(v^2)\right).
+\end{align*}
+\begin{itemize}
+\item For $b\downarrow\eta$ we have $v\downarrow 0$ and $\arg(\nu)\to 0$. So
+  there is a $b_0>\eta$ such that knowledge \ref{wk:shishikura} applies
+  for all $\eta<b<b_0$. The theorem gives no value for $b_0$.
+\item It also applies to complex $b$ close to $\eta$ with
+  $\abs{\arg(b-\eta)}<\frac{\pi}{2}-\eps$, and the Abel functions depend
+  holomorphically on $b$ there.
+\item For $1<b<\eta$ both multipliers are real, $\nu$ is imaginary and
+  \eqref{eq:fatou:class} is not satisfied. The theorem says nothing about this case.
+\end{itemize}
+One can also try to verify \eqref{eq:fatou:quarter} directly for a given base. We did
+this numerically (on a grid, this is no proof) for the smallest admissible region
+$Q$ centered at $\frac{1}{2\nu}$. Both inequalities hold up to $b\approx 1.56$, 
+the first one fails for bigger bases, e.g.\ for $b=1.6$ and for $b=\rme$.
+
+\subsection{All bases $b>\eta$}
+The identification of a curve with its image does not need that $F$ is
+close to a translation. The following proposition and its proof are
+ours. The proof replaces the quasiconformal maps by the uniformization theorem.
+
+Let $F$ have the two different fixed points $p$ and $q$, with multipliers
+$\lambda_p=F'(p)$ and $\lambda_q=F'(q)$. We call $\gamma$ an {\em admissible curve} if it is an
+injective continuously differentiable curve from $q$ to $p$ (with
+non-zero derivative, end points included), if $F$ is
+holomorphic and injective in a neighborhood of $\gamma$, and if $\gamma$ and
+$F(\gamma)$ have only $p$ and $q$ in common. Let $H$ be the closed region
+bounded by $\gamma$ and $F(\gamma)$ without the points $p$ and $q$. By
+exchanging $p$ and $q$ if necessary, we can assume that $H$ is on the right side of $\gamma$.
+
+An Abel function on $H$ is a function $\alpha$, holomorphic in a neighborhood
+of $H$, with $\alpha(F(z))=\alpha(z)+1$ for $z$ near $\gamma$. 
+Let $\alpha_p=\log(\chi_p)/\log(\lambda_p)$ and
+$\alpha_q=\log(\chi_q)/\log(\lambda_q)$ be the regular Abel functions
+at $p$ and $q$ on the part of $H$ near $p$ and $q$, respectively. The
+branches are given in the proof.
+
+\begin{proposition}\label{prop:sickle}
+  Let $\gamma$ be admissible, let $\abs{\lambda_p},\abs{\lambda_q}\neq 1$ and
+  $\lambda_p,\lambda_q\notin(0,\infty)$. 
+  \begin{enumerate}
+  \item\label{item:sickle:existence} There is an injective Abel function $\Phi$ of $F$ on
+    $H$ with $\bigcup_{k\in\Z}(\Phi(H)+k)=\C$.
+  \item\label{item:sickle:bounded} $\Phi-\alpha_p$ is bounded near $p$ and $\Phi-\alpha_q$ is bounded near $q$.
+  \item\label{item:sickle:uniqueness} If $\alpha$ is any Abel function
+    on $H$ such that $\alpha-\alpha_p$ is bounded near $p$ and $\alpha-\alpha_q$
+    is bounded near $q$, then $\alpha-\Phi$ is constant.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  We identify each $z\in\gamma\setminus\{p,q\}$ with $F(z)$. As $F$ is conformal it maps
+  the right side of $\gamma$ to the right side of $F(\gamma)$, i.e.\ to the outside of $H$. So
+  $H$ becomes a Riemann surface $C$, with $F$ as change of the chart at the
+  glued curve, and $C$ is homeomorphic to a cylinder.
+
+  {\em The ends of $C$.} At $p$ the tangent of $F(\gamma)$
+  is the tangent of $\gamma$ rotated by $\arg(\lambda_p)$, which is not 0. So near $p$ the region
+  $H$ looks like a sector with an opening angle $\theta\in(0,2\pi)$. As $H$ is on
+  the right side of $\gamma$, we have $\lambda_p=\abs{\lambda_p}e^{\I\theta}$. We choose
+  $\log(\lambda_p)=\ln\abs{\lambda_p}+\I\theta$ and a continuous branch of
+  $\log(\chi_p)$ on $H$ near $p$. Then
+  $\alpha_p(F(z))=\alpha_p(z)+1$ on $\gamma$ near $p$, and
+  \begin{align*}
+    \Im(\alpha_p)=\frac{-\theta\ln\abs{\chi_p}+\ln\abs{\lambda_p}\arg(\chi_p)}
+    {\abs{\log(\lambda_p)}^2}\to +\infty\quad\text{for}\; z\to p\;\text{in}\; H,
+  \end{align*}
+  because $\arg(\chi_p)$ is bounded there. So $y=e^{2\pi\I\alpha_p}$ is
+  well-defined and injective on the end of $C$ at $p$, and tends to 0. By invariance
+  of domain its values together with 0 contain a neighborhood of
+  0. Hence we can add the point $p$ to $C$, with the
+  local coordinate $y$. At $q$ the sector is passed in the other direction,
+  $\lambda_q=\abs{\lambda_q}e^{-\I\theta'}$ with $\theta'\in(0,2\pi)$, and we
+  choose $\log(\lambda_q)=\ln\abs{\lambda_q}-\I\theta'$. Then
+  $\Im(\alpha_q)\to-\infty$ and we can add the point $q$ with the
+  local coordinate $e^{-2\pi\I\alpha_q}$.
+
+  {\em Existence.} With these two points added, $C$ is a simply connected compact Riemann
+  surface, i.e.\ conformally equivalent to the sphere. Hence there is a
+  biholomorphic map $Y\colon C\to\C\setminus\{0\}$ which tends to 0 at $p$ and to $\infty$ at $q$.
+  Since $H$ is simply connected there is a holomorphic
+  $\Phi$ on $H$ with $Y=e^{2\pi\I\Phi}$. On $\gamma$ the
+  difference $\Phi(F(z))-\Phi(z)$ is an integer, hence constant. Near
+  $p$ we have $Y=y\,g(y)$ with $g$ holomorphic and $g(0)\neq 0$, thus
+  \begin{align}\label{eq:sickle:theta}
+    \Phi=\alpha_p+\frac{\log(g(e^{2\pi\I\alpha_p}))}{2\pi\I}
+  \end{align}
+  and the constant is 1. Since $Y$ is bijective on $C$, two points of $H$ with the same
+  value of $\Phi$ are equal or are identified by $F$, but in the last case the values
+  differ by 1. So $\Phi$ is injective. The
+  union of all $\Phi(H)+k$ is $\C$ because $Y$ is surjective.
+  This shows (\ref{item:sickle:existence}). Equation \eqref{eq:sickle:theta} and
+  the same consideration at $q$ show (\ref{item:sickle:bounded}).
+
+  {\em Uniqueness.} The function $\alpha-\Phi$ has the same
+  value at $z\in\gamma$ and $F(z)$. So it is a holomorphic function on $C$. By 
+  assumption and (\ref{item:sickle:bounded}) it is bounded at both ends, so
+  the singularities at $p$ and $q$ are removable. A holomorphic function on a compact
+  Riemann surface is constant.
+\end{proof}
+So existence and uniqueness are properties of a whole class of functions, those with an
+admissible curve between two fixed points. The class is not restricted to functions close to a
+parabolic one. Note that (\ref{item:sickle:uniqueness}) does not demand that
+$\alpha$ is injective, in contrast to the criterion in
+\cite{Trappmann:uniqueness}.
+
+\begin{proposition}\label{prop:sickle:exp}
+  Let $b>\eta$, let $p=b[1]$ be the primary fixed point in the upper
+  halfplane and $\gamma$ the straight line from $\overline{p}$ to $p$.
+  Then \propref{prop:sickle} applies to $\exp_b$ with
+  \begin{align*}
+    H=\{z\in\C\colon \Re(z)\ge\Re(p),\;\abs{z}\le\abs{p}\}\setminus\{p,\overline{p}\}.
+  \end{align*}
+  The function $\Phi$, normalized by a real value at a real point, is real on the real axis. It
+  can be continued to a strictly increasing real analytic
+  Abel function on $\R$, and $\slog_b=\Phi-\Phi(1)$ is Kneser's super-logarithm.
+\end{proposition}
+\begin{proof}
+  Let $\lambda=\log(p)=x+\I y$, $0<y<\pi$. As $\ln(b)=\lambda e^{-\lambda}$ is real we have
+  $x\sin(y)=y\cos(y)$, thus $\abs{\lambda}=y/\sin(y)>1$. The multipliers are
+  $\lambda$ and $\overline{\lambda}$, both not real. On $\gamma$ we have
+  $\abs{\Im(z)\ln(b)}\le \Im(p)\ln(b)=y<\pi$, so $\exp_b$ is injective near
+  $\gamma$. The image of $\gamma$ is the arc $\abs{p}e^{\I s}$, $\abs{s}\le y$, on which
+  $\Re(z)>\Re(p)$ except at the end points. So $\gamma$ is admissible and $H$ is on the right side.
+
+  The function $\overline{\Phi(\overline{z})}$ is an Abel function on
+  $H$ that also satisfies the condition in
+  (\ref{item:sickle:uniqueness}). So it differs from $\Phi$ by a constant,
+  which is 0 by the normalization. Then $\Phi$ is real and injective on 
+  $[\Re(p),\abs{p}]$, and $\Phi(\abs{p})=\Phi(\Re(p))+1$, so it is
+  increasing. As $b^x>x$ for all real $x$, each real number is mapped into 
+  this interval by some iterate of $\exp_b$ or $\log_b$, and the Abel
+  equation continues $\Phi$ to $\R$.
+
+  Kneser's Abel function is holomorphic on $H$ \cite[Theorem
+  5]{Trappmann:uniqueness} and it is $h\circ\alpha_p$ near $p$, where
+  $h-\id$ is bounded for big imaginary parts by \propref{prop:theta:kneser}. 
+  Since it is real analytic, the same is true at $\overline{p}$. By
+  (\ref{item:sickle:uniqueness}) it is $\Phi$ up to a constant.
+\end{proof}
+This is also an existence proof for a real analytic tetrational for every $b>\eta$ that
+does not need the region $P$ of Kneser's construction.
+Equation \eqref{eq:sickle:theta} is the $\theta$-mapping of section
+\ref{sec:Theta mapping} for the Abel function.
+
+\subsection{Consequences}
+\begin{corollary}\label{cor:fatou:kneser}
+  For $\eta<b<b_0$, with a possibly smaller $b_0>\eta$, Shishikura's
+  functions $\Phi_-$ and $\Phi_+$ for $\exp_b$ are both Kneser's
+  super-logarithm up to additive constants.
+\end{corollary}
+\begin{proof}
+  In the coordinate \eqref{eq:fatou:tau} the functions $\Phi_-$ and
+  $\Phi_+$ are defined on $\Omega_-=Q(\xi,\frac{1}{\nu}-\xi)$ and on
+  $\Omega_- -\frac{1}{\nu}$, with $\xi>0$ independent of $b$
+  \cite[3.4.1]{Shishikura:bifurcation}. As $\tau$ and $F$ are
+  compatible with the period $\frac{1}{\nu}$, $\Phi_+(w-\frac{1}{\nu})$ is also an injective Abel function on
+  $\Omega_-$. So it differs from $\Phi_-$ only by a constant, and it is
+  sufficient to consider $\Phi_-$.
+
+  The line $L=\{w\colon\Re(\nu w)=\frac{1}{2}\}$ is mapped by $\tau$ to the straight line
+  between the fixed points, since $1-e^{-2\pi\I\nu w}=1+e^{2\pi t}$ for
+  $\nu w=\frac{1}{2}+\I t$. For $b$ close to $\eta$, $\arg(\nu)$ is small and
+  $\Re(\frac{1}{\nu})$ is big. So $L$, $F(L)$ and the region between them are contained in $\Omega_-$, and
+  $\tau$ maps this region injectively to $H$. Thus $\alpha=\Phi_-\circ\tau^{-1}$ is an Abel
+  function on $H$. By \propref{prop:sickle:exp} and \propref{prop:sickle}
+  (\ref{item:sickle:uniqueness}) it remains to show that $\alpha-\alpha_p$ and
+  $\alpha-\alpha_{\overline{p}}$ are bounded near the fixed points.
+
+  The derivative of $\Phi_-$ with respect to $w$ is bounded on the region between $L$ and $F(L)$
+  \cite[Proposition 2.6.2]{Shishikura:bifurcation}, so $\Phi_-(w)=O(\abs{w})$. By
+  \eqref{eq:fatou:tau} we also have $\alpha_p\circ\tau(w)=w+O(1)$ for
+  $\Im(w)\to\infty$. Now
+  $\alpha-\alpha_p$ has the same value at $z\in\gamma$ and $F(z)$, so it is
+  a holomorphic function of $y=e^{2\pi\I\alpha_p}$ in a punctured disk around 0, and it is
+  $O(\abs{w})=O(\log\frac{1}{\abs{y}})$. Hence its singularity at $y=0$ is
+  removable and it is bounded. The same argument applies at $\overline{p}$.
+\end{proof}
+
+\begin{corollary}
+  Let $x,x_0$ be real. For $b\downarrow\eta$ 
+  \begin{align*}
+    \slog_b(x)-\slog_b(x_0)&\to\rslog_\eta(x)-\rslog_\eta(x_0),& x,x_0&<\rme,\\
+    \slog_b(x)-\slog_b(x_0)&\to\ruslog_\eta(x)-\ruslog_\eta(x_0),& x,x_0&>\rme,
+  \end{align*}
+  where $\slog_b$ is Kneser's super-logarithm, and $\rslog_\eta$ and
+  $\ruslog_\eta$ are the regular super-logarithms on the attracting
+  ($x<\rme$) and on the repelling side ($x>\rme$) of the parabolic fixed point $\rme$.
+\end{corollary}
+\begin{proof}
+  Some iterate of $\exp_\eta$, or of $\log_\eta$ in the second case, maps $x$ and $x_0$ into the
+  attracting, or repelling, petal. The corresponding iterate for base $b$ converges to it for
+  $b\to\eta$. There the assertion is the last item of knowledge \ref{wk:shishikura} together with
+  corollary \ref{cor:fatou:kneser}.
+\end{proof}
+So Kneser's super-logarithm joins the two different regular
+super-logarithms at $\eta$: for $b>\eta$ they are parts of one function.
+
+\paragraph{Computation.} Shishikura's proof is not a numerical method, nor does it
+prove that one of the methods in the previous sections converges. But by 
+\propref{prop:sickle} (\ref{item:sickle:uniqueness}) it is now sufficient to show that a method 
+converges to an Abel function on $H$ with the right behaviour at both fixed
+points. Then the limit is Kneser's super-logarithm.
 
 \section{Reduction to known iteration}\label{sec:Change of base}
 This method appears in different facets. The common principle is to
@@ -2182,6 +2474,7 @@ Intuitive Abel &\ref{sec:Intuitive Abel}& - & at non-FP & Abel \\ \hline
 Accelerated intuitive Abel &\ref{sec:Accelerated Abel}& $>\eta$ & at non-FP & Abel \\ \hline
 Cauchy integral &\ref{sec:Cauchy integral}& $>\eta$ & - & super\\ \hline
 $\theta$-mapping &\ref{sec:Theta mapping}& $>\eta$ & at non-FP & super, Abel\\ \hline
+Perturbed Fatou (existence) &\ref{sec:Fatou}& $>\eta$ & - & Abel\\ \hline
 Change of base &\ref{sec:Change of base}& $>\eta$ & - & super\\ \hline
 \end{tabular}
 
