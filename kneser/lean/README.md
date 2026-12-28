@@ -80,18 +80,20 @@ Lines with `warning` are harmless; they concern style. If a proof were wrong, th
 ### 3. Check that nothing was assumed
 
 ```bat
-lake env lean Check.lean
+lake env lean KneserLean/Main.lean
 ```
 
 The output must be exactly this:
 
 ```
-'check_half_iterate_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'check_half_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'check_abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levenstein.Base.exists_kneser_of_riemann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levenstein.Base.exists_kneser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levenstein.exists_real_abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levenstein.exists_real_abel_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levenstein.kneser_half_iterate_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-These three are the standard axioms of Lean, on which Mathlib is built. If any step had been left out with
+The three names in brackets are the standard axioms of Lean, on which Mathlib is built. If any step had been left out with
 `sorry`, Lean's placeholder for a missing proof, the list would contain `sorryAx`. An additional assumption
 declared as an axiom would appear by name. You can also search the source files for `sorry`, which should find
 nothing:
@@ -100,22 +102,24 @@ nothing:
 findstr /s /n "sorry" KneserLean\*.lean
 ```
 
-To check another theorem, add a line such as `#print axioms Levenstein.Base.exists_kneser` to `Check.lean`.
+To check another theorem, add a line such as `#print axioms Levenstein.exists_half_iterate` at the end of
+`KneserLean/Main.lean`.
 
 ### 4. Read what is proved
 
-Read the three statements in [`Check.lean`](Check.lean). They use only notions of Mathlib and no definition of
-this project, so nothing can be hidden in a definition. How to read them:
+Read the statements of `exists_real_abel_range`, `exists_half_iterate` and `kneser_half_iterate_exp` in
+[`KneserLean/Main.lean`](KneserLean/Main.lean). They use only notions of Mathlib and no definition of this project,
+so nothing can be hidden in a definition. How to read them:
 
 | Lean | Meaning |
 |---|---|
 | `∃ φ : ℝ → ℝ, …` | there is a function φ from ℝ to ℝ such that … |
 | `∀ x, AnalyticAt ℝ φ x` | φ is real analytic at every point |
 | `0 < deriv φ x` | φ'(x) > 0 |
-| `(hb : Real.exp (Real.exp (-1)) < b)` | the hypothesis e^(1/e) < b |
-| `Set.range A = Set.Ioi 0` | the range of A is (0, ∞) |
+| `{b : ℝ} (hb : Real.exp (Real.exp (-1)) < b)` | for every real b with e^(1/e) < b |
+| `range A = Ioi 0` | the range of A is (0, ∞) |
 
-The part after `:=` names the theorem in `KneserLean/Main.lean` that proves the statement. The complex function
+The part after `:= by` is the proof, which Lean has checked. The complex function
 Φ (`Base.exists_kneser`) does use definitions of this project; for that one, also read `KneserLean/Defs.lean`.
 
 ### Optional: check again with the kernel
