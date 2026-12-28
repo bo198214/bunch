@@ -669,40 +669,65 @@ We first notice that $(f\circ g)_1 = f_1g_1$
 \newcommand{\regitOn}[2]{{#1}^{\mathfrak{R}#2:}}
 \newcommand{\regitO}[2]{{#1}^{\mathfrak{R}:#2}}
 \newcommand{\regit}[3]{{#1}^{\mathfrak{R}#2:#3}}
+\begin{lemma}\label{lem:commuting}
+  Let $f\in\pso$ with ${f_1}^n\neq f_1$ for all integers $n\ge 2$. For each $s\in\C$ there is
+  exactly one $g\in\pso$ with $g_1=s$ and $f\circ g=g\circ f$. Its
+  coefficients are recursively given by
+  \begin{align}\label{eq:non-parabolic:powerseries}
+    g_1 &= s & g_n = \frac{1}{{f_1}^n - f_1} \left(
+      f_n {g_1}^n - g_1 f_n + \sum_{m=2}^{n-1} \left(f_m {g^m}_n - g_m
+      {f^m}_n\right)
+    \right)
+  \end{align}
+  and are polynomials in $s$.
+\end{lemma}
+\begin{proof}
+  For $n=1$ both sides of $f\circ g=g\circ f$ have the coefficient $f_1 g_1$. For $n\ge 2$ we have by
+  \eqref{eq:powerseries:composition}
+  \begin{align*}
+    (f\circ g)_n &= f_1 g_n + \sum_{m=2}^{n-1} f_m {g^m}_n + f_n {g_1}^n, &
+    (g\circ f)_n &= g_1 f_n + \sum_{m=2}^{n-1} g_m {f^m}_n + g_n {f_1}^n.
+  \end{align*}
+  Equating both and solving for $g_n$ gives \eqref{eq:non-parabolic:powerseries}. The
+  right side contains only $g_1,\dots,g_{n-1}$, because ${g^m}_n$ does not contain $g_n$
+  for $m\ge 2$. So $g$ is determined by $s$, and by induction $g_n$ is
+  a polynomial in $s$.
+\end{proof}
+
 \begin{wellknown}[regular iteration on non-parabolic powerseries]
   \label{wk:iteration:powerseries:non-parabolic:real}
-  Let $P$ be the set of formal powerseries $f\in\pso$ with $0<{f_1}$
-  and $f_1\neq 1$. Then there exists exactly one $\R$-iteration $\beta$
-  of $f$ such that $\beta^t \in P$ for each $t\in\R$ and such
+  Let $f\in\pso$ with $0<{f_1}\neq 1$. Then there exists exactly one $\R$-iteration $\beta$
+  of $f$ such that $\beta^t \in \pso$ for each $t\in\R$ and such
   that $t\mapsto {\beta^t}_1$ is continuous. It is
   called the {\em regular iteration} of $f$ and written as
   $\beta=\regitn{f}$. 
 \end{wellknown}
-\begin{proof}TODO.
+\begin{proof}
 Uniqueness: consider the function $h(t)={\beta^t}_1$. Then by
 definition \ref{def:extended_iteration} of the extended iteration:
 $h(1)=f_1$ and $h(s+t)=(\beta^s\circ \beta^t)_1= h(s)\cdot h(t)$. By
-continuity $h(t)={f_1}^t$.
-\end{proof}
+continuity and knowledge \ref{wk:exponential:real} $h(t)={f_1}^t$. Further
+$\beta^t\circ f=\beta^{t+1}=f\circ\beta^t$. So $\beta^t$ is the powerseries $g$ of
+lemma \ref{lem:commuting} for $s={f_1}^t$.
 
-The regular iteration of $f$ is recursively given by the
-following formula where $g:=\regitO{f}{t}$: 
-\begin{align}\label{eq:non-parabolic:powerseries}
-  g_1 &= {f_1}^t & g_n = \frac{1}{{f_1}^n - f_1} \left(
-    f_n {g_1}^n - g_1 f_n + \sum_{m=2}^{n-1} f_m {g^m}_n - g_m
-    {f^m}_n
-  \right)
-.\end{align}
+Existence: let $\beta^t$ be the powerseries $g$ of lemma \ref{lem:commuting} for
+$s={f_1}^t$. Then $\beta^1=f$, because $f$ commutes with itself. The powerseries
+$\beta^s\circ\beta^t$ commutes with $f$ and has the first coefficient ${f_1}^s{f_1}^t={f_1}^{s+t}$,
+hence it is $\beta^{s+t}$ by the uniqueness in the lemma.
+\end{proof}
+So the regular iteration of $f$ is recursively given by
+\eqref{eq:non-parabolic:powerseries} with $s={f_1}^t$.
+
 
 
 This proposition can be generalized in the spirit of knowledge
 \ref{wk:exponential:holomorphic} 
 \begin{proposition}[Complex regular iteration on non-parabolic powerseries]
   \label{wk:iteration:powerseries:non-parabolic:complex}
-  Let $P$ be the set of formal powerseries $f\in\pso$ with
-  ${f_1}^n\neq f_1$ for all integer $n\ge 2$. If
-  $\beta$ is an $\C$-iteration of $f$ such that
-  $\beta^w \in P$ for each $w\in\C$ and such that $w\mapsto
+  Let $f\in\pso$ with
+  ${f_1}^n\neq f_1$ for all integers $n\ge 2$. If
+  $\beta$ is a $\C$-iteration of $f$ such that
+  $\beta^w \in \pso$ for each $w\in\C$ and such that $w\mapsto
   {\beta^w}_1$ is holomorphic in 0 then there exists a $k\in\Z$ such
   that ${\beta^w}_1 = {f_1}^{w;k}$.
 
@@ -712,9 +737,15 @@ This proposition can be generalized in the spirit of knowledge
   polynomial in $f_1^{w;k}$.
 \end{proposition}
 \begin{proof}
-  TODO
-  $\beta$ is recursively given by \eqref{eq:non-parabolic:powerseries} when
-  replacing ${f_1}^t$ by ${f_1}^{w;k}$.
+  Let $h(w)={\beta^w}_1$. As before $h(1)=f_1$ and $h(v+w)=h(v)h(w)$. By knowledge
+  \ref{wk:exponential:holomorphic} there is an entire function that is equal to $h$ in a vicinity of
+  0. It satisfies the same functional equation, so by $h(w)=h(w/M)^M$ with $M\in\N$ big enough it is
+  equal to $h$ everywhere. Hence $h(w)={f_1}^{w;k}$ for some $k\in\Z$.
+
+  Existence and uniqueness for given $k$ follow from lemma \ref{lem:commuting} with
+  $s={f_1}^{w;k}$ in the same way as in the previous proof, since
+  ${f_1}^{1;k}=f_1$ and ${f_1}^{v;k}{f_1}^{w;k}={f_1}^{v+w;k}$. The lemma also shows that the
+  coefficients are polynomials in ${f_1}^{w;k}$.
 \end{proof}
 
 \begin{wellknown}[principal Schröder powerseries]
@@ -772,7 +803,7 @@ Let us now consider the parabolic case:
 \begin{wellknown}[regular iteration on parabolic
   powerseries]\label{wk:iteration:powerseries:parabolic}
   For each $f\in \psoi$ there exists a unique $\C$-iteration $\beta$ 
-  of $f$ such that $\beta^t \in \psoi$ for each $t\in\C$ and such
+  of $f$ such that $\beta^t \in \pso$ and ${\beta^t}_1=1$ for each $t\in\C$ and such
   that each $t\mapsto {\beta^t}_n$ is continuous. The functions
   $t\mapsto {\beta^t}_n$ are polynomials. $\beta$ is
   called the {\em regular iteration} of $f$. It is given by
@@ -788,6 +819,25 @@ following direct formula for the coefficients can be found (formula (2.19) there
   {\beta^t}_n&=\sum_{m=0}^{n-1} (-1)^{n-1-m} \binom{t}{m}
   \binom{t-1-m}{n-1-m} {f^{[m]}}_n,\quad n\ge 2.
 \end{align}
+
+In both cases the regular iteration is compatible with conjugation:
+\begin{proposition}\label{prop:regular_conjugate_iterate}
+  Let $f,g\in\pso$ with $g_1\neq 0$, and let $f_1=1$ or ${f_1}^n\neq f_1$ for all integers $n\ge
+  2$. Then
+  \begin{align*}
+    \regitO{(g^{[-1]}\circ f\circ g)}{w}=g^{[-1]}\circ \regitO{f}{w} \circ g,
+  \end{align*}
+  where in the case $f_1\neq 1$ the same $k$ is taken on both sides.
+\end{proposition}
+\begin{proof}
+  The right side is a $\C$-iteration of $\tilde{f}=g^{[-1]}\circ f\circ g$ consisting of
+  powerseries in $\pso$. Its first coefficient is that of $\regitO{f}{w}$, 
+  and $\tilde{f}_1=f_1$. If $f_1\neq 1$ then it is ${\tilde{f}_1}^{w;k}$, and the
+  assertion follows from the uniqueness in \propref{wk:iteration:powerseries:non-parabolic:complex}. If
+  $f_1=1$ then the first coefficient is 1, and all coefficients are polynomials
+  in $w$, because those of $\regitO{f}{w}$ are. Then the assertion follows from the
+  uniqueness in knowledge \ref{wk:iteration:powerseries:parabolic}.
+\end{proof}
 
 \subsubsection{The regular Abel function via the Julia equation and iterative logarithm}
 The regular Abel function has a singularity at the fixed point of
@@ -858,18 +908,33 @@ coefficients in $\alpha_{-N+1}z^{-N+1} + \dotsb +
   then $\alpha_u$ is the regular Abel function of $f$.
 \end{proposition}
 
-TODO
-In the non-parabolic case $N=1$ we obtain
-$c={\gamma(f(u))-\gamma(u)}={\log(f_1)}$ and in the
-parabolic case we obtain $c=f_N$.
+\begin{proof}
+  By the Julia equation the derivative of $\gamma\circ f-\gamma$ is
+  $\frac{f'}{\lambda\circ f}-\frac{1}{\lambda}=0$. So $\gamma\circ f-\gamma$ is a constant, which we determine 
+  from \eqref{eq:Abel_Julia}. 
+
+  In the case $N=1$ we have $\lambda_1=1$, so $\gamma(z)=\log(z)+r(z)$ with a powerseries $r$, and we can
+  assume $r_0=0$. The constant is
+  $\log(f_1)$. Hence $\chi=e^\gamma=z\,e^{r(z)}$ satisfies $\chi\circ f=f_1\cdot\chi$, $\chi_0=0$ and 
+  $\chi_1=1$. So it is the principal Schröder powerseries, and $\alpha_u$ is the regular
+  Abel function $\log_{f_1}\frac{\chi(z)}{\chi(u)}$.
+
+  In the case $N\ge 2$ let $g\in\pso$ with $g(z)=z+g_N z^N+\dotsb$. Then
+  $g(z)^j-z^j=j g_N z^{j+N-1}+\dotsb$ and $\log(g(z))-\log(z)=g_N z^{N-1}+\dotsb$. So the only
+  constant term in $\gamma\circ g-\gamma$ comes from the first term
+  $\frac{z^{1-N}}{1-N}$ of $\gamma$, and it is $g_N$. For $g=f$ we obtain $c=f_N$. 
+
+  It remains to show that $\alpha_u$ belongs to the regular iteration $\beta$ of $f$. Let 
+  $j=\left.\frac{\partial\beta^s}{\partial s}\right|_{s=0}$. Differentiating
+  $\beta^s\circ\beta^t=\beta^t\circ\beta^s$ by $s$ at $s=0$ gives $j\circ\beta^t=(\beta^t)'\cdot
+  j$. For $t=1$ this is the Julia equation of $f$. As ${\beta^t}_N=t f_N$ and ${\beta^t}_n=0$ for
+  $1<n<N$, we have $j=f_N\lambda$. Thus $\lambda$
+  satisfies the Julia equation of each $\beta^t$, i.e.\ $\gamma\circ\beta^t-\gamma$ is constant. By the above
+  consideration for $g=\beta^t$ the constant is $t f_N$, hence
+  $\alpha_u(\beta^t(z))=\alpha_u(z)+t$.
+\end{proof}
 
 
-TODO search better place for this proposition, which is needed in the
-application to exponentials
-\begin{proposition}\label{prop:regular_conjugate_iterate}
-  $\regitO{(g^{[-1]}\circ f\circ g)}{w}=g^{[-1]}\circ \regitO{f}{w} \circ
-  g$ for any $f,g\in\pso$ such that the equation is defined.
-\end{proposition}
 
 \subsection{Limit Formulas}
 
@@ -883,31 +948,65 @@ $0<|f_1|<1$ (attractive fixed point at 0)
 
 \subsubsection{Non-Parabolic}
 \label{sec:Non-parabolic limit}
-\begin{proposition}[Principal Schr\"oder function]
+\begin{proposition}[Principal Schr\"oder function]\label{prop:schroeder_limit}
   Let $f\in \pso$ with $0<\abs{f_1}<1$ have positive convergence radius
   then the principal Schr\"oder powerseries $\chi$ of $f$ has positive
-  convergence radius too and is equal to the limit
+  convergence radius too and is near 0 equal to the limit
   \begin{align*}
     \chi(x) &= \lim_{n\to\infty} \frac{f^{[n]}(x)}{{f_1}^n} 
   \end{align*}
-  for each $x$ in the basin of attraction of $f$ at the fixed point 0.
+  This limit exists for each $x$ in the basin of attraction of $f$ at the
+  fixed point 0. It is holomorphic there and satisfies $\chi\circ f=f_1\cdot\chi$. For $x$ close enough to 0 we have
   \begin{align*}
     \chi^{[-1]}(x) &= \lim_{n\to\infty} f^{[-n]}\left({f_1}^n\cdot
-      x\right) 
+      x\right),
   \end{align*}
-  ($f^{[-1]}$ is the local inverse of $f$ at 0.)
+  where $f^{[-1]}$ is the local inverse of $f$ at 0.
 \end{proposition}
+\begin{proof}
+  This is the classic proof of Kœnigs \cite{MR1508749}. 
+  Choose $q$ with $\abs{f_1}<q<1$ and $q^2<\abs{f_1}$. There are $C,r>0$ such that
+  $\abs{f(x)}\le q\abs{x}$ and $\abs{f(x)-f_1x}\le C\abs{x}^2$ for $\abs{x}\le r$. Let
+  $\chi^{(n)}=f^{[n]}/{f_1}^n$. For $\abs{x}\le r$ we have $\abs{f^{[n]}(x)}\le q^n r$, thus
+  \begin{align*}
+    \abs{\chi^{(n+1)}(x)-\chi^{(n)}(x)}=\frac{\abs{f(f^{[n]}(x))-f_1
+        f^{[n]}(x)}}{\abs{f_1}^{n+1}}\le \frac{C r^2}{\abs{f_1}}\left(\frac{q^2}{\abs{f_1}}\right)^n.
+  \end{align*}
+  So $\chi^{(n)}$ converges uniformly on $\abs{x}\le r$ to a function that is holomorphic for $\abs{x}<r$ and has 
+  value 0 and derivative 1 at 0. From $\chi^{(n)}\circ f=f_1\cdot\chi^{(n+1)}$ we get
+  $\chi\circ f=f_1\cdot\chi$. By uniqueness its development at 0 is the principal Schröder
+  powerseries. If $x$ is in the basin of attraction then $\abs{f^{[m]}(y)}<r$ for some $m$ and all $y$ near
+  $x$, and the remaining assertions follow from $\chi^{(n)}={f_1}^{-m}\chi^{(n-m)}\circ f^{[m]}$.
+
+  As $\chi'(0)=1$ and $\chi^{(n)}\to\chi$ uniformly, there is a disk around 0 on which $\chi$ and all $\chi^{(n)}$ with $n$ big enough
+  are injective, and the inverse functions converge to $\chi^{[-1]}$ uniformly near 0. The inverse function
+  of $\chi^{(n)}$ near 0 is $x\mapsto f^{[-n]}({f_1}^n\cdot x)$.
+\end{proof}
 
 \begin{proposition}[Regular iteration]\label{schroeder_radius}
   Let $f\in\pso$ with $0<\abs{f_1}<1$ have positive convergence radius
   then each regular iterate $\beta^t$ of $f$ has positive radius of
-  convergence and is equal to the limit
+  convergence. For $u\neq 0$ close enough to 0 (depending on $t$ and $k$) it is equal to the limit
   \begin{align*}
     \beta^{t;k}(u)&=\lim_{n\to\infty} f^{[-n]}\left({f_1}^{t;k}\cdot f^{[n]}(u)\right)=v\\
     \chi_u(v)&=\lim_{n\to\infty}
     \frac{f^{[n]}(v)}{f^{[n]}(u)}={f_1}^{t;k}
   \end{align*}
 \end{proposition}
+\begin{proof}
+  The powerseries $\beta^{t;k}=\chi^{[-1]}\circ({f_1}^{t;k}\cdot\chi)$ has positive radius of convergence because
+  $\chi$ and $\chi^{[-1]}$ have. With $\chi^{(n)}=f^{[n]}/{f_1}^n$ as in the previous proof
+  \begin{align*}
+    f^{[-n]}\left({f_1}^{t;k}\cdot
+      f^{[n]}(u)\right)=\left(\chi^{(n)}\right)^{[-1]}\left({f_1}^{t;k}\cdot\chi^{(n)}(u)\right)
+    \to \chi^{[-1]}\left({f_1}^{t;k}\cdot\chi(u)\right)=\beta^{t;k}(u),
+  \end{align*}
+  since both sequences of functions converge uniformly near 0. Finally
+  $\frac{f^{[n]}(v)}{f^{[n]}(u)}=\frac{\chi^{(n)}(v)}{\chi^{(n)}(u)}\to\frac{\chi(v)}{\chi(u)}={f_1}^{t;k}$. 
+\end{proof}
+For other $u$ in the basin of attraction one applies the formula to $f^{[m]}(u)$
+instead of $u$, with $m$ big enough, and then a suitable branch of $f^{[-m]}$. For
+$f=\exp_b$ and real arguments this is the real logarithm.
 
 \subsubsection{Parabolic}
 \label{sec:Parabolic limit}
@@ -963,8 +1062,9 @@ noticing that $(g^{[-1]}\circ f\circ g)^{[n]}=g^{[-1]}\circ f^{[n]}
 \circ g$:
 
 \begin{proposition}\label{hyperbolic_iteration}
-Let $f$ be holomorphic at $z_0$ and $\lambda:=f'(z_0)$ with
-$0<|\lambda|<1$, the regular iteration $\beta$ and the regular
+Let $f$ be holomorphic at the fixed point $z_0$ and $\lambda:=f'(z_0)$ with
+$0<|\lambda|<1$. For $z\neq z_0$ close enough to $z_0$ (depending on $w$ and $k$) the
+regular iteration $\beta$ and the regular
 Schröder functions $\chi_z$ of $f$ at $z_0$ are given by the limit
 formulas
 \begin{align}
@@ -974,16 +1074,41 @@ formulas
   \frac{f^{[n]}(v)-z_0}{f^{[n]}(z)-z_0}=\lambda^{w;k}
 .\end{align}
 \end{proposition}
+\begin{proof}
+  This is \propref{schroeder_radius} for $h=\tau_{z_0}^{[-1]}\circ f\circ\tau_{z_0}$, since
+  $f^{[-n]}(z_0+x)=z_0+h^{[-n]}(x)$ and
+  $f^{[n]}(z)-z_0=h^{[n]}(z-z_0)$.
+\end{proof}
 
 \begin{proposition}[Lévy formula, parabolic iteration]\label{prop:Levy2}
-  Let $f$ be holomorphic at $z_0$ and $f'(z_0)=1$, the regular
-  iteration $\beta$ and the regular initialized Abel function $\alpha$ of $f$ at
-  $z_0$ are given by the (from $z_0$ independent) limit formulas
+  Let $f\neq\id$ be holomorphic at the fixed point $z_0$ with $f'(z_0)=1$, and let $z$ and $v=\beta^w(z)$ be in the
+  same attracting petal of $f$ at $z_0$. The regular
+  iteration $\beta$ and the regular initialized Abel function $\alpha$ of $f$ on this petal
+  are given by the (from $z_0$ independent) limit formulas
   \begin{align}
     \beta^w(z)&= \lim_{n\to\infty}f^{[-n]}((1-w)\cdot f^{[n]}(z)+w\cdot f^{[n+1]}(z))=v\\
     \alpha_z(v)&=\lim_{n\to\infty}\frac{f^{[n]}(v) - f^{[n]}(z)}{f^{[n+1]}(z)-f^{[n]}(z)}=w
   .\end{align}
 \end{proposition}
+\begin{proof}
+  Without restriction let $z_0=0$, and let $f(z)=z+f_Nz^N+\dotsb$ with $f_N\neq 0$. We use the following facts
+  about the regular Abel function $\alpha$ on the petal, see Szekeres \cite{szekeres:regular} or Milnor
+  \cite{milnor:dynamics}. It is holomorphic and injective, the orbits tend to 0 along the
+  attracting direction, which implies $\frac{f^{[n]}(v)}{f^{[n]}(z)}\to 1$, and
+  $f_N\,x^N\alpha'(x)\to 1$ for $x\to 0$ in the petal, compare \eqref{eq:Abel_Julia}.
+
+  Let $z_n=f^{[n]}(z)$. If $x_n$ is a sequence with $\frac{x_n}{z_n}\to 1$ then 
+  \begin{align}\label{eq:Levy:mean}
+    \alpha(x_n)-\alpha(z_n)=\int_{z_n}^{x_n}\alpha'(x)\,dx = \frac{x_n-z_n}{f_N {z_n}^N}(1+o(1)).
+  \end{align}
+  For $x_n=f^{[n]}(v)$ the left side is $\alpha(v)-\alpha(z)=w$ for all $n$, and for
+  $x_n=z_{n+1}$ it is 1. The quotient of both is the second formula. For
+  $x_n=(1-w)z_n+w z_{n+1}$ the right side of \eqref{eq:Levy:mean}
+  is $w\frac{z_{n+1}-z_n}{f_N{z_n}^N}(1+o(1))+o(1)\to w$. So
+  $\alpha(f^{[-n]}(x_n))=\alpha(x_n)-n\to\alpha(z)+w$, and applying $\alpha^{[-1]}$
+  gives the first formula.
+\end{proof}
+Equation \eqref{eq:Levy:mean} for $x_n=f^{[n]}(v)$ also shows \eqref{eq:Levy2}.
 
 Be careful that the above limit may also exist for functions with
 $f'(z_0)\neq 1$ where it will not give the regular itertion/Abel
