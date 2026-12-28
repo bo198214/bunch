@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=5em
+\title{Kneser's real analytic Abel function:\\ the proof formalized in Lean}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+This note describes the proof in \lean{kneser/lean} and compares it with Kneser's paper \cite{kneser}.
+
+\begin{theorem}
+  Let $b>e^{1/e}$. There is a real analytic $A\colon\R\to\R$ with $A'>0$, $A(\R)=(0,\infty)$ and
+  $A(b^x)=A(x)+1$. Consequently $\varphi(x)=A^{-1}(A(x)+\tfrac12)$ is real analytic with $\varphi'>0$
+  and $\varphi(\varphi(x))=b^x$.
+\end{theorem}
+In Lean: \lean{exists_real_abel_range}, \lean{exists_half_iterate} and, for $b=e$,
+\lean{kneser_half_iterate_exp}.
+
+\section*{The proof}
+
+\paragraph{Fixed point and regular Abel function.}
+For $b>e^{1/e}$ the map $z\mapsto b^z$ has a fixed point $p$ with $0<\Im p<\pi/\ln b$. The iterates of
+the principal $\log_b$ converge to $p$ on the upper half-plane. This gives the regular Abel function
+$\alpha=\ln\chi/\ln\lambda$ at $p$, where $\chi$ is the Schr\"oder function and $\lambda=p\ln b$ the
+multiplier, with $\alpha(b^z)=\alpha(z)+1$ on the strip $\Sigma=\{0<\Im z<\Im p\}$ whenever
+$b^z\in\Sigma$.
+
+\paragraph{Orbits.}
+Put $q(z)=e^{2\pi i\alpha(z)}$. If $q(z)=q(w)$ for $z,w\in\Sigma$, then $z$ and $w$ lie on one orbit of
+$z\mapsto b^z$ which stays in $\Sigma$ between them. This follows because the imaginary part of the
+suitably lifted $\log_b$-orbit is strictly decreasing.
+
+\paragraph{The domain.}
+Let $W=q(\Sigma)\cup\{0\}$, where $0$ corresponds to $p$. Then $W$ is open and connected, and every
+holomorphic function without zeros on $W$ has a holomorphic logarithm. An orbit cannot stay in the
+closed strip forever. Therefore $q(z)$ leaves every compact subset of $W$ when $z\in\Sigma$ tends to
+a real point. In particular $W\ne\C$.
+
+\paragraph{Conformal map.}
+By the Riemann mapping theorem there is a conformal map $g\colon W\to\D$ with $g(0)=0$. The function
+$g(v)/v$ has no zeros on $W$, so it is $e^{2\pi i u(v)}$ with $u$ holomorphic. Put
+\[
+  \Phi(z)=\alpha(z)+u(q(z)),\qquad\text{so that}\qquad e^{2\pi i\Phi(z)}=g(q(z)).
+\]
+Then $\Phi(b^z)=\Phi(z)+1$ and $\Im\Phi(z)=-\frac1{2\pi}\ln|g(q(z))|>0$. Moreover $\Im\Phi(z)\to0$
+when $z$ tends to a real point, because $q(z)$ leaves every compact subset of $W$.
+
+\paragraph{Reflection.}
+Hence $\Phi$ continues holomorphically to $|\Im z|<\Im p$ with $\Phi(\bar z)=\overline{\Phi(z)}$. Since
+$\Phi$ is real on $\R$ and maps the upper side to the upper half-plane, $\Phi'>0$ on $\R$. Letting
+$x\to-\infty$ in Abel's equation gives $\Phi(x)\to\Phi(0)-1$, and $A=\Phi-\Phi(0)+1$ has the claimed
+range.
+
+\paragraph{Riemann mapping theorem.}
+It is proved in \lean{RiemannMapping.lean} for open connected $W\ne\C$ with $0\in W$ on which every
+holomorphic function without zeros has a holomorphic square root. The construction is also stated
+with the mapping theorem as an explicit hypothesis (\lean{exists_kneser_of_riemann}).
+
+\section*{Differences from Kneser's paper}
+
+The skeleton is Kneser's: the Schr\"oder function at $p$, its logarithm, a domain invariant under the
+translation, a conformal map, reflection at the real axis, and $\varphi=\Psi^{-1}(\Psi+\frac12)$.
+The following steps differ.
+\begin{itemize}
+\item \emph{Base.} Kneser treats $b=e$.
+\item \emph{Domain.} Kneser glues the translates $\mathfrak L_n$ of the image of a circular triangle
+  (\S5). Here the image of the whole strip $\Sigma$ is used.
+\item \emph{Disjointness.} Kneser separates the translates by curves in the plane (pp.~64--65). The
+  argument with the orbits above replaces this.
+\item \emph{Conformal map.} Kneser maps the periodic domain $\mathfrak L$ to a disk and shows that the
+  translation becomes a parabolic and not a hyperbolic map (p.~65). Here the period is divided out
+  first and the point $0$ is filled in, so that this distinction does not arise.
+\item \emph{Real axis.} Kneser reflects on one segment and continues along $\R$ by Abel's equation
+  (pp.~65--66). Here $\Im\Phi\to0$ is shown at every real point, including $0,1,b,b^b,\dots$, where
+  $\alpha$ is singular, and the reflection is done once.
+\end{itemize}
+
+Not formalized are Kneser's Theorems 1--3 in their generality (only the case needed), the list of all
+fixed points (Satz~5), the uniqueness in Satz~6, the entire inverse of $\chi$ (p.~62), and the series
+of $\Psi$ at the fixed point, which Kneser states without proof (p.~67).
+
+\begin{thebibliography}{1}
+\bibitem{kneser} H.~Kneser, \emph{Reelle analytische L\"osungen der Gleichung $\varphi(\varphi(x))=e^x$
+  und verwandter Funktionalgleichungen}, J. reine angew. Math. \textbf{187} (1950), 56--67.
+\end{thebibliography}
+\end{document}
