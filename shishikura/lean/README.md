@@ -1,0 +1,49 @@
+# Shishikura's existence theorem in Lean 4
+
+Existence of a Fatou coordinate (Abel function) for a function close to the translation by 1, proved with a
+quasiconformal map and the Beltrami equation. Lean and Mathlib v4.37.1. The proof is described in
+[`../text/shishikura.tex`](../text/shishikura.tex).
+
+| Theorem | Content |
+|---|---|
+| `Near.exists_abel` (`Abel.lean`) | Proposition 2.5.2 of Shishikura's paper, existence: if F is holomorphic on Q(b₁, b₂), Re b₂ > Re b₁ + 2, \|F(w) − (w+1)\| < 1/4 and \|F′(w) − 1\| < 1/4, then there is an injective holomorphic Φ on Q(b₁, b₂) with Φ(F(w)) = Φ(w) + 1 |
+| `Beltrami.exists_solution` (`Uniform.lean`) | for a coefficient μ with period 1 and \|μ\| ≤ k < 1 whose equation has local solutions, there is a homeomorphism Ψ of ℂ with ∂̄Ψ = μ ∂Ψ and Ψ(w+1) = Ψ(w) + 1 |
+| `weyl` (`Weyl.lean`) | Weyl's lemma: a weakly holomorphic function is holomorphic |
+
+No `sorry`, no additional axioms: `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound`.
+
+**Not proved here:** the uniqueness of Φ up to a constant, the general uniformization theorem, and the general
+measurable Riemann mapping theorem. The coefficient μ is continuous and has local smooth solutions; this is the
+case that occurs in the proof.
+
+| Module | Content |
+|---|---|
+| `Basic` | the operators ∂ and ∂̄ |
+| `Weyl` | Weyl's lemma |
+| `Energy`, `Density`, `Solver` | weighted energy estimate on the cylinder, weak solution by a contraction in L² |
+| `Periodic`, `Chart`, `Local`, `Regular` | periodic functions, solutions as charts, regularity of the weak solution |
+| `Tools`, `Liouville`, `Ends` | identity theorem, maximum principle, Liouville's theorem, limits at the ends |
+| `Pole`, `Inj`, `Uniform` | solution with one simple pole, its injectivity, the homeomorphism Ψ |
+| `Strip`, `Glue` | the region Q, injectivity of F, the quasiconformal map h with \|∂̄h\| ≤ (5/7) \|∂h\| |
+| `Abel` | Φ = Ψ ∘ h⁻¹ and its continuation to Q |
+
+## Checking the proof yourself
+
+Build in this directory:
+
+```
+lake exe cache get
+lake build
+lake env lean Check.lean
+```
+
+The build must end with `Build completed successfully`, and the last command must print
+
+```
+'check_shishikura' depends on axioms: [propext, Classical.choice, Quot.sound]
+'check_beltrami' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+[`Check.lean`](Check.lean) states the two main theorems only with notions of Mathlib, so nothing can be hidden in
+a definition of this project. Installation and an explanation for readers without knowledge of Lean are in the
+[README of the Kneser proof](../../kneser/lean/README.md#checking-the-proof-yourself).

@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=5em
+\title{Shishikura's existence theorem:\\ the proof formalized in Lean}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+This note describes the proof in \lean{shishikura/lean}. For $b_1,b_2\in\C$ let
+\[
+  Q(b_1,b_2)=\{w\in\C:\ \Re(w-b_1)>-|\Im(w-b_1)|,\ \Re(w-b_2)<|\Im(w-b_2)|\}.
+\]
+
+\begin{theorem}[Shishikura {\cite[Proposition 2.5.2]{shishikura}}, existence]\label{main}
+  Let $\Re b_2>\Re b_1+2$ and let $F$ be holomorphic on $Q=Q(b_1,b_2)$ with
+  $|F(w)-(w+1)|<\frac14$ and $|F'(w)-1|<\frac14$. Then there is an injective holomorphic function
+  $\Phi$ on $Q$ with $\Phi(F(w))=\Phi(w)+1$ whenever $w,F(w)\in Q$.
+\end{theorem}
+In Lean: \lean{Near.exists_abel}. The uniqueness of $\Phi$ up to a constant is not formalized.
+
+\begin{theorem}\label{beltrami}
+  Let $\mu$ be continuous on $\C$ with $\mu(w+1)=\mu(w)$ and $|\mu|\le k<1$, and let
+  $\dbar H=\mu\,\partial H$ have a smooth solution with $\partial H\ne0$ near each point. Then there
+  is a smooth homeomorphism $\Psi$ of $\C$ with $\dbar\Psi=\mu\,\partial\Psi$ and
+  $\Psi(w+1)=\Psi(w)+1$.
+\end{theorem}
+In Lean: \lean{Beltrami.exists_solution}. This replaces the measurable Riemann mapping theorem and
+the uniformization theorem. It is the uniformization of the cylinder $\C/\Z$ with the complex
+structure given by $\mu$.
+
+\section*{From Theorem \ref{beltrami} to Theorem \ref{main}}
+
+\paragraph{The quasiconformal map.}
+Choose a real $a$ with $\Re b_1+\frac34<a$ and $a+\frac54<\Re b_2$, and a smooth step $\chi$ with
+$\chi(x)=0$ for $x\le0.26$, $\chi(x)=1$ for $x\ge0.74$ and $|\chi'|\le\frac52$. Put
+\[
+  h(w)=a+w+\chi(\Re w)\,g(w),\qquad g(w)=F(a+w-1)-(a+w).
+\]
+So $h(w)=a+w$ on the left and $h(w)=F(a+w-1)$ on the right, thus $h(w+1)=F(h(w))$ for
+$|\Re w|\le\frac14$. As $|g|\le\frac14$ and $|g'|\le\frac14$, the function $h-\mathrm{id}$ has the
+Lipschitz constant $\frac52\cdot\frac14+\frac14=\frac78$, and
+\[
+  |\dbar h|\le\tfrac5{16},\qquad|\partial h|\ge1-\tfrac5{16}-\tfrac14=\tfrac7{16},\qquad
+  |\dbar h|\le\tfrac57\,|\partial h|.
+\]
+Hence $h$ is injective and quasiconformal. For the estimates outside the strip, $g$ is replaced by
+its composition with the projection to $\frac14\le\Re w\le\frac54$, and $h$ becomes a homeomorphism
+of the plane.
+
+\paragraph{The Abel function.}
+The dilatation $\mu=\dbar h/\partial h$ vanishes near $\Re w=0$ and $\Re w=1$, so it has a
+continuation with period $1$. Theorem \ref{beltrami} gives $\Psi$. Both $\Psi$ and $h$ solve the same
+Beltrami equation, so $\Phi=\Psi\circ h^{-1}$ is holomorphic near the region between $\ell=\{\Re z=a\}$
+and $F(\ell)$. It satisfies $\Phi(F(z))=\Phi(z)+1$ near $\ell$.
+
+\paragraph{Continuation to $Q$.}
+$F$ is injective on $Q$: two points with the same image have a distance $d<\frac12$ and can be joined
+in $Q$ by a path of length $\frac52d$ around the cone, but $\frac14\cdot\frac52<1$. Each orbit in
+$Q$ meets the half-open region between $\ell$ and $F(\ell)$ exactly once. Points left of $\ell$ get there by
+iterating $F$, points right of $F(\ell)$ by iterating $F^{-1}$, which exists there by a
+contraction. The Abel equation continues $\Phi$ along the orbits. The continuation is injective
+because $\Psi$ is injective and commutes with the translation by $1$.
+
+\section*{The Beltrami equation on the cylinder}
+
+Let $S=\{0\le\Re w<1\}$. All functions have period $1$ in this section.
+
+\paragraph{Energy estimate.}
+Let $\rho>0$ be a smooth weight in $\Im w$ with $|\rho'|\le\varepsilon\rho$. For smooth $\varphi$
+that is locally constant near both ends, integration by parts gives
+\[
+  (1-\varepsilon)\int_S|\partial\varphi|^2\rho\le(1+\varepsilon)\int_S|\dbar\varphi|^2\rho .
+\]
+In the weighted $L^2$ the functions $\dbar\varphi$ are dense; this follows from Weyl's lemma, the
+Fourier expansion of a holomorphic function on the cylinder, and a step function as an additional
+$\varphi$. So $\dbar\varphi\mapsto\partial\varphi$ extends to an operator $T$ on $L^2$ with
+$\|T\|^2\le\frac{1+\varepsilon}{1-\varepsilon}$. For small $\varepsilon$ we have $k\|T\|<1$ and
+$b=\mu\,Tb+f$ has a solution by Banach's fixed point theorem.
+
+\paragraph{Regularity.}
+Let $f$ be locally of the form $\dbar q-\mu\,\partial q$. After subtraction of $q$ and in a local
+solution $H$ as coordinate, the pair $(Tb,b)$ becomes a weakly holomorphic function. By Weyl's lemma it
+is smooth. This gives a smooth $u$ with $\dbar u=\mu\,\partial u+f$ and
+$\int_S|\partial u|^2\rho<\infty$.
+
+\paragraph{Function theory.}
+In the coordinates $H$ the solutions of $\dbar v=\mu\,\partial v$ are holomorphic functions. So the
+identity theorem, the open mapping theorem, the maximum principle and the removal of singularities hold for
+them. A bounded solution on the cylinder is constant (Liouville), by the energy estimate with cutoff
+functions. For the weight $\rho=\cosh(\varepsilon\Im w)$ the energy of $u$ decays exponentially at both ends,
+and $u$ has limits there: on suitable horizontal lines the oscillation is small, and between them
+the maximum principle applies.
+
+\paragraph{A solution with one pole.}
+For each $w_0$ there is a solution $P_{w_0}$ on $\C\setminus(w_0+\Z)$ with a simple pole at $w_0$ and
+with limits at both ends: cut off $1/H$, where $H(w_0)=0$, and correct the error $f$ by
+$u$. It is injective modulo $\Z$: for $w_1\notin w_0+\Z$ the product
+\[
+  \bigl(P_{w_0}(w)-P_{w_0}(w_1)\bigr)\bigl(P_{w_1}(w)-P_{w_1}(w_0)\bigr)
+\]
+is bounded, hence constant. If $P_{w_0}(w)=P_{w_0}(w_1)$ for a further point $w$, then the
+constant is $0$, and $P_{w_0}$ is constant near $w_1$, which is impossible.
+
+\paragraph{The homeomorphism.}
+Let $A$ and $C$ be the limits of $P=P_0$ at $+i\infty$ and $-i\infty$. By injectivity and the open
+mapping theorem they are not values of $P$. If $A=C$, then $1/(P-A)$ would be a homeomorphism from the
+cylinder to the plane, which is impossible because the plane is simply connected. So $A\ne C$, and
+$Y=(P-A)/(P-C)$ is a bijection from the cylinder to $\C\setminus\{0\}$. Let $Y=e^L$. Then
+$L(w+1)=L(w)+2\pi i\,m$ with an integer $m$. If $|m|\ne1$, then a root $Y^{1/n}$ with $n\ge2$ would have
+period $1$, map onto $\C\setminus\{0\}$ and still be injective on the cylinder, which contradicts
+$Y=(Y^{1/n})^n$. So $\Psi=mL/(2\pi i)$ is the solution.\qed
+
+\begin{thebibliography}{9}
+\bibitem{shishikura} M.~Shishikura, \emph{Bifurcation of parabolic fixed points}, in: The Mandelbrot
+  Set, Theme and Variations, London Math. Soc. Lecture Note Ser. \textbf{274}, Cambridge University
+  Press (2000), 325--363.
+\end{thebibliography}
+\end{document}
