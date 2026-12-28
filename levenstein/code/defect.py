@@ -1,4 +1,4 @@
-"""A posteriori error estimate for a result of fatou.py (draft, Theorem 8).
+"""A posteriori error estimate for a result of fatou.py (article, Theorem 9).
 
 For ANY polynomial q, however it was computed, let Pq be q after the
 correction of its first two coefficients.  Insert Pq into the equations (E),
