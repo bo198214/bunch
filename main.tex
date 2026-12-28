@@ -1857,42 +1857,152 @@ $\Re(p)$ and $\Im(p)$ as functions of $b$ are shown also in the right hand side 
 \ref{fig02}.
 
 \subsection{Steps of Kneser's Construction}
-We start with the Schröder function $\chi$ at the primary fixed point
-$p=b[1]$ in the upper halfplane, let
-$\lambda=\log(p)={\exp_b}'(p)$. We focus our attention to the
-base region $G$ that is bounded by the vertical line
-connecting $p$ and the real axis and its image under $b^z$.
-$\chi$ maps $G$ biholomorphically to $G'$.
-From the Schröder function we
-obtain an Abel function $\alpha(z)=\log_\lambda(\chi(z))$ by choosing the
-simply connected domain of the logarithm such that $G'=\chi(G)$ is
-completely contained in the domain of $\log_\lambda$. The logarithm maps
-$G'$ biholomorphically to $G''$. $\alpha$ maps $G$ biholomorphically
-to $G''$.
+Let $b>\eta$ and let $p=b[1]$ be the primary fixed point in the upper halfplane, let
+$\lambda=\log(p)={\exp_b}'(p)=x+\I y$. By $\lambda=p\ln(b)$ and $\ln(b)=\lambda e^{-\lambda}$ we have
+$0<y<\pi$ and $x=y\cot(y)$; indeed $\ln(b)=\frac{y}{\sin(y)}e^{-y\cot(y)}$ takes each value above $\frac{1}{\rme}$ for some
+$y\in(0,\pi)$.
 
-The main problem with this Abel function is that it is not real on the
+The regular Abel function $\alpha=\log_\lambda\circ\chi$ at $p$ is not real on the
 real axis. Even worse it has singularities at the points
-${\exp_b}^{[n]}(0)$, $n\ge 0$ on the real axis. 
+${\exp_b}^{[n]}(0)$, $n\ge 0$, on the real axis, and it is multivalued around $p$. The idea of the construction is to 
+choose a branch of $\alpha$ above the real axis, and to deform its image by a biholomorphic map $h$ with $h(z+1)=h(z)+1$ such that
+the boundary that corresponds to the real axis becomes real. Then
+$h\circ\alpha$ is still an Abel function, and it is real on the real axis. 
 
-Continuing the Abel function yields a multivalued function as there is
-a singularity at $p$. While the inverse Abel
-function $\sigma=\alpha^{-1}$, i.e. the regular superfunction, is entire.
+Kneser treats $b=\rme$ and takes the image under $\alpha$ of a circular triangle with vertex $p$ together with its integer
+shifts \cite[§5]{Kneser:Reelle}. We follow a variant that uses the whole strip
+\begin{align*}
+  \Sigma=\{z\in\C\colon 0<\Im(z)<\Im(p)\}.
+\end{align*}
+Its proof is completely formalized in Lean for all bases $b>\eta$.\footnote{Directory \texttt{kneser/lean} of
+\url{https://github.com/bo198214/bunch}, with a description of the differences to Kneser's
+article in \texttt{kneser/text}.}
 
-The function $\sigma$ maps $G''$ back to $G$ and is continued to all integer shifts of
-$G''$ via
-$\sigma(z+1)=\exp_b(\sigma(z))$. We would expect that a {\em
-  real analytic} superfunction maps the upper halfplane $R$ to the upper
-halfplane. So we have a look at the pre-image $P=\sigma^{-1}(R)$.
+\paragraph{Regular Abel function.} Let $\mathbb{H}$ be the upper halfplane. The principal
+branch $\log_b$ maps $\mathbb{H}$ injectively into the strip $0<\Im(z)<\pi/\ln(b)$, which contains $p$. So by the Schwarz lemma
+$\log_b^{[n]}\to p$ locally uniformly on $\mathbb{H}$ and $\abs{\lambda}>1$. The
+Schröder function
+\begin{align*}
+  \chi(z)=\lim_{n\to\infty}\lambda^n(\log_b^{[n]}(z)-p)
+\end{align*}
+is holomorphic and, as a non-constant limit of injective functions, injective on $\mathbb{H}$, and
+$\chi(\log_b(z))=\lambda^{-1}\chi(z)$. To choose a branch of its logarithm consider
+\begin{align*}
+  g(z)=\frac{\log_b(z)-p}{z-p}=\frac{1}{\ln(b)}\int_0^1\frac{dt}{p+t(z-p)},\quad g(p)=\frac{1}{\lambda}.
+\end{align*}
+As $\Im(1/\zeta)<0$ for $\zeta\in\mathbb{H}$ we have $\Im(g(z))<0$ on $\mathbb{H}$, thus with the principal
+logarithm $-\pi<\Im(\log(g(z)))<0$. By $\chi(z)=(z-p)\prod_{j=0}^\infty\lambda\, g(\log_b^{[j]}(z))$ we can set
+\begin{align*}
+  \log\chi(z)=\log(z-p)+r(z),\quad r(z)=\sum_{j=0}^\infty\left(\log(g(\log_b^{[j]}(z)))+\log(\lambda)\right),\quad
+  \alpha(z)=\frac{\log\chi(z)}{\log(\lambda)}.
+\end{align*}
+Here $r$ is holomorphic on $\mathbb{H}$ with $r(p)=0$, and $\alpha$ is holomorphic and injective on $\Sigma$, where
+$-\pi<\Im(\log(z-p))<0$.
 
+\begin{lemma}\label{lem:kneser:orbit}
+  Let $z,w\in\Sigma$ and $n\in\N_0$. Then $\alpha(w)=\alpha(z)+n$ if and only if $w=\exp_b^{[n]}(z)$ and
+  $\exp_b^{[j]}(z)\in\Sigma$ for $0\le j\le n$.
+\end{lemma}
+\begin{proof}
+  Let $w_j=\log_b^{[j]}(w)$ and $s_j=\log(w-p)+\sum_{i=0}^{j-1}\log(g(w_i))$. Then $e^{s_j}=w_j-p$, the sequence
+  $\Im(s_j)$ is strictly decreasing with steps smaller than $\pi$, and
+  \begin{align}\label{eq:kneser:lift}
+    s_j+r(w_j)=\log\chi(w)-j\log(\lambda).
+  \end{align}
+  Let $\alpha(w)=\alpha(z)+n$. By \eqref{eq:kneser:lift} $s_n+r(w_n)=\log\chi(z)$. Hence $\chi(w_n)=\chi(z)$ and $w_n=z$. It follows that
+  $s_n=\log(z-p)$, so $\Im(s_n)>-\pi$. As $\Im(s_0)<0$, we have $-\pi<\Im(s_j)<0$, which means $w_j\in\Sigma$, for $0\le j\le
+  n$. Further $w_j=\exp_b^{[n-j]}(z)$.
 
-By the Riemann mapping theorem there is 
-(exactly one) transformation $h$ that maps the union $P=\cup_{k\in\Z}
-G''+k$ to the upper halfplane with $h(\alpha(1))=0$. This
-transformation $h$ satisfies $h(z+1)=h(z)+1$. Hence
-$\tilde{\alpha}(z)=h(\alpha(z))$ maps the upper halfplane to the upper
-halfplane and satisfies
-$\tilde{\alpha}(\exp_b(z))=\tilde{\alpha}(z)+1$.
-\subsection{comments}
+  For the other direction it is sufficient to consider $n=1$. As $\Im(z)<\pi/\ln(b)$ we have $w_1=\log_b(w)=z$. The number $e^{s_1}=z-p$
+  has negative imaginary part and $-2\pi<\Im(s_1)<0$, hence $\Im(s_1)>-\pi$ and $s_1=\log(z-p)$. So
+  \eqref{eq:kneser:lift} gives $\alpha(z)=\alpha(w)-1$.
+\end{proof}
+
+\paragraph{The region.} Let $q(z)=e^{2\pi\I\alpha(z)}$ and
+\begin{align*}
+  W=q(\Sigma)\cup\{0\},\qquad P=\{\zeta\in\C\colon e^{2\pi\I\zeta}\in W\}=\bigcup_{k\in\Z}(\alpha(\Sigma)+k).
+\end{align*}
+The point $0\in W$ corresponds to the fixed point $p$.
+
+\begin{lemma}\label{lem:kneser:region}
+  \begin{enumerate}
+  \item $W$ is open and connected, and $q(z)\to 0$ for $z\to p$ in $\Sigma$.
+  \item Each holomorphic function without zeros on $W$ has a holomorphic logarithm.
+  \item If $z\in\Sigma$ tends to a real point then $q(z)$ leaves each compact subset of $W$. In particular $W\neq\C$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  1. We have $\Im(\alpha(z))=(x\Im(\log\chi(z))-y\Re(\log\chi(z)))/\abs{\log(\lambda)}^2\to\infty$ for $z\to p$ in $\Sigma$. As $r(p)=0$, the image of $\Sigma$ under $\log\chi$
+  contains for each $\eps>0$ a half-strip $\Re(\zeta)<R$, $-\pi+\eps<\Im(\zeta)<-\eps$. Since $0<y<\pi$ we can choose
+  $\eps$ such that the height of the half-strip is bigger than $y$. Then each $\zeta$ with $\Im(\zeta/\log(\lambda))$ big enough can be moved into it by an integer multiple of
+  $\log(\lambda)$. So $W$ contains a neighborhood of 0. Finally $q$ is an open map and $\Sigma$ is connected. 
+
+  2. Let $F$ be holomorphic without zeros on $W$. As $\Sigma$ is convex, there is a holomorphic $f$ on $\Sigma$ with $e^f=F\circ q$. The set
+  \begin{align*}
+    \{w\in\Sigma\colon\log_b(w)\in\Sigma\}=\{w\in\Sigma\colon\arg(w)<y\}
+  \end{align*}
+  is convex and has $p$ as a boundary point. On this set $f(\log_b(w))-f(w)$ has values in $2\pi\I\Z$, so it is constant. For $w\to p$ both terms have the
+  same limit, because $F(0)\neq 0$, so the constant is 0. By lemma
+  \ref{lem:kneser:orbit} $f(z)$ depends only on $q(z)$, i.e.\ $f=\tilde{f}\circ q$. The function $\tilde{f}$ is
+  holomorphic on $W\setminus\{0\}$, bounded near 0, and hence holomorphic on $W$ with $e^{\tilde{f}}=F$.
+
+  3. First we show that for each $w\in\Sigma$ there is an $n$ with $\Im(\exp_b^{[n]}(w))>\Im(p)$. Assume that $w_n=\exp_b^{[n]}(w)$ satisfies
+  $\Im(w_n)\le\Im(p)$ for all $n$. Then $\Im(w_n)>0$ for all $n$, and 
+  \begin{align*}
+    \Im(w_{n+1})=b^{\Re(w_n)}\sin(\Im(w_n)\ln(b))\ge b^{\Re(w_n)}\ln(b)\,\frac{\sin(y)}{y}\Im(w_n).
+  \end{align*}
+  So there is an $M$ such that $\Re(w_n)\ge M$ implies $\Im(w_{n+1})\ge 2\Im(w_n)$ and, because $\sin(\Im(w_n)\ln(b))$ and then also
+  $\Im(w_n)$ is small, $\Re(w_{n+1})\ge\Re(w_n)+1$. Then $\Im(w_n)$ would be unbounded, hence $\Re(w_n)<M$ for all $n$. Thus $\abs{w_{n+1}}<b^M$, and
+  there is a limit point $x_0$. If $x_0\in\mathbb{H}$ then $w=\log_b^{[n]}(w_n)$ would imply
+  $w=p$. If $x_0\in\R$ then $\exp_b^{[j]}(x_0)$ is a limit point for each $j$, but it is bigger than $M$ for big $j$, because $\exp_b$ has no real fixed point. Both is impossible.
+
+  Now assume that $z_k\in\Sigma$ tends to $x_0\in\R$ while $q(z_k)$ tends to a point of $W$. This point is $q(w)$ with $w\in\Sigma$, or 0, then let $w=p$. By
+  the first part there are $w_k\in\Sigma$ with $w_k\to w$ and $q(w_k)=q(z_k)$. By lemma \ref{lem:kneser:orbit} we have, after choosing a subsequence, one of two cases.
+  If $z_k=\log_b^{[n_k]}(w_k)$, then the limit points of $z_k$ are $p$ or 
+  $\log_b^{[n]}(w)$ for some $n$, which are not real. If $z_k=\exp_b^{[n_k]}(w_k)$ with the orbit inside $\Sigma$, then $n_k$ is
+  bounded: for $w\in\Sigma$ by the above, and for $w=p$ because each step near $p$ increases $\arg(w_k-p)$ by about $y$, so that the orbit leaves $\Sigma$ near $p$ after a bounded number of steps. So the limit points of $z_k$
+  are of the form $\exp_b^{[n]}(w)$ with $\exp_b^{[j]}(w)$ in the closure of $\Sigma$ for $j\le n$. These have positive imaginary part, too.
+\end{proof}
+
+\paragraph{The Riemann mapping.} By the lemma and the Riemann mapping theorem there is a biholomorphic map $R_W$ from $W$ to the unit disk
+with $R_W(0)=0$. The function $R_W(v)/v$ has no zeros on $W$, so there is a holomorphic $u$ on $W$ with
+\begin{align}\label{eq:kneser:riemann}
+  R_W(v)=v\,e^{2\pi\I u(v)}.
+\end{align}
+We define
+\begin{align*}
+  h(\zeta)=\zeta+u(e^{2\pi\I\zeta}),\quad\zeta\in P,\qquad\text{such that}\quad e^{2\pi\I h(\zeta)}=R_W(e^{2\pi\I\zeta}).
+\end{align*}
+Then $h(\zeta+1)=h(\zeta)+1$, and $h$ maps $P$ biholomorphically to $\mathbb{H}$. 
+It is unique up to a real additive constant, because the only automorphisms of $\mathbb{H}$ that commute with $z\mapsto z+1$ are the
+real translations.
+
+\begin{proposition}[Kneser]\label{prop:kneser}
+  Let $b>\eta$. The function $\Phi=h\circ\alpha$ can be continued holomorphically from $\Sigma$ to
+  $\abs{\Im(z)}<\Im(p)$. There it satisfies $\Phi(\overline{z})=\overline{\Phi(z)}$, and $\Phi(b^z)=\Phi(z)+1$ if
+  also $\abs{\Im(b^z)}<\Im(p)$. It is injective on $\Sigma$ with $\Im(\Phi(z))>0$. On the real axis $\Phi$ is real with $\Phi'>0$.
+
+  $\slog_b=\Phi-\Phi(1)$ is a real analytic bijection from $\R$ to $(-2,\infty)$. So its inverse $\sexp_b$ is a real analytic
+  tetrational on $(-2,\infty)$.
+\end{proposition}
+\begin{proof}
+  On $\Sigma$ the function $\Phi$ is injective with $\Im(\Phi)>0$, because $\alpha$ and $h$ are injective. We have $\Im(\Phi(z))=-\frac{1}{2\pi}\ln\abs{R_W(q(z))}$. If $z$ tends to a real point
+  then $q(z)$ leaves each compact subset of $W$, so $\abs{R_W(q(z))}\to 1$ and $\Im(\Phi(z))\to 0$. By the Schwarz
+  reflection principle $\Phi$ can be continued to $\abs{\Im(z)}<\Im(p)$ and is real on $\R$. If $\Phi'$ had a zero
+  $x_0\in\R$, then $\Phi$ could not map the points above $x_0$ into the upper halfplane. For the same reason $\Phi'>0$. 
+
+  Let $D$ be the set of all $z$ with $\abs{\Im(z)}<\Im(p)$ and $\abs{\Im(b^z)}<\Im(p)$. Let $z\in D$. For $\Im(z)>0$
+  we have $z,b^z\in\Sigma$, and the Abel equation is valid by lemma \ref{lem:kneser:orbit}. By continuity it is valid for real $z$, 
+  and by reflection for $\Im(z)<0$. 
+
+  For $x\to-\infty$ we have $\Phi(x)=\Phi(b^x)-1\to\Phi(0)-1=\Phi(1)-2$, and by the Abel equation
+  $\Phi(\exp_b^{[n]}(0))=\Phi(0)+n\to\infty$.
+\end{proof}
+
+In terms of the regular superfunction $\sigma=\alpha^{-1}$, which is entire, the tetrational is $\sexp_b(z)=\sigma(h^{-1}(z+\Phi(1)))$
+on $\mathbb{H}$. The half-iterate $\exp_b^{[1/2]}(x)=\Phi^{-1}(\Phi(x)+\frac{1}{2})$ of $\exp_b$ is real analytic on $\R$, which was Kneser's aim. 
+
+\subsection{Other fixed points}
 \begin{proposition}
   Let $p$ be a non-real fixed point of $\exp_b$, $b>1$, and let $\chi$ be the 
   Schröder function at $p$. Then $\chi^{-1}$ is entire and takes the value $p$ infinitely often.
@@ -1911,7 +2021,20 @@ $\tilde{\alpha}(\exp_b(z))=\tilde{\alpha}(z)+1$.
   $\chi^{-1}(z_k)=p+2\pi\I k/\ln(b)$. Then $\chi^{-1}(\lambda z_k)=\exp_b(p+2\pi\I
   k/\ln(b))=p$, and the numbers $\lambda z_k$ are different for different $k$.
 \end{proof}
-TODO: Kneser's construction does not work at secondary fixed points.
+
+The construction above can not be carried out at the secondary fixed points.
+\begin{proposition}
+  Let $b>\eta$ and let $p$ be a fixed point of $\exp_b$ in the upper halfplane that is not the primary one. Then there is no function $\Phi$ that is 
+  holomorphic on a neighborhood of $\{z\colon 0\le\Im(z)<\Im(p)\}$, real on $\R$, satisfies $\Phi(b^z)=\Phi(z)+1$ whenever $z$ and
+  $b^z$ are in this set, and has $\Im(\Phi(z))>0$ for $0<\Im(z)<\Im(p)$.
+\end{proposition}
+\begin{proof}
+  Let $y=\Im(p)\ln(b)$. From $p=b^p$ we get $\Im(p)=b^{\Re(p)}\sin(y)$, so $\sin(y)>0$. As $0<y<\pi$ is only true for the primary fixed point, 
+  we have $y>2\pi$. So for real $x$ the point $z=x+2\pi\I/\ln(b)$ satisfies $0<\Im(z)<\Im(p)$. But $b^z=b^x$, hence
+  $\Phi(z)=\Phi(b^x)-1=\Phi(x)$ is real.
+\end{proof}
+This does not exclude other real analytic Abel functions that are related to a secondary fixed point on a smaller region.
+
 \section{The $\mathfrak{I}$ntuitive Abel Function}\label{sec:Intuitive Abel}
 %by AJR (andydude)
 % The Carleman matrix $\carl{f}$ discussed earlier is the basis of many approaches. As we have seen, $\carl{f}$ forms the basis of the matrix power approach, and to some extent, the formal powerseries approach. The intuitive approach uses the Caleman matrix in a different way. Instead of using matrix powers, only matrix inversion is used, which can be thought of as a matrix power of $-1$. It is not the Carleman matrix that is being inverted, however, but the {\em Abel matrix}, which is a slightly modified Carleman matrix. Part of these modifications are truncations on the left column and bottom row of the matrix, so in order to make these truncations more clear, we will define the following matrices, which are truncations of the identity matrix. 
@@ -2215,9 +2338,9 @@ $\theta$ is singular.
   punctured unit disk biholomorphically to $e^{2\pi\I P}$. For
   $0\le\Re(z)\le 1$ and $\Im(z)\to\infty$ we have $\sigma_p(z)\to p$, so $P$, being
   invariant under integer shifts, contains a halfplane $\Im(z)>M$ and
-  $e^{2\pi\I P}\cup\{0\}$ is a neighborhood of 0. This is the simply
-  connected region to which Kneser applies the Riemann mapping theorem,
-  with 0 mapped to 0, to obtain $h$. So $R$ extends to a
+  $e^{2\pi\I P}\cup\{0\}$ is a neighborhood of 0. This is the region
+  $W$ of section \ref{sec:Kneser}, to which the Riemann mapping theorem is applied
+  with 0 mapped to 0 to obtain $h$. So $R$ extends to a
   biholomorphic map on the unit disk with $R(0)=0$. Hence $R(y)/y$ is
   holomorphic and has no zeros on the unit disk, and there is a
   holomorphic function $u(y)=\sum_{n=0}^\infty a_n y^n$ with
@@ -2548,8 +2671,8 @@ $\alpha$ is injective, in contrast to the criterion in
   this interval by some iterate of $\exp_b$ or $\log_b$, and the Abel
   equation continues $\Phi$ to $\R$.
 
-  Kneser's Abel function is holomorphic on $H$ \cite[Theorem
-  5]{Trappmann:uniqueness} and it is $h\circ\alpha_p$ near $p$, where
+  Kneser's Abel function is holomorphic on $H$ by \propref{prop:kneser}, because $\abs{\Im(z)}<\Im(p)$ on
+  $H$, and it is $h\circ\alpha_p$ near $p$, where
   $h-\id$ is bounded for big imaginary parts by \propref{prop:theta:kneser}. 
   Since it is real analytic, the same is true at $\overline{p}$. By
   (\ref{item:sickle:uniqueness}) it is $\Phi$ up to a constant.
