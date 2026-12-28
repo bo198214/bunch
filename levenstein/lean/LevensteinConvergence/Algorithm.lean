@@ -86,7 +86,7 @@ noncomputable def iter (Q : ℕ) {n : ℕ} (q : EuclideanSpace ℝ (Fin (2 * n))
   WithLp.toLp 2 fun m =>
     proj n (fun j => D.rhs Q (D.approx q) (D.node n j) - D.Lf (D.node n j)) m
 
-/-- The geometric hypotheses (Lemma 2 of the draft), with the resulting factor `κ`. -/
+/-- The geometric hypotheses (Lemma 3 of the article), with the resulting factor `κ`. -/
 structure Geometry (κ : ℝ) : Prop where
   r_pos : 0 < D.r
   ρ_nonneg : 0 ≤ D.ρ
@@ -251,7 +251,7 @@ lemma mean_le {n : ℕ} (hn : 0 < n) {g : ℕ → ℝ} {B : ℝ} (h : ∀ j < n,
     refine (sum_le_card_nsmul _ _ B fun j hj => h j (mem_range.1 hj)).trans_eq (by simp)
   rw [one_div, inv_mul_le_iff₀ hn']; exact this
 
-/-- **Theorem 1 (Contraction).** One step of the iteration is a contraction with factor `κ` in the
+/-- **Theorem 2 of the article (contraction).** One step of the iteration is a contraction with factor `κ` in the
 `ℓ²` norm of the coefficients, for every number `2n` of sample points and every number `Q` of `θ` terms. -/
 theorem iter_contraction {κ : ℝ} (G : D.Geometry κ) {Q n : ℕ} (hQ : 0 < Q) (hn : 0 < n)
     (q q' : EuclideanSpace ℝ (Fin (2 * n))) :

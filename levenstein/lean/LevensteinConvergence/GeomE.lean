@@ -1,6 +1,6 @@
 import LevensteinConvergence.Checks
 
-/-! # The geometric estimates (Lemma 2 of the draft) for base `e` -/
+/-! # The geometric estimates (Lemma 3 of the article) for base `e` -/
 
 open Complex Set Metric Filter Topology
 open scoped Real ComplexConjugate

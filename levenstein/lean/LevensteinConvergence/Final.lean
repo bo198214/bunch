@@ -72,7 +72,7 @@ include B
 
 lemma ll_eq : ll (Real.exp 1) p = p := by simp [ll, B.log_p]
 
-/-- **Lemma 2 of the draft for base `e`** -/
+/-- **Lemma 3 of the article for base `e`** -/
 theorem geometry_e : ∃ w : ℝ → ℂ, IsCurve p w ∧ (dataE p w).Geometry (99 / 100) ∧
     (dataE p w).Corrected (91 / 100) := by
   have hd := B.im_pos

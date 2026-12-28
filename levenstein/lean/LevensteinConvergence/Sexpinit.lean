@@ -59,7 +59,7 @@ theorem sexpinit_convergence {D : Data} {κ : ℝ} (B : Base D.b D.p)
     rw [map_sub, ← K.symm _ h0, ← Data.Lf_symm B h0, hc]
   obtain ⟨t, ht⟩ := Complex.conj_eq_iff_real.1 h1
   obtain ⟨s, m, hs0, hs, -, hη, -, -⟩ := G.theta
-  obtain ⟨qs, cs, C, R', σ, E, a1, a2, a3, a4, a5, a6⟩ := Data.exact_of_kneser B hα (K.sub_const t)
+  obtain ⟨qs, cs, C, R', σ, E, a1, a2, a3, a4, a5, a6, -⟩ := Data.exact_of_kneser B hα (K.sub_const t)
     (by rw [← ht]; ring) G.r_pos hR G.ρ_lt.le hw
     fun z b1 b2 b3 b4 => (hη z b1 b2 b3 b4).trans hs.le
   have hrp : D.r < D.p.im := mul_lt_of_lt_one_left B.im_pos hR

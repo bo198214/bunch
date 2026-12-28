@@ -12,7 +12,7 @@ sexp_b(0) = 1, and its inverse slog_b for real b > e^(1/e).
 | Directory | Content |
 |---|---|
 | `code` | Python versions of both programs |
-| `text` | `levenstein-convergence.pdf`: article on the convergence of fatou.gp (draft); `convergence-draft.pdf`: working notes with an additional existence result for all bases; check scripts |
+| `text` | `levenstein-convergence.pdf`: article on the convergence of fatou.gp (draft); check scripts |
 | `lean` | Lean 4 formalization of that proof, see [its README](lean/README.md) |
 
 The algorithms are Levenstein's. The Python versions, the proof and the formalization are not his.
@@ -44,7 +44,7 @@ large bases (10^6) `sexpinit` stops with an error, in the original as well; `kne
 
 ## What is proved
 
-The first two statements are for exact arithmetic, N coefficients and Q theta terms.
+Statements 1, 2 and 4 are for exact arithmetic, N coefficients and Q theta terms.
 
 1. **Linear system.** For every even N ≥ 2 and every Q ≥ 1 it has exactly one solution, and for N, Q → ∞
    the solutions converge geometrically, up to an additive constant, to the slog of Kneser's construction.
@@ -55,6 +55,8 @@ The first two statements are for exact arithmetic, N coefficients and Q theta te
 3. **Error of a computed result.** For 1.9 ≤ b ≤ 10 and the radii 0.8, 0.7 the error of any approximation is at
    most 7.6 times the largest violation of the equations on the sampling circle, however it was computed.
    `code/defect.py` estimates that violation on a grid, not rigorously. This statement is not in Lean.
+4. **All bases.** For every b > e^(1/e) the linear system converges in the same way in a suitable polynomial
+   coordinate. This says only that such a coordinate exists and does not concern the program. Not in Lean.
 
 | Setting | Radii (base e) | Status |
 |---|---|---|
@@ -65,4 +67,5 @@ The first two statements are for exact arithmetic, N coefficients and Q theta te
 
 Not proved for `sexpinit`: that the program's own rule for choosing N and Q would make them tend to
 infinity if it ran forever, and the bases b > 9.26, for which it selects the inner radius 15/16.
-The proofs are in `text/levenstein-convergence.tex`, a draft that has not been refereed.
+For b = e Lean proves the same statements with slightly larger contraction factors; the [Lean README](lean/README.md) lists the
+differences. The proofs are in `text/levenstein-convergence.tex`, a draft that has not been refereed.
