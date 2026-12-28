@@ -14,11 +14,11 @@
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \emergencystretch=3em
 \title{Convergence of Levenstein's algorithm\\ for Kneser's super-logarithm}
-\author{[authors to be decided]}
+\author{Henryk Trappmann \and Claude (Anthropic)\thanks{AI system (Claude Opus 5.6). See ``Use of artificial intelligence'' for the division of work.}}
 \date{Draft, 28 December 2026. Not refereed.}
 \begin{document}
 \maketitle
-\begin{center}\emph{Dedicated to our dear member of the tetration forum, Sheldon Levenstein}\end{center}
+\begin{center}\emph{Dedicated to Sheldon Levenstein, our dear fellow member of the Tetration Forum,\\ whose algorithm this paper is about.}\end{center}
 
 \begin{abstract}
 Kneser constructed in 1949 a real analytic Abel function of $e^x$, i.e.\ a solution of $\alpha(e^x)=\alpha(x)+1$. The construction works for $b^x$ with any
@@ -30,6 +30,9 @@ by at most $0.867$, up to a term that is geometrically small in these numbers. T
 has a unique solution, which converges to the same function. We also bound the error of a computed result by the amount by which it violates the
 equations. The two convergence theorems are formalized in Lean 4 for $b=e$; for the other bases they depend on inequalities verified with interval arithmetic.
 \end{abstract}
+
+\noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. It has not been refereed. Corrections and comments are welcome, for example as an issue there.
+Section \ref{sec:lean} says what can be relied on without following the proofs, and what has to be checked.
 
 \section{Introduction}
 Let $b>\eta:=e^{1/e}$ and $\exp_b(z)=b^z$. A super-logarithm is a function $\alpha$ with
@@ -281,8 +284,15 @@ The two main theorems are for $b=e$, $R=\frac45$, $\varrho=\frac7{10}$, and have
 Both statements include that $\Phi$ is Kneser's function in the sense of Theorem \ref{thm:kneser}. The estimates for $b=e$ (the parts of Lemmas \ref{lem:geom} and \ref{lem:geom2} used there, with weaker constants) are proved by certificates in integer arithmetic that the Lean kernel checks. For all other bases the theorems
 \code{levenstein_convergence_of_geometry} and \code{sexpinit_convergence} hold with these estimates as hypotheses.
 
-Not formalized are Lemmas \ref{lem:geom} and \ref{lem:geom2} for $b\ne e$, the statement in Lemma \ref{lem:geom2} on repeated application of $\exp_b$ and $\log_b$, and Theorem \ref{thm:posteriori}. That the definitions in Lean describe the program is, like the description in section \ref{sec:algorithm}, a matter of comparing them with
-\texttt{fatou.gp}; no program code is verified.
+Not formalized are Lemmas \ref{lem:geom} and \ref{lem:geom2} for $b\ne e$, the statement in Lemma \ref{lem:geom2} on repeated application of $\exp_b$ and $\log_b$, and Theorem \ref{thm:posteriori}. No program code is verified.
+
+\paragraph{What a reader has to check.} Lean guarantees that the two theorems follow from the definitions. It does not guarantee that the definitions say what is meant. For $b=e$ the proofs therefore need not be read, but the following does:
+\begin{itemize}
+\item the statements of the two theorems, in the files \code{Final.lean} and \code{Sexpinit.lean}, and the definitions \code{dataE} and \code{IsCurve} of the parameters used there;
+\item the definitions of the equations and of one iteration step, at the beginning of \code{Algorithm.lean}, and of the correction, in \code{Renorm.lean}, compared with section \ref{sec:algorithm} and with \texttt{fatou.gp};
+\item the definitions \code{Base}, \code{regularAbel} and \code{Kneser} in \texttt{kneser/lean}, compared with Theorem \ref{thm:kneser}.
+\end{itemize}
+For $b\ne e$ the proofs in sections 4 to 7 and the two scripts have to be checked as well.
 
 \section{Open questions}\label{sec:open}
 \begin{enumerate}
@@ -294,9 +304,9 @@ Not formalized are Lemmas \ref{lem:geom} and \ref{lem:geom2} for $b\ne e$, the s
 \end{enumerate}
 
 \section*{Use of artificial intelligence}
-[Draft of this paragraph, to be confirmed by the author.] The proofs of Theorems \ref{thm:contr}, \ref{thm:main}, \ref{thm:sexpinit} and \ref{thm:posteriori}, the interval arithmetic scripts, the Lean formalization, the Python versions of Levenstein's programs and
-the first version of this text were produced by Claude, an AI model by Anthropic, at the request of the author, who proposed the problem and the formalization. The Lean kernel has checked the parts listed in section \ref{sec:lean}. The other parts, that is, the proofs for $b\ne e$, the scripts, Theorem \ref{thm:posteriori} and the
-description of the program in section \ref{sec:algorithm}, are not checked by a proof assistant. [To be added: what the author has checked.]
+[Draft of this paragraph, to be confirmed by H.~Trappmann.] H.~Trappmann proposed the problem and the formalization in Lean. The proofs of Theorems \ref{thm:contr}, \ref{thm:main}, \ref{thm:sexpinit} and \ref{thm:posteriori}, the interval arithmetic scripts, the Lean code, the Python versions of Levenstein's programs and
+the text were produced by Claude, an AI system by Anthropic. The Lean kernel has checked the parts listed in section \ref{sec:lean}. The proofs for $b\ne e$, the scripts, Theorem \ref{thm:posteriori} and the
+description of the program in section \ref{sec:algorithm} have so far not been checked independently of Claude.
 
 \begin{thebibliography}{99}
 \bibitem{Arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} 66 (2017), 1281--1292.
