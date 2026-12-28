@@ -167,6 +167,9 @@ real line without $(-\infty,-2]$ or the complex plane without $(-\infty,-2]$.
   also called continuum. 
 \end{definition}
 We see that $\beta^{n} = f^{[n]}$ for $n\in\N$.
+In generalization of the concept of a group acting on a set we could
+say $\beta$ is an action of the semigroup $X$ on $D$ with
+$\beta^1=f$. One only removes the demand of having inverses.
 
 In addition to {\em extended iteration} we will introduce the related terms {\em
   Abel function}, as well as {\em superfunction}. Roughly relation of the terms
@@ -233,8 +236,8 @@ superfunction or Abel function. Each bijective superfunction $\sigma$
 has exactly one base function $f$ and each bijective Abel function
 $\alpha$ has exactly one base function $f$. They are given by:
 \begin{align*}
-  f(x)=\sigma(1+\sigma^{[-1]}(x))
-  f(x)=\alpha^{-1}(1+\alpha(x)).
+  f(x)&=\sigma(1+\sigma^{[-1]}(x)) &
+  f(x)&=\alpha^{[-1]}(1+\alpha(x)).
 \end{align*}
 
 Basic examples:
@@ -253,8 +256,6 @@ Few examples of the superfunctions and the Abel functions are shown in Table \re
 %Recently the superfunction and the Abel function of factorial were constructed
 
 \input{tabfac}
-
-BEGIN TODO: tidy up
 
 Four realizations of tetration for various $b$ are plotted in figure 
 \ref{fig01abc} for real values of the argument. As for the complex values,
@@ -285,16 +286,13 @@ $b\!=\!\sqrt{2}$ (dotted) versus real $x$.
 }
 \end{figure}
 
-In generalization of the concept of a group acting on a set we could
-say $\beta$ is an action of the semigroup $X$ on $D$ with
-$\beta^1=f$. One only removes the demand of having inverses. 
-
-
-END TODO
-
 The above 3 concepts extended iteration, initialized superfunction and
 Abel function are connected in the following way.
-From each image-bijective TODO{whats that?} initialized superfunction $\sigma\colon
+Let $X\leftrightarrow D$ denote the set of bijections from $X$ to
+$D$. We call an initialized superfunction $\sigma$ {\em image-bijective} if each
+$\sigma_u$, $u\in D$, is a bijection from $X$ to $D$. Similarly, an initialized Abel function
+$\alpha$ is image-bijective if each $\alpha_u$ is a bijection from $D$ to $X$.
+From each image-bijective initialized superfunction $\sigma\colon
 D\to(X\leftrightarrow D)$ of $f$ we obtain an image-bijective
 initialized Abel function $\alpha = A(\sigma)\colon D\to(D\leftrightarrow
 X)$ of $f$ by taking the inverse:
@@ -419,173 +417,174 @@ differentiable at $z_0$.
 
 In particular, with regular iterations one can evaluate the 
 superexponential at base $b\le\exp{1/\rme}$. Four examples of the 
-superexponentials for $b=\sqrt{2}$ are shown in figure \ref{figsqrt2}
+superexponentials for $b=\sqrt{2}$ are shown in figure \ref{figsqrt2}, where
+$F_{q,u}$ is the $u$-initialized regular superexponential at the fixed point $q$, see
+\cite{Kouznetsov:sqrt2}.
 
-%TODO only temporarily commented 
-% %\newcommand \putE { \put(190,174) }
-% \newcommand \putE { \put(215,174) }
-% \newcommand \putL { \put(215,174) }
+%\newcommand \putE { \put(190,174) }
+\newcommand \putE { \put(215,174) }
+\newcommand \putL { \put(215,174) }
 \begin{figure}
-% \begin{center}
-% \sx{.7}{\begin{picture}(300,210)\put(0,0){\includegraphics{cauchi/f21E}} 
-% \putE{\sx{2}{$F_{2,1}(z)$}}
-% \put(-24,194){\sx{1.2}{$q\!=\!0$}}
-% \put(214,194){\sx{1.2}{$q\!=\!0$}}
-% \put(214,151){\sx{1.2}{$p\!=\!2$}}
-% \put(214,108){\sx{1.2}{$q\!=\!0$}}
-% \put(214, 66){\sx{1.2}{$p\!=\!2$}}
-% \put(-24, 21){\sx{1.2}{$q\!=\!0$}}
-% \put(214, 21){\sx{1.2}{$q\!=\!0$}}
-% \put(-21,108){\sx{1.2}{\bf cut}}
-% \put(-24,144){\sx{1.2}{$p\!=\!4$}}
-% \put(-24, 72){\sx{1.2}{$p\!=\!4$}}
-% \put( 71,212){\sx{1.2}{$p\!=\!3$}}
-% \put(131,212){\sx{1.2}{$p\!=\!2.2$}}
-% \put(143,135){\sx{1.2}{$q\!=\!0.2$}}
-% \put(147,119){\sx{1.2}{$p\!=\!1.8$}}
-% \put(143, 77){\sx{1.2}{$q\!=\!-0.2$}}
-% \put(141, 37){\sx{1.2}{$p\!=\!2.2$}}
-% \end{picture}}
-% \sx{.7}{\begin{picture}(240,210)\put(0,0){\ing{cauchi/f21L}} 
-% \putL{\sx{2}{$F_{2,1}^{-1}(z)$}}
-% \put( 24,198){\sx{1.2}{$Q\!=\!0$}}
-% \put( 24,153){\sx{1.2}{$P\!=\!-2$}}
-% \put( 24,108){\sx{1.2}{$Q\!=\!0$}}
-% \put( 24, 60){\sx{1.2}{$P\!=\!-2$}}
-% \put( 24, 16){\sx{1.2}{$Q\!=\!0$}}
-% \put( 50, 29){\sx{1.1}{$P\!=\!-2.2$}}
-% \put(137, 25){\sx{1.1}{$P\!=\!-2.8$}}
-% \put( 50,180){\sx{1.1}{$P\!=\!-2.2$}}
-% \put( 50,134){\sx{1.1}{$Q\!=\!0.2$}}
-% \put( 43, 94){\sx{1.1}{$P\!=\!-1.8$}}
-% \put( 44, 80){\sx{1.1}{$Q\!=\!-0.2$}}
-% \put(210,108){\sx{1.2}{\bf cut}}
-% \put(213, 49){\sx{1.0}{$Q\!=\!0$}}
-% \put(214, 40){\sx{1.0}{$P\!=\!-3$}}
-% \put(214, 31){\sx{1.0}{$P\!=\!-3$}}
-% \put(214, 22){\sx{1.0}{$P\!=\!-3$}}
-% \put(214, 14){\sx{1.0}{$P\!=\!-3$}}
-% \end{picture}}
-% \\
-% \sx{.7}{\begin{picture}(300,220)\put(0,0){\ing{cauchi/f23E}}
-% \putE{\sx{2}{$F_{2,3}(z)$}}
-% \put(-22,194){\sx{1.2}{\bf cut}}
-% \put(214,194){\sx{1.2}{$Q\!=\!0$}}
-% \put(-24,157){\sx{1.2}{$P\!=\!4$}}
-% \put(214,150){\sx{1.2}{$P\!=\!2$}}
-% \put(173,141){\sx{1.1}{$Q\!=\!-0.2$}}
-% \put(175,121){\sx{1.1}{$P\!=\!2.2$}}
-% \put( 25,121){\sx{1.1}{$P\!=\!3.8$}}
-% \put( 25, 71){\sx{1.1}{$Q\!=\!0.2$}}
-% \put(175, 79){\sx{1.1}{$Q\!=\!0.2$}}
-% \put(177, 31){\sx{1.1}{$P\!=\!1.8$}}
-% \put(-24,107){\sx{1.2}{$Q\!=\!0$}}
-% \put(214,107){\sx{1.2}{$Q\!=\!0$}}
-% \put(214, 66){\sx{1.2}{$P\!=\!2$}}
-% \put(-24, 57){\sx{1.2}{$P\!=\!4$}}
-% \put(-22, 21){\sx{1.2}{\bf cut}}
-% \put(214, 21){\sx{1.2}{$Q\!=\!0$}}
-% \end{picture}}
-% \sx{.7}{\begin{picture}(240,220)
-% \put(0,0){\ing{cauchi/exc2cuts}}
-% \put(0,0){\ing{cauchi/f23Lo}}
-% \putL{\sx{2}{$F_{2,3}^{-1}(z)$}}
-% %\put( 19,198){\sx{1.1}{\bf Q\!=\!-8.55}}
-% \put( 19,206){\sx{1.1}{$Q\!=\!8.55$}}
-% \put( 19, 26){\sx{1.1}{$Q\!=\!8.55$}}
-% \put( 19,190){\sx{1.1}{$Q\!=\!-8.55$}}
-% \put( 38,165){\sx{1.1}{$Q\!=\!-8.5$}}
-% \put( 60, 52){\sx{1.1}{$Q\!=\!8.4$}}
-% \put( 48, 38){\sx{1.1}{$Q\!=\!8.5$}}
-% \put( -1,118){\sx{1.1}{$P\!=\!1.4$}}
-% \put( -1,100){\sx{1.1}{$P\!=\!1.4$}}
-% \put( 34,108){\sx{1.1}{\bf cut}}
-% \put(214,108){\sx{1.1}{\bf cut}}
-% \put(214, 46){\sx{1.1}{\bf cut}}
-% \put(214, 35){\sx{1.1}{\bf cut}}
-% \put(214, 25){\sx{1.1}{\bf cut}}
-% \put(214, 18){\sx{1.1}{\bf cut}}
-% \put(214, 10){\sx{1.1}{\bf cut}}
-% \end{picture}}\\
-% \sx{.7}{\begin{picture}(300,220)\put(0,0){\ing{cauchi/f43E}} 
-% \putE{\sx{2}{$F_{4,3}(z)$}}
-% \put(-24,204){\sx{1.2}{$Q\!=\!0$}}
-% \put(200,204){\sx{1.2}{$\infty$}}
-% \put(-24,157){\sx{1.2}{$P\!=\!4$}}
-% \put(214,152){\sx{1.2}{$P\!=\!2$}}
-% \put(-24,107){\sx{1.2}{$Q\!=\!0$}}
-% \put(214,107){\sx{1.2}{$Q\!=\!0$}}
-% \put(214, 64){\sx{1.2}{$P\!=\!2$}}
-% \put(-24, 57){\sx{1.2}{$P\!=\!4$}}
-% \put(-24, 11){\sx{1.2}{$Q\!=\!0$}}
-% \put(200, 11){\sx{1.2}{$\infty$}}
-% %\put( 15,107){\sx{1.2}{$Q\!=\!0$}}
-% %\put(189,107){\sx{1.2}{$Q\!=\!0$}
-% \put(175,141){\sx{1.1}{$Q\!=\!0.2$}}
-% \put(175,121){\sx{1.1}{$P\!=\!2.2$}}
-% \put( 25,121){\sx{1.1}{$P\!=\!3.8$}}
-% \put( 25, 88){\sx{1.1}{$P\!=\!3.8$}}
-% \put(173, 79){\sx{1.1}{$Q\!=\!-0.2$}}
-% \put(177, 31){\sx{1.1}{$Q\!=\!1.8$}}
-% \end{picture}}
-% \sx{.7}{\begin{picture}(240,220)\put(0,0){\ing{cauchi/f43L}} 
-% \putL{\sx{2}{$F_{4,3}^{-1}(z)$}}
-% \put(93,193){\sx{1.2}{$P\!=\!1$}}
-% \put(93, 18){\sx{1.2}{$P\!=\!1$}}
-% \put(213,146){\sx{1.3}{$P\!=\!0$}}
-% \put( 33,127){\sx{1.1}{$Q\!=\!-8.6$}}
-% \put( 37, 86){\sx{1.1}{$Q\!=\!8.6$}}
-% \put( 19,107){\sx{1.5}{\bf cut}}
-% \put(215,108){\sx{1.4}{\bf cut}}
-% \put(213, 72){\sx{1.3}{$P\!=\!0$}}
-% \put(210, 40){\sx{1.3}{$Q\!=\!9$}}
-% \put(212, 22){\sx{1.3}{$Q\!=\!0.4$}}
-% \end{picture}}
-% \\
-% \sx{.7}{\begin{picture}(300,220) \put(0,0){\ing{cauchi/f45E}} 
-% \putE{\sx{2}{$F_{4,5}(z)$}}
-% \put( 54,194){\sx{1.1}{$P\!=\!3.8$}}
-% \put(-28,204){\sx{1.3}{$Q\!=\!0$}}
-% \put(216,204){\sx{1.3}{$Q\!=\!0$}}
-% \put(215,156){\sx{1.3}{$P\!=\!2$}}
-% \put(204,130){\sx{1.2}{$P\!=\!1.8$}}
-% \put(211,120){\sx{1.2}{$Q\!=\!0$}}
-% \put( 18,108){\sx{1.3}{$Q\!=\!0$}}
-% %\put(216,108){\sx{1.3}{$Q\!=\!0$}}
-% \put(206,108){\sx{1.3}{$\infty$}}
-% \put(216, 59){\sx{1.3}{$P\!=\!2$}}
-% \put(206,144){\sx{1.2}{$Q\!=\!0.2$}}
-% \put(204, 45){\sx{1.2}{$Q\!=\!-0.2$}}
-% \put(-28, 10){\sx{1.3}{$Q\!=\!0$}}
-% \put(216, 10){\sx{1.3}{$Q\!=\!0$}}
-% \put(-28,154){\sx{1.3}{$P\!=\!4$}}
-% \put(-28, 61){\sx{1.3}{$P\!=\!4$}}
-% %\put(121,216){$p\!=\!3$}
-% \end{picture}}
-% \sx{.7}{\begin{picture}(240,220)\put(0,0){\ing{cauchi/f45L}} 
-% \putL{\sx{2}{$F_{4,5}^{-1}(z)$}}
-% \put( 96,196){\sx{1.2}{$P\!=\!4$}}
-% \put( 94, 18){\sx{1.2}{$P\!=\!4$}}
-% \put(215,144){\sx{1.4}{$P\!=\!3$}}
-% \put(215,108){\sx{1.4}{$Q\!=\!0$}}
-% \put(215, 72){\sx{1.4}{$P\!=\!3$}}
-% \put( 19,107){\sx{1.6}{\bf cut}}
-% \put( 33,129){\sx{1.2}{$Q\!=\!1$}}
-% \put( 33, 85){\sx{1.2}{$Q\!=\!-1$}}
-% \end{picture}}
-% \end{center}
-% \caption{Functions
-% $f\!=\!F_{2,1}(z)~$,
-% $f\!=\!F_{2,3}(z)~$,
-% $f\!=\!F_{4,3}(z)~$,
-% $f\!=\!F_{4,4}(z)~$, left, and their inverse functions, right, in the 
-% $z\!=\!x\!+\!\rmi y$ plane.
-% Levels
-% $\Re(f)\!=\!P\!=$const and levels
-% $\Im(f)\!=\!Q\!=$const are shown with thick lines for integer values 
-% of $P$ and $Q$.
+\begin{center}
+\sx{.65}{\begin{picture}(300,210)\put(0,0){\includegraphics{cauchi/f21E}} 
+\putE{\sx{2}{$F_{2,1}(z)$}}
+\put(-24,194){\sx{1.2}{$q\!=\!0$}}
+\put(214,194){\sx{1.2}{$q\!=\!0$}}
+\put(214,151){\sx{1.2}{$p\!=\!2$}}
+\put(214,108){\sx{1.2}{$q\!=\!0$}}
+\put(214, 66){\sx{1.2}{$p\!=\!2$}}
+\put(-24, 21){\sx{1.2}{$q\!=\!0$}}
+\put(214, 21){\sx{1.2}{$q\!=\!0$}}
+\put(-21,108){\sx{1.2}{\bf cut}}
+\put(-24,144){\sx{1.2}{$p\!=\!4$}}
+\put(-24, 72){\sx{1.2}{$p\!=\!4$}}
+\put( 71,212){\sx{1.2}{$p\!=\!3$}}
+\put(131,212){\sx{1.2}{$p\!=\!2.2$}}
+\put(143,135){\sx{1.2}{$q\!=\!0.2$}}
+\put(147,119){\sx{1.2}{$p\!=\!1.8$}}
+\put(143, 77){\sx{1.2}{$q\!=\!-0.2$}}
+\put(141, 37){\sx{1.2}{$p\!=\!2.2$}}
+\end{picture}}
+\sx{.65}{\begin{picture}(240,210)\put(0,0){\ing{cauchi/f21L}} 
+\putL{\sx{2}{$F_{2,1}^{-1}(z)$}}
+\put( 24,198){\sx{1.2}{$Q\!=\!0$}}
+\put( 24,153){\sx{1.2}{$P\!=\!-2$}}
+\put( 24,108){\sx{1.2}{$Q\!=\!0$}}
+\put( 24, 60){\sx{1.2}{$P\!=\!-2$}}
+\put( 24, 16){\sx{1.2}{$Q\!=\!0$}}
+\put( 50, 29){\sx{1.1}{$P\!=\!-2.2$}}
+\put(137, 25){\sx{1.1}{$P\!=\!-2.8$}}
+\put( 50,180){\sx{1.1}{$P\!=\!-2.2$}}
+\put( 50,134){\sx{1.1}{$Q\!=\!0.2$}}
+\put( 43, 94){\sx{1.1}{$P\!=\!-1.8$}}
+\put( 44, 80){\sx{1.1}{$Q\!=\!-0.2$}}
+\put(210,108){\sx{1.2}{\bf cut}}
+\put(213, 49){\sx{1.0}{$Q\!=\!0$}}
+\put(214, 40){\sx{1.0}{$P\!=\!-3$}}
+\put(214, 31){\sx{1.0}{$P\!=\!-3$}}
+\put(214, 22){\sx{1.0}{$P\!=\!-3$}}
+\put(214, 14){\sx{1.0}{$P\!=\!-3$}}
+\end{picture}}
+\\
+\sx{.65}{\begin{picture}(300,220)\put(0,0){\ing{cauchi/f23E}}
+\putE{\sx{2}{$F_{2,3}(z)$}}
+\put(-22,194){\sx{1.2}{\bf cut}}
+\put(214,194){\sx{1.2}{$Q\!=\!0$}}
+\put(-24,157){\sx{1.2}{$P\!=\!4$}}
+\put(214,150){\sx{1.2}{$P\!=\!2$}}
+\put(173,141){\sx{1.1}{$Q\!=\!-0.2$}}
+\put(175,121){\sx{1.1}{$P\!=\!2.2$}}
+\put( 25,121){\sx{1.1}{$P\!=\!3.8$}}
+\put( 25, 71){\sx{1.1}{$Q\!=\!0.2$}}
+\put(175, 79){\sx{1.1}{$Q\!=\!0.2$}}
+\put(177, 31){\sx{1.1}{$P\!=\!1.8$}}
+\put(-24,107){\sx{1.2}{$Q\!=\!0$}}
+\put(214,107){\sx{1.2}{$Q\!=\!0$}}
+\put(214, 66){\sx{1.2}{$P\!=\!2$}}
+\put(-24, 57){\sx{1.2}{$P\!=\!4$}}
+\put(-22, 21){\sx{1.2}{\bf cut}}
+\put(214, 21){\sx{1.2}{$Q\!=\!0$}}
+\end{picture}}
+\sx{.65}{\begin{picture}(240,220)
+\put(0,0){\ing{cauchi/exc2cuts}}
+\put(0,0){\ing{cauchi/f23Lo}}
+\putL{\sx{2}{$F_{2,3}^{-1}(z)$}}
+%\put( 19,198){\sx{1.1}{\bf Q\!=\!-8.55}}
+\put( 19,206){\sx{1.1}{$Q\!=\!8.55$}}
+\put( 19, 26){\sx{1.1}{$Q\!=\!8.55$}}
+\put( 19,190){\sx{1.1}{$Q\!=\!-8.55$}}
+\put( 38,165){\sx{1.1}{$Q\!=\!-8.5$}}
+\put( 60, 52){\sx{1.1}{$Q\!=\!8.4$}}
+\put( 48, 38){\sx{1.1}{$Q\!=\!8.5$}}
+\put( -1,118){\sx{1.1}{$P\!=\!1.4$}}
+\put( -1,100){\sx{1.1}{$P\!=\!1.4$}}
+\put( 34,108){\sx{1.1}{\bf cut}}
+\put(214,108){\sx{1.1}{\bf cut}}
+\put(214, 46){\sx{1.1}{\bf cut}}
+\put(214, 35){\sx{1.1}{\bf cut}}
+\put(214, 25){\sx{1.1}{\bf cut}}
+\put(214, 18){\sx{1.1}{\bf cut}}
+\put(214, 10){\sx{1.1}{\bf cut}}
+\end{picture}}\\
+\sx{.65}{\begin{picture}(300,220)\put(0,0){\ing{cauchi/f43E}} 
+\putE{\sx{2}{$F_{4,3}(z)$}}
+\put(-24,204){\sx{1.2}{$Q\!=\!0$}}
+\put(200,204){\sx{1.2}{$\infty$}}
+\put(-24,157){\sx{1.2}{$P\!=\!4$}}
+\put(214,152){\sx{1.2}{$P\!=\!2$}}
+\put(-24,107){\sx{1.2}{$Q\!=\!0$}}
+\put(214,107){\sx{1.2}{$Q\!=\!0$}}
+\put(214, 64){\sx{1.2}{$P\!=\!2$}}
+\put(-24, 57){\sx{1.2}{$P\!=\!4$}}
+\put(-24, 11){\sx{1.2}{$Q\!=\!0$}}
+\put(200, 11){\sx{1.2}{$\infty$}}
+%\put( 15,107){\sx{1.2}{$Q\!=\!0$}}
+%\put(189,107){\sx{1.2}{$Q\!=\!0$}
+\put(175,141){\sx{1.1}{$Q\!=\!0.2$}}
+\put(175,121){\sx{1.1}{$P\!=\!2.2$}}
+\put( 25,121){\sx{1.1}{$P\!=\!3.8$}}
+\put( 25, 88){\sx{1.1}{$P\!=\!3.8$}}
+\put(173, 79){\sx{1.1}{$Q\!=\!-0.2$}}
+\put(177, 31){\sx{1.1}{$Q\!=\!1.8$}}
+\end{picture}}
+\sx{.65}{\begin{picture}(240,220)\put(0,0){\ing{cauchi/f43L}} 
+\putL{\sx{2}{$F_{4,3}^{-1}(z)$}}
+\put(93,193){\sx{1.2}{$P\!=\!1$}}
+\put(93, 18){\sx{1.2}{$P\!=\!1$}}
+\put(213,146){\sx{1.3}{$P\!=\!0$}}
+\put( 33,127){\sx{1.1}{$Q\!=\!-8.6$}}
+\put( 37, 86){\sx{1.1}{$Q\!=\!8.6$}}
+\put( 19,107){\sx{1.5}{\bf cut}}
+\put(215,108){\sx{1.4}{\bf cut}}
+\put(213, 72){\sx{1.3}{$P\!=\!0$}}
+\put(210, 40){\sx{1.3}{$Q\!=\!9$}}
+\put(212, 22){\sx{1.3}{$Q\!=\!0.4$}}
+\end{picture}}
+\\
+\sx{.65}{\begin{picture}(300,220) \put(0,0){\ing{cauchi/f45E}} 
+\putE{\sx{2}{$F_{4,5}(z)$}}
+\put( 54,194){\sx{1.1}{$P\!=\!3.8$}}
+\put(-28,204){\sx{1.3}{$Q\!=\!0$}}
+\put(216,204){\sx{1.3}{$Q\!=\!0$}}
+\put(215,156){\sx{1.3}{$P\!=\!2$}}
+\put(204,130){\sx{1.2}{$P\!=\!1.8$}}
+\put(211,120){\sx{1.2}{$Q\!=\!0$}}
+\put( 18,108){\sx{1.3}{$Q\!=\!0$}}
+%\put(216,108){\sx{1.3}{$Q\!=\!0$}}
+\put(206,108){\sx{1.3}{$\infty$}}
+\put(216, 59){\sx{1.3}{$P\!=\!2$}}
+\put(206,144){\sx{1.2}{$Q\!=\!0.2$}}
+\put(204, 45){\sx{1.2}{$Q\!=\!-0.2$}}
+\put(-28, 10){\sx{1.3}{$Q\!=\!0$}}
+\put(216, 10){\sx{1.3}{$Q\!=\!0$}}
+\put(-28,154){\sx{1.3}{$P\!=\!4$}}
+\put(-28, 61){\sx{1.3}{$P\!=\!4$}}
+%\put(121,216){$p\!=\!3$}
+\end{picture}}
+\sx{.65}{\begin{picture}(240,220)\put(0,0){\ing{cauchi/f45L}} 
+\putL{\sx{2}{$F_{4,5}^{-1}(z)$}}
+\put( 96,196){\sx{1.2}{$P\!=\!4$}}
+\put( 94, 18){\sx{1.2}{$P\!=\!4$}}
+\put(215,144){\sx{1.4}{$P\!=\!3$}}
+\put(215,108){\sx{1.4}{$Q\!=\!0$}}
+\put(215, 72){\sx{1.4}{$P\!=\!3$}}
+\put( 19,107){\sx{1.6}{\bf cut}}
+\put( 33,129){\sx{1.2}{$Q\!=\!1$}}
+\put( 33, 85){\sx{1.2}{$Q\!=\!-1$}}
+\end{picture}}
+\end{center}
+\caption{Functions
+$f\!=\!F_{2,1}(z)~$,
+$f\!=\!F_{2,3}(z)~$,
+$f\!=\!F_{4,3}(z)~$,
+$f\!=\!F_{4,5}(z)~$, left, and their inverse functions, right, in the 
+$z\!=\!x\!+\!\rmi y$ plane.
+Levels
+$\Re(f)\!=\!P\!=$const and levels
+$\Im(f)\!=\!Q\!=$const are shown with thick lines for integer values 
+of $P$ and $Q$.
   \label{figsqrt2}
-% \iL{figq2F}}
+}
 \end{figure}
 
 
@@ -744,6 +743,12 @@ The inverse $\chi^{[-1]}$ of the principal Schröder powerseries is recursively 
   \end{align}
 \end{wellknown}
 
+If $f$ has the fixed point $z_0$ instead of 0, let $\chi$ be the
+principal Schröder powerseries of $z\mapsto f(z+z_0)-z_0$ and $\lambda=f'(z_0)$. Then
+$\sigma(t)=z_0+\chi^{[-1]}(\lambda^t)$ is a superfunction of $f$, and its inverse
+$\alpha(z)=\log_\lambda(\chi(z-z_0))$ is an Abel function of $f$.
+
+The iterative logarithm, see \eqref{eq:julia_equation}, has the coefficients
 \begin{align}
   \label{eq:julia_npar}
   \lambda_0&=0,\quad \lambda_1=1\\
@@ -776,14 +781,13 @@ Let us now consider the parabolic case:
     {f^{[k]}}_{n}
   \end{align}
 \end{wellknown}
-TODO reference to Jabotinsky
+See Jabotinsky \cite{Jabotinsky:Analytic}, where also the
+following direct formula for the coefficients can be found (formula (2.19) there):
+\begin{align}
+  {\beta^t}_n&=\sum_{m=0}^{n-1} (-1)^{n-1-m} \binom{t}{m}
+  \binom{t-1-m}{n-1-m} {f^{[m]}}_n,\quad n\ge 2.
+\end{align}
 
-A direct recursive formula for the coefficients can be given but it is
-too cumbersome to derive it at this place. Instead we refer to the
-formula by Jabotinsky TODO.
-
-TODO
-Abel function as the Inverse of the superfunction $z_0+\chi^{-1}(b^z)$ is $\log_b(\chi(z-z_0))$ (non-parabolic).
 \subsubsection{The regular Abel function via the Julia equation and iterative logarithm}
 The regular Abel function has a singularity at the fixed point of
 development, so we can not give a pure powerseries development as  for the extended iteration
@@ -1037,10 +1041,12 @@ $\alpha$ obtained through the Julia equation:
   = \log_a\frac{h^{[n]}(z)}{a^n}
 \end{align*}
 
-TODO refer back to the particular methods
-TODO refer to appendix for overview of fixpoints
 \newcommand{\sfrt}{\operatorname{sr}}
 \subsubsection{limit formulas}
+We now apply the limit formulas of propositions \ref{hyperbolic_iteration} and
+\ref{prop:Levy2} to the exponentials. An overview of the fixed points of $b^x$ is given in
+the appendices \ref{sec:real fixed points} and \ref{sec:complex fixed points}.
+
 To get the regular tetrational we apply this to $f(x)=b^x=\exp_b(x)$
 at its lower fixed point $b^-=\sfrt^{[-1]}_+(b)$. The
 derivative at the fixed point $b^-$ is $\lambda=\exp_b'(b^-)=\ln(b^-)$
@@ -1517,13 +1523,13 @@ or the Lagrange form
 % where $\erfi(z)=-i\operatorname{erf}(iz)=-\frac{2i}{\sqrt{\pi}}\int_0^{iz} e^{-t^2} dt$ is the imaginary error function.
 
 \section{Kneser's Super-Logarithm Construction}\label{sec:Kneser}
-In Kneser's original article TODO he constructs a real analytic Abel
-function of $\exp(z)$. His method can be easily generalzied to
+In his original article \cite{Kneser:Reelle} Kneser constructs a real analytic Abel
+function of $\exp(z)$. His method can be easily generalized to
 arbitrary bases $b>\eta$. 
 %Henryk, I still do not understand why did you move the figure here.
 %While, I try to mention it in the text. Dima.
-TODO refer to appendix
-The important elements of such a construction are fixed points.
+The important elements of such a construction are fixed points, see appendix
+\ref{sec:complex fixed points}.
 The fixed points $p$ as solutions of equation $b^p=p$ are shown in figure \ref{fig03};
 in the $\Re(p)$,$\Im(p)$ coordinates for various values of $b$; the same
 $\Re(p)$ and $\Im(p)$ as functions of $b$ are shown also in the right hand side of figure 
@@ -1551,12 +1557,11 @@ Continuing the Abel function yields a multivalued function as there is
 a singularity at $p$. While the inverse Abel
 function $\sigma=\alpha^{-1}$, i.e. the regular superfunction, is entire.
 
-
- maps all integer shifts of
-$G''$ to the upper halfplane via
+The function $\sigma$ maps $G''$ back to $G$ and is continued to all integer shifts of
+$G''$ via
 $\sigma(z+1)=\exp_b(\sigma(z))$. We would expect that a {\em
   real analytic} superfunction maps the upper halfplane $R$ to the upper
-halplane. So we have a look at the pre-image $P=\sigma^{-1}(R)$.
+halfplane. So we have a look at the pre-image $P=\sigma^{-1}(R)$.
 
 
 By the Riemann mapping theorem there is 
@@ -2385,16 +2390,26 @@ also the Abel function $\slog_b$ of $b^x$, $b>a,\eta$, given by:
 
 \subsection{Walker's approach}
 \newcommand{\logi}{\operatorname{logi}}
-\begin{align*}
+Walker \cite{Walker:infinitely} constructs an infinitely differentiable real function
+$h$ with $h(e^x)=e^{h(x)}-1$ and composes it with an Abel function of
+$e^x-1$ to obtain an Abel function of $e^x$. This is a change of
+base in the above sense: $e^x-1$ is linearly
+conjugate to $\eta^x$, and $H(x)=e\cdot(h(x)+1)$ satisfies
+$H(e^x)=\eta^{H(x)}$, compare \eqref{eq:changeofbase:relation}.
+
+The same kind of conjugation is useful for computing $\mu_{a,b}$. The function
+$\log_a^{[2]}\circ\exp_b^{[2]}$ is an affine function $\tau$. If we
+conjugate $\log_a$ with it, we obtain a logarithm to base $b$ with a shifted argument:
+\begin{align}
   \log_a\log_a\exp_b\exp_b(x)&=\frac{\ln b}{\ln a}x + \underbrace{\frac{\ln \ln b -
-    \ln \ln a}{\ln a}}_{c_{a,b}}=:\tau(x)\\
+    \ln \ln a}{\ln a}}_{c_{a,b}}=:\tau(x)\notag\\
   \tau^{-1}(a^{\tau(x)})&=\frac{\ln a e^{x\ln(b) + \ln \ln b - \ln \ln
-      a}-\ln \ln b + \ln \ln a}{\ln b}
-  \\&=b^x+\frac{\ln\ln a-\ln\ln b}{\ln b} = b^x + c_{b,a}
-  \\\tau^{-1}(\log_a(\tau(x)))&=\log_b(x-c_{b,a})=:\logi_{b,a}(x)
+      a}-\ln \ln b + \ln \ln a}{\ln b}\notag
+  \\&=b^x+\frac{\ln\ln a-\ln\ln b}{\ln b} = b^x + c_{b,a}\notag
+  \\\tau^{-1}(\log_a(\tau(x)))&=\log_b(x-c_{b,a})=:\logi_{b,a}(x)\notag
   \\\log_a^{[n]}\circ\exp_b^{[n]}&= \tau\circ \logi_{b,a}^{[n-2]}\circ
-  \exp_b^{[n-2]}
-\end{align*}
+  \exp_b^{[n-2]}\label{eq:walker:logi}
+\end{align}
 \subsection{Numerics}
 Repeated exponentiation quickly exhaust the range of floating point
 numbers. For example for $b=e$, $x=1/8$ there are at most 4 iterations
@@ -2405,7 +2420,7 @@ $\exp^{[5]}(1/16)\approx 7.7\times 10^{33555749}$.
 
 So we try to avoid taking too much exponentiations. We do this by not
 using the formula $\mu_{a,b,n}=\log_{a}^{[n]}\circ \exp_b^{[n]}$ but save two
-iterations by using TODO[ref above]:
+iterations by using \eqref{eq:walker:logi}:
 \begin{align*}
   \mu_{a,b,n}(x) =\tau(\logi_{b,a}^{[n-2]}(\exp_b^{[n-2]}(x))).
 \end{align*}
@@ -2485,7 +2500,7 @@ greater 1
 %\end{table}
 
 \appendix
-\section{Closed Form of the Real Fixed Points of the Exponentials}
+\section{Closed Form of the Real Fixed Points of the Exponentials}\label{sec:real fixed points}
 %TODO move this before the first reference of \sfrt
 \begin{wellknown}[real fixed points of exponentials]
   \label{wk:exponential:fixedpoint:real}
@@ -2608,7 +2623,7 @@ $W_\pm$ in the following way:
   $\exp_b'(b^\pm)=\ln(b)\exp_b(b^\pm)=\ln(b)b^\pm = \ln(b^\pm)$.
 \end{proof}
 The most famous fixed point pair is probably $(2,4)$ for $b=\sqrt{2}$.
-\section{The complex fixed points of exponentials}
+\section{The complex fixed points of exponentials}\label{sec:complex fixed points}
 \begin{figure}
 %\begin{picture}(530,440)\sx{.9}{
 \begin{picture}(530,400)\sx{.9}{
