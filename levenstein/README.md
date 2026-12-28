@@ -12,7 +12,7 @@ sexp_b(0) = 1, and its inverse slog_b for real b > e^(1/e).
 | Directory | Content |
 |---|---|
 | `code` | Python versions of both programs |
-| `text` | draft of a convergence proof for the method of fatou.gp, with check scripts |
+| `text` | `levenstein-convergence.pdf`: article on the convergence of fatou.gp (draft); `convergence-draft.pdf`: working notes with an additional existence result for all bases; check scripts |
 | `lean` | Lean 4 formalization of that proof, see [its README](lean/README.md) |
 
 The algorithms are Levenstein's. The Python versions, the proof and the formalization are not his.
@@ -65,4 +65,4 @@ The first two statements are for exact arithmetic, N coefficients and Q theta te
 
 Not proved for `sexpinit`: that the program's own rule for choosing N and Q would make them tend to
 infinity if it ran forever, and the bases b > 9.26, for which it selects the inner radius 15/16.
-The proof is in `text/convergence-draft.tex`, a draft that has not been refereed.
+The proofs are in `text/levenstein-convergence.tex`, a draft that has not been refereed.

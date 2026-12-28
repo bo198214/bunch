@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Hp}{\mathbb{H}}\newcommand{\I}{\mathrm{i}}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\conj}[1]{\overline{#1}}
+\DeclareMathOperator{\slog}{slog}\DeclareMathOperator{\sexp}{sexp}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=3em
+\title{Convergence of Levenstein's algorithm\\ for Kneser's super-logarithm}
+\author{[authors to be decided]}
+\date{Draft, 28 December 2026. Not refereed.}
+\begin{document}
+\maketitle
+\begin{center}\emph{Dedicated to our dear member of the tetration forum, Sheldon Levenstein}\end{center}
+
+\begin{abstract}
+Kneser constructed in 1949 a real analytic Abel function of $e^x$, i.e.\ a solution of $\alpha(e^x)=\alpha(x)+1$. The construction works for $b^x$ with any
+$b>e^{1/e}$. It uses a Riemann mapping and gives no practical way to compute it. Sheldon
+Levenstein's PARI/GP program \texttt{fatou.gp} computes $\alpha$ to high precision by a simple iteration on Taylor coefficients.
+We prove that this iteration, in exact arithmetic, converges to Kneser's function for $1.9\le b\le 10$ and the program's
+radii $0.8$ and $0.7$, if the numbers of sample points and of Fourier terms tend to infinity. In each step the error is multiplied
+by at most $0.867$, up to a term that is geometrically small in these numbers. The linear system that the program solves as an alternative
+has a unique solution, which converges to the same function. We also bound the error of a computed result by the amount by which it violates the
+equations. The two convergence theorems are formalized in Lean 4 for $b=e$; for the other bases they depend on inequalities verified with interval arithmetic.
+\end{abstract}
+
+\section{Introduction}
+Let $b>\eta:=e^{1/e}$ and $\exp_b(z)=b^z$. A super-logarithm is a function $\alpha$ with
+\begin{equation}\label{eq:abel0}\alpha(b^x)=\alpha(x)+1.\end{equation}
+With the normalization $\alpha(1)=0$ it is also written $\slog_b$, and its inverse is a tetration $\sexp_b$, $\sexp_b(x+1)=b^{\sexp_b(x)}$, $\sexp_b(0)=1$. Kneser
+\cite{Kneser} constructed a real analytic solution for $b=e$ from the Abel function at a complex fixed point and a Riemann mapping.
+
+Several numerical methods for Kneser's function are known, for example \cite{PaulsenCowgill}. Two of them are programs by Sheldon Levenstein, \texttt{kneser.gp}
+\cite{Lkneser} and \texttt{fatou.gp} \cite{Lfatou}. This article is about the second. It makes the ansatz
+\[\alpha(z)=\frac{\log(z-p)}{\log\lambda}+\frac{\log(z-\conj p)}{\log\conj\lambda}+q(z)\]
+with the primary fixed points $p,\conj p$ of $\exp_b$, the multiplier $\lambda$ of $p$ and a power series $q$ at $\Re p$. The coefficients of $q$ are determined from
+\eqref{eq:abel0} at points of a circle and, near $p$, from the condition that $\alpha$ is the regular Abel function $\alpha_p$ at $p$ plus a power series in
+$e^{2\pi\I\alpha_p}$. This is done by an iteration (\code{sexpinit}) or by solving a linear system (\code{matrix_ir}).
+
+\paragraph{Results.} The radius of the circle is $R\Im p$, and points are treated with \eqref{eq:abel0} if $\exp_b$ or $\log_b$ maps them into the concentric disk of radius
+$\varrho R\Im p$. For $R=\frac45$, $\varrho=\frac7{10}$, $1.9\le b\le10$ and exact arithmetic we show:
+\begin{itemize}
+\item The linear system has exactly one solution for each even number $N$ of coefficients and each number $Q\ge1$ of Fourier terms, and the solutions converge to Kneser's
+function, geometrically in $N$ and $Q$ (Theorem \ref{thm:main}).
+\item The iteration \code{sexpinit}, including its correction of two coefficients before each step, converges to Kneser's function from every start if $N,Q\to\infty$
+(Theorem \ref{thm:sexpinit}).
+\item The error of any approximation, however it was computed, is at most $7.6$ times the largest violation of the equations on the circle, provided the correction was applied to it last (Theorem \ref{thm:posteriori}).
+\end{itemize}
+The proof is short. The equations are linear, so errors are propagated by a linear operator, and with the right norm this operator is a contraction by Cauchy--Schwarz and Parseval. Levenstein's
+inner radius $\varrho=0.7$ lies just below the bound $1/\sqrt2$ that this argument needs. His correction of two coefficients removes exactly the two largest terms of the estimate.
+
+\paragraph{What is Levenstein's and what is new.}\label{par:origin} The algorithm, its parameters, the use of a 1-periodic function without negative frequencies and the observation that errors are propagated linearly
+are Levenstein's \cite{Lfatou,Lkneser}. The theorems about it, their proofs and the formalization are, as far as we know, new. In February 2021
+Levenstein announced \cite{Lannounce} a paper with a rigorous proof that one of his matrix programs converges to Kneser's solution, and wrote that ``in the end the proof applies to a
+different simpler pari-gp matrix superlog program''. We could not find that proof. Ours was made without knowledge of it, and we do not know whether the two agree.
+
+\paragraph{How the results are verified.} Three kinds of evidence occur, and we keep them apart:
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}\toprule
+Statement&Proof in this text&Interval arithmetic&Lean 4\\\midrule
+Kneser's function (Theorem \ref{thm:kneser})&cited&no&yes, all $b>\eta$\\
+Contraction (Theorem \ref{thm:contr})&yes&no&yes\\
+Linear system (Theorem \ref{thm:main})&yes, from Lemma \ref{lem:geom}&Lemma \ref{lem:geom}, $1.9\le b\le10$&yes for $b=e$, with $0.99$ for $0.9803$\\
+\code{sexpinit} (Theorem \ref{thm:sexpinit})&yes, from Lemma \ref{lem:geom2}&Lemma \ref{lem:geom2}, $1.9\le b\le10$&yes for $b=e$, with $0.91$ for $0.867$\\
+A posteriori bound (Theorem \ref{thm:posteriori})&yes, from Lemma \ref{lem:geom2}&Lemma \ref{lem:geom2}, $1.9\le b\le10$&no\\
+Tables of section \ref{sec:numerics}&no&no&no\\\bottomrule
+\end{tabular}\end{center}
+Open questions are listed in section \ref{sec:open}. Among them are the program's own rule for choosing $N$ and $Q$, the effect of rounding errors, and the default setting of \code{matrix_ir}.
+The scripts, the Lean code and Python versions of Levenstein's programs are in the directory \texttt{levenstein} of \url{https://github.com/bo198214/bunch}.
+
+\section{Kneser's function}
+Let $p$ be the primary fixed point of $\exp_b$ in the upper halfplane $\Hp$, that is, $b^p=p$ with $y:=\Im(p)\ln b\in(0,\pi)$. Put
+$c=\Re p$, $d=\Im p$. The multiplier is $\lambda=p\ln b=\frac y{\sin y}e^{\I y}$, so $\abs\lambda>1$. The map $\log_b\colon\Hp\to\Hp$ has the attracting fixed point $p$, and
+\[\chi(z)=\lim_{n\to\infty}\lambda^n\bigl(\log_b^{[n]}(z)-p\bigr)\]
+is the Schr\"oder function on $\Hp$, with $\chi(p)=0$, $\chi'(p)=1$ and $\chi(\log_bz)=\chi(z)/\lambda$. As a limit of injective functions it is injective. Let
+\[\Sigma=\{z\colon 0<\Im z<d\},\qquad \alpha_p=\frac{\log\chi}{\log\lambda}\ \text{ on }\Sigma,\]
+with the branch $\log\lambda=\ln\abs\lambda+\I y$ and the branch of $\log\chi$ which near $p$ belongs to $\arg(z-p)\in(-\pi,0)$. Then
+\begin{equation}\label{eq:abelp}\alpha_p(b^z)=\alpha_p(z)+1\qquad\text{for }z,b^z\in\Sigma.\end{equation}
+We use Kneser's theorem in the following form.
+\begin{theorem}[Kneser]\label{thm:kneser}
+Let $b>\eta$. The set $W=e^{2\pi\I\alpha_p(\Sigma)}\cup\{0\}$ is open and simply connected, and there are a holomorphic function $u$ on $W$ and a holomorphic function
+$\Phi$ on $\{\abs{\Im z}<d\}$ with
+\begin{align}
+\Phi(z)&=\alpha_p(z)+u\bigl(e^{2\pi\I\alpha_p(z)}\bigr)&&(z\in\Sigma),\label{eq:theta}\\
+\Phi(b^z)&=\Phi(z)+1&&(\abs{\Im z},\abs{\Im b^z}<d),\notag
+\end{align}
+$\Phi(\conj z)=\conj{\Phi(z)}$, and $\Phi'>0$ on $\R$. The function $\Phi-\Phi(1)$ is Kneser's super-logarithm.
+\end{theorem}
+Kneser's Riemann mapping is a biholomorphic map $\mathcal R\colon W\to\{\abs Y<1\}$ with $\mathcal R(0)=0$. As $\mathcal R(Y)/Y$ has no zeros on $W$, there is a holomorphic $u$ with $\mathcal R(Y)=Y\,e^{2\pi\I u(Y)}$. See \cite{Kneser} for $b=e$. The theorem in this form, for all $b>\eta$, is
+formalized in Lean (\code{Base.exists_kneser} and \code{regularAbel_ex} in the directory \texttt{kneser/lean} of the same repository).
+
+\section{The algorithm}\label{sec:algorithm}
+\paragraph{Ansatz.} Fix $0<R<1$, $0<\varrho<1$ and put $r=Rd$, $x=(z-c)/r$,
+\[L(z)=\frac{\log(z-p)}{\log\lambda}+\frac{\log(z-\conj p)}{\log\conj\lambda},\qquad q=\sum_{m\ge1}q_mx^m,\quad q_m\in\R.\]
+The branches are chosen such that $L$ is holomorphic on $\abs{\Im z}<d$ and real on $\R$. We look for $\alpha=L+q$. The constant is fixed by $q(c)=0$.
+
+\paragraph{Sample points and equations.} Let $N$ be even, $\zeta_j=e^{\I(2j-1)\pi/N}$ and $z_j=c+r\zeta_j$, $1\le j\le N$. For $z=z_j\in\Hp$ use
+\begin{align*}
+&(E)& \alpha(z)&=\alpha(b^z)-1 &&\text{if } \abs{b^z-c}\le\varrho r,\\
+&(L)& \alpha(z)&=\alpha(\log_b z)+1 &&\text{if not }(E)\text{ and } \abs{\log_bz-c}\le\varrho r,\\
+&(\Theta)& \alpha(z)&=\alpha_p(z)+\textstyle\sum_{k=0}^{Q-1}c_k\,\varepsilon(z)^k &&\text{otherwise,}
+\end{align*}
+and the complex conjugate equation at $\conj z$. The quantities in $(\Theta)$ are as follows. Let $w_0\in\Hp$ be the point with $\abs{w_0-c}=\abs{b^{w_0}-c}=\varrho r$,
+$a_0=\alpha_p(w_0)$ and $w(t)=\alpha_p^{-1}(a_0+t)$, $0\le t\le1$, a curve from $w_0$ to $w_1=b^{w_0}$. Then
+\[\varepsilon(z)=e^{2\pi\I(\alpha_p(z)-a_0)},\qquad c_k=\frac1Q\sum_{i=1}^{Q}\bigl(\alpha(w(t_i))-a_0-t_i\bigr)e^{-2\pi\I kt_i},\quad t_i=\frac{2i-1}{2Q}.\]
+That there are no negative $k$ is the condition which singles out Kneser's function, see \eqref{eq:theta}.
+
+\paragraph{The linear system.} Let $V_N$ be the space of the polynomials $e=\sum_{m=1}^Ne_mx^m$ with real $e_m$, and $\norm e^2=\sum e_m^2$. Let $(Ge)(z_j)$ be the homogeneous linear part of the
+right side above, that is, $e(b^{z_j})$, $e(\log_bz_j)$, or $\sum_{k<Q}\hat e_k\varepsilon(z_j)^k$ with $\hat e_k=\frac1Q\sum_ie(w(t_i))e^{-2\pi\I kt_i}$. Let $C$ map values $g_j$ with $g(\conj{z_j})=\conj{g(z_j)}$ to the polynomial in $V_N$ with the
+coefficients $\frac1N\sum_jg_j\zeta_j^{-m}$, which interpolates them. With $T_{N,Q}=CG$ the equations are
+\begin{equation}\label{eq:sys} q=T_{N,Q}\,q+s_{N,Q},\end{equation}
+where $s_{N,Q}$ is computed from $L$ and $\alpha_p$.
+
+\paragraph{The correction.} For a function $e$ put $\delta(e)=e(w_1)-e(w_0)$, and let $x_0,x_1$ be the coordinates $x$ of $w_0,w_1$. If
+\[D:=\Im\bigl(\conj{(x_1-x_0)}\,(x_1^2-x_0^2)\bigr)\neq0\]
+then for each $q$ there are unique real $a_1,a_2$ with $\delta(L+q+a_1x+a_2x^2)=1$. Let $Pq=q+a_1x+a_2x^2$. So $L+Pq$ satisfies the Abel equation at $w_0$ exactly. One step of the iteration is
+\begin{equation}\label{eq:step} q_{n+1}=T_{N_n,Q_n}\,Pq_n+s_{N_n,Q_n}\in V_{N_n}.\end{equation}
+
+\paragraph{Relation to the program.}\label{par:program} The program works with $z\mapsto e^z-1+k$, which is conjugate to $\exp_b$ by a real affine map; this changes neither $x$ nor the equations. The correction is its function \code{renormr}. It also adjusts the
+constant coefficient, which in our normalization is no change. The settings are:
+\begin{center}\small\begin{tabular}{@{}lllp{0.38\textwidth}@{}}\toprule
+Call&$R$&$\varrho$&Covered by\\\midrule
+\code{sexpinit(b)}, $b\le9.26$&$0.8$&$0.7$&Theorem \ref{thm:sexpinit} for $b\ge1.9$, if $N,Q\to\infty$\\
+\code{sexpinit(b)}, $b>9.26$&$0.8$&$0.9375$&not covered\\
+\code{matrix_ir(b,N,Q,8/10,7/10)}&$0.8$&$0.7$&Theorem \ref{thm:main} for $1.9\le b\le10$\\
+\code{matrix_ir(b)}, $b=e$&$0.5833$&$0.96$&not covered\\\bottomrule
+\end{tabular}\end{center}
+The program applies $\exp_b$ or $\log_b$ not only once but as long as the distance to $c$ decreases. For $1.9\le b\le10$ and the radii $0.8$, $0.7$ this gives the same equations (Lemma \ref{lem:geom2}). It chooses $N_n$ and $Q_n$ during the iteration,
+from the size of the computed coefficients.
+
+\section{Contraction}
+Let $s_\ast$ be the supremum of $\abs{\varepsilon(z)}$ over the arc of $\abs{z-c}=r$, $\Im z>0$, where $(\Theta)$ is used, and
+\[k(\xi)^2=\sum_{m\ge1}\xi^{2m}=\frac{\xi^2}{1-\xi^2},\qquad M=\sup_{Q\ge1}\frac1Q\sum_{i=1}^Qk\!\left(\frac{\abs{w(t_i)-c}}r\right)^2.\]
+\begin{theorem}\label{thm:contr}
+Let $s_\ast<1$ and let the curve $w$ lie in a compact subset of $\abs{z-c}<r$. For all even $N\ge2$ and all $Q\ge1$
+\[\norm{T_{N,Q}}\le\kappa:=\max\left(\frac{\varrho}{\sqrt{1-\varrho^2}},\ \sqrt{\frac{M}{1-s_\ast^2}}\right).\]
+\end{theorem}
+\begin{proof}
+The vectors $(\zeta_j^m)_j$, $1\le m\le N$, are orthogonal with square norm $N$, so
+\begin{equation}\label{eq:Cnorm}\norm{Cg}^2=\frac1N\sum_j\abs{g_j}^2\le\max_j\abs{g_j}^2,\end{equation}
+and it suffices to show $\abs{(Ge)(z_j)}\le\kappa\norm e$ for each $j$. By Cauchy--Schwarz
+\begin{equation}\label{eq:pointwise}\abs{e(z)}\le k(\abs x)\,\norm e\qquad(\abs x<1).\end{equation}
+In the cases $(E)$ and $(L)$ the argument has $\abs x\le\varrho$, and $k(\varrho)=\varrho/\sqrt{1-\varrho^2}$. In the case $(\Theta)$, with Cauchy--Schwarz and Parseval,
+\[\Bigl|\sum_{k<Q}\hat e_k\varepsilon^k\Bigr|^2\le\frac1{1-\abs\varepsilon^2}\sum_{k<Q}\abs{\hat e_k}^2
+=\frac1{1-\abs\varepsilon^2}\cdot\frac1Q\sum_{i=1}^Q\abs{e(w(t_i))}^2\le\frac M{1-s_\ast^2}\norm e^2.\qedhere\]
+\end{proof}
+So the argument needs $\varrho<1/\sqrt2=0.7071\ldots$, and $\varrho=0.7$ satisfies this narrowly.
+
+\begin{lemma}[computer-assisted]\label{lem:geom}
+Let $1.9\le b\le10$, $R=\frac45$, $\varrho=\frac7{10}$. Then $w_0$ exists, the curve $w$ lies in $\{z\in\Hp\colon\abs{z-c}<0.9\,r\}$, $s_\ast<1$, and
+$M/(1-s_\ast^2)<\varrho^2/(1-\varrho^2)$. Hence $\kappa=0.7/\sqrt{0.51}<0.9803$.
+\end{lemma}
+\begin{proof}
+By interval arithmetic with Arb \cite{Arb}, script \code{verify_interval.py}. The parameter range is divided into 1298 intervals, and the inequalities are proved for each interval as a whole. The largest upper bound
+of $M/(1-s_\ast^2)$ is below $0.9606$, while $\varrho^2/(1-\varrho^2)=0.9607\ldots$. To enclose $\chi$ the iteration of $\log_b$ is stopped near $p$. As $\chi$ is injective on $\Hp\supset\{\abs{z-p}<d\}$, the coefficient bound
+for injective functions \cite{deBranges} gives $\abs{\chi(p+h)-h}\le3t\abs h$ for $t=\abs h/d\le10^{-3}$, and a similar bound holds for $\chi^{-1}$ by Koebe's $\frac14$-theorem.
+\end{proof}
+
+\section{Convergence of the linear system}\label{sec:main}
+From now on let $1.9\le b\le10$, $R=\frac45$, $\varrho=\frac7{10}$. Let $\Phi$ be Kneser's function, with the real additive constant chosen such that $q^\ast:=\Phi-L$ vanishes at $c$. Near $p$ the function $L$ has the singularity of $\alpha_p$, but we only need that
+$\Phi$ and $L$ are holomorphic on $\abs{\Im z}<d$: the power series $q^\ast=\sum q^\ast_mx^m$ converges for $\abs x<1/R$.
+\begin{lemma}\label{lem:exact}
+$\Phi$ satisfies $(E)$, $(L)$ and, with all $k\ge0$ and
+\begin{equation}\label{eq:ck}c_k=\int_0^1\bigl(\Phi(w(t))-a_0-t\bigr)e^{-2\pi\I kt}\,dt,\end{equation}
+also $(\Theta)$, at every point $z\in\Hp$ with $\abs{z-c}=r$ for which the equation is used. The $c_k$ decrease geometrically.
+\end{lemma}
+\begin{proof}
+All points that occur in $(E)$ and $(L)$ satisfy $\abs{\Im}<d$, so both follow from Theorem \ref{thm:kneser}. The curve $w$ lies in $\Sigma$, hence $W$ contains the circle $\abs Y=\abs{e^{2\pi\I a_0}}$, on which
+$e^{2\pi\I\alpha_p(w(t))}=e^{2\pi\I(a_0+t)}$ runs around once. As $W$ is open and simply connected it contains a neighborhood of the closed disk bounded by this circle. So $u(Y)=\sum_{k\ge0}u_kY^k$ there, and by \eqref{eq:theta}
+$\Phi(w(t))-a_0-t=\sum_ku_ke^{2\pi\I ka_0}e^{2\pi\I kt}$. Therefore $c_k=u_ke^{2\pi\I ka_0}$, which decreases geometrically. If $(\Theta)$ is used at $z$ then $\abs{\varepsilon(z)}\le s_\ast<1$, so $e^{2\pi\I\alpha_p(z)}$ is in the disk and $\Phi(z)=\alpha_p(z)+\sum_kc_k\varepsilon(z)^k$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let $1.9\le b\le10$, $R=\frac45$, $\varrho=\frac7{10}$, $N\ge2$ even and $Q\ge1$.
+\begin{enumerate}
+\item The system \eqref{eq:sys} has exactly one solution $q_{N,Q}$. The iteration $q\leftarrow T_{N,Q}\,q+s_{N,Q}$ converges to it from every start, and in each step the error is multiplied by at most $\kappa<0.9803$.
+\item There is a $\sigma<1$, and for every $R'\in(\frac45,1)$ a constant $K$, such that
+\[\norm{q_{N,Q}-t_N}\le K\,(R'^N+\sigma^Q),\qquad t_N=\sum_{m=1}^Nq^\ast_mx^m.\]
+\item For $N,Q\to\infty$ the functions $L+q_{N,Q}$ converge to $\Phi$ locally uniformly on $\abs{z-c}<r$, and the convergence is geometric in $N$ and $Q$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part 1 is Theorem \ref{thm:contr} with Lemma \ref{lem:geom} and Banach's fixed point theorem.
+
+For part 2 let $\tau_N=\sum_{m>N}\abs{q^\ast_m}=O(R'^N)$ and $\tau'_Q=\sum_{k\ge Q}\abs{c_k}=O(\sigma^Q)$. Insert $t_N$ into \eqref{eq:sys}. By Lemma \ref{lem:exact} the residual at $z_j$ has two sources. The first is the tail $q^\ast-t_N$, which contributes at most
+$\tau_N$ on the left and at most $\tau_N/\sqrt{1-s_\ast^2}$ on the right. The second is that the program computes $c_k$ by a sum over $Q$ points and omits $k\ge Q$. The sum gives $\sum_{l\ge0}(-1)^lc_{k+lQ}$ instead of $c_k$, so this contributes at most $2\tau'_Q$. With
+\eqref{eq:Cnorm} and part 1
+\[\norm{q_{N,Q}-t_N}\le\frac{\bigl(1+(1-s_\ast^2)^{-1/2}\bigr)\tau_N+2\tau'_Q}{1-\kappa}.\]
+Part 3 follows from \eqref{eq:pointwise}.
+\end{proof}
+
+\section{Convergence of \texttt{sexpinit}}\label{sec:sexpinit}
+Let $\ell^2$ be the space of the $e=\sum_{m\ge1}e_mx^m$ with real $e_m$ and $\norm e^2=\sum e_m^2<\infty$. The correction $P$ is defined on $\ell^2$ by the same formula. Its linear part $P_0$ adds the real combination of $x$ and $x^2$ for which $\delta(P_0e)=0$.
+So $P_0x=P_0x^2=0$ and $P_0x^m=x^m-A_mx-B_mx^2$ with real $A_m,B_m$. The first two coefficients of the error thus have no influence on the next step. By Cauchy--Schwarz
+\begin{equation}\label{eq:F}\abs{(P_0e)(z)}^2\le F(x)\norm e^2,\qquad F(x)=\sum_{m\ge3}\abs{x^m-A_mx-B_mx^2}^2 .\end{equation}
+Here $F$ takes the place of $k^2$, which contains the large terms $m=1,2$. Let
+\[\kappa_1^2=\max\Bigl(\sup F(x'),\ \frac1{1-s_\ast^2}\,\sup_{Q\ge1}\frac1Q\sum_{i=1}^QF(x(w(t_i)))\Bigr),\]
+where $x'$ runs over the coordinates of the arguments $b^z$, $\log_bz$ which occur in $(E)$ and $(L)$ for $\abs{z-c}=r$, $\Im z>0$.
+
+\begin{lemma}[computer-assisted]\label{lem:geom2}
+Let $1.9\le b\le10$, $R=\frac45$, $\varrho=\frac7{10}$. Then $D\ne0$ and $\kappa_1^2\le\frac34$. Moreover the rule of the program, to repeat $\exp_b$, or else $\log_b$, as long as the distance to $c$ decreases, leads to the
+equations $(E)$, $(L)$, $(\Theta)$ of section \ref{sec:algorithm}.
+\end{lemma}
+\begin{proof}
+By interval arithmetic with Arb, script \code{verify_sexpinit.py}, on 3351 parameter intervals. $F$ is evaluated in closed form with $\sum_{m\ge3}(x\conj y)^m=(x\conj y)^3/(1-x\conj y)$. For orientation, the values without error control are
+\begin{center}\begin{tabular}{lccccccc}\toprule
+$b$&1.9&2&2.3&$e$&5&9&10\\\midrule
+$\sup F(x')$&0.42&0.34&0.23&0.20&0.25&0.56&0.72\\
+$(\Theta)$ term&0.57&0.48&0.34&0.24&0.08&0.04&0.04\\\bottomrule
+\end{tabular}\end{center}\end{proof}
+
+\begin{theorem}\label{thm:sexpinit}
+Let $1.9\le b\le10$, $R=\frac45$, $\varrho=\frac7{10}$. Let $N_n\ge2$ be even and $Q_n\ge1$, arbitrary otherwise, and let $q_n$ be computed by \eqref{eq:step} from any real polynomial $q_0$ with $q_0(c)=0$. Then
+\begin{equation}\label{eq:rec}\norm{q_{n+1}-q^\ast}\le\kappa_1\norm{q_n-q^\ast}+\delta_n,\qquad \kappa_1\le0.867,\quad \delta_n\le K(R'^{N_n}+\sigma^{Q_n}),\end{equation}
+with $R'$, $\sigma$ as in Theorem \ref{thm:main} and a constant $K$ depending on $b$ and $R'$. If $N_n\to\infty$ and $Q_n\to\infty$, then $L+q_n$ converges to Kneser's $\Phi$, locally uniformly on $\abs{z-c}<r$. If only $N_n\ge N$ and $Q_n\ge Q$ for all $n$, then
+$\limsup\norm{q_n-q^\ast}\le K(R'^N+\sigma^Q)/(1-\kappa_1)$.
+\end{theorem}
+\begin{proof}
+By Theorem \ref{thm:kneser} $\delta(L+q^\ast)=\Phi(w_1)-\Phi(w_0)=1$, so $Pq^\ast=q^\ast$ and $Pq_n-q^\ast=P_0(q_n-q^\ast)=:g$. Let $h_j$ be the right side of the equation at $z_j$, computed from $L+Pq_n$, minus $L(z_j)$, so that $q_{n+1}=Ch$. By Lemma \ref{lem:exact}
+$q^\ast(z_j)$ is the same expression computed from $\Phi$, but with all $c_k$ of \eqref{eq:ck}. Hence $h_j=q^\ast(z_j)+(Gg)(z_j)+v_j$, where $\abs{v_j}\le2\tau'_{Q_n}$ as in the proof of Theorem \ref{thm:main}. The proof of Theorem \ref{thm:contr}, with
+\eqref{eq:F} in place of \eqref{eq:pointwise}, gives $\abs{(Gg)(z_j)}\le\kappa_1\norm{q_n-q^\ast}$. Finally $C$ reproduces the polynomial $t_{N_n}$, so $\norm{C(q^\ast(z_j))_j-q^\ast}\le2\tau_{N_n}$. With \eqref{eq:Cnorm} this is \eqref{eq:rec} for $\delta_n=2\tau_{N_n}+2\tau'_{Q_n}$.
+
+Iterating \eqref{eq:rec} gives the statement on the $\limsup$, and $\norm{q_n-q^\ast}\to0$ if $\delta_n\to0$. By \eqref{eq:pointwise} the functions converge.
+\end{proof}
+\begin{remark}
+(1) The correction improves the contraction. For $b=e$ the bound falls from $0.98$ to a $\kappa_1$ of about $0.49$ (numerical value).
+(2) For constant $N,Q$ the limit of \eqref{eq:step} is in general not the solution of \eqref{eq:sys}, but both differ from $q^\ast$ by $O(R'^N+\sigma^Q)$.
+(3) If rounding adds an error of norm at most $\mu$ in each step, the $\limsup$ grows by at most $\mu/(1-\kappa_1)$. We have no proved bound $\mu$ for the program.
+\end{remark}
+
+\section{An error bound for a computed result}\label{sec:posteriori}
+The program never decreases $N$. It enlarges $N$ unless the computed coefficients already increase at an index $s>40$ which is clearly smaller than $N$, and it takes $Q$ from the number of digits reached and the size of one of the $c_k$. Whether this rule, continued without end, would make $N$ and $Q$ unbounded depends on
+lower bounds for single coefficients, which we do not have. For a given result the question can be avoided, since its error can be read off from the equations.
+
+For a real polynomial $q$ with $q(c)=0$ and $\abs{z-c}=r$ let $(\mathcal Gq)(z)$ be the right side of the equation $(E)$, $(L)$ or $(\Theta)$ at $z$ (or of the conjugate equation), computed from $L+q$, minus $L(z)$. Here $(\Theta)$ is used with all $k\ge0$ and with integrals as in \eqref{eq:ck}
+instead of sums. The two points $z=c\pm r$ do not matter. Let $\rho=\mathcal Gq-q$.
+\begin{theorem}\label{thm:posteriori}
+Let $1.9\le b\le10$, $R=\frac45$, $\varrho=\frac7{10}$, and let $q$ be a real polynomial with $q(c)=0$ and $Pq=q$. Then
+\[\norm{q-q^\ast}\le\frac{\sup_{\abs{z-c}=r}\abs{\rho(z)}}{1-\kappa_1}\le7.6\,\sup_{\abs{z-c}=r}\abs{\rho(z)} .\]
+\end{theorem}
+\begin{proof}
+For a bounded piecewise continuous function $h$ on the circle with $h(\conj z)=\conj{h(z)}$ let $\Pi h=\sum_{m\ge1}h_mx^m$, where $h_m$ are the Fourier coefficients of $h$. They are real, $\norm{\Pi h}\le\sup\abs h$ by Parseval, $\Pi q=q$ and $\Pi q^\ast=q^\ast$. By Lemma \ref{lem:exact} $\mathcal Gq^\ast=q^\ast$. So
+\[q-q^\ast=\Pi(\mathcal Gq-\mathcal Gq^\ast)-\Pi\rho .\]
+For $e=q-q^\ast$ we have $\delta(e)=0$, because $\delta(L+q)=1=\delta(L+q^\ast)$. So $P_0e=e$, and \eqref{eq:F} gives $\abs{e(z)}^2\le F(x)\norm e^2$. As in Theorem \ref{thm:sexpinit}, with $Q\to\infty$ in the $(\Theta)$ term, $\abs{\mathcal Gq-\mathcal Gq^\ast}\le\kappa_1\norm e$ on the circle. Hence
+$\norm e\le\kappa_1\norm e+\sup\abs\rho$. Finally $\kappa_1\le\sqrt{3/4}$ and $1/(1-\sqrt{3/4})<7.47$.
+\end{proof}
+Nothing is assumed about how $q$ was found, so the choice of $N$ and $Q$, the stopping rule and rounding errors in the computation of $q$ do not matter. The condition $Pq=q$ is reached by applying $P$ once more. For a rigorous error bound $\sup\abs\rho$ has to be enclosed, which we have not done.
+
+\section{Numerical observations}\label{sec:numerics}
+The numbers of this section are computed without error control and are not used in the proofs.
+
+\paragraph{The linear system.} For $b=e$, \eqref{eq:sys} was solved in double precision. The error is that of $\slog_e(0.498563287941115)=-\frac12$, a value computed with \texttt{kneser.gp}. The last row is at the rounding level.
+\begin{center}\begin{tabular}{rrrrr}\toprule
+$N$&$Q$&error&$\norm{T_{N,Q}}$&observed factor per step\\\midrule
+16&4&$5\cdot10^{-11}$&0.451&0.26\\ 32&8&$3\cdot10^{-12}$&0.468&0.26\\ 64&12&$3\cdot10^{-15}$&0.469&0.26\\\bottomrule
+\end{tabular}\end{center}
+The proved factor $0.98$ is far from sharp, because the proof uses the worst sample point instead of the mean over all points in \eqref{eq:Cnorm}.
+
+\paragraph{The error bound.} The script \code{defect.py} runs a Python version of \code{sexpinit} with 38 digits and evaluates $\rho$ at 400 points of the half circle, with 80 terms $c_k$. The last row is the distance to a run with 57 digits.
+\begin{center}\begin{tabular}{lcccc}\toprule
+$b$&2&$e$&5&9\\\midrule
+$\max\abs\rho$&$2.9\cdot10^{-34}$&$1.0\cdot10^{-35}$&$4.1\cdot10^{-35}$&$4.1\cdot10^{-34}$\\
+bound for $\norm{q-q^\ast}$&$2.2\cdot10^{-33}$&$7.6\cdot10^{-35}$&$3.1\cdot10^{-34}$&$3.1\cdot10^{-33}$\\
+distance to the more precise run&$2.1\cdot10^{-34}$&$5.7\cdot10^{-36}$&$1.6\cdot10^{-35}$&$7.2\cdot10^{-35}$\\\bottomrule
+\end{tabular}\end{center}
+
+\section{The formalization}\label{sec:lean}
+The Lean~4 \cite{Lean} project in \texttt{levenstein/lean} uses Mathlib \cite{Mathlib} and the formalization of Kneser's construction in \texttt{kneser/lean}. It contains no \texttt{sorry}, no additional axioms and no \code{native_decide}.
+The two main theorems are for $b=e$, $R=\frac45$, $\varrho=\frac7{10}$, and have no hypotheses:
+\begin{itemize}
+\item \code{levenstein_convergence_e}: Theorem \ref{thm:main}, with the factor $\frac{99}{100}$. The convergence is uniform on $\abs{z-c}\le\delta r$ for each $\delta<1$, with an error of at most $C(R'^N+\sigma^Q)$ for some $R',\sigma<1$.
+\item \code{sexpinit_convergence_e}: for arbitrary sequences $N_n,Q_n\to\infty$ and an arbitrary start the iteration \eqref{eq:step} converges to $\Phi$ minus a real constant, uniformly on the same disks. The factor in the recursion is $\frac{91}{100}$.
+\end{itemize}
+Both statements include that $\Phi$ is Kneser's function in the sense of Theorem \ref{thm:kneser}. The estimates for $b=e$ (the parts of Lemmas \ref{lem:geom} and \ref{lem:geom2} used there, with weaker constants) are proved by certificates in integer arithmetic that the Lean kernel checks. For all other bases the theorems
+\code{levenstein_convergence_of_geometry} and \code{sexpinit_convergence} hold with these estimates as hypotheses.
+
+Not formalized are Lemmas \ref{lem:geom} and \ref{lem:geom2} for $b\ne e$, the statement in Lemma \ref{lem:geom2} on repeated application of $\exp_b$ and $\log_b$, and Theorem \ref{thm:posteriori}. That the definitions in Lean describe the program is, like the description in section \ref{sec:algorithm}, a matter of comparing them with
+\texttt{fatou.gp}; no program code is verified.
+
+\section{Open questions}\label{sec:open}
+\begin{enumerate}
+\item \emph{The program's rule.} Does the rule by which \code{sexpinit} chooses $N$ and $Q$ make them unbounded? See section \ref{sec:posteriori}.
+\item \emph{Rounding.} A rigorous enclosure of $\sup\abs\rho$ in Theorem \ref{thm:posteriori} would give a proved error bound for a given result, including rounding errors.
+\item \emph{Other bases.} For $\eta<b<1.9$ the bounds here are not sufficient; for the linear system with $b=1.5$, for example, $\kappa>1$ at the worst point. Numerically the mean over the circle stays below $1$ down to $b=1.45$. For $b>9.26$ \code{sexpinit} selects $\varrho=\frac{15}{16}>1/\sqrt2$.
+\item \emph{The default of} \code{matrix_ir}. Without radii in the call it uses $R=0.5833$, $\varrho=0.96$ for $b=e$. There $\norm{T}\approx0.77$ numerically, but Theorem \ref{thm:contr} gives nothing.
+\item \emph{The program} \texttt{kneser.gp}. Its iteration is not linear, and our argument does not apply to it.
+\end{enumerate}
+
+\section*{Use of artificial intelligence}
+[Draft of this paragraph, to be confirmed by the author.] The proofs of Theorems \ref{thm:contr}, \ref{thm:main}, \ref{thm:sexpinit} and \ref{thm:posteriori}, the interval arithmetic scripts, the Lean formalization, the Python versions of Levenstein's programs and
+the first version of this text were produced by Claude, an AI model by Anthropic, at the request of the author, who proposed the problem and the formalization. The Lean kernel has checked the parts listed in section \ref{sec:lean}. The other parts, that is, the proofs for $b\ne e$, the scripts, Theorem \ref{thm:posteriori} and the
+description of the program in section \ref{sec:algorithm}, are not checked by a proof assistant. [To be added: what the author has checked.]
+
+\begin{thebibliography}{99}
+\bibitem{Arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} 66 (2017), 1281--1292.
+\bibitem{deBranges} L. de Branges, A proof of the Bieberbach conjecture, \emph{Acta Math.} 154 (1985), 137--152.
+\bibitem{Kneser} H. Kneser, Reelle analytische L\"osungen der Gleichung $\varphi(\varphi(x))=e^x$ und verwandter Funktionalgleichungen, \emph{J. Reine Angew. Math.} 187 (1949), 56--67.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in: \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer, 2021, 625--635.
+\bibitem{Lkneser} S. Levenstein, Fast accurate Kneser sexp algorithm, Tetration Forum, 2010, \url{https://tetrationforum.org/showthread.php?tid=486}.
+\bibitem{Lfatou} S. Levenstein, New fatou.gp program, Tetration Forum, 2015, \url{https://tetrationforum.org/showthread.php?tid=1017}.
+\bibitem{Lannounce} S. Levenstein, post of 9 February 2021, Tetration Forum, \url{https://tetrationforum.org/showthread.php?tid=1292}.
+\bibitem{Mathlib} The mathlib community, The Lean mathematical library, in: \emph{Proc. 9th ACM SIGPLAN Int. Conf. Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{PaulsenCowgill} W. Paulsen and S. Cowgill, Solving $F(z+1)=b^{F(z)}$ in the complex plane, \emph{Adv. Comput. Math.} 43 (2017), 1261--1282.
+\end{thebibliography}
+\end{document}
