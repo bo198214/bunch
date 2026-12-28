@@ -1605,9 +1605,16 @@ obtained by differentiating $(\beta^w)^m$, which gives $m x^{m-1}j(x)$, i.e.
 \end{align*}
 where $j_i=0$ for $i\le 0$. So the matrix logarithm of the Carleman matrix corresponds to the iterative logarithm.
 
-TODO the matrix power iteration, if converging, depends continuously on the
-development point. Hence Karlin-McGregor, dependence on the
-development point when walking between two fixed points.
+\paragraph{Dependence on the development point.} If $f$ is not developed at a fixed point, i.e.\ if one considers $x\mapsto f(x+x_0)-x_0$ with
+$f(x_0)\neq x_0$, then the Carleman matrix is not triangular and nothing of the above applies. Suppose that $f$ has
+two real fixed points, for example $f(x)=\sqrt{2}^x$ with the fixed points 2 and 4. By \propref{prop:matit} the matrix power iteration is the regular iteration at 2 for
+$x_0=2$, and the regular iteration at 4 for $x_0=4$. In general these are different, compare Karlin and McGregor \cite{karlin:embedding}. In the
+example the difference of both regular Abel functions is on $(2,4)$ not constant, but it varies only by about
+$1.4\cdot 10^{-24}$ (computed with 90 digits). This raises the following questions:
+\begin{itemize}
+\item Does the matrix power iteration converge for $x_0$ between the two fixed points?
+\item If so, does it depend continuously on $x_0$? Then it has to change from one regular iteration to the other, and can not be independent of the development point.
+\end{itemize}
 
 \subsection{Application to Exponentials}
 The development of the Carleman matrix of the exponential $x\mapsto
@@ -1635,11 +1642,14 @@ somewhat more tedious:
 \end{align}
 
 \subsection{Discussion}
-TODO its open whether $C[f]^t$ is indeed the Carleman matrix of
-its first line for $N\to\infty$. This seems not the case for $0<b<1$.
-
-TODO its open whether the coefficients converge.
-TODO its open whether the resulting series is convergent.
+At a fixed point \propref{prop:matit} answers all formal questions. For other development points, i.e.\ $f_0\neq 0$, we know no proof for any of the
+following:
+\begin{enumerate}
+\item Do the coefficients ${\matitO{f}{w;k}}_{:n}$ in \eqref{eq:matrixpoweriteration} converge for $N\to\infty$?
+\item If so, does the resulting powerseries have a positive convergence radius?
+\item Is the limit of ${\carlt{f}{N}}^{w;k}$ the Carleman matrix of the powerseries in its row 1? Without this it is not clear that the result is
+  an iteration at all. For $f(x)=b^x$ with $0<b<1$ this seems not to be the case.
+\end{enumerate}
 
 \section{The Newton and Lagrange formulae for the regular
   superfunction}\label{sec:NewtonLagrange}
@@ -2940,7 +2950,7 @@ $\mu_{\eta,e,6}(1/8)-\exp_\eta(\mu_{\eta,e,6}(\log(1/8)))=\mu_{\eta,e,6}(1/8)-\m
 precision. For $x=1/16$ however 5 iterations are presentable in
 extended floating point arithmetics which gives a nearly exact result. 
 
-\subsection{Incompatibilities with the other methods}
+\subsection{Incompatibilities with the other methods}\label{sec:incompatible}
 
 \subsubsection{Incompatibility with regular iteration}
 Looking at equation \eqref{eq:superchange} one might ask whether
@@ -2974,10 +2984,22 @@ you can see the two maxima at $x\approx 5.27$ and $4^{5.27/4}\approx
 \end{figure}
 
 \subsubsection{Incompatibility with intuitive iteration}
-TODO $\ruslog_\eta \circ \mu_{\eta,e}\neq \islog$ 
+For $b=\rme$ and $a=\eta$ the change of base gives the Abel function $\ruslog_\eta\circ\mu_{\eta,\rme}$ of $\exp$. 
+\begin{conjecture}
+  The intuitive Abel function $\islog_\rme$ exists, and $\ruslog_\eta \circ \mu_{\eta,\rme}-\islog_\rme$ is not constant.
+\end{conjecture}
+We computed this difference at 20 equidistant points on the period $[0,1)$, with the development point 0 for the intuitive Abel function. It varies by about $7.9\cdot 10^{-4}$. The error is much
+smaller: the values of the truncated systems with $N=80$ and $N=120$ differ by less than $10^{-7}$, and the Abel function by change of base satisfies the
+Abel equation up to $10^{-20}$. A proof would need the convergence of the intuitive method.
 
 \subsubsection{Incompatibility with Cauchy iteration}
-TODO $\mu_{e,\eta}\circ \rusexp_\eta\neq \ksexp$ 
+The same can be said for the Cauchy integral approach.
+\begin{conjecture}
+  The iteration of section \ref{sec:Cauchy integral} converges for base $\rme$ to a superfunction $\ksexp_\rme$, and it is different from $z\mapsto\mu_{\rme,\eta}(\rusexp_\eta(z+c))$ for each real $c$.
+\end{conjecture}
+We computed $\ruslog_\eta(\mu_{\eta,\rme}(\ksexp_\rme(x)))-x$ at 20 equidistant points on a period. This would be constant if both superfunctions were equal up to a
+shift, but it varies by about $7.9\cdot 10^{-4}$. Here $\ksexp_\rme$ satisfies $\sigma(x+1)=e^{\sigma(x)}$ up to an error of about $10^{-7}$.
+In contrast, on the same points the intuitive and the Cauchy result agree with values of Kneser's super-logarithm, computed by the $\theta$-mapping approach, up to a constant and an error of less than $10^{-7}$. 
 
 \section{Summary}
 %\begin{table}
@@ -3025,7 +3047,8 @@ We do not know a proof for the following.
 \item Whether the limits of these methods are Kneser's super-logarithm for $b>\eta$. For a limit that is an Abel function on the above region the uniqueness 
   criterion in \propref{prop:sickle} can be applied.
 \item Whether the change of base is analytic. It is not compatible with the regular iteration at the upper fixed point, as figure
-  \ref{fig:muregdiff} shows numerically.
+  \ref{fig:muregdiff} shows numerically, and for base $\rme$ our numerical values differ from the intuitive and the Cauchy method (section
+  \ref{sec:incompatible}).
 \end{itemize}
 
 \appendix
