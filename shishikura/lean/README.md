@@ -41,19 +41,18 @@ Build in this directory:
 ```
 lake exe cache get
 lake build
-lake env lean Check.lean
+lake env lean ShishikuraLean.lean
 ```
 
 The build must end with `Build completed successfully`, and the last command must print
 
 ```
-'check_shishikura' depends on axioms: [propext, Classical.choice, Quot.sound]
-'check_beltrami' depends on axioms: [propext, Classical.choice, Quot.sound]
-'check_abel_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shishikura.Near.exists_abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shishikura.Beltrami.exists_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shishikura.exists_unique_abel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Shishikura.Sickle.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Shishikura.Param.exists_abel' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-[`Check.lean`](Check.lean) states the first three theorems only with notions of Mathlib, so nothing can be hidden in
-a definition of this project. Installation and an explanation for readers without knowledge of Lean are in the
+Installation and an explanation for readers without knowledge of Lean are in the
 [README of the Kneser proof](../../kneser/lean/README.md#checking-the-proof-yourself).
