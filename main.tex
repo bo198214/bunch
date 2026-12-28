@@ -2471,8 +2471,18 @@ complex bases. According to Levenstein it works for
 real bases up to about 39000 without changing its settings.
 
 \subsection{Discussion}
-\paragraph{Convergence.} We know of no proof that one of the two variants
-converges. For the first variant and $b=e$ Levenstein observed that
+\paragraph{Convergence.} For the second variant convergence is proved in \cite{Trappmann:levenstein}, in exact arithmetic and with the
+radii 0.8 and 0.7 (relative to $\Im(p)$ and to the first radius) for the circle of the sample points and for the disk inside: 
+\begin{itemize}
+\item For $1.9\le b\le 10$ the linear equation system has exactly one solution for each even number $N$ of coefficients of $q$ and each number $Q\ge 1$ of coefficients of
+  $\theta_p$. For $N,Q\to\infty$ the solutions converge geometrically to Kneser's super-logarithm up to an additive constant.
+\item For $1.9\le b\le 9.26$ the iteration (\texttt{sexpinit}) converges to the same function from every start, if the numbers $N$ and $Q$ used in the steps tend to infinity.
+\end{itemize}
+The proof uses estimates that are verified with interval arithmetic. For $b=\rme$ both statements are also formalized in Lean. The article is a draft that has not been refereed.
+It is not proved that the program's own rule for choosing $N$ and $Q$ would let them tend to infinity. The effect of rounding errors, other bases and other
+radii, among them the default radii for the linear equation system, are not covered either.
+
+For the first variant we know of no proof of convergence. For $b=e$ Levenstein observed that
 the error of one step is mapped to the error of the next step 
 by a nearly linear map, and gives numerical evidence that this map is
 contracting \cite{Levenstein:kneser}.
@@ -2574,7 +2584,8 @@ Abel function. If $\Phi_1$ and $\Phi_2$ are two such functions then
 $\Phi_2\circ\Phi_1^{-1}$ and its inverse extend to entire functions
 which commute with $w\mapsto w+1$. So $\Phi_2\circ\Phi_1^{-1}$
 is a translation. This is the same argument as in
-\cite{Trappmann:uniqueness}.
+\cite{Trappmann:uniqueness}. The existence of $\Phi$ is formalized in Lean, the uniqueness is not.\footnote{\label{fn:shishikura}Directory \texttt{shishikura/lean} of
+\url{https://github.com/bo198214/bunch}, with a description in \texttt{shishikura/text}.}
 
 \subsection{Bases slightly above $\eta$}
 We apply this to $f(z)=c(b^{p+z/c}-p)$, where $p=b[1]$ is the primary
@@ -2726,6 +2737,11 @@ $\alpha$ is injective, in contrast to the criterion in
 \end{proof}
 This is also an existence proof for a real analytic tetrational for every $b>\eta$ that
 does not need the region $P$ of Kneser's construction.
+
+For $\exp_b$ with $b>\eta$ the existence, the uniqueness and the equality with Kneser's Abel function are formalized in Lean (see
+footnote \ref{fn:shishikura}). There the existence is derived from Kneser's construction and not from \propref{prop:sickle}. For general $F$ 
+the uniqueness is formalized with the used properties of $H$ as assumptions, but the existence only under the additional assumption that the region has a smooth quasiconformal parametrization.
+
 Equation \eqref{eq:sickle:theta} is the $\theta$-mapping of section
 \ref{sec:Theta mapping} for the Abel function.
 
@@ -3043,8 +3059,9 @@ greater 1
 We do not know a proof for the following.
 \begin{itemize}
 \item The convergence of the intuitive method, also in its accelerated form, of the matrix power iteration at non-fixed points, of the Cauchy integral iteration and of the 
-  $\theta$-mapping iteration. 
-\item Whether the limits of these methods are Kneser's super-logarithm for $b>\eta$. For a limit that is an Abel function on the above region the uniqueness 
+  first variant of the $\theta$-mapping (\texttt{kneser.gp}). For the second variant (\texttt{fatou.gp}) the convergence to Kneser's super-logarithm is proved in
+  \cite{Trappmann:levenstein} for the bases and settings given in section \ref{sec:Theta mapping}, and open for the others.
+\item Whether the limits of the methods without a convergence proof are Kneser's super-logarithm for $b>\eta$. For a limit that is an Abel function on the above region the uniqueness 
   criterion in \propref{prop:sickle} can be applied.
 \item Whether the change of base is analytic. It is not compatible with the regular iteration at the upper fixed point, as figure
   \ref{fig:muregdiff} shows numerically, and for base $\rme$ our numerical values differ from the intuitive and the Cauchy method (section
