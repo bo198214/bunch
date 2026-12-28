@@ -1752,9 +1752,262 @@ $z_0=0,3,5$.
 %TODO[HTR] Mention different way of solving the equation system by
 %(Gram-)Schmidt
 
+\subsection{Acceleration by the logarithmic singularities}
+\label{sec:Accelerated Abel}
+The square-truncated equation system converges slowly. Fox
+\cite{Fox:accelerated,Fox:revisiting} accelerates it for $b=e$ by
+replacing the cut off coefficients by an approximation instead of by
+0. We describe his approach for bases $b>\eta$; the generalization from
+$b=e$ is ours.
+
+Let $p=b[1]$ be the primary fixed point in the upper halfplane and
+$\lambda=\log(p)={\exp_b}'(p)$. The approach assumes that the Abel
+function has logarithmic singularities at $p$ and $\overline{p}$, as the
+regular Abel function has, and no other singularity that is equally
+close to the development point. For the development point 0 these
+singularities are described by
+\begin{align}\label{eq:fox:logs}
+  s(z)&=\frac{\log(1-z/p)}{\log(\lambda)}
+  +\frac{\log(1-z/\overline{p})}{\log(\overline{\lambda})}, &
+  s_{:m} &= -2\Re\left(\frac{1}{m p^m\log(\lambda)}\right),\quad m\ge 1.
+\end{align}
+We set $\alpha^{(N)}_{:m}=s_{:m}$ for $m>N$ and solve the remaining
+$N\times N$ equation system
+\begin{align}\label{eq:fox:system}
+  \sum_{m=1}^N \left({f^m}_{:n}-\delta^m_n\right) \alpha^{(N)}_{:m} =
+  \delta^0_n - \sum_{m=N+1}^\infty \left({f^m}_{:n}-\delta^m_n\right) s_{:m},
+  \quad 0\le n\le N-1.
+\end{align}
+
+\begin{proposition}\label{prop:fox:residue}
+  Let $\abs{f(0)}<\abs{p}$. Then $\alpha^{(N)}$ is a solution of
+  \eqref{eq:fox:system} if and only if $\alpha^{(N)}_{:m}=s_{:m}+q_{:m}$, 
+  $1\le m\le N$, for a polynomial $q$ of degree at most $N$ with
+  \begin{align}\label{eq:fox:residue}
+    \left(q\circ f - q\right)_{:n} = \left(1+s-s\circ f\right)_{:n},
+    \quad 0\le n\le N-1.
+  \end{align}
+\end{proposition}
+\begin{proof}
+  The powerseries of $s$ converges for $\abs{z}<\abs{p}$. As
+  $\abs{f(0)}<\abs{p}$ the composition $s\circ f$ is holomorphic at 0 and
+  $\sum_{m=1}^\infty\left({f^m}_{:n}-\delta^m_n\right)s_{:m}
+  =(s\circ f-s)_{:n}$. Subtracting this from
+  \eqref{eq:fox:system} leaves
+  $\sum_{m=1}^N\left({f^m}_{:n}-\delta^m_n\right)q_{:m}
+  =\delta^0_n-(s\circ f-s)_{:n}$, 
+  which is \eqref{eq:fox:residue}.
+\end{proof}
+So one can solve for the coefficients of $q=\alpha-s$ directly, without
+an infinite sum. The right side of \eqref{eq:fox:residue} has, for the
+appropriate branches of the logarithm, no singularity at $p$: we have
+$(f(z)-p)/(z-p)\to\lambda$ for $z\to p$, thus the logarithmic
+singularities of $s$ and $s\circ f$ cancel, and the value at $p$ is
+$1-1=0$. The same is true at $\overline{p}$.
+
+For $f(x)=b^x$ we have $f(0)=1$, and the condition $\abs{p}>1$ of
+\propref{prop:fox:residue} is satisfied for $\eta<b<e^{\pi/2}$ only, since
+$p=\I$ for $b=e^{\pi/2}\approx 4.81$. For bigger bases one has to choose a
+different development point, or to use \eqref{eq:fox:residue}
+with a suitable branch of $s\circ f$ as definition.
+
+\paragraph{The remaining singularity.} 
+Suppose that the Abel function is Kneser's (section
+\ref{sec:Kneser}). Then by \propref{prop:theta:kneser} below its
+difference to the regular Abel function
+$\alpha_p=\log_\lambda\circ\chi$ at $p$ is a powerseries in 
+$e^{2\pi\I\alpha_p}=\chi^{2\pi\I/\log(\lambda)}$. Hence $q$ still has an
+algebraic singularity of type
+\begin{align*}
+  (z-p)^{2\pi\I/\log(\lambda)}
+\end{align*}
+at $p$; for $b=e$ the exponent is $2\pi\I/p\approx 4.447+1.058\I$. That
+some algebraic singularity remains was observed by Fox
+\cite{Fox:revisiting}. So the acceleration does not increase the 
+radius of convergence, the coefficients of $q$ only decrease by a power of
+$m$ faster than those of $\alpha$.
+
+\paragraph{Numerical observations.}
+The following table shows the error of the computed value of
+$\slog_e(x)=-\frac{1}{2}$ for the development point 0, where
+$x=\sexp_e(-\frac{1}{2})\approx 0.498563287941115$ was taken from Levenstein
+\cite{Levenstein:kneser} (see section \ref{sec:Theta mapping}).
+\begin{center}
+\begin{tabular}{l|c|c|c}
+ & $N=10$ & $N=20$ & $N=40$\\ \hline
+square-truncated & $6\cdot 10^{-5}$ & $9\cdot 10^{-6}$ & $7\cdot 10^{-7}$\\ \hline
+accelerated & $3\cdot 10^{-9}$ & $2\cdot 10^{-11}$ & $3\cdot 10^{-13}$
+\end{tabular}
+\end{center}
+One has to distinguish how well the result satisfies the
+Abel equation from how close it is to the limit. For $N=4096$
+the Abel equation is satisfied to hundreds of digits near 0, while the
+values agree with the $\theta$-mapping approach to
+about 27 digits only \cite{Fox:revisiting}.
+
+We know of no proof that the accelerated system converges, nor that
+its limit, if existing, is the intuitive Abel function.
+
 \section{The $\mathfrak{C}$auchy Integral Approach}
 \label{sec:Cauchy integral}
 \input{cauchi/dima}
+
+\section{The $\theta$-Mapping Approach}\label{sec:Theta mapping}
+Kneser's construction in section \ref{sec:Kneser} needs a Riemann mapping,
+which is difficult to compute. Levenstein found a way to compute what
+appears to be the same function by determining a
+1-periodic function $\theta$ instead. We present two variants of his approach,
+given by his programs \texttt{kneser.gp} \cite{Levenstein:kneser} and
+\texttt{fatou.gp} \cite{Levenstein:fatou}. The first computes the
+superfunction, the second the Abel function.
+
+As before let $b>\eta$, let $p=b[1]$ be the primary fixed point in the upper
+halfplane, $\lambda=\log(p)={\exp_b}'(p)$, $\chi$ the Schröder function at $p$,
+$\alpha_p=\log_\lambda\circ\chi$ the regular Abel function
+and $\sigma_p=\alpha_p^{-1}$ the regular superfunction, which is entire. 
+Both are not real on the real axis.
+
+\subsection{Relation to Kneser's construction}
+If $\sexp_b$ is any holomorphic superfunction then
+$\theta=\sigma_p^{-1}\circ\sexp_b-\id$ is 1-periodic where it is defined. The
+approach demands that on the upper halfplane
+\begin{align}\label{eq:theta:super}
+  \sexp_b(z)&=\sigma_p(z+\theta(z)), &
+  \theta(z)&=\sum_{n=0}^\infty a_n e^{2\pi\I n z}, \quad \Im(z)>0.
+\end{align}
+The essential condition is that there are no terms with negative $n$,
+which means that $\theta(z)\to a_0$ for $\Im(z)\to\infty$. On the lower
+halfplane one takes the complex conjugate, $\sexp_b(\overline{z})=
+\overline{\sexp_b(z)}$, and the $a_n$ have to be such that both parts fit
+together to a real analytic function on $(-2,\infty)$. At the integers
+$\theta$ is singular.
+
+\begin{proposition}\label{prop:theta:kneser}
+  Let $h$ be the biholomorphic map from $P$ to the upper
+  halfplane in Kneser's construction. Then there are $a_n\in\C$ such that
+  \begin{align*}
+    h^{-1}(z)=z+\sum_{n=0}^\infty a_n e^{2\pi\I n z},\quad \Im(z)>0,
+  \end{align*}
+  i.e.\ Kneser's superfunction $\sigma_p\circ h^{-1}$ has the form
+  \eqref{eq:theta:super}. In the same way $h-\id$ is a powerseries in
+  $e^{2\pi\I z}$ for $\Im(z)$ big enough.
+\end{proposition}
+\begin{proof}
+  As $h^{-1}(z+1)=h^{-1}(z)+1$, there is a function $R$ with
+  $R(e^{2\pi\I z})=e^{2\pi\I h^{-1}(z)}$. It maps the
+  punctured unit disk biholomorphically to $e^{2\pi\I P}$. For
+  $0\le\Re(z)\le 1$ and $\Im(z)\to\infty$ we have $\sigma_p(z)\to p$, so $P$, being
+  invariant under integer shifts, contains a halfplane $\Im(z)>M$ and
+  $e^{2\pi\I P}\cup\{0\}$ is a neighborhood of 0. This is the simply
+  connected region to which Kneser applies the Riemann mapping theorem,
+  with 0 mapped to 0, to obtain $h$. So $R$ extends to a
+  biholomorphic map on the unit disk with $R(0)=0$. Hence $R(y)/y$ is
+  holomorphic and has no zeros on the unit disk, and there is a
+  holomorphic function $u(y)=\sum_{n=0}^\infty a_n y^n$ with
+  \begin{align}\label{eq:theta:riemann}
+    R(y)=y e^{2\pi\I u(y)}.
+  \end{align}
+  Then $h^{-1}(z)-z-u(e^{2\pi\I z})$ is a continuous function with integer
+  values, i.e.\ constant, and the constant can be included in $a_0$. The
+  last assertion follows by the same argument for
+  $R^{-1}$ on a disk around 0 contained in $e^{2\pi\I P}\cup\{0\}$.
+\end{proof}
+Equation \eqref{eq:theta:riemann}, which converts $\theta$ into
+the Riemann mapping and vice versa, was given by Levenstein
+\cite{Levenstein:riemann}.
+
+\subsection{Computing the superfunction}
+The program \texttt{kneser.gp} starts with a rough approximation of
+$\sexp_b$ on an interval of length 1, given as a powerseries at 0, and
+repeats the following steps (we follow the description in
+\cite{Levenstein:kneser} from January 2011):
+\begin{enumerate}
+\item Compute the Fourier coefficients of $\sigma_p^{-1}(\sexp_b(z))-z$ on the
+  line from $-\frac{1}{2}+\eps\I$ to $\frac{1}{2}+\eps\I$, where
+  $\eps=0.12$. Omit those with negative index. This gives the next $\theta$.
+\item Take the following values on the upper half of the unit circle:
+  \begin{align*}
+    \begin{cases}
+      \sigma_p(z+\theta(z)) & \Im(z)\ge\eps\\
+      \exp_b(\sexp_b(z-1)) & \Im(z)<\eps,\; \Re(z)>0\\
+      \log_b(\sexp_b(z+1)) & \Im(z)<\eps,\; \Re(z)<0
+    \end{cases}
+  \end{align*}
+  and the complex conjugated values on the lower half.
+\item Obtain the powerseries coefficients of the next $\sexp_b$ from
+  these values by the Cauchy integral formula. Then adjust the
+  first three coefficients such that $\sexp_b(0)=1$ and
+  $\sexp_b(\frac{1}{2}+\eps\I)=\exp_b(\sexp_b(-\frac{1}{2}+\eps\I))$.
+\end{enumerate}
+The distance $\eps$ to the real axis avoids the singularities of
+$\theta$ at the integers. Levenstein reports a gain of about 8 binary
+digits by each repetition, and that the program works for
+$1.449\le b\le 10^6$.
+
+\subsection{Computing the Abel function}
+The program \texttt{fatou.gp} splits off the same logarithmic singularities as in
+section \ref{sec:Accelerated Abel}:
+\begin{align}\label{eq:theta:abel}
+  \alpha(z)=\frac{\log(z-p)}{\log(\lambda)}
+  +\frac{\log(z-\overline{p})}{\log(\overline{\lambda})} + q(z)
+\end{align}
+where $q$ is a powerseries developed at the midpoint $\Re(p)$ of both fixed
+points. On a circle around $\Re(p)$ that excludes the fixed points one
+chooses sample points, and demands for each of them one
+of the equations
+\begin{align*}
+  \alpha(z)&=\alpha(b^z)-1, &
+  \alpha(z)&=\alpha(\log_b(z))+1, &
+  \alpha(z)&=\alpha_p(z)+\theta_p(\alpha_p(z)).
+\end{align*}
+The first or the second is taken if $b^z$ or $\log_b(z)$, respectively, lies
+sufficiently far inside the circle. The third is taken for the points
+near $p$, and its complex conjugate for the points near
+$\overline{p}$. Here $\theta_p(z)=\sum_{n=0}^\infty c_n e^{2\pi\I nz}$
+again has no terms with negative index, compare
+\propref{prop:theta:kneser}.
+
+All these equations are linear in the coefficients of $q$ and
+$\theta_p$. So after truncating both series one can solve them by iteration or
+as one linear equation system; the program offers both.
+The super-logarithm is then $\slog_b(z)=\alpha(z)-\alpha(1)$.
+
+For $b=e$ we solved the linear equation system in double precision, with
+60 coefficients for $q$ and 16 for $\theta_p$. The result agrees with the
+value $\sexp_e(-\frac{1}{2})\approx 0.498563287941115$ computed by
+\texttt{kneser.gp} up to an error of less than $10^{-14}$.
+
+The program does not work with $b^z$ but with the linear conjugate 
+$z\mapsto e^z-1+k$, $b=\exp(\exp(k-1))$, for which $k=0$ is
+the parabolic case $b=\eta$. It is also applicable to many
+complex bases. According to Levenstein it works for
+real bases up to about 39000 without changing its settings.
+
+\subsection{Discussion}
+\paragraph{Convergence.} We know of no proof that one of the two variants
+converges. For the first variant and $b=e$ Levenstein observed that
+the error of one step is mapped to the error of the next step 
+by a nearly linear map, and gives numerical evidence that this map is
+contracting \cite{Levenstein:kneser}.
+
+\paragraph{Uniqueness.} If the approach converges to a holomorphic
+solution one would expect it to be Kneser's. 
+Let $\alpha_1$ and $\alpha_2$ be two real analytic
+Abel functions obtained from \eqref{eq:theta:super}. Then
+$\alpha_2\circ\alpha_1^{-1}-\id$ is 1-periodic and bounded for
+$\Im(z)\to\pm\infty$. If it is entire then it must be constant. TODO
+show that it is entire, for example by the criterion in
+\cite{Trappmann:uniqueness}, which Kneser's Abel function
+satisfies. See also Paulsen and Cowgill \cite{Paulsen:solving} for conditions 
+under which Kneser's solution is the only one for $b>\eta$.
+
+\paragraph{Bases $b\le\eta$.} For $1<b<\eta$ both fixed points are real. If one
+starts the first variant with the regular superfunction at the upper
+fixed point, one obtains a solution different from the regular
+super-exponential at the lower fixed point \cite{Levenstein:kneser}. The second
+variant, using both fixed points, gives a function that is not real on the
+real axis \cite{Levenstein:understanding}. For $b=\eta$ both fixed points
+coincide and the approach is not applicable.
 
 \section{Reduction to known iteration}\label{sec:Change of base}
 This method appears in different facets. The common principle is to
@@ -1788,6 +2041,10 @@ $\spow^{1}(z)=\exp(z)$.
 \end{align*}
  
 \subsection{Change of base}
+For tetration the change of base was proposed by Fox
+\cite{Fox:changeofbase}, who also points to the similar principle used by
+Walker.
+
 The base observation is that the following limit exists (and is real) for $1<a<b$
 and arguments $x\in\R$:
 \begin{align}
@@ -1908,8 +2165,6 @@ TODO $\ruslog_\eta \circ \mu_{\eta,e}\neq \islog$
 \subsubsection{Incompatibility with Cauchy iteration}
 TODO $\mu_{e,\eta}\circ \rusexp_\eta\neq \ksexp$ 
 
-%\subsection{Levenstein's Method}
-
 \section{Summary}
 %\begin{table}
 \begin{tabular}{l|c|c|c|c}
@@ -1924,9 +2179,10 @@ Newton/Lagrange &\ref{sec:NewtonLagrange}& $\le \eta$ & - & iterate\\ \hline
 % Generalized Antidifference & \\ \hline
 Kneser's &\ref{sec:Kneser}& $>\eta$ & - & Abel \\ \hline
 Intuitive Abel &\ref{sec:Intuitive Abel}& - & at non-FP & Abel \\ \hline
+Accelerated intuitive Abel &\ref{sec:Accelerated Abel}& $>\eta$ & at non-FP & Abel \\ \hline
 Cauchy integral &\ref{sec:Cauchy integral}& $>\eta$ & - & super\\ \hline
+$\theta$-mapping &\ref{sec:Theta mapping}& $>\eta$ & at non-FP & super, Abel\\ \hline
 Change of base &\ref{sec:Change of base}& $>\eta$ & - & super\\ \hline
-%Levenstein's & $\eta$ &
 \end{tabular}
 
 %\caption{
