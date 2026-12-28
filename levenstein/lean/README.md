@@ -4,8 +4,8 @@ Lean and Mathlib v4.37.1. In this directory: `lake exe cache get && lake build`.
 No `sorry`, no own axioms, no `native_decide`. The construction of Kneser's function comes from the
 project in `kneser/lean`, which is used through its relative path.
 
-Main theorem: `Levenstein.levenstein_convergence_e` in `LevensteinConvergence/Final.lean` (base e, no
-hypotheses). Other bases: `Levenstein.levenstein_convergence_of_geometry`, with the geometric
+Main theorems (base e, no hypotheses): `Levenstein.sexpinit_convergence_e` in
+`LevensteinConvergence/Sexpinit.lean` and `Levenstein.levenstein_convergence_e` in `LevensteinConvergence/Final.lean`. Other bases: `Levenstein.levenstein_convergence_of_geometry`, with the geometric
 estimates (`Data.Geometry`, Lemma 2 of `levenstein/text/convergence-draft.tex`) as a hypothesis.
 
 | File | Content |
@@ -17,15 +17,27 @@ estimates (`Data.Geometry`, Lemma 2 of `levenstein/text/convergence-draft.tex`) 
 | Num, OrbitE, Cert, Eval | error bounds for exp, log and the regular Abel function |
 | Data, Checks | certificates for base e and their test in the kernel |
 | GeomE, BaseE, Final | Lemma 2 and Theorem 5 for base e |
+| Renorm | the correction and one step of `sexpinit`, error recursion |
+| Region, GeomC | the bound for the corrected step, base e |
+| Sexpinit | convergence of `sexpinit` |
 
 `tools/gen.py` generated `Data.lean` (run it in this directory with `PYTHONPATH=tools`). Its output is
 not trusted: the kernel tests every entry.
 
 ## Which settings of `fatou.gp` are covered
 
-The theorem is about the radii `ctr=8/10`, `ir=7/10` with exact arithmetic. `sexpinit` selects these
-radii for base e, but also corrects the first coefficients between the steps (`renormr`), which is not
-covered. `matrix_ir` solves exactly these equations when called with `8/10, 7/10` or with
-`matrixradius=1`; without these arguments it uses `ctr=0.5833`, `ir=24/25`, which is not covered.
+Both theorems are about the radii `ctr=8/10`, `ir=7/10`, which `sexpinit` selects for base e, with exact
+arithmetic.
 
-Also not covered: rounding errors, Theorem 6 of the draft, Lemma 2 for bases other than e.
+* `sexpinit_convergence_e`: the iteration of `sexpinit`, i.e. correction of the first two coefficients
+  (`corr`, `renormr` in the program), then one step with new numbers of sample points and theta terms
+  (`cstep`). These numbers are arbitrary sequences that tend to infinity.
+* `levenstein_convergence_e`: the linear system that `matrix_ir` solves when called with `8/10, 7/10` or with
+  `matrixradius=1`. Without these arguments it uses `ctr=0.5833`, `ir=24/25`, which is not covered.
+
+The program applies exp or log repeatedly as long as the distance to the centre decreases; the
+theorems use one application. That this gives the same equations is checked with interval arithmetic
+(`../text/verify_sexpinit.py`), not in Lean.
+
+Also not covered: rounding errors, the rule by which the program chooses the numbers of points, Theorem 8
+of the draft, and the estimates for bases other than e.

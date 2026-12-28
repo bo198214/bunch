@@ -46,7 +46,9 @@ def curveOK (j : ℤ) (P : Pc) : Bool :=
   let s := P.ε - ε0 - PU / 64 - 80
   invOK P.e P.l P.lx P.ly P.a P.b P.ε && decide (0 ≤ s) &&
   decide (u * u + v * v ≤ (64 * s) * (64 * s)) && decide (0 ≤ cap) &&
-  decide ((P.e.x - PX) * (P.e.x - PX) + P.e.y * P.e.y ≤ cap * cap)
+  decide ((P.e.x - PX) * (P.e.x - PX) + P.e.y * P.e.y ≤ cap * cap) &&
+  decide (1000 * (PX - P.e.x + P.e.ρ + 200) ≤ 264 * PY) &&
+  decide (1000 * (P.e.x - PX + P.e.ρ + 200) ≤ 344 * PY)
 
 def allFrom (t : ℤ → Pc → Bool) : ℤ → List Pc → Bool
   | _, [] => true

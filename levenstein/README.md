@@ -44,17 +44,22 @@ large bases (10^6) `sexpinit` stops with an error, in the original as well; `kne
 
 ## What is proved
 
-The statement is about the linear system of fatou.gp with N coefficients and Q theta terms. For every
-even N ≥ 2 and every Q ≥ 1 it has exactly one solution, and the iteration for fixed N and Q converges
-to it from every start. For N, Q → ∞ the solutions converge geometrically, up to an additive constant,
-to the slog of Kneser's construction.
+Both statements are for exact arithmetic, N coefficients and Q theta terms.
+
+1. **Linear system.** For every even N ≥ 2 and every Q ≥ 1 it has exactly one solution, and for N, Q → ∞
+   the solutions converge geometrically, up to an additive constant, to the slog of Kneser's construction.
+2. **`sexpinit`.** The iteration with its correction of two coefficients before every step converges to the
+   slog of Kneser's construction from every start, if the numbers N and Q used in the steps tend to
+   infinity. In every step the error is multiplied by at most 0.87, plus a term that is geometrically
+   small in N and Q.
 
 | Setting | Radii (base e) | Status |
 |---|---|---|
-| system with `ctr=8/10`, `ir=7/10`: `matrix_ir(b,N,Q,8/10,7/10)`, `F.matrix(N, Q, 0.8, 0.7)` | 0.8, 0.7 | proved for base e, also in Lean |
-| `sexpinit`, `F.iterate()` | 0.8, 0.7 | not proved: it corrects two coefficients before every pass and increases N and Q |
+| `sexpinit(b)`, `F.iterate()` | 0.8, 0.7 | proved for 1.9 ≤ b ≤ 9.26 with interval arithmetic; for b = e also in Lean |
+| `matrix_ir(b,N,Q,8/10,7/10)`, `F.matrix(N, Q, 0.8, 0.7)` | 0.8, 0.7 | proved for 1.9 ≤ b ≤ 10 with interval arithmetic; for b = e also in Lean |
 | `matrix_ir(b)` without radii, `F.matrix()` | 0.5833, 0.96 | not proved: the estimates do not cover these radii |
 | kneser.gp | | not proved |
 
-The proof assumes exact arithmetic. For bases other than e the Lean theorem has the geometric
-estimates as a hypothesis.
+Not proved for `sexpinit`: that the program's own rule for choosing N and Q would make them tend to
+infinity if it ran forever, and the bases b > 9.26, for which it selects the inner radius 15/16.
+The proof is in `text/convergence-draft.tex`, a draft that has not been refereed.

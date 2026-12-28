@@ -177,7 +177,8 @@ lemma arc_cases {w0 : ℂ} (hw0 : w0 ∈ w0e.D) {z : ℂ} (hz : ‖z - p.re‖ =
 lemma curve_pt {w0 : ℂ} (hw0 : w0 ∈ w0e.D) {a b : ℕ} (hab : a < b) (hb : b ≤ 32) {t : ℝ}
     (h0 : (a : ℝ) / (32 : ℕ) ≤ t) (h1 : t ≤ (b : ℝ) / (32 : ℕ)) :
     ∃ z ∈ Str p, AA (Real.exp 1) p z = AA (Real.exp 1) p w0 + t * p ∧
-      ‖z - p.re‖ ≤ (if 8 ≤ a ∧ b ≤ 24 then 0.484 else 0.568) * p.im := by
+      ‖z - p.re‖ ≤ (if 8 ≤ a ∧ b ≤ 24 then 0.484 else 0.568) * p.im ∧
+      -0.264 * p.im ≤ z.re - p.re ∧ z.re - p.re ≤ 0.344 * p.im := by
   have hT := T_pos
   have hd := B.im_pos
   obtain ⟨d1, d2⟩ := im_bounds B
@@ -185,7 +186,7 @@ lemma curve_pt {w0 : ℂ} (hw0 : w0 ∈ w0e.D) {a b : ℕ} (hab : a < b) (hb : b
   obtain ⟨P, hP⟩ := allFrom_sound _ _ curve_ok j (by rw [lenC]; omega)
   rw [zero_add] at hP
   simp only [curveOK, Bool.and_eq_true, decide_eq_true_eq] at hP
-  obtain ⟨⟨⟨⟨h2, h3⟩, h4⟩, h5⟩, h6⟩ := hP
+  obtain ⟨⟨⟨⟨⟨⟨h2, h3⟩, h4⟩, h5⟩, h6⟩, h8⟩, h9⟩ := hP
   set s := P.ε - ε0 - PU / 64 - 80 with hs
   have hA : ‖AA (Real.exp 1) p w0 + t * p - cx P.lx P.ly‖ ≤ P.ε / (T : ℝ) := by
     have b1 := (w0_val B hw0).2
@@ -244,7 +245,30 @@ lemma curve_pt {w0 : ℂ} (hw0 : w0 ∈ w0e.D) {a b : ℕ} (hab : a < b) (hb : b
         = (P.ε - 16) / τ := by field_simp; ring
     rw [this]; gcongr; linarith
   obtain ⟨z, z1, z2, z3⟩ := inv_sound B h2 hA
-  refine ⟨z, z2, z3, (cap_sound B h5 h6 z1).trans ?_⟩
+  have hre : |z.re - P.e.x / (T : ℝ)| ≤ P.e.ρ / (T : ℝ) := by
+    have := (Complex.abs_re_le_norm (z - P.e.pt)).trans (Ent.mem_D.1 z1)
+    simpa [Ent.pt, cx] using this
+  have hpr := abs_le.1 (re_near B)
+  have hre' := abs_le.1 hre
+  have k1 : (PX - P.e.x + P.e.ρ + 200 : ℝ) / (T : ℝ) ≤ 0.264 * (PY / (T : ℝ)) := by
+    rw [← mul_div_assoc]; refine div_le_div_of_nonneg_right ?_ hT.le
+    have := (Int.cast_le (R := ℝ)).2 h8
+    push_cast at this ⊢
+    linarith
+  have k2 : (P.e.x - PX + P.e.ρ + 200 : ℝ) / (T : ℝ) ≤ 0.344 * (PY / (T : ℝ)) := by
+    rw [← mul_div_assoc]; refine div_le_div_of_nonneg_right ?_ hT.le
+    have := (Int.cast_le (R := ℝ)).2 h9
+    push_cast at this ⊢
+    linarith
+  have k3 := abs_le.1 (im_near B)
+  have k4 : (0 : ℝ) < 1 / (T : ℝ) := by positivity
+  have f1 : (PX - P.e.x + P.e.ρ + 200 : ℝ) / (T : ℝ)
+      = PX / (T : ℝ) - P.e.x / (T : ℝ) + P.e.ρ / (T : ℝ) + 200 * (1 / (T : ℝ)) := by ring
+  have f2 : (P.e.x - PX + P.e.ρ + 200 : ℝ) / (T : ℝ)
+      = P.e.x / (T : ℝ) - PX / (T : ℝ) + P.e.ρ / (T : ℝ) + 200 * (1 / (T : ℝ)) := by ring
+  have f3 : (64 : ℝ) / (T : ℝ) = 64 * (1 / (T : ℝ)) := by ring
+  rw [f1] at k1; rw [f2] at k2; rw [f3] at k3 hpr
+  refine ⟨z, z2, z3, (cap_sound B h5 h6 z1).trans ?_, by linarith, by linarith⟩
   by_cases hc : 8 ≤ a ∧ b ≤ 24
   · have hc' : 8 ≤ (j : ℤ) ∧ (j : ℤ) < 24 := by omega
     simp only [hc, hc', and_self, if_true]
