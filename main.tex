@@ -1442,7 +1442,7 @@ powers of a a square matrix.
   knowledge \ref{wk:iteration:powerseries:parabolic}.
 \end{proof}
 The choice of the branches matters. If we would take the same branch $z^{w;k}$ with $k\neq 0$ for all
-eigenvalues, then the entry $(0,0)$ of the matrix power would be $1^{w;k}=e^{2\pi\I kw}$, which is not 1 for $w\notin\Q$. 
+eigenvalues, then the entry $(0,0)$ of the matrix power would be $1^{w;k}=e^{2\pi\I kw}$, which is not 1 unless $kw\in\Z$. 
 So the matrix power would not be a Carleman matrix. 
 
 \paragraph{Matrix logarithm.} In the situation of \propref{prop:matit} the matrix
@@ -1525,17 +1525,40 @@ first row on both sides we get:
   \regitO{f}{w}(z) = \sum_{n=0}^\infty
   \binom{w}{n} \sum_{m=0}^n \binom{n}{m} (-1)^{n-m} f^{[m]}(z).
 \end{align}
-This is a powerseries (coefficient) equality. In the case $f_1< 1$
-both sides converge for $z$ in some vicinity of 0. This vicinity can
-be extended to the basin of attraction (of 0). TODO, TODO case
+This is a powerseries (coefficient) equality. For $f_1<1$ the following proposition shows for
+which $z$ and $w$ the right side converges as a series of numbers. TODO case
 $f_1=1$. 
 
-\begin{proposition}
-  Let $f$ be a function with fixed point $z_0$, set $\lambda:=f'(z_0)$. If
-  $0<\lambda\le 1$ then regular iteration
-  applied to $z_0$ can be expressed with \eqref{eq:ireg:newton} 
-  for $z$ in the basin of attraction of $z_0$.
+\begin{proposition}\label{prop:newton}
+  Let $f$ be holomorphic at the fixed point $z_0$ with $0<\lambda:=f'(z_0)<1$, let $\chi$ be the
+  Schröder function at $z_0$, normalized by $\chi(z_0)=0$, $\chi'(z_0)=1$, and let $z$ be in the basin of attraction of $z_0$. If
+  $\chi^{[-1]}$ can be continued holomorphically to a neighborhood of the closed disk
+  \begin{align}\label{eq:newton:disk}
+    \abs{x}\le \abs{\chi(z)}\cdot\max(1,\lambda^{\Re(w)})
+  \end{align}
+  and $\chi^{[-1]}(\chi(z))=z$, then the series \eqref{eq:ireg:newton} converges to
+  $\chi^{[-1]}(\lambda^w\chi(z))$, i.e.\ to the regular iterate of $f$ at $z_0$.
 \end{proposition}
+\begin{proof}
+  Let $\chi^{[-1]}(x)=z_0+\sum_{j=1}^\infty c_jx^j$, $\zeta=\chi(z)$ and $u=\Re(w)$. By
+  $\chi^{[-1]}(\lambda x)=f(\chi^{[-1]}(x))$ we have
+  $f^{[m]}(z)=\chi^{[-1]}(\lambda^m\zeta)$ for all $m\ge 0$, hence
+  \begin{align*}
+    \sum_{m=0}^n\binom{n}{m}(-1)^{n-m}f^{[m]}(z) = z_0\delta^0_n+\sum_{j=1}^\infty c_j\zeta^j(\lambda^j-1)^n.
+  \end{align*}
+  By the binomial series $\sum_{n=0}^\infty\binom{w}{n}(\lambda^j-1)^n=\lambda^{jw}$. So the assertion follows if we can
+  exchange the summation over $n$ and $j$, for which it is sufficient that
+  \begin{align*}
+    \sum_{j=1}^\infty\abs{c_j\zeta^j} S_j<\infty,\quad S_j=\sum_{n=0}^\infty \abs{\binom{w}{n}}(1-\lambda^j)^n.
+  \end{align*}
+  There is a constant $K$ with $\abs{\binom{w}{n}}\le K (n+1)^{-1-u}$. So $S_j$ is bounded for $u>0$, it
+  is $O(j)$ for $u=0$ and $O(\lambda^{ju})$ for $u<0$. In each case the sum over $j$ converges, because the
+  powerseries of $\chi^{[-1]}$ converges absolutely in a disk that is bigger than \eqref{eq:newton:disk}.
+\end{proof}
+The assumption on $\chi^{[-1]}$ can not be omitted. For example $f(z)=\frac{1}{2}z(1-z)$ has the fixed point 0 with
+$\lambda=\frac{1}{2}$, and $z=0.9$ is in its basin of attraction. For $w=0$ the right side of
+\eqref{eq:ireg:newton} is $0.9$, but the regular iteration gives
+$\chi^{[-1]}(\chi(0.9))=0.1$, because $f(0.9)=f(0.1)$. 
 
 %\newcommand{\sreg}{\sigma_{\text{reg}}}
 \newcommand{\sreg}{\operatorname{regSf}}
@@ -1565,6 +1588,13 @@ the regular tetrational setting $z_0=1$:
   \rsexp_b(w)=\sum_{n=0}^\infty
   \binom{w}{n} \sum_{m=0}^n \binom{n}{m} (-1)^{n-m} \exp_b^{[m]}(1)
 .\end{align}
+For $1<b<\eta$ it converges for all $w$ with $\Re(w)>-2$ by \propref{prop:newton}: 
+Let $\chi$ be the Schröder function of $\exp_b$ at $b^-$. We have $\chi(1)=\lambda\chi(0)$ with
+$\lambda=\ln(b^-)$. The function $\chi^{[-1]}$ can be continued by
+$\chi^{[-1]}(x)=\log_b(\chi^{[-1]}(\lambda x))$ as long as $\chi^{[-1]}(\lambda x)\neq
+0$. If $\chi^{[-1]}(y)=0$ then $\chi^{[-1]}(\lambda^ny)=\exp_b^{[n]}(0)=\chi^{[-1]}(\lambda^n\chi(0))$ for all $n$,
+and since $\chi^{[-1]}$ is injective near 0 we get $y=\chi(0)$. So $\chi^{[-1]}$ is holomorphic for
+$\abs{x}<\frac{\abs{\chi(0)}}{\lambda}=\frac{\abs{\chi(1)}}{\lambda^2}$, and \eqref{eq:newton:disk} is contained in this disk for $\Re(w)>-2$.
 
 %where $\exp_a^{[m]}(x)$ is an iterated exponential at point $x$.
 %By Henryk: This is already generally explained for functions $f$
