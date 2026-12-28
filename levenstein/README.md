@@ -60,12 +60,12 @@ Statements 1, 2 and 4 are for exact arithmetic, N coefficients and Q theta terms
 
 | Setting | Radii (base e) | Status |
 |---|---|---|
-| `sexpinit(b)`, `F.iterate()` | 0.8, 0.7 | proved for 1.9 ≤ b ≤ 9.26 with interval arithmetic; for b = e the convergence also in Lean |
-| `matrix_ir(b,N,Q,8/10,7/10)`, `F.matrix(N, Q, 0.8, 0.7)` | 0.8, 0.7 | proved for 1.9 ≤ b ≤ 10 with interval arithmetic; for b = e the convergence also in Lean |
+| `sexpinit(b)`, `F.iterate()` | 0.8, 0.7 | proved for 1.9 ≤ b ≤ 9.26 with interval arithmetic; for b = e also in Lean |
+| `matrix_ir(b,N,Q,8/10,7/10)`, `F.matrix(N, Q, 0.8, 0.7)` | 0.8, 0.7 | proved for 1.9 ≤ b ≤ 10 with interval arithmetic; for b = e also in Lean |
 | `matrix_ir(b)` without radii, `F.matrix()` | 0.5833, 0.96 | not proved: the estimates do not cover these radii |
 | kneser.gp | | not proved |
 
 Not proved for `sexpinit`: that the program's own rule for choosing N and Q would make them tend to
 infinity if it ran forever, and the bases b > 9.26, for which it selects the inner radius 15/16.
-Lean proves the convergence for b = e with weaker statements on the rate; the [Lean README](lean/README.md) lists the
+For b = e Lean proves the same statements with slightly larger contraction factors; the [Lean README](lean/README.md) lists the
 differences. The proofs are in `text/levenstein-convergence.tex`, a draft that has not been refereed.

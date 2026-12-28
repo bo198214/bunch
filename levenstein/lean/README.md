@@ -10,12 +10,14 @@ estimates (`Data.Geometry`, Lemma 3 of the article `levenstein/text/levenstein-c
 
 Theorem and lemma numbers refer to that article.
 
-Compared with the article the main theorems are weaker:
+Differences between the Lean theorems and the article:
 
-* Theorem 5: the factor is 0.99 instead of 0.9803; the error is bounded by C(R'^N + σ^Q) for some R', σ < 1, not for
-  every R' > 4/5, and for the function on smaller disks, not for the coefficients (part 2 of the theorem).
-* Theorem 7: only the convergence is stated. The error recursion is the lemma `cstep_error`, used with the factor 0.91
-  instead of 0.867; the bound for bounded numbers N, Q is not formalized.
+* `levenstein_convergence_e` (Theorem 5, parts 1 and 3): the factor is 0.99 instead of 0.9803; the error of the function
+  is bounded by C(R'^N + σ^Q) for some R', σ < 1.
+* `sexpinit_convergence_e` (Theorem 7): states only the convergence.
+* `rates_e` (`Rates.lean`): Theorem 5, part 2, and the error recursion and the bound for bounded numbers N, Q in Theorem 7,
+  for every R' with 4/5 < R' < 1. The factor is 0.91 instead of 0.867, and the distance is measured to the truncated
+  power series instead of the full one.
 
 | File | Content |
 |---|---|
@@ -29,13 +31,14 @@ Compared with the article the main theorems are weaker:
 | Renorm | the correction and one step of `sexpinit`, error recursion |
 | Region, GeomC | the bound for the corrected step, base e |
 | Sexpinit | convergence of `sexpinit` |
+| Rates | error bounds for both methods, base e |
 
 `tools/gen.py` generated `Data.lean` (run it in this directory with `PYTHONPATH=tools`). Its output is
 not trusted: the kernel tests every entry.
 
 ## Which settings of `fatou.gp` are covered
 
-Both theorems are about the radii `ctr=8/10`, `ir=7/10`, which `sexpinit` selects for base e, with exact
+The theorems are about the radii `ctr=8/10`, `ir=7/10`, which `sexpinit` selects for base e, with exact
 arithmetic.
 
 * `sexpinit_convergence_e`: the iteration of `sexpinit`, i.e. correction of the first two coefficients

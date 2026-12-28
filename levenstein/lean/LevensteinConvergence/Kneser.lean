@@ -43,29 +43,41 @@ lemma disk_sub {W : Set ℂ} (hW : IsOpen W)
   rw [circleIntegral.integral_sub_inv_of_mem_ball hb] at h5
   exact Complex.two_pi_I_ne_zero h5
 
-/-- Taylor series on a ball, with geometric bound on a smaller one -/
+/-- Taylor series on a ball, with geometric bound on a smaller one. Every rate above the quotient of the
+radii is possible. -/
 lemma taylor_geom {f : ℂ → ℂ} {c : ℂ} {ρ' ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < ρ')
     (hf : DifferentiableOn ℂ f (ball c ρ')) :
     ∃ (a : ℕ → ℂ) (C σ : ℝ), 0 ≤ σ ∧ σ < 1 ∧ (∀ k, ‖a k‖ * ρ ^ k ≤ C * σ ^ k) ∧
-      ∀ z ∈ closedBall c ρ, HasSum (fun k => a k * (z - c) ^ k) (f z) := by
-  obtain ⟨t, ht1, ht2⟩ := exists_between hρ'
-  have ht0 : 0 < t := hρ.trans ht1
-  obtain ⟨C, hC⟩ : ∃ C, ∀ z ∈ sphere c t, ‖f z‖ ≤ C :=
-    (isCompact_sphere c t).exists_bound_of_continuousOn
-      (hf.continuousOn.mono fun z hz => by rw [mem_sphere] at hz; rw [mem_ball, hz]; exact ht2)
-  have hcl : DiffContOnCl ℂ f (ball c t) :=
-    (hf.mono (closedBall_subset_ball ht2)).diffContOnCl_ball subset_rfl
-  refine ⟨fun k => (k.factorial : ℂ)⁻¹ * iteratedDeriv k f c, C, ρ / t, by positivity,
-    (div_lt_one ht0).2 ht1, fun k => ?_, fun z hz => ?_⟩
-  · have h1 := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le k ht0 hcl hC
+      (∀ z ∈ closedBall c ρ, HasSum (fun k => a k * (z - c) ^ k) (f z)) ∧
+      ∀ σ', ρ / ρ' < σ' → ∃ C', ∀ k, ‖a k‖ * ρ ^ k ≤ C' * σ' ^ k := by
+  have key : ∀ t, 0 < t → t < ρ' → ∃ C, ∀ k : ℕ,
+      ‖(k.factorial : ℂ)⁻¹ * iteratedDeriv k f c‖ * ρ ^ k ≤ C * (ρ / t) ^ k := by
+    intro t ht0 ht2
+    obtain ⟨C, hC⟩ : ∃ C, ∀ z ∈ sphere c t, ‖f z‖ ≤ C :=
+      (isCompact_sphere c t).exists_bound_of_continuousOn
+        (hf.continuousOn.mono fun z hz => by rw [mem_sphere] at hz; rw [mem_ball, hz]; exact ht2)
+    have hcl : DiffContOnCl ℂ f (ball c t) :=
+      (hf.mono (closedBall_subset_ball ht2)).diffContOnCl_ball subset_rfl
+    refine ⟨C, fun k => ?_⟩
+    have h1 := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le k ht0 hcl hC
     have h2 : (0 : ℝ) < k.factorial := by exact_mod_cast k.factorial_pos
     rw [norm_mul, norm_inv, Complex.norm_natCast]
     calc (k.factorial : ℝ)⁻¹ * ‖iteratedDeriv k f c‖ * ρ ^ k
         ≤ (k.factorial : ℝ)⁻¹ * (k.factorial * C / t ^ k) * ρ ^ k := by gcongr
       _ = C * (ρ / t) ^ k := by rw [div_pow]; field_simp
+  obtain ⟨t, ht1, ht2⟩ := exists_between hρ'
+  have ht0 : 0 < t := hρ.trans ht1
+  obtain ⟨C, hC⟩ := key t ht0 ht2
+  refine ⟨fun k => (k.factorial : ℂ)⁻¹ * iteratedDeriv k f c, C, ρ / t, by positivity,
+    (div_lt_one ht0).2 ht1, hC, fun z hz => ?_, fun σ' hσ' => ?_⟩
   · have h1 := Complex.hasSum_taylorSeries_on_ball hf (closedBall_subset_ball hρ' hz)
     convert h1 using 2 with k
     simp only [smul_eq_mul]; ring
+  · have h0 : 0 < ρ' := hρ.trans hρ'
+    have h1 : 0 < σ' := (div_pos hρ h0).trans hσ'
+    obtain ⟨C', hC'⟩ := key (ρ / σ') (by positivity) (by
+      rw [div_lt_iff₀ h1]; rwa [div_lt_iff₀ h0, mul_comm] at hσ')
+    exact ⟨C', fun k => by simpa [div_div_cancel₀ hρ.ne'] using hC' k⟩
 
 namespace Kneser
 variable {b : ℝ} {p : ℂ} {Φ : ℂ → ℂ}
@@ -131,12 +143,13 @@ theorem exact_of_kneser (B : Base D.b D.p) (hα : D.αp = regularAbel D.b D.p) {
     (hρ : D.ρ ≤ 1) (hw : ∀ t ∈ Icc (0 : ℝ) 1, D.w t ∈ Str D.p ∧ D.αp (D.w t) = D.a0 + t)
     (hη : ∀ z : ℂ, ‖z - D.c‖ = D.r → 0 < z.im → ¬ D.CondE z → ¬ D.CondL z → ‖D.η z‖ ≤ 1) :
     ∃ (qs : ℕ → ℝ) (cs : ℕ → ℂ) (C R' σ : ℝ), Exact D Φ qs cs ∧ 0 ≤ R' ∧ R' < 1 ∧ 0 ≤ σ ∧ σ < 1 ∧
-      (∀ m, |qs m| ≤ C * R' ^ m) ∧ (∀ k, ‖cs k‖ ≤ C * σ ^ k) := by
+      (∀ m, |qs m| ≤ C * R' ^ m) ∧ (∀ k, ‖cs k‖ ≤ C * σ ^ k) ∧
+      ∀ R₁, D.R < R₁ → ∃ C₁, ∀ m, |qs m| ≤ C₁ * R₁ ^ m := by
   have hp := B.im_pos
   have hrp : D.r < D.p.im := by rw [r]; nlinarith
   have hr' : (D.r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
   -- power series
-  obtain ⟨a, C1, R', hR0, hR1, hab, has⟩ := taylor_geom (f := fun z => Φ z - D.Lf z)
+  obtain ⟨a, C1, R', hR0, hR1, hab, has, hrate⟩ := taylor_geom (f := fun z => Φ z - D.Lf z)
     (c := (D.c : ℂ)) hr hrp (by
       intro z hz
       have hz' : |z.im| < D.p.im := by
@@ -200,7 +213,7 @@ theorem exact_of_kneser (B : Base D.b D.p) (hα : D.αp = regularAbel D.b D.p) {
   obtain ⟨δ, hδ, hδW⟩ := (isCompact_closedBall (0 : ℂ) ‖E0‖).exists_thickening_subset_open
     K.isOpen_W hdisk
   rw [thickening_closedBall hδ (norm_nonneg _)] at hδW
-  obtain ⟨v, C2, σ, hσ0, hσ1, hvb, hvs⟩ := taylor_geom hE0n (by linarith : ‖E0‖ < δ + ‖E0‖)
+  obtain ⟨v, C2, σ, hσ0, hσ1, hvb, hvs, -⟩ := taylor_geom hE0n (by linarith : ‖E0‖ < δ + ‖E0‖)
     (hu.mono hδW)
   have hser : ∀ y : ℂ, ‖y‖ ≤ 1 → HasSum (fun k => v k * E0 ^ k * y ^ k) (u (E0 * y)) := by
     intro y hy
@@ -223,13 +236,22 @@ theorem exact_of_kneser (B : Base D.b D.p) (hα : D.αp = regularAbel D.b D.p) {
     refine (hvb k).trans ?_
     gcongr
     linarith [le_abs_self C2, abs_nonneg C1]
+  have hrate' : ∀ R₁, D.R < R₁ → ∃ C₁, ∀ m, |(a (m + 1)).re * D.r ^ (m + 1)| ≤ C₁ * R₁ ^ m := by
+    intro R₁ h1
+    obtain ⟨C', hC'⟩ := hrate R₁ (by rw [r, mul_div_cancel_right₀ _ hp.ne']; exact h1)
+    refine ⟨C' * R₁, fun m => ?_⟩
+    rw [abs_mul, abs_of_pos (pow_pos hr _)]
+    calc |(a (m + 1)).re| * D.r ^ (m + 1) ≤ ‖a (m + 1)‖ * D.r ^ (m + 1) := by
+          gcongr; exact Complex.abs_re_le_norm _
+      _ ≤ C' * R₁ ^ (m + 1) := hC' _
+      _ = _ := by ring
   have hnode : ∀ z : ℂ, ‖z - D.c‖ = D.r → 0 < z.im → |z.im| < D.p.im ∧ z ∈ Str D.p := by
     intro z hz hz'
     have := im_lt_of_disk hz.le hrp
     exact ⟨this, hz', (le_abs_self _).trans_lt this⟩
   have hinner : D.ρ * D.r < D.p.im := (mul_le_of_le_one_left hr.le hρ).trans_lt hrp
   refine ⟨fun m => (a (m + 1)).re * D.r ^ (m + 1), fun k => v k * E0 ^ k, |C1| + |C2|, R', σ,
-    ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, hR0, hR1, hσ0, hσ1, hqb, hcb⟩
+    ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, hR0, hR1, hσ0, hσ1, hqb, hcb, hrate'⟩
   · exact Summable.of_nonneg_of_le (fun _ => abs_nonneg _) hqb
       ((summable_geometric_of_lt_one hR0 hR1).mul_left _)
   · exact Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hcb
@@ -298,7 +320,7 @@ theorem levenstein_convergence {D : Data} {κ : ℝ} (B : Base D.b D.p)
     rw [map_sub, ← K.symm _ h0, ← Data.Lf_symm B h0, hc]
   obtain ⟨t, ht⟩ := Complex.conj_eq_iff_real.1 h1
   obtain ⟨s, M, hs, hη, -, -⟩ := G.theta
-  obtain ⟨qs, cs, C, R', σ, E, a1, a2, a3, a4, a5, a6⟩ := Data.exact_of_kneser B hα (K.sub_const t)
+  obtain ⟨qs, cs, C, R', σ, E, a1, a2, a3, a4, a5, a6, -⟩ := Data.exact_of_kneser B hα (K.sub_const t)
     (by rw [← ht]; ring) G.r_pos hR G.ρ_lt.le hw
     fun z b1 b2 b3 b4 => (hη z b1 b2 b3 b4).trans hs.le
   exact ⟨t, R', σ, a1, a2, a3, a4, fun δ hδ => Data.convergence G E a1 a2 a3 a4 a5 a6 hδ⟩
