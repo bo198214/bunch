@@ -1667,8 +1667,8 @@ first row on both sides we get:
   \binom{w}{n} \sum_{m=0}^n \binom{n}{m} (-1)^{n-m} f^{[m]}(z).
 \end{align}
 This is a powerseries (coefficient) equality. For $f_1<1$ the following proposition shows for
-which $z$ and $w$ the right side converges as a series of numbers. TODO case
-$f_1=1$. 
+which $z$ and $w$ the right side converges as a series of numbers. The case
+$f_1=1$ follows in \propref{prop:newton:halfplane}.
 
 \begin{proposition}\label{prop:newton}
   Let $f$ be holomorphic at the fixed point $z_0$ with $0<\lambda:=f'(z_0)<1$, let $\chi$ be the
@@ -1739,6 +1739,43 @@ $\chi^{[-1]}(x)=\log_b(\chi^{[-1]}(\lambda x))$ as long as $\chi^{[-1]}(\lambda 
 and since $\chi^{[-1]}$ is injective near 0 we get $y=\chi(0)$. So $\chi^{[-1]}$ is holomorphic for
 $\abs{x}<\frac{\abs{\chi(0)}}{\lambda}=\frac{\abs{\chi(1)}}{\lambda^2}$, and \eqref{eq:newton:disk} is contained in this disk for $\Re(w)>-2$.
 Further $\chi^{[-1]}(\chi(1))=1$, because $\chi$ is strictly increasing on the real interval $(-\infty,b^-]$.
+
+
+In the case $f'(z_0)=1$ there is no Schröder function. Here we use the behaviour of the superfunction in a halfplane.
+\begin{proposition}\label{prop:newton:halfplane}
+  Let $\delta>0$ and let $\sigma$ be bounded and holomorphic on a neighborhood of the halfplane $\Re(w)\ge-\delta$. Then
+  \begin{align*}
+    \sigma(w)=\sum_{n=0}^\infty\binom{w}{n}\Delta^n[\sigma](0),\quad \Re(w)>-\delta.
+  \end{align*}
+\end{proposition}
+\begin{proof}
+  Let $n\ge 1$. The partial sum $\sigma_n(w)$ up to index $n$ is the interpolation polynomial of $\sigma$ at $0,\dots,n$. By the residue theorem 
+  \begin{align*}
+    \sigma(w)-\sigma_n(w)=\frac{1}{2\pi\I}\oint\frac{w(w-1)\dotsm(w-n)}{s(s-1)\dotsm(s-n)}\,\frac{\sigma(s)}{s-w}\,ds
+  \end{align*}
+  for a closed path around $0,\dots,n$ and $w$ in the halfplane. As $\sigma$ is bounded, we can move the path to the line $\Re(s)=-\delta$. There
+  $\abs{s-j}\ge j+\delta$, and the integral of $\abs{s(s-w)}^{-1}$ is finite. So for fixed $w$ 
+  \begin{align*}
+    \abs{\sigma(w)-\sigma_n(w)}\le C\,\frac{\abs{w(w-1)\dotsm(w-n)}}{(1+\delta)(2+\delta)\dotsm(n+\delta)}=O\left(n^{-\Re(w)-\delta}\right)\to 0.
+  \end{align*}
+\end{proof}
+Let $f$ be holomorphic at the fixed point $z_0$ with $f'(z_0)=1$, $f\neq\id$, let $\alpha$ be the regular Abel function on an attracting petal, and
+let $z$ be in this petal. If $\sigma(w)=\alpha^{[-1]}(\alpha(z)+w)$ is defined and bounded for $\Re(w)\ge-\delta$, then by the proposition
+\eqref{eq:ireg:newton} converges to the regular iterate $\sigma(w)$ for $\Re(w)>-\delta$.
+
+\begin{corollary}
+  Equation \eqref{eq:rsexp:newton} is also valid for $b=\eta$ and $\Re(w)>-2$.
+\end{corollary}
+\begin{proof}
+  By \propref{prop:Ecalle} $\alpha$ behaves like the coordinate $W$ of \eqref{eq:petal} up to $O(\log\abs{W})$. So $\alpha^{[-1]}$ is defined and injective on a region
+  $\Re(w)>c_1-c_2\abs{\Im(w)}$, and it tends to $\rme$ for $w\to\infty$ there. This gives $\sigma=\rsexp_\eta$ on such a region. 
+  We continue $\sigma$ step by step to the left by $\sigma(w)=\log_\eta(\sigma(w+1))$. This is possible on a halfplane as long as $\sigma(w+1)\neq
+  0$. If $\sigma(w')=0$ then $\sigma(w'+n)=\exp_\eta^{[n]}(0)=\sigma(-1+n)$ for all $n$, and by the injectivity for big real
+  part $w'=-1$. So $\sigma$ is holomorphic for $\Re(w)>-2$. For $0<\delta<2$ the halfplane $\Re(w)\ge-\delta$ is the union of a compact set and a part of the above region,
+  hence $\sigma$ is bounded there.
+\end{proof}
+For $b=\eta$ the convergence is slow. With $n=1000$ the error is about $10^{-9}$ for $w=\frac{1}{2}$ and
+$5\cdot 10^{-6}$ for $w=-\frac{1}{2}$, and many digits are necessary because of cancellation.
 
 %where $\exp_a^{[m]}(x)$ is an iterated exponential at point $x$.
 %By Henryk: This is already generally explained for functions $f$
@@ -2797,8 +2834,7 @@ For $1<a<b$ we can make the following assertions:
 \item If $b>\eta$ 
   \begin{enumerate}
   \item then $\mu_{a,b}$ is strictly increasing, unbounded
-    above and infinitely differentiable \cite{Viana:hairs} TODO[covers
-    that all bases?].
+    above and infinitely differentiable, see \propref{prop:basechange:smooth}.
   \item $\mu_{a,b}$ maps $(-\infty,\infty)\mapsto ((a,b)^+,\infty)$
     where $(a,b)^+:=\log_a(\mu_{a,b}(0))$; $\mu_{a,b}(0)>0$; $(a,b)^+\ge a^+$ if $a\le\eta$.
   \item $\mu_{b,a}$ maps $((a,b)^+,\infty)\mapsto (-\infty,\infty)$ and
@@ -2845,6 +2881,42 @@ conjugate $\log_a$ with it, we obtain a logarithm to base $b$ with a shifted arg
   \\\log_a^{[n]}\circ\exp_b^{[n]}&= \tau\circ \logi_{b,a}^{[n-2]}\circ
   \exp_b^{[n-2]}\label{eq:walker:logi}
 \end{align}
+This representation also shows the differentiability.
+\begin{proposition}\label{prop:basechange:smooth}
+  Let $1<a<b$, and let $J=\R$ if $b>\eta$ and $J=(b^+,\infty)$ if $b\le\eta$. Then the limit \eqref{eq:changeofbase:limit} exists on $J$, and $\mu_{a,b}$ is infinitely
+  differentiable there with $\mu_{a,b}'>0$ and $\mu_{a,b}\ge\tau$.
+\end{proposition}
+\begin{proof}
+  Let $d=-c_{b,a}$, then $d>0$. Let $L(y)=\logi_{b,a}(y)=\log_b(y+d)$, $X_n(x)=\exp_b^{[n]}(x)$ and $h_n=L^{[n]}\circ X_n$. By
+  \eqref{eq:walker:logi} we have to consider the limit $h$ of $h_n$, since $\mu_{a,b}=\tau\circ h$. For $x\in J$ we have $X_n(x)\to\infty$, locally uniformly,
+  and $X_n(x)>0$ for $n\ge 1$. All following constants can be chosen uniformly for $x$ in a compact subset of $J$.
+
+  Let $y_j=L^{[n-j]}(X_n(x))$ for $0\le j\le n$. By $L(y)\ge\log_b(y)$ we have $y_j\ge X_j(x)$, particularly $h_n(x)\ge x$. For
+  $\delta_j=y_j-X_j(x)$ we have $\delta_n=0$ and $\delta_{j-1}=\log_b\left(1+\frac{\delta_j+d}{X_j(x)}\right)$, so the $\delta_j$ are bounded independently of $n$ and $j$. 
+
+  {\em Differentiability.} We continue the functions to a small disk $\abs{z-x}\le\rho_n$ with
+  \begin{align*}
+    \rho_n=\eps\prod_{j=1}^n \max(1,K X_j(x))^{-1},\quad K=b\ln(b),\ 0<\eps\le 1.
+  \end{align*}
+  By $\abs{b^u-1}\le K\abs{u}$ for $\abs{u}\le 1$ we get inductively $\abs{X_j(z)-X_j(x)}\le\eps$ on this disk for $0\le j\le n$. At the points
+  $y_j$, $j\ge 1$, the derivative of $L$ is $\frac{1}{\ln(b)(y_j+d)}$. It is bounded by $\frac{1}{d\ln(b)}$ and tends to 0 for big
+  $X_j(x)$. So for small $\eps$ the functions $L^{[j]}$, $j\le n$, are defined near $X_n(x)$, on a disk with a radius independent of
+  $n$, and have a Lipschitz constant independent of $n$ and $j$. Hence $h_n$ is holomorphic on the disk $\abs{z-x}\le\rho_n$. As 
+  \begin{align*}
+    L(X_{n+1}(z))=X_n(z)+\log_b\left(1+d\,b^{-X_n(z)}\right),
+  \end{align*}
+  the difference $h_{n+1}-h_n$ is $O(b^{-X_n(x)})$ on this disk for $n$ big enough. By Cauchy's estimate its $k$-th derivative at $x$ is $O(\rho_n^{-k}b^{-X_n(x)})$. As $X_{j}(x)$ is the logarithm
+  of $X_{j+1}(x)$ to base $b$, we have $\rho_n^{-1}=O(X_n(x)^2)$. So the sums of $h_{n+1}^{(k)}-h_n^{(k)}$ converge locally uniformly for each $k\ge 0$.
+
+  {\em Positive derivative.} By the chain rule
+  \begin{align*}
+    h_n'(x)=\prod_{j=1}^n\frac{X_j(x)}{y_j+d}=\prod_{j=1}^n\left(1+\frac{\delta_j+d}{X_j(x)}\right)^{-1}.
+  \end{align*}
+  As the $\delta_j$ are bounded and $\sum_j\frac{1}{X_j(x)}$ converges, this has a positive lower bound independent of $n$.
+\end{proof}
+So the inverse function $\mu_{b,a}$ is infinitely differentiable, too. The disks in the proof shrink to a point, so it
+gives no analyticity. For the differentiability of similar limits see also Viana \cite{Viana:hairs}.
+
 \subsection{Numerics}
 Repeated exponentiation quickly exhaust the range of floating point
 numbers. For example for $b=e$, $x=1/8$ there are at most 4 iterations
@@ -2933,6 +3005,28 @@ PS = power series, FP = fixed point, bases are always
 greater 1
 %}
 %\end{table}
+
+\paragraph{Relations between the methods.} The following is proved in the previous sections.
+\begin{itemize}
+\item At a fixed point the matrix power iteration is the regular iteration (\propref{prop:matit}).
+\item The Newton and Lagrange formulae give the regular tetrational at the lower fixed point for $1<b\le\eta$ and
+  $\Re(w)>-2$ (section \ref{sec:NewtonLagrange}).
+\item For $b>\eta$ Kneser's super-logarithm is up to a constant the only Abel function on the region between $\overline{p}$ and $p$ that has the right behaviour at both fixed
+  points (\propref{prop:sickle} and \ref{prop:sickle:exp}). It has the form demanded by the $\theta$-mapping (\propref{prop:theta:kneser}), and near $\eta$ it 
+  coincides with the perturbed Fatou coordinates (corollary \ref{cor:fatou:kneser}).
+\item For $b\downarrow\eta$ Kneser's super-logarithm tends to the two regular super-logarithms at base $\eta$, on both sides of the
+  fixed point $\rme$ (section \ref{sec:Fatou}).
+\item The change of base gives an infinitely differentiable tetrational (\propref{prop:basechange:smooth}).
+\end{itemize}
+We do not know a proof for the following.
+\begin{itemize}
+\item The convergence of the intuitive method, also in its accelerated form, of the matrix power iteration at non-fixed points, of the Cauchy integral iteration and of the 
+  $\theta$-mapping iteration. 
+\item Whether the limits of these methods are Kneser's super-logarithm for $b>\eta$. For a limit that is an Abel function on the above region the uniqueness 
+  criterion in \propref{prop:sickle} can be applied.
+\item Whether the change of base is analytic. It is not compatible with the regular iteration at the upper fixed point, as figure
+  \ref{fig:muregdiff} shows numerically.
+\end{itemize}
 
 \appendix
 \section{Closed Form of the Real Fixed Points of the Exponentials}\label{sec:real fixed points}
