@@ -10,6 +10,13 @@ estimates (`Data.Geometry`, Lemma 3 of the article `levenstein/text/levenstein-c
 
 Theorem and lemma numbers refer to that article.
 
+Compared with the article the main theorems are weaker:
+
+* Theorem 5: the factor is 0.99 instead of 0.9803; the error is bounded by C(R'^N + σ^Q) for some R', σ < 1, not for
+  every R' > 4/5, and for the function on smaller disks, not for the coefficients (part 2 of the theorem).
+* Theorem 7: only the convergence is stated. The error recursion is the lemma `cstep_error`, used with the factor 0.91
+  instead of 0.867; the bound for bounded numbers N, Q is not formalized.
+
 | File | Content |
 |---|---|
 | Fourier, Parseval | discrete Fourier analysis |
@@ -18,7 +25,7 @@ Theorem and lemma numbers refer to that article.
 | Kneser | Lemma 4, Theorem 5 with hypotheses |
 | Num, OrbitE, Cert, Eval | error bounds for exp, log and the regular Abel function |
 | Data, Checks | certificates for base e and their test in the kernel |
-| GeomE, BaseE, Final | Lemma 3 and Theorem 5 for base e |
+| GeomE, BaseE, Final | Lemma 3 (weaker constants) and Theorem 5 for base e |
 | Renorm | the correction and one step of `sexpinit`, error recursion |
 | Region, GeomC | the bound for the corrected step, base e |
 | Sexpinit | convergence of `sexpinit` |

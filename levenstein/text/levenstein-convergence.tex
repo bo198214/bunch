@@ -28,7 +28,7 @@ We prove that this iteration, in exact arithmetic, converges to Kneser's functio
 radii $0.8$ and $0.7$, if the numbers of sample points and of Fourier terms tend to infinity. In each step the error is multiplied
 by at most $0.867$, up to a term that is geometrically small in these numbers. The linear system that the program solves as an alternative
 has a unique solution, which converges to the same function. We also bound the error of a computed result by the amount by which it violates the
-equations. For every $b>e^{1/e}$ the same method converges in a suitable coordinate; this is an existence statement and does not concern the program. The two convergence theorems are formalized in Lean 4 for $b=e$; for the other bases they depend on inequalities verified with interval arithmetic.
+equations. For every $b>e^{1/e}$ the same method converges in a suitable coordinate; this is an existence statement and does not concern the program. For $b=e$ the convergence in both theorems is formalized in Lean 4, with weaker statements on the rate; for the other bases they depend on inequalities verified with interval arithmetic.
 \end{abstract}
 
 \noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. It has not been refereed. Corrections and comments are welcome, for example as an issue there.
@@ -70,15 +70,15 @@ different simpler pari-gp matrix superlog program''. We could not find that proo
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}\toprule
 Statement&Proof in this text&Interval arithmetic&Lean 4\\\midrule
-Kneser's function (Theorem \ref{thm:kneser})&cited&no&yes, all $b>\eta$\\
-Contraction (Theorem \ref{thm:contr})&yes&no&yes\\
-Linear system (Theorem \ref{thm:main})&yes, from Lemma \ref{lem:geom}&Lemma \ref{lem:geom}, $1.9\le b\le10$&yes for $b=e$, with $0.99$ for $0.9803$\\
-\code{sexpinit} (Theorem \ref{thm:sexpinit})&yes, from Lemma \ref{lem:geom2}&Lemma \ref{lem:geom2}, $1.9\le b\le10$&yes for $b=e$, with $0.91$ for $0.867$\\
+Kneser's function (Theorem \ref{thm:kneser})&cited&no&all $b>\eta$\\
+Contraction (Theorem \ref{thm:contr})&yes&no&all $b>\eta$\\
+Linear system (Theorem \ref{thm:main})&yes, from Lemma \ref{lem:geom}&Lemma \ref{lem:geom}, $1.9\le b\le10$&for $b=e$: part 1 with factor $0.99$; part 3 with some geometric rate; not part 2\\
+\code{sexpinit} (Theorem \ref{thm:sexpinit})&yes, from Lemma \ref{lem:geom2}&Lemma \ref{lem:geom2}, $1.9\le b\le10$&for $b=e$: convergence if $N_n,Q_n\to\infty$; not the $\limsup$ bound\\
 A posteriori bound (Theorem \ref{thm:posteriori})&yes, from Lemma \ref{lem:geom2}&Lemma \ref{lem:geom2}, $1.9\le b\le10$&no\\
 All bases (Theorem \ref{thm:all})&yes&no&no\\
 Tables of section \ref{sec:numerics}&no&no&no\\\bottomrule
 \end{tabular}\end{center}
-Open questions are listed in section \ref{sec:open}. Among them are the program's own rule for choosing $N$ and $Q$, the effect of rounding errors, and the default setting of \code{matrix_ir}.
+What exactly Lean proves is described in section \ref{sec:lean}. Open questions are listed in section \ref{sec:open}. Among them are the program's own rule for choosing $N$ and $Q$, the effect of rounding errors, and the default setting of \code{matrix_ir}.
 The scripts, the Lean code and Python versions of Levenstein's programs are in the directory \texttt{levenstein} of \url{https://github.com/bo198214/bunch}.
 
 \section{Kneser's function}
@@ -100,7 +100,7 @@ $\Phi$ on $\{\abs{\Im z}<d\}$ with
 $\Phi(\conj z)=\conj{\Phi(z)}$, and $\Phi'>0$ on $\R$. The function $\Phi-\Phi(1)$ is Kneser's super-logarithm.
 \end{theorem}
 Kneser's Riemann mapping is a biholomorphic map $\mathcal R\colon W\to\{\abs Y<1\}$ with $\mathcal R(0)=0$. As $\mathcal R(Y)/Y$ has no zeros on $W$, there is a holomorphic $u$ with $\mathcal R(Y)=Y\,e^{2\pi\I u(Y)}$. See \cite{Kneser} for $b=e$. The theorem in this form, for all $b>\eta$, is
-formalized in Lean (\code{Base.exists_kneser} and \code{regularAbel_ex} in the directory \texttt{kneser/lean} of the same repository).
+formalized in Lean, with ``simply connected'' replaced by the property that zero-free holomorphic functions on $W$ have holomorphic logarithms (\code{Base.exists_kneser} and \code{regularAbel_ex} in the directory \texttt{kneser/lean} of the same repository).
 
 \section{The algorithm}\label{sec:algorithm}
 \paragraph{Ansatz.} Fix $0<R<1$, $0<\varrho<1$ and put $r=Rd$, $x=(z-c)/r$,
@@ -330,15 +330,16 @@ distance to the more precise run&$2.1\cdot10^{-34}$&$5.7\cdot10^{-36}$&$1.6\cdot
 The Lean~4 \cite{Lean} project in \texttt{levenstein/lean} uses Mathlib \cite{Mathlib} and the formalization of Kneser's construction in \texttt{kneser/lean}. It contains no \texttt{sorry}, no additional axioms and no \code{native_decide}.
 The two main theorems are for $b=e$, $R=\frac45$, $\varrho=\frac7{10}$, and have no hypotheses:
 \begin{itemize}
-\item \code{levenstein_convergence_e}: Theorem \ref{thm:main}, with the factor $\frac{99}{100}$. The convergence is uniform on $\abs{z-c}\le\delta r$ for each $\delta<1$, with an error of at most $C(R'^N+\sigma^Q)$ for some $R',\sigma<1$.
-\item \code{sexpinit_convergence_e}: for arbitrary sequences $N_n,Q_n\to\infty$ and an arbitrary start the iteration \eqref{eq:step} converges to $\Phi$ minus a real constant, uniformly on the same disks. The factor in the recursion is $\frac{91}{100}$.
+\item \code{levenstein_convergence_e} covers Theorem \ref{thm:main} in a weaker form. Part 1 has the factor $\frac{99}{100}$. For part 3 there are \emph{some} $R',\sigma<1$ such that for each $\delta<1$ the difference between $L+q_{N,Q}$ and $\Phi$ minus a real constant is at most
+$C(R'^N+\sigma^Q)$ on $\abs{z-c}\le\delta r$. That every $R'>\frac45$ is possible is not formalized, and neither is the estimate of part 2 for the coefficients. (The lemma \code{solution_error} bounds the error of the coefficients by the tails $\tau_N$ and $\tau'_Q$.)
+\item \code{sexpinit_convergence_e}: for arbitrary sequences $N_n,Q_n\to\infty$ and an arbitrary start the iteration \eqref{eq:step} converges to $\Phi$ minus a real constant, uniformly on the same disks. The theorem states convergence only. The recursion \eqref{eq:rec} is a separate lemma, \code{cstep_error}. It measures the distance to truncations of $q^\ast$, has the tails of $q^\ast$ and of the $c_k$ in place of $K(R'^{N_n}+\sigma^{Q_n})$, and is used with the factor $\frac{91}{100}$. The bound for the $\limsup$ is not formalized.
 \end{itemize}
 Both statements include that $\Phi$ is Kneser's function in the sense of Theorem \ref{thm:kneser}. The estimates for $b=e$ (the parts of Lemmas \ref{lem:geom} and \ref{lem:geom2} used there, with weaker constants) are proved by certificates in integer arithmetic that the Lean kernel checks. For all other bases the theorems
 \code{levenstein_convergence_of_geometry} and \code{sexpinit_convergence} hold with these estimates as hypotheses.
 
 Not formalized are Lemmas \ref{lem:geom} and \ref{lem:geom2} for $b\ne e$, the statement in Lemma \ref{lem:geom2} on repeated application of $\exp_b$ and $\log_b$, and Theorems \ref{thm:posteriori} and \ref{thm:all}. No program code is verified.
 
-\paragraph{What a reader has to check.} Lean guarantees that the two theorems follow from the definitions. It does not guarantee that the definitions say what is meant. For $b=e$ the proofs therefore need not be read, but the following does:
+\paragraph{What a reader has to check.} Lean guarantees that the two theorems follow from the definitions. It does not guarantee that the definitions say what is meant. For what these two theorems state for $b=e$ the proofs therefore need not be read, but the following does:
 \begin{itemize}
 \item the statements of the two theorems, in the files \code{Final.lean} and \code{Sexpinit.lean}, and the definitions \code{dataE} and \code{IsCurve} of the parameters used there;
 \item the definitions of the equations and of one iteration step, at the beginning of \code{Algorithm.lean}, and of the correction, in \code{Renorm.lean}, compared with section \ref{sec:algorithm} and with \texttt{fatou.gp};
