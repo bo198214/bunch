@@ -77,6 +77,26 @@ lemma strip_br {ζ : ℂ} (h : a₀ - 2 * η < ζ.im ∧ ζ.im < a₀ + θ + 2 *
     |ζ.im - (a₀ + θ / 2)| < π := by
   rw [abs_lt]; constructor <;> linarith [E.η2, E.η1, E.η0]
 
+omit E in
+lemma Btw_preconn' {f₁ f₂ : ℝ → ℝ} (h₁ : Continuous f₁) (h₂ : Continuous f₂) (h : ∀ x, f₁ x < f₂ x)
+    (N : ℝ) : IsPreconnected {ζ : ℂ | ζ.re < N ∧ f₁ ζ.re ≤ ζ.im ∧ ζ.im ≤ f₂ ζ.re} := by
+  have h3 : IsPreconnected (Iio N ×ˢ Icc (0:ℝ) 1) := isPreconnected_Iio.prod isPreconnected_Icc
+  have h4 : Continuous fun w : ℝ × ℝ =>
+      ((w.1:ℂ) + ((f₁ w.1 + w.2 * (f₂ w.1 - f₁ w.1) : ℝ) : ℂ) * I) := by fun_prop
+  convert h3.image _ h4.continuousOn using 1
+  ext ζ
+  constructor
+  · rintro ⟨a, b, c⟩
+    have hp := sub_pos.2 (h ζ.re)
+    refine ⟨(ζ.re, (ζ.im - f₁ ζ.re) / (f₂ ζ.re - f₁ ζ.re)), ⟨a, div_nonneg (sub_nonneg.2 b) hp.le,
+      (div_le_one hp).2 (by linarith)⟩, ?_⟩
+    simp only [div_mul_cancel₀ _ hp.ne', add_sub_cancel]
+    exact re_add_im ζ
+  · rintro ⟨⟨x, s⟩, ⟨a, b, c⟩, rfl⟩
+    have hp := sub_pos.2 (h x)
+    simp only at a b c
+    refine ⟨by simpa using a, ?_, ?_⟩ <;> simp <;> nlinarith
+
 /-- The coordinate on the end. -/
 lemma exists_coord : ∃ l : ℂ → ℂ, (∀ w, χ w ≠ 0 → exp (l w) = χ w) ∧ (∀ ζ : ℂ, ζ.re < M → a₀ - 2 * η < ζ.im → ζ.im < a₀ + θ + 2 * η →
       l (ψ (exp ζ)) = ζ ∧ AnalyticAt ℂ l (ψ (exp ζ)) ∧ deriv l (ψ (exp ζ)) ≠ 0) := by
@@ -166,7 +186,8 @@ theorem exists_end (R : Rgn F γ D) {N₀ : ℝ} (hN₀ : N₀ ≤ M)
       (ψ (exp ζ) ∈ D ∪ JC F γ ↔ ζ.im ≤ g (ζ.re - κ) + θ))
     (hH : H = (D ∪ JC F γ) \ {p, q}) (hG : GG F H V = γ '' Ioo 0 1) {W : Set ℂ} (hW : W ∈ 𝓝 p) :
     ∃ (E' : Set ℂ) (α : ℂ → ℂ) (r : ℝ), End F p H V E' α r 1 ∧ E' ⊆ W ∧
-      ∀ z ∈ E', exp ((κ + θ * I) * α z) = χ z := by
+      (∀ z ∈ E', exp ((κ + θ * I) * α z) = χ z) ∧
+      ∀ U ∈ 𝓝 p, ∃ P, P ⊆ U ∧ P ⊆ E' ∧ IsPreconnected P ∧ ∀ᶠ z in 𝓝[H] p, z ∈ P := by
   have hL := E.L_ne
   set L : ℂ := κ + θ * I with hLd
   have hLre : L.re = κ := by simp [hLd]
@@ -256,13 +277,35 @@ theorem exists_end (R : Rgn F γ D) {N₀ : ℝ} (hN₀ : N₀ ≤ M)
       ζ.re < N := by
     rintro z ⟨ζ, h1, h2, rfl⟩
     exact ⟨ζ, h1, h2, rfl, (hlz ζ h1 h2).1, hr ζ h1 h2⟩
-  refine ⟨E', fun z => l z / L, r, ?_, ?_, ?_⟩
+  refine ⟨E', fun z => l z / L, r, ?_, ?_, ?_, ?_⟩
   rotate_left
   · rintro _ ⟨ζ, h1, h2, rfl⟩
     exact (hN₂ ζ (by linarith [hpt ζ h1 h2])).1
   · rintro _ ⟨ζ, h1, h2, rfl⟩
     simp only
     rw [mul_div_cancel₀ _ hL, (hlz ζ h1 h2).1, (E.zχ ζ (by linarith [hpt ζ h1 h2])).1]
+  · intro U hU
+    obtain ⟨N₃, hN₃⟩ := E.near hU
+    obtain ⟨N₄, hN₄⟩ := E.lt_im r
+    set N₅ := min N (min N₃ N₄) with hN₅
+    have g1 : N₅ ≤ N := min_le_left _ _
+    have g2 : N₅ ≤ N₃ := (min_le_right _ _).trans (min_le_left _ _)
+    have g3 : N₅ ≤ N₄ := (min_le_right _ _).trans (min_le_right _ _)
+    refine ⟨(fun ζ => ψ (exp ζ)) '' {ζ | ζ.re < N₅ ∧ Strip g κ θ ζ}, ?_, ?_, ?_, ?_⟩
+    · rintro _ ⟨ζ, ⟨h1, h2⟩, rfl⟩
+      exact hN₃ ζ (by linarith)
+    · rintro _ ⟨ζ, ⟨h1, h2⟩, rfl⟩
+      exact ⟨ζ, h2, hN₄ ζ h2 (by linarith), rfl⟩
+    · refine (Btw_preconn' E.gc ((E.gc.comp (continuous_sub_right κ)).add continuous_const)
+        (fun x => ?_) N₅).image _ fun ζ hζ => ?_
+      · show g x < g (x - κ) + θ
+        linarith [E.gap x (x - κ)]
+      · have h1 : ζ.re < N₅ := hζ.1
+        exact ((E.zχ ζ (by linarith)).2.2.2.continuousAt.comp
+          Complex.continuous_exp.continuousAt).continuousWithinAt
+    · obtain ⟨r', hr'⟩ := E.re_lt N₅
+      filter_upwards [hall r'] with z ⟨ζ, a, b, c⟩
+      exact ⟨ζ, ⟨hr' ζ a b, a⟩, c.symm⟩
   -- gluing
   have hgl : ∀ x ∈ GG F H V, x ∈ E' → ∃ ζ : ℂ, Strip g κ θ ζ ∧ r < (ζ / L).im ∧ ζ.re < N ∧
       x = ψ (exp ζ) ∧ ζ.im = g ζ.re := by
