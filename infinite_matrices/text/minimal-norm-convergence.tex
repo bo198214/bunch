@@ -26,7 +26,7 @@ We prove that its results converge to Kneser's superlogarithm for $K\to\infty$, 
 converge to Kneser's superlogarithm if their solutions are bounded in such a space. Numerically they are bounded.
 \end{abstract}
 
-\noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. It has not been refereed.
+\noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. It has not been refereed. The theorems are formalized in Lean, see section \ref{sec:lean}.
 
 \section{The equations}
 Let $b>e^{1/e}$, $c=\ln b$ and $f(z)=b^z$. Let $p$ be the fixed point of $f$ with $v:=c\Im p\in(0,\pi)$, let $\lambda=f'(p)=cp$, $\rho=\abs p$ and $a=\Re p$. From $p=e^{\lambda}$ we get $\arg p=v$ and
@@ -224,8 +224,20 @@ So \eqref{eq:stab} seems to hold, and it is the only thing missing for these bas
 
 A fit of the error of the square systems by a power $N^{-r}$, for $32\le N\le152$ and six bases from $1.8$ to $30$, gives $r\approx\sigma-1$ for the plain and $r\approx2\sigma-2$ for the accelerated method, up to $0.4$ (see the README in \code{jaydfox}). We have no proof for this either.
 
+\section{Formalization in Lean}\label{sec:lean}
+Theorems \ref{thm:unique}, \ref{thm:conv} and \ref{thm:cond}, Corollary \ref{cor:plain}, the three lemmas and the sufficiency of \eqref{eq:gram} are proved in Lean~4 with Mathlib, in the directory \code{infinite_matrices/lean} of the repository
+(files \code{InfiniteMatrices/MinimalNorm}). Nothing is assumed there: the facts (K1) and (K2) about Kneser's function are proved in the projects \code{kneser/lean} and \code{shishikura/lean}. The formal proofs follow the ones above, with these differences.
+\begin{itemize}
+\item The coefficient estimate in Lemma \ref{lem:kneser} (3) does not use \cite[Theorem VI.3]{FS}. A high derivative of $q^*$ is estimated near $p$ and $\conj p$ by Cauchy's inequality, and then integrated over the circle $\abs z=\rho(1-1/m)$.
+\item The weak convergence in Theorem \ref{thm:conv} is obtained without subsequences. The functionals $\Lambda_n$ span a dense subspace of the dual space of $\X\beta$ by Theorem \ref{thm:unique}, so a bounded sequence converges weakly if its image under each $\Lambda_n$ converges.
+\item $w_0$ may be any complex point of $D_-$.
+\end{itemize}
+The step from uniqueness to convergence is proved for every function $f$ that is holomorphic at $w_0$ with $f(w_0)\ne w_0$, $f'(w_0)\ne0$ and $w_0,f(w_0)\in D$: if the homogeneous system has only the solution $0$ in $\X\beta$, then the solutions with minimal norm converge in $\X\beta$ to each solution of the infinite system in $\X\beta$.
+
+Not formalized are Remark \ref{rem:sharp}, the sufficient condition after Theorem \ref{thm:cond}, the equivalence with Fox's original equations, and section \ref{sec:num}.
+
 \section*{Use of artificial intelligence}
-H.~Trappmann asked for an attempt at a proof. The theorems, proofs, programs and the text are by Claude (Anthropic). The proofs have not been checked by another person, nor in Lean.
+H.~Trappmann asked for an attempt at a proof. The theorems, proofs, programs and the text are by Claude (Anthropic). The proofs of the theorems are checked in Lean (section \ref{sec:lean}). The text has not been checked by another person.
 
 \begin{thebibliography}{9}
 \bibitem{Fox1} J.~D.~Fox, \emph{Improving convergence of Andrew's slog}, Tetration Forum, 2007, \url{https://tetrationforum.org/showthread.php?tid=63}.

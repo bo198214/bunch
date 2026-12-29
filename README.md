@@ -28,7 +28,7 @@ Lean 4, and `code` programs.
 | Directory | Content |
 |---|---|
 | [`gottfried`](gottfried/README.md) | Gottfried Helms' matrix power method: fractional powers of the truncated Carleman matrix of b^x. Python version and numerical comparison with Kneser's function and regular iteration; its convergence is open |
-| [`infinite_matrices`](infinite_matrices/README.md) | A modified intuitive method, with more unknowns than equations and the solution of smallest norm: proof that it converges to Kneser's function for all bases b > e^(1/e), Python version, and a conditional statement on the original methods of Walker, Robbins and Fox |
+| [`infinite_matrices`](infinite_matrices/README.md) | A modified intuitive method, with more unknowns than equations and the solution of smallest norm: proof (also in Lean) that it converges to Kneser's function for all bases b > e^(1/e), Python version, and a conditional statement on the original methods of Walker, Robbins and Fox |
 | [`intuitive_logarithm`](intuitive_logarithm/README.md) | The intuitive method for f(x) = bx: proof that it does not converge to the logarithm but oscillates around it (draft of a corrected version of arXiv:1008.1409); the same for b^x with 1 < b < e^(1/e) |
 | [`jaydfox`](jaydfox/README.md) | Jay D. Fox's accelerated linear system for the superlogarithm (intuitive Abel function): Python version and numerical comparison with Kneser's function; its convergence is open |
 | [`kneser`](kneser/lean/README.md) | Kneser's construction of a real analytic Abel function, for all bases b > e^(1/e) |

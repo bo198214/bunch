@@ -16,6 +16,7 @@ The original methods and Fox's acceleration are explained in [`jaydfox`](../jayd
 | Path | Content |
 |---|---|
 | `text` | `minimal-norm-convergence.pdf`: article with the proofs (draft) |
+| [`lean`](lean/README.md) | Lean 4 proofs of the theorems of the article, and of the divergence of the original method at real fixed points |
 | `code/minnorm.py` | the modified method, and a comparison with Kneser's function and with the original methods |
 
 ## The method
@@ -46,7 +47,7 @@ Not proved is that the sums stay bounded for the original methods. Numerically t
 
 The additional unknowns are what makes the proof work: with them the first K equations have a solution that is not much larger than Kneser's function itself. With as many unknowns as equations there is no such choice.
 
-The article is a draft. It has not been refereed or checked by another person, nor in Lean.
+Statements 1 to 3 are proved in Lean 4, see [`lean`](lean/README.md). The numerical observations are not. The article is a draft and has not been refereed or checked by another person.
 
 ## Program
 

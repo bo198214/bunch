@@ -6,9 +6,9 @@ import InfiniteMatrices.MinimalNorm.Conv
 
 The theorems of `infinite_matrices/text/minimal-norm-convergence.tex` for `f(z) = b^z`, `b > e^{1/e}`.
 
-* `unique_accel`, `unique_plain`: the infinite system has exactly one solution in `H_β`.
-* `conv_accel` (Theorem 2), `conv_plain` (Corollary 1): convergence of the solutions with minimal norm.
-* `cond_accel`, `cond_plain` (Theorem 3): the square systems converge if their solutions are bounded.
+* `unique_accel`, `unique_plain` (Theorem 3): the infinite system has exactly one solution in `H_β`.
+* `conv_accel` (Theorem 6), `conv_plain` (Corollary 7): convergence of the solutions with minimal norm.
+* `cond_accel`, `cond_plain` (Theorem 8): the square systems converge if their solutions are bounded.
 * `min_norm_method`, `square_systems`: the same, stated for all bases `b > e^{1/e}` and `e^{1/e} < b < e^{π/2}`.
 -/
 
@@ -245,7 +245,7 @@ lemma RR_zero : RR b (fun _ => 0) = fun _ => 1 := by ext; simp [RR]
 
 include K hw hr
 
-/-- **Theorem 1.** For `1/2 - σ < β < 1/2 + σ` the infinite system `Λ_n(q) = R_n`, `n ≥ 0`, has exactly one
+/-- **Theorem 3.** For `1/2 - σ < β < 1/2 + σ` the infinite system `Λ_n(q) = R_n`, `n ≥ 0`, has exactly one
 solution in `H_β`. It consists of the coefficients of `q* - q*(0)`, where `q* = Φ - s`. -/
 theorem unique_accel (hβ : 1 / 2 - sig b p < β) (hβ' : β < 1 / 2 + sig b p) :
     ∃ x, MemH ‖p‖ β x ∧ (∀ n, Lam (ex b) w₀ x n = tc (RR b (SS b p)) w₀ n) ∧
@@ -256,7 +256,7 @@ theorem unique_accel (hβ : 1 / 2 - sig b p < β) (hβ' : β < 1 / 2 + sig b p) 
   ⟨_, hx, x_solves B K hs hx hw hr, fun _ => unique_core B K hs hx hw hr hβ,
     fun _ => limit_eq B K hs hx⟩
 
-/-- **Theorem 1 without the acceleration**: `s = 0`, `R = 1`, for `1/2 - σ < β < 1/2`. -/
+/-- **Theorem 3 without the acceleration**: `s = 0`, `R = 1`, for `1/2 - σ < β < 1/2`. -/
 theorem unique_plain (hβ : 1 / 2 - sig b p < β) (hβ' : β < 1 / 2) :
     ∃ x, MemH ‖p‖ β x ∧ (∀ n, Lam (ex b) w₀ x n = tc (fun _ => 1) w₀ n) ∧
       (∀ c, MemH ‖p‖ β c → (∀ n, Lam (ex b) w₀ c n = tc (fun _ => 1) w₀ n) → c = x) ∧
@@ -267,7 +267,7 @@ theorem unique_plain (hβ : 1 / 2 - sig b p < β) (hβ' : β < 1 / 2) :
   exact ⟨_, hx, x_solves B K hs hx hw hr, fun _ => unique_core B K hs hx hw hr hβ,
     fun _ hz => by simpa using limit_eq B K hs hx hz⟩
 
-/-- **Theorem 2.** There is a constant `C` such that for `M(K) ≥ C K` the solutions `Q K` with minimal norm exist,
+/-- **Theorem 6.** There is a constant `C` such that for `M(K) ≥ C K` the solutions `Q K` with minimal norm exist,
 they are unique, and they converge to `q* - q*(0)` in the norm of `H_β`. Hence `s + Q K`, normalized to the
 value `0` at `1`, converges to Kneser's superlogarithm, uniformly on compact subsets of the disc. The
 normalization uses the value at `0` and Abel's equation, or, if `1` is in the disc, the value at `1`. -/
@@ -283,7 +283,7 @@ theorem conv_accel (hβ : 1 / 2 - sig b p < β) (hβ' : β < 1 / 2 + sig b p) :
           (fun z => PS b p Φ z - Φ 1) atTop (ball 0 ‖p‖)) :=
   conv_core B K (fun _ hz => SS_an B (mem_DD_of_lt hz)) (mem_accel B K hβ') hw hr hβ
 
-/-- **Corollary 1**: Theorem 2 without the acceleration, for `1/2 - σ < β < 1/2`. -/
+/-- **Corollary 7**: Theorem 6 without the acceleration, for `1/2 - σ < β < 1/2`. -/
 theorem conv_plain (hβ : 1 / 2 - sig b p < β) (hβ' : β < 1 / 2) :
     ∃ C : ℕ, ∀ M : ℕ → ℕ, (∀ k, C * k ≤ M k) →
       (∀ k, ∃! q, IsMin (ex b) ‖p‖ β w₀ (tc (fun _ => 1) w₀) k (M k) q) ∧
@@ -298,7 +298,7 @@ theorem conv_plain (hβ : 1 / 2 - sig b p < β) (hβ' : β < 1 / 2) :
   simpa only [zero_add, sub_zero] using h
 
 omit hw hr in
-/-- **Theorem 3.** Let `0 < Re p`, that is `b < e^{π/2}` (`re_pos_of_lt`). If Fox's square systems with `N` equations
+/-- **Theorem 8.** Let `0 < Re p`, that is `b < e^{π/2}` (`re_pos_of_lt`). If Fox's square systems with `N` equations
 and `N` unknowns have solutions `q N` for `N ∈ S`, and if these are bounded in `H_β` for some `β > 1/2 - σ`, then they
 converge along `S` to Kneser's superlogarithm, coefficientwise and uniformly on compact subsets of the disc. -/
 theorem cond_accel (h0 : 0 < p.re) (hβ : 1 / 2 - sig b p < β) {S : Set ℕ} {q : ℕ → ℕ → ℂ} {C : ℝ}
@@ -318,7 +318,7 @@ theorem cond_accel (h0 : 0 < p.re) (hβ : 1 / 2 - sig b p < β) {S : Set ℕ} {q
       ⟨hq N hN, (((hq N hN).mem ‖p‖ β).mono hρ (min_le_left _ _)).2.trans (hC N hN)⟩
 
 omit hw hr in
-/-- **Theorem 3 for the plain systems** of Walker and Robbins. -/
+/-- **Theorem 8 for the plain systems** of Walker and Robbins. -/
 theorem cond_plain (h0 : 0 < p.re) (hβ : 1 / 2 - sig b p < β) {S : Set ℕ} {q : ℕ → ℕ → ℂ} {C : ℝ}
     (hq : ∀ N ∈ S, IsSol (ex b) 0 (tc (fun _ => 1) 0) N N (q N)) (hC : ∀ N ∈ S, nrm ‖p‖ β (q N) ≤ C) :
     (∀ m, Tendsto (fun N => q N m) (atTop ⊓ 𝓟 S) (𝓝 (co (PS b p Φ) m))) ∧
