@@ -6,9 +6,8 @@
 *.out
 *~
 *#
-/auto/
-/_region_.tex
+auto/
+_region_.tex
 *.pyc
-Rslog-Islog300,1-sqrt2.png
 /.hg
 /.hgignore

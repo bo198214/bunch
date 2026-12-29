@@ -9,17 +9,17 @@ articles. Corrections and comments are welcome, for example as an issue.
 
 ## The overview paper
 
-[`main.pdf`](main.pdf), "A bunch of methods for real analytic tetration" by Henryk Trappmann and Dmitrii Kouznetsov, describes different
+[`overview/main.pdf`](overview/main.pdf), "A bunch of methods for real analytic tetration" by Henryk Trappmann and Dmitrii Kouznetsov, describes different
 methods, how they are related, and what they give for exponentials. It is the best place to start. The paper is a
 draft from 2010 that is now being revised.
 
 | Path | Content |
 |---|---|
-| `main.tex`, `main.bib` | the source; it also reads `decl.tex`, `tabfac.tex`, `logfp.tex` and `cauchi/dima.tex` |
-| `cauchi` | the section on the Cauchy integral method, and figures with their C++ programs |
-| `realfp` | figures on the real fixed points of exponentials, with the Sage script |
-| `e1e`, `e1e.tex` | figures for the base e^(1/e) with their C++ programs, and an unfinished separate text with these figures |
-| `sage.py`, `newton_basechange.py` | Sage experiments on the change of base |
+| `overview/main.tex`, `overview/main.bib` | the source; it also reads `decl.tex`, `tabfac.tex`, `logfp.tex` and `dima.tex` (the section on the Cauchy integral method) |
+| `overview/figures` | the figures, most of them with the C++ or Sage programs that draw them |
+| `overview/sage.py`, `overview/newton_basechange.py` | Sage experiments on the change of base |
+
+To build the paper, run `pdflatex main`, `bibtex main` and twice `pdflatex main` in `overview`.
 
 ## Single methods
 
