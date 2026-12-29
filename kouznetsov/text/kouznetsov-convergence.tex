@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Hp}{\mathbb{H}}\newcommand{\I}{\mathrm{i}}\newcommand{\di}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\conj}[1]{\overline{#1}}\newcommand{\F}{\mathcal F}
+\DeclareMathOperator{\slog}{slog}\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\sech}{sech}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=3em
+\title{On the convergence of Kouznetsov's\\ Cauchy integral method for tetration}
+\author{Henryk Trappmann and Claude\thanks{AI system (Claude Opus 5.6, Anthropic). See ``Use of artificial intelligence'' for the division of work.}}
+\date{Draft, 29 December 2026. Not refereed.}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kouznetsov computes tetration, a solution of $F(z+1)=b^{F(z)}$ with $b>e^{1/e}$, by iterating a discretized Cauchy integral equation for the values of $F$ on a segment
+$[-\I A,\I A]$. He observed that the iteration may diverge if all values are renewed at the same time, and that it converges quickly if they are renewed one by one.
+We prove the first observation for every $b>e^{1/e}$ in the following form: for large $A$ the linearized simultaneous iteration has a spectral radius of nearly $\abs\lambda>1$ or more, where $\lambda$ is the multiplier
+of the primary fixed point. Damping by a factor $\omega$ can only help if $\omega<2(1-\Re\lambda)/\abs{1-\lambda}^2$. For $b=e$ and four concrete settings we prove with interval arithmetic
+that the iteration, started from Kouznetsov's initial values, approaches Kneser's superfunction up to a real shift and an explicit small error, and stays there for a
+number of steps which is astronomically large compared with the number needed in practice if $A=24$. Numerically, the order in which the values are renewed is decisive: from the centre outwards the iteration converges for all heights tested, from
+the ends inwards it diverges for $A\ge15$ (base $e$).
+\end{abstract}
+
+\noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. It has not been refereed.
+
+\section{The method}
+Let $b>\eta=e^{1/e}$, $\beta=\ln b$, and let $p$ be the fixed point of $\exp_b$ with $y=\beta\Im p\in(0,\pi)$. Its multiplier is $\lambda=\beta p=\frac y{\sin y}e^{\I y}$, so
+$\abs\lambda>1$ and $\Re\lambda=y\cot y<1$. Suppose $F$ is holomorphic near $\abs{\Re z}\le1$, $F(z+1)=b^{F(z)}$, $F(\conj z)=\conj{F(z)}$ and $F(z)\to p$ for $\Im z\to\infty$. Kouznetsov \cite{Kou} writes $F$ on
+the segment $[-\I A,\I A]$ by Cauchy's formula for the rectangle $\abs{\Re z}\le1$, $\abs{\Im z}\le A$, replaces $F(\pm1+\I t)$ by $b^{F(\I t)}$ and $\log_bF(\I t)$, and $F$ on the horizontal sides by $p$ and $\conj p$. For $E(t)=F(\I t)$ this gives $E=\Phi_A(E)$ with
+\begin{equation}\label{eq:Phi}
+\Phi_A(E)(y)=\frac1{2\pi}\int_{-A}^A\Bigl(\frac{b^{E(t)}}{1+\I(t-y)}+\frac{\log_bE(t)}{1-\I(t-y)}\Bigr)\di t+K_A(y),
+\end{equation}
+where $K_A$ is explicit. In the program the integral is replaced by the Gauss--Legendre sum with $N$ nodes $y_1<\dots<y_N$, $N$ even. We write $\Phi_{A,N}$ for the resulting map on the space
+\[X=\{E\in\C^N\colon E_{N+1-n}=\conj{E_n}\},\qquad\norm E=\max\nolimits_n\abs{E_n}.\]
+The equation is solved by iteration. The following ways to do this are considered.
+\begin{itemize}
+\item \emph{Simultaneous}, with damping $0<\omega\le1$: $E\leftarrow(1-\omega)E+\omega\,\Phi_{A,N}(E)$.
+\item \emph{One by one}: $E_n$ is replaced by $\Phi_{A,N}(E)_n$ and at once $E_{N+1-n}$ by the conjugate, with the values computed so far. The order can be \emph{from the centre outwards} ($n=\frac N2+1,\dots,N$) or \emph{from the ends inwards}
+($n=N,\dots,\frac N2+1$). If $n$ runs through all of $1,\dots,N$, one step is a sweep inwards followed by a sweep outwards; we call this \emph{alternating}.
+\end{itemize}
+Kouznetsov writes \cite[section 5]{Kou}: ``At the parallel assignment of the whole array $E$, the iterations may diverge; but they converge quickly, if the elements of the array $E$ are updated one by one.'' He also uses the simultaneous replacement of
+$E_{N+1-n}$. He does not say in which order he runs through the nodes. He notes that the result depends on it, and that the value at the centre is not fixed but drifts slowly from step to step.
+
+\paragraph{Results.}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.56\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}\toprule
+Statement&Status\\\midrule
+Simultaneous iteration is locally unstable for large $A$; necessary condition for $\omega$ (Theorem \ref{thm:div})&proved, all $b>\eta$\\
+Convergence to a small neighborhood of an explicit curve of functions, from Kouznetsov's start (Theorem \ref{thm:conv})&proved with interval arithmetic, $b=e$, four settings, exact arithmetic in the iteration\\
+This curve is Kneser's superfunction and its shifts up to about $10^{-11}$ (Theorem \ref{thm:kneser})&proved with interval arithmetic, $b=e$\\
+Influence of the order, other bases, behaviour after very many steps (section \ref{sec:num})&numerical only\\
+Convergence for all large $A$, for any order or damping&open\\\bottomrule
+\end{tabular}\end{center}
+
+\section{The simultaneous iteration}
+The derivative of $\Phi_A$ at $E$ is the integral operator on $L^2(-A,A)$
+\begin{equation}\label{eq:M}
+(M_A\delta)(y)=\frac1{2\pi}\int_{-A}^A\Bigl(\frac{a(t)}{1+\I(t-y)}+\frac{\tilde a(t)}{1-\I(t-y)}\Bigr)\delta(t)\di t,\qquad a=\beta b^{E},\quad\tilde a=\frac1{\beta E}.
+\end{equation}
+If $E$ is close to $p$ then $a$ is close to $\lambda$ and $\tilde a$ to $1/\lambda$.
+
+\begin{theorem}\label{thm:div}
+Let $b>\eta$. For each $A\ge1$ let $E_A$ be a continuous function on $[-A,A]$ such that $E_A$ and $1/E_A$ are bounded uniformly in $A$, and
+\[\sup_{A}\ \sup_{R\le y\le A}\bigl(\abs{E_A(y)-p}+\abs{E_A(-y)-\conj p}\bigr)\to0\qquad(R\to\infty).\]
+Let $M_A$ be the operator \eqref{eq:M} for $E=E_A$, let $0<\omega\le1$, and let $\varrho$ denote the spectral radius. Then
+\[\liminf_{A\to\infty}\varrho\bigl((1-\omega)I+\omega M_A\bigr)\ \ge\ \abs{1-\omega+\omega\lambda}.\]
+In particular the lower limit is at least $\abs\lambda>1$ for $\omega=1$, and it is greater than $1$ if
+\begin{equation}\label{eq:omega}\omega>\omega_b:=\frac{2(1-\Re\lambda)}{\abs{1-\lambda}^2}.\end{equation}
+\end{theorem}
+So if $E_A$ is a fixed point of $\Phi_A$, it is an unstable one for large $A$. The restriction to functions with $E(-y)=\conj{E(y)}$ makes no difference: they form a real form of the whole space which is invariant under $M_A$, so the spectral radius on it is the same.
+If $A$ is fixed and $N\to\infty$, the nonzero eigenvalues of the Nystr\"om matrices, i.e.\ of the derivatives of $\Phi_{A,N}$ at the values of a fixed function $E_A$, converge to those of $M_A$ \cite{Atkinson}. So the
+instability is also present for the discretized iteration if $N$ is large enough, depending on $A$. For $b=e$ we have $\lambda=p=0.318\ldots+1.337\ldots\I$, $\abs\lambda=1.374\ldots$ and $\omega_e=0.605\ldots$
+\begin{proof}
+\emph{1. Traces.} We show for $m\ge2$
+\begin{equation}\label{eq:trace}\lim_{A\to\infty}\frac{\tr(M_A^m)}{2A}=L_m:=\frac1{2\pi m}\Re\bigl(\lambda^m+\lambda^{-m}\bigr).\end{equation}
+As $\frac1{1+\I u}=\int_0^\infty e^{-k}e^{-\I ku}\di k$, convolution with $\frac1{2\pi}\frac1{1\pm\I u}$ has a norm $\le1$ on $L^2(\R)$. So $\norm{M_A}$ is bounded uniformly in $A$, and for the Hilbert--Schmidt norm $\norm{M_A}_2^2\le C\int\!\!\int\frac{\di t\di y}{1+(t-y)^2}\le C'A$.
+
+Let $B_A$ be the operator with the kernel of $M_A$ in which $a,\tilde a$ are replaced by $\lambda,1/\lambda$ if $t,y>0$, by their conjugates if $t,y<0$, and the kernel is replaced by $0$ if $ty<0$. Then $\norm{M_A-B_A}_2=o(\sqrt A)$: the part with $ty<0$ contributes
+$O(\log A)$ to the square, the part with $\abs t\le R$ contributes $O(R)$, and the rest at most $\varepsilon(R)A$ with $\varepsilon(R)\to0$. From $M^m-B^m=\sum_jM^j(M-B)B^{m-1-j}$ and $\abs{\tr(XY)}\le\norm X_2\norm Y_2$ we get $\tr(M_A^m)-\tr(B_A^m)=o(A)$ for $m\ge2$.
+
+$B_A$ is the direct sum of two truncated convolutions. On $(0,A)$ it is $W_A(\varphi)$, the compression to $L^2(0,A)$ of the Fourier multiplier $\varphi$ with $\varphi(k)=\lambda e^{-k}$ on one half axis and $\varphi(k)=\lambda^{-1}e^{-\abs k}$ on the other. The multiplier
+$\varphi^m$ has the kernel $\frac1{2\pi}\bigl(\frac{\lambda^m}{m+\I u}+\frac{\lambda^{-m}}{m-\I u}\bigr)$, $u=t-y$, which is $O(1/(1+\abs u))$. The operator $W_A(\varphi^j)W_A(\varphi)-W_A(\varphi^{j+1})$ is, up to the sign, the product of
+the pieces of the two convolutions which lead from $(0,A)$ to the complement and back. Each has a square Hilbert--Schmidt norm $\le C\int_0^A\frac{\di s}{1+s}$. Hence the trace norm of the difference is $O(\log A)$, and by induction $\tr W_A(\varphi)^m=\tr W_A(\varphi^m)+O(\log A)=
+\frac A{2\pi m}(\lambda^m+\lambda^{-m})+O(\log A)$. The interval $(-A,0)$ gives the conjugate value. This proves \eqref{eq:trace}.
+
+\emph{2. Eigenvalues.} Let $T_A=(1-\omega)I+\omega M_A$. Since $M_A$ is compact, $\varrho(T_A)\ge1-\omega$. Suppose the assertion is false. Then there are $r<\abs{1-\omega+\omega\lambda}$ and a sequence $A_j\to\infty$ with $\varrho(T_{A_j})\le r$. All eigenvalues $\mu$ of $M_{A_j}$ lie in the closed disk
+$D=\{z\colon\abs{1-\omega+\omega z}\le r\}$, and $0\in D$, $\lambda\notin D$. With the eigenvalues repeated according to their multiplicity put
+\[g_j(\zeta)=\frac1{2A_j}\sum_\mu\frac{\mu^2}{\zeta-\mu}\qquad(\zeta\notin D).\]
+As $\sum\abs\mu^2\le\norm{M_{A_j}}_2^2\le C'A_j$, these functions are locally uniformly bounded on $\C\setminus D$. For large $\abs\zeta$ we have by Lidskii's theorem $g_j(\zeta)=\sum_{m\ge2}\frac{\tr(M_{A_j}^m)}{2A_j}\zeta^{1-m}$, and the coefficients converge to $L_m$. By Vitali's theorem $g_j$ converges
+locally uniformly on $\C\setminus D$ to a holomorphic function $g$, and for large $\abs\zeta$
+\[g(\zeta)=\sum_{m\ge2}L_m\zeta^{1-m}=-\frac{\zeta}{4\pi}\sum_{\nu\in\{\lambda,\conj\lambda,1/\lambda,1/\conj\lambda\}}\Bigl(\log\bigl(1-\tfrac{\nu}\zeta\bigr)+\frac{\nu}{\zeta}\Bigr).\]
+The four numbers $\nu$ are different. So every continuation of the right side along a path to a neighborhood of $\lambda$ has a logarithmic branch point at $\lambda$. But $\C\setminus D$ is connected and contains $\lambda$, and $g$ is holomorphic there. This is a contradiction.
+
+\emph{3.} With $\omega>0$ the inequality $\abs{1-\omega(1-\lambda)}^2>1$ is equivalent to \eqref{eq:omega}. As $\abs\lambda>1$, it holds for $\omega=1$.
+\end{proof}
+\begin{remark}
+For $\omega<\omega_b$ the theorem gives no obstruction, since $\Re\lambda<1$. It does not prove convergence either: there could be other eigenvalues, and one is always near $1$. The function $F'$ satisfies $F'(z+1)=\beta b^{F(z)}F'(z)$, so it is an eigenfunction of the untruncated operator
+for the eigenvalue $1$. It belongs to the shifts $F(z+s)$, which all solve the same equation.
+\end{remark}
+
+\section{Convergence for base \texorpdfstring{$e$}{e}}\label{sec:conv}
+Because of the shifts one cannot expect convergence to one prescribed function, but convergence to the curve of the shifts of $F$. Moreover the equation $E=\Phi_{A,N}(E)$ differs from the exact one by an error of the order $e^{-\Im p\,A}$, and
+this error can move the iterates along the curve in each step. This is the drift which Kouznetsov observed. The theorem therefore has the following form.
+
+\paragraph{The comparison curve.} Let $\hat F$ be the function on $\abs{\Re z}<1$ given by Cauchy's formula with height $30$, $1200$ Gauss--Legendre nodes and values at the nodes which are stored with 34 digits in the file \code{curve.txt}. These values were computed numerically, but $\hat F$ is an explicit
+holomorphic function, and nothing about its accuracy is assumed. Put $c(s)=\bigl(\hat F(s+\I y_n)\bigr)_{n}\in X$.
+
+\paragraph{The start} is Kouznetsov's \cite[(5.3)]{Kou}: $E_n=\mathrm{Fit}_3(\I y_n)$ for $\abs{y_n}<3$, with his elementary function $\mathrm{Fit}_3$, and $E_n=p$, $\conj p$ for $y_n>3$, $y_n<-3$.
+
+\begin{theorem}[computer-assisted]\label{thm:conv}
+Let $b=e$ and let $E^{(n)}$ be the iterates, in exact arithmetic, of one of the four iterations in the table, from the start above. For $n_0\le n\le n_0+n_1$ there are real $s_n$ with $\abs{s_n-s_\ast}\le s_0$ and
+\[\norm{E^{(n)}-c(s_n)}\le D\kappa^{n-n_0}+\varepsilon_\infty.\]
+\begin{center}\small\begin{tabular}{@{}llllllllll@{}}\toprule
+$A$&$N$&iteration&$n_0$&$\kappa$&$D$&$\varepsilon_\infty$&$n_1$&$s_\ast$&$s_0$\\\midrule
+24&480&centre outwards&11&0.781&$5\cdot10^{-5}$&$1.1\cdot10^{-12}$&$2\cdot10^{9}$&0.00813&$5\cdot10^{-4}$\\
+24&480&simultaneous, $\omega=\frac12$&32&0.911&$2\cdot10^{-4}$&$2.2\cdot10^{-13}$&$2\cdot10^{10}$&0.03435&$5\cdot10^{-4}$\\
+10&100&centre outwards&9&0.79&$2\cdot10^{-4}$&$6\cdot10^{-5}$&170&0.02845&$3\cdot10^{-3}$\\
+10&100&simultaneous, $\omega=1$&27&0.941&$4\cdot10^{-4}$&$6\cdot10^{-5}$&480&0.06072&$3\cdot10^{-3}$\\\bottomrule
+\end{tabular}\end{center}
+\end{theorem}
+$A=10$, $N=100$ are the values which Kouznetsov recommends for the quality of figures, $A=24$ is his value for 14 digits; there he uses $N=2048$. The last line does not contradict Theorem \ref{thm:div}: numerically the simultaneous iteration becomes unstable only for $A$ above about 21, see section \ref{sec:num}.
+The bound $n_1$ is only the number of steps after which our estimate can no longer exclude that the drift has left the interval $\abs{s-s_\ast}\le s_0$.
+
+\begin{proof}
+All bounds in this proof are computed with interval arithmetic (Arb \cite{Arb}) by \code{verify_local.py}.
+Let $\Psi$ be one step of the iteration, $c_0=c(s_\ast)$, $v=c'(s_\ast)$, and $J$ the derivative of $\Psi$ at $c_0$. For the simultaneous iteration $J=(1-\omega)I+\omega M$, where $M$ is the derivative of $\Phi_{A,N}$. For the iteration from the centre outwards split $M=L+U$, where $L$ contains the entries $M_{nm}$ for which $E_m$ is renewed before $E_n$. Then $J=(I-L)^{-1}U$.
+Let $\ell$ be a real linear functional on $X$ with $\ell(v)=1$, chosen as an approximate left eigenvector of $J$ for the eigenvalue near $1$, and $P=I-v\ell$, $T=PJP$.
+
+\emph{1. Norm.} For a number $\kappa_0<1$ and an $m\le9$ it is checked that $\norm{T^m}\le\kappa_0^m$. On $\ker\ell$ let
+\[\nu(d)=\max_{0\le j<m}\kappa_0^{-j}\norm{T^jd}.\]
+Then $\norm d\le\nu(d)$, $\nu(Td)\le\kappa_0\nu(d)$ and $\nu(Px)\le C\norm x$ with $C=\max_{j<m}\kappa_0^{-j}\norm{T^jP}$.
+
+\emph{2. One step.} Let $E=c(s)+d$ with $\abs{s-s_\ast}\le s_0$, $\ell(d)=0$ and $\norm d\le r_0$. Write $\Psi(E)=c(s)+Jd+e$. Taylor's formula for $\exp$ and $\log$ gives
+\[\norm e\le\alpha\norm d+\varepsilon',\]
+where $\varepsilon'$ is a multiple of $\sup_{\abs{s-s_\ast}\le s_0}\norm{\Phi_{A,N}(c(s))-c(s)}$ and $\alpha$ is small, because it contains $r_0$ and the change of $M$ between $c(s_\ast)$ and $c(s)$ as factors. For the iteration from the centre outwards the renewed values occur on both sides, and one estimates them
+in the order of renewal, using the triangular matrix $(I-L)^{-1}$. The supremum is bounded by a Taylor expansion in $s$ with 14 terms and Cauchy's estimate for the remainder.
+
+\emph{3. New decomposition.} The function $t\mapsto\ell(c(t)-c(s))$ is real with a derivative in $[1-\theta,1+\theta]$, $\theta=\norm\ell s_0\sup\norm{c''}<1$. So there is exactly one $s'$ near $s$ with $\ell(\Psi(E)-c(s'))=0$. With $\beta_0=\norm{\ell J-\ell}$, which is very small,
+\[\abs{s'-s}\le\frac{(\beta_0+\norm\ell\alpha)\norm d+\norm\ell\varepsilon'}{1-\theta}.\]
+For $d'=\Psi(E)-c(s')$ we have $d'=Pd'=Td+Pe-P\bigl(c(s')-c(s)-(s'-s)v\bigr)$, and therefore
+\[\nu(d')\le\kappa_0\nu(d)+C(\alpha\norm d+\varepsilon')+C\,(1+\norm\ell\norm v)\,s_0\sup\norm{c''}\,\abs{s'-s}\le\kappa\,\nu(d)+\varepsilon''.\]
+The script computes $\kappa<1$ and $\varepsilon''$; $\varepsilon_\infty=\varepsilon''/(1-\kappa)$. The bound for $\abs{s'-s}$ is summed over the steps. This gives $n_1$: as long as the sum is below $s_0$, all steps satisfy the assumptions.
+
+\emph{4. Start.} The first $n_0$ steps are computed with balls from the exact start. Then $s_{n_0}$ and $d$ are enclosed, and $\nu(d)\le D$ and $\nu(d)+\varepsilon_\infty<r_0$ are checked.
+\end{proof}
+
+\section{The limit curve is Kneser's superfunction}
+Let $d=\Im p$, $\Sigma=\{0<\Im w<d\}$ and let $\alpha_p$ be the Abel function on $\Sigma$ belonging to $p$, that is $\alpha_p=\log\chi/\log\lambda$, where $\chi$ is the Schr\"oder function of $\log$ on $\Hp$ with $\chi(p)=0$, $\chi'(p)=1$, and the branch near $p$ belongs to $\arg(w-p)\in(-\pi,0)$.
+$\chi$ is injective on $\Hp$. We use Kneser's theorem \cite{Kneser} in the form of \cite[Theorem 1]{Lev}: the set $W=e^{2\pi\I\alpha_p(\Sigma)}\cup\{0\}$ is open and simply connected; there are a biholomorphic map $\mathcal R$ from $W$ to the unit disk, $\mathcal R(0)=0$, a holomorphic function $u$ on $W$ with $\mathcal R(Y)=Ye^{2\pi\I u(Y)}$, and
+a holomorphic $\Phi$ on $\abs{\Im w}<d$, real on $\R$, with $\Phi(e^w)=\Phi(w)+1$ if $\abs{\Im w},\abs{\Im e^w}<d$, and
+\begin{equation}\label{eq:theta}\Phi=\alpha_p+u(e^{2\pi\I\alpha_p})\quad\text{on }\Sigma.\end{equation}
+$\Phi-\Phi(1)$ is Kneser's super-logarithm. Its inverse continues to a holomorphic function $\F$ on $\C\setminus(-\infty,-2]$ with $\F(z+1)=e^{\F(z)}$, $\F(0)=1$: Kneser's superfunction.
+
+\begin{theorem}[computer-assisted]\label{thm:kneser}
+There is a real $C_0$ such that for $0\le x\le0.07$ and $\abs y\le Y$
+\[\hat F(x+\I y)=\F(x+\I y+C_0+\delta(x+\I y)),\qquad\abs\delta\le\Delta_Y,\]
+with $\Delta_1=6\cdot10^{-12}$, $\Delta_5=1.3\cdot10^{-11}$, $\Delta_8=2.6\cdot10^{-11}$, $\Delta_{12}=6.1\cdot10^{-10}$.
+\end{theorem}
+Together with Theorem \ref{thm:conv}: after $n$ steps the values computed by the four iterations are, up to the error given there, values of Kneser's superfunction at points whose distance from the points $s_n+C_0+\I y_j$ is at most $\Delta_Y$, for all nodes with $\abs{y_j}\le Y$. With a value of Kneser's super-logarithm from Levenstein's algorithm we find $C_0\approx-0.04295$.
+
+\begin{lemma}\label{lem:typ}
+Let $w_0\in\R$ and $x=(w-w_0)/d$, $\abs x=r<1$. Then $\abs{\Phi'(w)}\le\Phi'(w_0)\frac{1+r}{(1-r)^3}$. If $0<r_0=\abs{w_1-w_0}/d<1$ for a real $w_1$ with $\abs{\Phi(w_1)-\Phi(w_0)}=1$, then $\Phi'(w_0)\,d\le(1+r_0)^2/r_0$.
+\end{lemma}
+\begin{proof}
+On $\Sigma$ we have $e^{2\pi\I\Phi}=\mathcal R(e^{2\pi\I\alpha_p})$, so $\Im\Phi>0$ there, and $\Im\Phi<0$ on $\conj\Sigma$ by reflection. So $f(x)=(\Phi(w_0+dx)-\Phi(w_0))/(d\,\Phi'(w_0))$ is typically real on the unit disk, $f'(0)=1$. By Robertson's representation \cite[section 2.8]{Duren}
+$f(x)=\int_{-1}^1\frac{x}{1-2\tau x+x^2}\di\mu(\tau)$ with a probability measure $\mu$. For $\abs x=r$ this gives $\abs{f'(x)}\le\max_\tau\bigl|\frac{1-x^2}{(1-2\tau x+x^2)^2}\bigr|\le\frac{1+r}{(1-r)^3}$, and for real $x$ it gives $\abs{f(x)}\ge\frac{r}{(1+r)^2}$.
+\end{proof}
+(The bound for $f'$ holds because $x/(1-2\tau x+x^2)$ is univalent and normalized, so that Koebe's distortion theorem applies.) We use $w_1=e^{w_0}$ or $w_1=\log w_0$.
+
+\begin{proof}[Proof of Theorem \ref{thm:kneser}]
+The numbers are computed with Arb by \code{verify_kneser.py}. The idea is that $P(z)=\Phi(\hat F(z))-z$ is holomorphic on a rectangle of width $1$ and nearly $1$-periodic. Such a function is nearly constant away from the horizontal sides.
+
+\emph{1. A disk in $W$.} The curve $\hat F(x+0.7\I)$, $-\frac12\le x-x_1\le\frac12$, with $x_1=0.035$, lies in $\Sigma$, and its end is within $4\cdot10^{-15}$ of $e^w$ for its initial point $w$. After insertion of the segment from $\hat F(x_1+\frac12+0.7\I)$ to $e^w$ the function $\alpha_p$ increases by $1$ along the curve, so $e^{2\pi\I\alpha_p}$
+describes a closed curve in $W$ with winding number $1$ around $0$. As $W$ is simply connected, it contains the disk $\abs Y<\varrho_0$, where $\varrho_0=e^{-2\pi m}$ and $m$ is a bound for $\Im\alpha_p$ on the closed curve. The script encloses $\Im\alpha_p$ on the curve and adds $10^{-6}$ for the segment.
+
+\emph{2. The function $P$.} Let $T=16$, $y_1=1.1$ and fix $x\in[0,0.07]$. On the boundary of the lower rectangle $\abs{\Re z-x}\le\frac12$, $\abs{\Im z}\le y_1$ we have $\abs{\Im\hat F}<d$, hence also inside, and $P=\Phi\circ\hat F-\mathrm{id}$ is defined there. For the upper rectangle $y_1\le\Im z\le T$ the script checks on the boundary that $\Im\hat F>0$, that $\hat F-p$ has no zero and the winding number $0$,
+and that $\abs{e^{2\pi\I\alpha_p(\hat F)}}<\varrho_0$ for the continuation of $\alpha_p(\hat F)$ along the boundary. By the maximum principle and the argument principle the same holds inside. So $P=\alpha_p(\hat F)+u(e^{2\pi\I\alpha_p(\hat F)})-\mathrm{id}$ is holomorphic on the upper rectangle. On the common side $\hat F$ has values in $\Sigma$, and by \eqref{eq:theta} both definitions agree.
+With $P(\conj z)=\conj{P(z)}$ we obtain a holomorphic function on $\abs{\Re z-x}\le\frac12$, $\abs{\Im z}\le T$.
+
+\emph{3. Near periodicity.} Let $\eta(t)=P(x+\frac12+\I t)-P(x-\frac12+\I t)$ and $D(\zeta)=\hat F(\zeta+1)-e^{\hat F(\zeta)}$. By the Abel equation $\eta(t)=\Phi(\hat F(\zeta+1))-\Phi(e^{\hat F(\zeta)})$ with $\zeta=x-\frac12+\I t$, so $\abs{\eta(t)}\le\abs{D(\zeta)}\sup\abs{\Phi'}$. For $t\le y_1$ the derivative is bounded by Lemma \ref{lem:typ}. For $t\ge y_1$ we have, with $Y=e^{2\pi\I\alpha_p}$,
+$h=\hat F(\zeta+1)-p$ and by \eqref{eq:theta},
+\[\abs{\Phi'}=\Bigl|\alpha_p'\,\frac{Y\mathcal R'(Y)}{\mathcal R(Y)}\Bigr|\le\frac1{\abs{\log\lambda}\abs h}\cdot\frac{1+\abs h/d}{1-\abs h/d}\cdot\frac{1+\abs Y/\varrho_0}{1-\abs Y/\varrho_0},\]
+by Koebe's distortion theorem for the injective functions $\chi$ on $\abs{w-p}<d$ and $\mathcal R$ on $\abs Y<\varrho_0$. The defect $D$ is enclosed by Taylor expansions on 320 disks which cover $0\le t\le T$, $0\le x\le0.07$. The result is $\abs D\le4\cdot10^{-15}$ and $\abs\eta\le4.3\cdot10^{-9}$, where $\abs\eta\le1.1\cdot10^{-10}$ for $t\le1.1$. The larger values belong to large $t$, where $\Phi'$ is large.
+
+\emph{4. Integral.} For $z=x+\I y$, $\abs y<T$, the residue theorem with the $1$-periodic kernel $\pi\cot\pi(\zeta-z)$ gives
+\[P'(z)=\frac1{2\pi\I}\oint\frac{\pi^2P(\zeta)}{\sin^2\pi(\zeta-z)}\di\zeta .\]
+The two vertical sides together contribute at most $\frac\pi2\int_{-T}^T\abs{\eta(t)}\sech^2(\pi(t-y))\di t$. On a horizontal side the kernel has the integral $0$, so a constant can be subtracted from $P$, and the contribution is at most $\frac\pi2\,o/\sinh^2(\pi(T-\abs y))$, where $o$ bounds the
+distance of $P$ from a constant on that side. The script finds $o\le0.2$. Integration of the bound for $P'$ along the real axis and then vertically gives $\abs{P(z)-P(x_1)}\le\Delta_Y$. $P(x_1)$ is real. Since $\hat F(z)=\F(\Phi(\hat F(z))-\Phi(1))$, the theorem follows with $C_0=P(x_1)-\Phi(1)$.
+\end{proof}
+The last equation holds first for real $z$ near $x_1$ and then on the whole rectangle by continuation; $\Phi$ along $\hat F$ is the continuation of the inverse of $\F$.
+
+\section{Numerical observations}\label{sec:num}
+Nothing in this section is proved. The script \code{code/cauchy.py} contains all variants and computes the eigenvalues of the derivative of one step. The largest absolute value, without the eigenvalue near $1$ of the shift, is the factor by which the error is multiplied per step in the long run:
+\begin{center}\small\begin{tabular}{@{}rrccccc@{}}\toprule
+&&\multicolumn{2}{c}{simultaneous}&\multicolumn{3}{c}{one by one}\\\cmidrule(lr){3-4}\cmidrule(l){5-7}
+$A$&$N$&$\omega=1$&$\omega=\frac12\omega_e$&centre outwards&ends inwards&alternating\\\midrule
+5&70&0.47&0.77&0.24&0.23&0.13\\
+10&140&0.75&0.80&0.34&0.76&0.37\\
+15&150&0.90&0.81&0.39&1.31&0.54\\
+20&200&0.99&0.83&0.42&1.87&0.72\\
+24&240&1.04&0.83&0.43&2.33&0.87\\
+30&300&1.09&0.84&0.45&3.06&1.10\\
+40&400&1.15&0.85&0.47&4.82&1.50\\
+60&600&1.21&0.86&0.50&8.58&2.44\\
+100&1000&1.27&0.87&0.54&19.27&5.20\\
+\bottomrule\end{tabular}
+
+\smallskip $b=e$\end{center}
+\begin{itemize}
+\item The simultaneous iteration becomes unstable between $A=20$ and $A=24$, in accordance with Theorem \ref{thm:div}; the factor tends to $\abs\lambda=1.37$ slowly. For $b=2$ this happens between $A=30$ and $A=40$, for $b=10$ already near $A=10$.
+\item With $\omega=\frac12\omega_b$ the factor stays below $1$, near $\abs{1-\omega+\omega\lambda}$, which is $0.89$ for $b=e$.
+\item From the centre outwards the convergence is the fastest at large heights. The factor grows slowly with $A$. We do not know whether it stays away from $1$ for $A\to\infty$.
+\item From the ends inwards the iteration diverges for $A\ge15$, and the alternating iteration for $A\ge30$. With $A=24$, Kouznetsov's value, the alternating iteration still converges, with a factor of $0.87$. So ``one by one'' alone is not sufficient for convergence.
+\item For $b=2$, $e$, $5$, $10$ with $A=24$, $N=800$, from the centre outwards, the results at $x=-1,-\frac34,\dots,1$, normalized by $F(0)=1$, agree with those of Levenstein's algorithm \cite{Lev} up to $10^{-12}$. For $b$ near $\eta$ a larger $A$ is needed, because $\Im p$ is small and the error $e^{-\Im\lambda A}$ decreases slowly. For $b\ge20$ our simple initial values fail.
+\item For very small heights the drift can be followed to its end. For $b=e$ and $A=3,4,5,6$ the iteration first settles near a shift of $\F$ and then moves away. After some hundred to some ten thousand steps it comes to rest at a true fixed point of $\Phi_{A,N}$, with $F(0)=0.064$, $0.111$, $0.168$, $0.232$ instead of a value near $1$. We expect the same for larger $A$ after a number of steps of the order $e^{\Im p\,A}$, for $A=24$
+about $10^{14}$. So in the strict sense the practical result of the method seems to be a plateau rather than the limit. The shift is corrected afterwards by the condition $F(0)=1$, as Kouznetsov does.
+\end{itemize}
+
+\section{Open questions}
+\begin{itemize}
+\item Is there, for every $b>\eta$ and all large $A$, an order or a damping for which the iteration converges to the curve of shifts, with constants independent of $A$? The damped operator on $L^2(\R)$ itself does not seem to be suitable for a proof: the coefficients in \eqref{eq:M} have different limits at $\pm\infty$ and the symbol has a jump at $0$. According to a heuristic computation the essential spectrum of $M$ on $L^2(\R)$ therefore contains, for $b=e$, a real number near $1.22$, although no such eigenvalue occurred in our computations for finite $A$.
+\item In particular: has the untruncated operator $M$ eigenvalues with real part $\ge1$ other than $1$?
+\item The effect of rounding errors, and settings with other $A$ and $N$. The scripts accept other values, but the computing time grows like $N^3$.
+\end{itemize}
+
+\section*{Use of artificial intelligence}
+H.~Trappmann posed the question whether the convergence can be proved. The theorems, their proofs, the scripts and the text were produced by Claude, an AI system by Anthropic. They have so far not been checked independently of Claude.
+
+\begin{thebibliography}{99}
+\bibitem{Arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} 66 (2017), 1281--1292.
+\bibitem{Atkinson} K. E. Atkinson, \emph{The Numerical Solution of Integral Equations of the Second Kind}, Cambridge University Press, 1997.
+\bibitem{Duren} P. L. Duren, \emph{Univalent Functions}, Springer, 1983.
+\bibitem{Kneser} H. Kneser, Reelle analytische L\"osungen der Gleichung $\varphi(\varphi(x))=e^x$ und verwandter Funktionalgleichungen, \emph{J. Reine Angew. Math.} 187 (1949), 56--67.
+\bibitem{Kou} D. Kouznetsov, Solution of $F(z+1)=\exp(F(z))$ in complex $z$-plane, \emph{Math. Comp.} 78 (2009), 1647--1670.
+\bibitem{Lev} H. Trappmann and Claude, Convergence of Levenstein's algorithm for Kneser's super-logarithm, draft, 2026, directory \texttt{levenstein} of \url{https://github.com/bo198214/bunch}.
+\end{thebibliography}
+\end{document}
