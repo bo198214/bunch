@@ -48,7 +48,7 @@ and let $R_n$ be the coefficients of $R$. As $D_-$ is connected, \eqref{eq:q} is
 for the Taylor coefficients $q_1,q_2,\dots$ of $q$ at $0$. The coefficient $q_0$ does not occur; we set it to $0$.
 
 \paragraph{Fox's method} uses $w_0=0$, takes the equations $n<N$ and looks for a polynomial $q$ of degree at most $N$. This requires $a>0$, i.e.\ $b<e^{\pi/2}$. (The program \code{slog.py} also works for larger bases, but there $f(0)=1$ is outside $D$ and the
-following does not apply.) The \emph{plain} or \emph{intuitive} method does the same with $s=0$ and $R=1$. For $b=e$ it is due to Walker \cite[section 4, pp.~108--109]{Walker}, who observed numerically that the solutions seem to converge and noted that no proof is known. It was found again independently by Robbins \cite{Robbins}, see \cite{Intuitive}, where its convergence is proved for $f(z)=bz$ in place of $b^z$. That the form \eqref{eq:q} without infinite sums is equivalent to Fox's equations is shown in \cite{main}.
+following does not apply.) The \emph{plain} or \emph{intuitive} method does the same with $s=0$ and $R=1$. For $b=e$ it is due to Walker \cite[section 4, pp.~108--109]{Walker}, who observed numerically that the solutions seem to converge and noted that no proof is known. It was found again independently by Robbins \cite{Robbins}, see \cite{Intuitive}. It does not converge for $f(z)=bz$, where the result should be a logarithm, nor for $b^z$ with $1<b<e^{1/e}$ \cite{Divergence}; the convergence for $bz$ claimed in versions 1 and 2 of \cite{Intuitive} is wrong. That the form \eqref{eq:q} without infinite sums is equivalent to Fox's equations is shown in \cite{main}.
 
 \paragraph{Results.}
 \begin{center}\small
@@ -246,7 +246,8 @@ H.~Trappmann asked for an attempt at a proof. The theorems, proofs, programs and
 \bibitem{Kneser} H.~Kneser, \emph{Reelle analytische L\"osungen der Gleichung $\varphi(\varphi(x))=e^x$ und verwandter Funktionalgleichungen}, J.\ reine angew.\ Math.\ \textbf{187} (1950), 56--67.
 \bibitem{Lev} S.~Levenstein, \emph{fatou.gp}, Tetration Forum, 2015, \url{https://tetrationforum.org/showthread.php?tid=1017}; Python version in the repository.
 \bibitem{Robbins} A.~Robbins, \emph{Solving for the analytic piecewise extension of tetration and the super-logarithm}, 2005, \url{https://andydude.github.io/tetration/archives/tetration2/paper.html}; discussed in the Tetration Forum, \url{https://tetrationforum.org/showthread.php?tid=3}.
-\bibitem{Intuitive} H.~Trappmann, \emph{The intuitive logarithm}, arXiv:1008.1409, 2010.
+\bibitem{Intuitive} H.~Trappmann, \emph{The intuitive logarithm}, arXiv:1008.1409, versions 1 and 2, 2010/2011.
+\bibitem{Divergence} H.~Trappmann, \emph{The intuitive method diverges for the logarithm, and for the superlogarithm to bases between $1$ and $e^{1/e}$}, draft, 2026, \code{intuitive-method-divergence.pdf} in the same directory.
 \bibitem{Walker} P.~L.~Walker, \emph{On the solutions of an Abelian functional equation}, J.\ Math.\ Anal.\ Appl.\ \textbf{155} (1991), 93--110.
 \bibitem{main} H.~Trappmann and D.~Kouznetsov, \emph{A bunch of methods for real analytic tetration}, draft, \code{overview/main.pdf} in the repository.
 \end{thebibliography}

@@ -17,17 +17,17 @@
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \emergencystretch=2em
 
-\title{The Intuitive Logarithm Does Not Converge}
+\title{The Intuitive Method Diverges\\ for the Logarithm, and for the Superlogarithm\\ to Bases between $1$ and $\e^{1/\e}$}
 \author{Henryk Trappmann}
 \date{Version 3, December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-The intuitive method of Walker and Robbins computes the power series of an Abel function of $f$, $\alpha(f(x))=\alpha(x)+1$, at a non-fixed point by solving the first $n$ of infinitely many linear equations for $n$ unknowns and letting $n\to\infty$.
-Versions 1 and 2 of this article (titled ``The Intuitive Logarithm'') claimed that for $f(x)=bx$ the solutions converge to the logarithm to base $b$. This is false. We show that for every $b>0$, $b\neq1$, and every development point the solutions, and every single one of their coefficients, oscillate forever, with period $1$ in $\log_b n$.
-The limit points form a closed curve of analytic Abel functions around $\log_b$, which we determine explicitly in terms of the values $\Gamma(2\pi\I k/\ln b)$. The solutions converge at a point $z$ of the domain only if $\log_bz$ is an integer. For $b$ near $1$ the oscillation is so small that numerical
-experiments suggest convergence: for $b=\frac12$ it is of relative size $10^{-5}$ in the first coefficient.
-We explain the error in the previous versions, and show that a logarithmic mean of the solutions does converge to $\log_b$. Then we prove the same kind of oscillation for a class of functions with an attracting real fixed point of positive multiplier. It contains the exponentials $b^x$ with $1<b<\e^{1/\e}$, developed at any point below the fixed point. For $b>\e^{1/\e}$, in particular for $\e^x$, the convergence remains open. The divergence, but not the formulas for the oscillation, is also verified in Lean.
+The intuitive method of Walker and Robbins computes the power series of an Abel function of $f$, $\alpha(f(x))=\alpha(x)+1$, at a non-fixed point by solving the first $n$ of infinitely many linear equations for $n$ unknowns and letting $n\to\infty$. For $f(x)=bx$ the expected result is the logarithm to base $b$, for $f(x)=b^x$ it is a superlogarithm.
+We show that the solutions do not converge for $bx$, for all $b>0$, $b\ne1$, nor for $b^x$, if $1<b<\e^{1/\e}$ and the development point is below the lower fixed point. In both cases they oscillate forever around the regular Abel function. We give the oscillation explicitly in terms of values $\Gamma(2\pi\I k/\ln\lambda)$, where $\lambda$ is the multiplier of the fixed point.
+It can be so small that numerical experiments suggest convergence: for $b=\sqrt2$ the superlogarithm oscillates by about $10^{-11}$. A logarithmic mean of the solutions does converge. More generally the method diverges at attracting fixed points with any multiplier, and at repelling ones, under a condition on the domain; this divergence is also verified in Lean.
+For $b>\e^{1/\e}$, in particular for $\e^x$, the convergence remains open.
+Versions 1 and 2 of this article (titled ``The Intuitive Logarithm'') claimed that the method converges for $bx$. This was wrong, and we explain the error.
 \end{abstract}
 
 \section{Introduction}
@@ -41,10 +41,15 @@ The \emph{intuitive method} takes the first $n$ equations with the first $n$ unk
 \begin{equation}\label{eq:trunc}\alpha_n(0)=0,\qquad \alpha_n(f(x))-\alpha_n(x)=1+O(x^n)\quad(x\to0),\end{equation}
 and hopes that the coefficients of $\alpha_n$ converge. To \emph{develop at $s$} means to apply this to $f(x+s)-s$ in place of $f$. For $f(x)=\e^x$ the coefficients seem to converge numerically, but there is no proof.
 
-The simplest test is $f(x)=bx$, where the expected answer is $\log_b$. Here one has to develop at some $s\ne0$, because at the fixed point $0$ the first equation is $0=1$. In versions 1 and 2 of this article I gave an explicit formula for $\alpha_n$, which is correct, and a proof of convergence to $\log_b$, which is not.
-In this version the statement is replaced by its opposite. In Section \ref{sec:general} we extend it to other functions, among them $b^x$ with $1<b<\e^{1/\e}$.
+We consider two test cases in which there is a natural candidate for the limit.
 
-\begin{theorem}\label{thm:main}
+\emph{The logarithm.} For $f(x)=bx$ the expected answer is $\log_b$. Here one has to develop at some $s\ne0$, because at the fixed point $0$ the first equation is $0=1$. In versions 1 and 2 of this article I gave an explicit formula for $\alpha_n$, which is correct, and a proof of convergence to $\log_b$, which is not.
+
+\emph{The superlogarithm.} An Abel function of $f(x)=b^x$ with value $0$ at $1$ is called a superlogarithm to base $b$, since it is the inverse of a continuous version of the power tower $b^{b^{\cdot^{\cdot^b}}}$. For $1<b<\e^{1/\e}$ the function $b^x$ has two real fixed points. The candidate is the regular superlogarithm at the lower, attracting one.
+
+In both cases the method diverges.
+
+\begin{theorem}[Logarithm]\label{thm:main}
 Let $b>0$, $b\neq1$, $s\neq0$, $g(x)=b(x+s)-s$. Write $z=\frac xs+1$ and $\chi_k=\frac{2\pi\I k}{\ln b}$ for $k\in\Z$.
 \begin{enumerate}
 \item For $n\ge1$ the only polynomial of degree at most $n$ that satisfies \eqref{eq:trunc} for $g$ is $\alpha_n(x)=A_n(z)$ with
@@ -64,11 +69,24 @@ They are pairwise different and holomorphic for $\Re z>0$, they satisfy $a_u(bz)
 \end{corollary}
 
 
+\begin{theorem}[Superlogarithm]\label{thm:slog}
+Let $1<b<\e^{1/\e}$, let $p$ be the smaller of the two real fixed points of $b^z$, $\lambda=p\ln b\in(0,1)$, $\chi_k=\frac{2\pi\I k}{\ln\lambda}$, and let $x_0<p$ be real. Let $\alpha_n$ be the intuitive solution for $b^z$ developed at $x_0$, as a function of $z$ with $\alpha_n(x_0)=0$, and let $X$ be the Schröder function at $p$ with $X(z)\sim\frac{p-z}{p-x_0}$ for $z\to p$. Then uniformly on compact subsets of the disc $\abs{z-x_0}<p-x_0$
+\[\alpha_n(z)=\frac{\ln X(z)-\ln X(x_0)}{\ln\lambda}-\frac1{\ln\lambda}\sum_{k\ne0}\Gamma(\chi_k)\bigl(X(z)^{-\chi_k}-X(x_0)^{-\chi_k}\bigr)n^{-\chi_k}+O\Bigl(\frac1n\Bigr).\]
+At a point $z$ of this disc $\alpha_n(z)$ converges if and only if the first term, the regular Abel function at $p$, is an integer there. The coefficient of $z-x_0$ in $\alpha_n$ diverges.
+\end{theorem}
+So $\alpha_n(z)-\alpha_n(1)$ does not converge to the regular superlogarithm $\frac{\ln X(z)-\ln X(1)}{\ln\lambda}$ but oscillates around it, with period $1$ in $\log_\lambda n$. Theorem \ref{thm:main} has the same form, with the fixed point $0$, $\lambda=b$ and $X=z$. In Section \ref{sec:general} both cases with an attracting fixed point are derived from a general theorem, and Section \ref{sec:other}
+treats repelling fixed points and other multipliers.
+
+\begin{figure}[t]
+\centering\includegraphics{divergence-slog.pdf}
+\caption{Superlogarithm, $f(z)=b^z$ developed at $0$: deviation of $\alpha_n(\frac12)$ from the regular Abel function, and the periodic term of Theorem \ref{thm:slog}.}\label{fig:exp}
+\end{figure}
+
 \paragraph{Known relatives.} Sums of this type are well known in the analysis of algorithms. The value $A_n(0)=\sum_k\binom nk(-1)^{k+1}/(1-b^k)$, $0<b<1$, is the expected maximum of $n$ independent geometric random variables. Szpankowski and Rego \cite{SzpankowskiRego} gave its asymptotics, with a term that is periodic in $\log n$ and has
 Fourier coefficients $\Gamma(2\pi\I k/\ln b)$, and noted that it is so small that it ``can be safely ignored in practice''. Related oscillations occur for digital trees \cite{FlajoletSedgewick}, for ties of discrete random variables \cite{ESS,KP}, and in general when continuous random variables are rounded \cite{Janson}. I am not aware of a place where this has been
 connected to Abel functions or to truncated Carleman matrices. Section \ref{sec:prob} makes the connection precise.
 
-\section{Proof}
+\section{The logarithm}
 \begin{proof}[Proof of Theorem \ref{thm:main} (1)]
 We use
 \begin{equation}\label{eq:binom}\sum_{k=1}^n\binom nk(-1)^{k+1}y^k=1-(1-y)^n.\end{equation}
@@ -125,84 +143,8 @@ None of the $a_u$ is $\log_b$, because the terms with $k\ne0$ do not vanish.
 Outside the closure of $D$ the sequence is unbounded. Let $b<1$ and $r=\abs{z-1}>1$. The term $i=0$ in \eqref{eq:sum} has absolute value $r^n$. For $i\ge1$ we have $\abs{1-zb^i}\le1+b(r-1)=:q<r$, so the other terms add up to $O(nq^n)$.
 \end{remark}
 
-\section{A probabilistic view}\label{sec:prob}
-For real $z$ between $1$ and $b$ the formula has a simple meaning, which also explains why there is no convergence. Let $b<1$, $0<t<1$, and let $M_n$ be the maximum of $n$ independent random variables with $P(X>y)=b^y$ for $y\geq0$. The probability of $\{M_n\in(i,i+t]\}$ is $(1-b^{i+t})^n-(1-b^i)^n$. So by \eqref{eq:sum}
-\[A_n(b^t)=P\bigl(M_n-\lfloor M_n\rfloor\le t\bigr).\]
-The convergence $A_n(b^t)\to t$ would mean that the fractional part of the maximum is uniformly distributed in the limit. But the distribution of $M_n-\log_{1/b}n$ converges to a fixed law, the Gumbel distribution, and a Gumbel variable modulo $1$ is not uniform: its Fourier coefficients are values of $\Gamma$ at $1+\chi_k$. When $n$ grows, this fixed non-uniform
-distribution only rotates. For $n=1$ it is the well-known fact that exponential random variables satisfy Benford's law only approximately \cite{EngelLeuenberger}.
-
-\section{How one is deceived}\label{sec:num}
-Four things make the wrong claim plausible.
-
-\begin{figure}[t]
-\centering\includegraphics{oscillation.pdf}
-\caption{Coefficients of $\alpha_n$, divided by the coefficients of $\log_b(x/s+1)$. If the claim of versions 1 and 2 were true, all curves would tend to $1$. On the right the coefficient of $x$ also oscillates, but only by $\pm10^{-5}$.}\label{fig:osc}
-\end{figure}
-
-\emph{The amplitude.} By \eqref{eq:coeff} the coefficient of $x^m$ oscillates around that of $\log_b(\frac xs+1)$ with the relative amplitude
-\[\rho_m\approx\frac{2\,\abs{\Gamma(m+\chi_1)}}{\Gamma(m)},\qquad\text{in particular}\quad\rho_1\approx2\sqrt{\frac{\pi y}{\sinh\pi y}},\quad y=\frac{2\pi}{\abs{\ln b}}\]
-(only the terms $k=\pm1$ are taken into account; this is not accurate where $\rho_m$ is of size $1$). For $b\to1$ it decreases like $\e^{-\pi^2/\abs{\ln b}}$, up to a factor $\abs{\ln b}^{-1/2}$:
-\begin{center}\small\begin{tabular}{@{}lcccccc@{}}\toprule
-$b$&$m=1$&$m=2$&$m=5$&$m=10$&$m=20$&$m=50$\\\midrule
-$9/10$&$8.0\cdot10^{-40}$&$4.8\cdot10^{-38}$&$4.3\cdot10^{-34}$&$2.2\cdot10^{-29}$&$5.0\cdot10^{-23}$&$1.6\cdot10^{-13}$\\
-$1/2$&$9.9\cdot10^{-6}$&$9.0\cdot10^{-5}$&$3.3\cdot10^{-3}$&$0.043$&$0.26$&$0.88$\\
-$1/\e$&$6.5\cdot10^{-4}$&$4.1\cdot10^{-3}$&$0.059$&$0.29$&$0.74$&$1.3$\\
-$1/10$&$0.11$&$0.33$&$0.92$&$1.4$&$1.7$&$1.9$\\\bottomrule
-\end{tabular}\end{center}
-The values for $1/b$ are the same. The value $A_n(\sqrt b)$, which should tend to $\frac12$, oscillates by $3.1\cdot10^{-6}$ for $b=\frac12$ and by $0.036$ for $b=\frac1{10}$. For $b=\frac1{10}$, $s=1$ the coefficient of $x$ is $-0.3898$, $-0.4700$, $-0.4563$ for $n=500$, $1000$, $2000$, while $1/\ln b=-0.4343$.
-
-\emph{The low coefficients are the best ones.} For fixed $b$ we have $\abs{\Gamma(m+\chi_k)}/\Gamma(m)\to1$ for $m\to\infty$. So for each base, even $b=\frac9{10}$, the oscillation of the high coefficients is as large as the coefficients themselves (Figure \ref{fig:osc}, right). To see it one needs $n$ considerably larger than $m$.
-
-\emph{The residual.} By \eqref{eq:residual} the polynomial $\alpha_n$ satisfies Abel's equation up to the error $(-x/s)^n$, which is exponentially small for $\abs x<\abs s$. This does not help, because $\log_b$ is not the only Abel function nearby.
-
-\emph{The integers.} At $z=b^m\in D$, $m\in\Z$, there is convergence to the correct value $m$. This was the ``confirmation'' in versions 1 and 2, but all functions $a_u$ take these values. Euler already described a series that agrees with the logarithm at the powers $b,b^2,b^3,\dots$ of the base, but not between them \cite{Euler,KoelinkVanAssche}.
-
-\section{The error in versions 1 and 2}
-Section 2.3 of version 2 writes, correctly, for $0<b,x<1$
-\[A_n(b^x)=x-\sum_{j\ge1}\binom x{j+1}R^{(n)}_j,\qquad R_j^{(n)}=\sum_{i=0}^j\binom ji(-1)^{j-i}(1-b^i)^n.\]
-For fixed $j$ we have $R^{(n)}_j\to0$. To interchange the limit with the sum, it was claimed that the convergence is uniform in $j$. The argument uses $\abs{R_j^{(n)}}\le d_{j,n}:=\sum_i\binom ji(1-b^i)^n$, which decreases in $n$, and the symmetry $\abs{R_j^{(n)}}=\abs{R_n^{(j)}}\le d_{n,j}$, which decreases in $j$. So
-$\abs{R_j^{(n)}}\le d_{n,1}$ for all $j\ge1$. But what had been made small was $d_{1,n}$, not $d_{n,1}$. The indices were exchanged. In fact $d_{n,1}=2^n-(1+b)^n\to\infty$, and $R^{(n)}_j$ is not even bounded: for $b=\frac12$ we have $\abs{R^{(20)}_{5793}}\approx856$.
-
-What remains correct in these versions is the formula \eqref{eq:A} for the truncated solutions, which was derived there in a longer way. Wrong are the limit in Theorem 1, the statement that $\log_b(x)-\log_b(s)$ is the ``$s$-intuitive Abel function'' of $bx$ (there is none), and the remark in Section 3 that there seems to be convergence for $b>1$: there
-the solutions oscillate in the same way.
-
-\section{A mean that converges}
-The oscillation is regular, so it can be averaged out.
-\begin{corollary}\label{cor:mean}
-Let $H_N=\sum_{n=1}^N\frac1n$. Uniformly on compact subsets of $D$
-\[\frac1{H_N}\sum_{n=1}^N\frac{A_n(z)}n=\log_bz+O\Bigl(\frac1{\ln N}\Bigr).\]
-\end{corollary}
-\begin{proof}
-For $\chi\in\I\R\setminus\{0\}$, comparison of the sum with the integral gives $\bigl|\sum_{n\le N}n^{-1-\chi}\bigr|\le1+\frac2{\abs\chi}+\sum_n\frac{\abs{1+\chi}}{n^2}$, independently of $N$. By \eqref{eq:gammaabs} this remains summable after multiplication with $\abs{\Gamma(\chi_k)(z^{-\chi_k}-1)}$. The error terms $O(1/n)$ in \eqref{eq:asym} contribute $\sum O(1/n^2)=O(1)$.
-\end{proof}
-So the mean of the intuitive solutions gives the logarithm, up to an additive constant independently of the development point $s$, as the intuitive method itself was supposed to do. The convergence is slow.
-
-\section{What is special about real fixed points}
-\subsection{Boundedness is not enough}
-A natural strategy for a convergence proof is compactness: show that the solutions $\alpha_n$ stay bounded in a suitable space of power series, and that the infinite system has only one solution there. For $f(x)=bx$ the first part is true and the second is not.
-
-\begin{proposition}\label{prop:bounded}
-Let $\alpha_{n,m}$ be the coefficient of $x^m$ in $\alpha_n$. Then $\sup_n\sum_{m\ge1}\abs{s^m\alpha_{n,m}}^2<\infty$.
-\end{proposition}
-\begin{proof}
-Let $b<1$. By \eqref{eq:sum}, $s^m\alpha_{n,m}=(-1)^m\sum_{i\ge0}\pi_{b^i}(m)$, where $\pi_p(m)=\binom nmp^m(1-p)^{n-m}$ are the binomial probabilities. By the triangle inequality it suffices to bound $\sum_i\lVert\pi_{b^i}\rVert$, where $\lVert\cdot\rVert$ is the $\ell^2$-norm over $m\ge1$. The term $i=0$ is $1$. For $i\geq1$ and $nb^i<1$ the norm is at most
-$\sum_{m\ge1}\pi_{b^i}(m)\le nb^i$. For $i\ge1$ and $nb^i\ge1$ we use $\pi_p(m)\le\frac1{2\pi}\int_{-\pi}^{\pi}\abs{1-p+p\e^{\I\varphi}}^n\di\varphi\le C(np(1-p))^{-1/2}$, thus $\lVert\pi_p\rVert^2\le\max_m\pi_p(m)\le C'(nb^i)^{-1/2}$ with $p=b^i\le b$. Both parts are dominated by geometric series, with bounds independent of $n$. For $b>1$ the reduction gives
-$s^m\alpha_{n,m}=-(-1)^m\sum_{i\ge1}\pi_{b^{-i}}(m)$, and the same estimate holds.
-\end{proof}
-On the other hand, all functions $\log_bz+\varepsilon\sin(2\pi\log_bz)$ solve the infinite system. The function $\sin(2\pi\log_bz)$ is bounded on $\abs{z-1}<1$, and the coefficients of $z^{-\chi_k}$ at $z=1$ are $O(1/m)$, as those of $\log_b$. So no weight that depends on the growth of the coefficients can distinguish $\log_b$ from the other solutions.
-
-\subsection{Real and non-real fixed points}
-The reason lies at the fixed point on the boundary of the disc of convergence. Let $p$ be a fixed point of $f$ with multiplier $\lambda=f'(p)$, $\abs\lambda\ne0,1$, and let $\chi$ be the Schröder function at $p$, $\chi(f(z))=\lambda\chi(z)$. The regular Abel function is $\log\chi/\log\lambda$, and a $1$-periodic perturbation of it is a combination of the functions
-\[\exp\Bigl(2\pi\I k\,\frac{\log\chi(z)}{\log\lambda}\Bigr),\quad k\in\Z,\qquad\text{of size }\abs{z-p}^{k\sigma},\quad\sigma=\Re\frac{2\pi\I}{\log\lambda}.\]
-\begin{itemize}
-\item If $\lambda$ is real and positive, then $\sigma=0$. All perturbations are bounded near $p$ and nothing singles out one solution. This is the case for $bx$ with $p=0$ and $\lambda=b$, and for $b^x$ with $1<b<\e^{1/\e}$. Section \ref{sec:general} shows that the method does oscillate there.
-\item The exponential $b^x$ with $b>\e^{1/\e}$ has no real fixed point. The nearest ones are a conjugate pair $p,\bar p$ with non-real $\lambda$ and $\sigma\ne0$. The terms with $k$ of one sign are unbounded at $p$, those with $k$ of the other sign at $\bar p$. So each non-constant periodic perturbation grows at $p$ or at $\bar p$, and a growth condition can enforce uniqueness.
-\end{itemize}
-In this sense $bx$ is not a simple model for $\e^x$ but the bad case. The result of this article neither proves nor refutes the convergence of the intuitive method for $\e^x$, which remains open. The uniqueness in the second case, in a space of power series with weighted square-summable coefficients, is worked out in the draft \cite{Infinite}, which has not been refereed. There
-it implies the convergence of a modified method, and of the original one under the assumption that the solutions stay bounded in this space. Proposition \ref{prop:bounded} shows that for $bx$ boundedness would not suffice.
-
-\section{Functions with an attracting fixed point}\label{sec:general}
-The oscillation is not special to $bx$. We develop at $0$; the general case follows by a translation. Let $\bar D_r=\{\abs x\le r\}$.
+\section{Attracting fixed points, and the superlogarithm}\label{sec:general}
+The oscillation comes from the fixed point, not from the special form of $f$. We develop at $0$; the general case follows by a translation. Let $\bar D_r=\{\abs x\le r\}$.
 
 \begin{theorem}\label{thm:general}
 Let $0<r<R$, let $f$ be holomorphic in a neighbourhood of $\bar D_R$ with $f(\bar D_R)\subset\bar D_r$, and let $p\in\bar D_r$ be its fixed point, $p\ne0$. Let $\lambda=f'(p)$ and $q=r/R$.
@@ -233,38 +175,115 @@ the expansion, and for the finitely many other $i$ by compactness. Moreover $\ab
 The sum is $G(n,\kappa(x))-G(n,\kappa(0))$ with $\lambda$ in place of $b$, and Lemma \ref{lem:fourier} gives \eqref{eq:genasym}.
 \end{proof}
 
-\begin{corollary}\label{cor:exp}
-Let $1<b<\e^{1/\e}$, let $p$ be the smaller of the two real fixed points of $b^z$, $\lambda=p\ln b$, and let $x_0<p$ be real. Let $\alpha_n$ be the intuitive solution for $b^z$ developed at $x_0$, as a function of $z$ with $\alpha_n(x_0)=0$, and let $X$ be the Schröder function at $p$ with $X(z)\sim\frac{p-z}{p-x_0}$ for $z\to p$. Then uniformly on compact subsets of the disc $\abs{z-x_0}<p-x_0$
-\[\alpha_n(z)=\frac{\ln X(z)-\ln X(x_0)}{\ln\lambda}-\frac1{\ln\lambda}\sum_{k\ne0}\Gamma(\chi_k)\bigl(X(z)^{-\chi_k}-X(x_0)^{-\chi_k}\bigr)n^{-\chi_k}+O\Bigl(\frac1n\Bigr).\]
-At a point $z$ of this disc $\alpha_n(z)$ converges if and only if the first term, the regular Abel function, is an integer there. The coefficient of $z-x_0$ in $\alpha_n$ diverges.
-\end{corollary}
-\begin{proof}
+\begin{proof}[Proof of Theorem \ref{thm:slog}]
 Let $F(x)=b^{x+x_0}-x_0$. All its Taylor coefficients at $0$ are positive, since $b^{x_0}>x_0$. So $\abs{F(x)}\le F(\abs x)$. Let $R$ be greater than $P:=p-x_0$, but such that $x_0+R$ is less than the other real fixed point. Then $r:=F(R)<R$, and $r>F(P)=P$. So Theorem \ref{thm:general} applies to $F$ with the fixed point $P$, multiplier $F'(P)=p\ln b=\lambda\in(0,1)$ and $\kappa(x)=X(x_0+x)$.
 For $\abs x<P$ we have $\abs{F(x)}\le F(\abs x)<P$, so the orbits stay in the disc. Hence $\Re(1-F^{[i]}(x)/P)>0$, and in the limit $\Re\kappa\ge0$ on the disc. For real $x$ in the disc $\kappa(x)>0$. By the minimum principle for harmonic functions $\Re\kappa>0$ in the whole disc. This proves the formula.
 As in the proof of Theorem \ref{thm:main}, $\alpha_n(z)$ converges if and only if $X(z)^{-\chi_k}=X(x_0)^{-\chi_k}$ for all $k$, which for $k=1$ means that the first term is an integer. For the last statement, the derivative of $X(z)^{-\chi_1}$ at $x_0$ is not $0$, because $X'(x_0)\ne0$, as $b^z$ has no critical points.
 \end{proof}
 
-\begin{figure}[t]
-\centering\includegraphics{exponential.pdf}
-\caption{$f(z)=b^z$, developed at $0$: deviation of $\alpha_n(\frac12)$ from the regular Abel function, and the periodic term of Corollary \ref{cor:exp}.}\label{fig:exp}
-\end{figure}
-
 Figure \ref{fig:exp} compares the formula with solutions of the truncated systems, which were computed with rigorous error bounds. For $b=1.05$, $1.1$, $1.2$ and $x_0=0$, and for $b=1.1$ and $x_0=-1$, $\frac12$, the difference, multiplied by $n$, stayed below $0.2$ in absolute value at the tested points for $27\le n\le120$.
 Again the oscillation can be invisible: for $b=\sqrt2$, where $p=2$ and $\lambda=\ln2$, its amplitude is only about $10^{-11}$. In addition the smallest $q$ for $x_0=0$ is the minimum $\e\ln b\approx0.94$ of $b^R/R$, so for $n\le340$ the errors $O(q^n)$ still hide it.
 
-\begin{remark}[Other multipliers]\label{rem:mult}
-Divergence does not need a positive multiplier. Let $f$ be as in Theorem \ref{thm:general} and not constant, with any $\lambda=f'(p)$, negative, non-real or $0$. Then there is no non-empty open subset of $\abs x<R$ on which $\alpha_n$ converges pointwise. The reason is \eqref{eq:genres}: if an orbit leaves the disc $\abs x\le\abs p$, then $\alpha_n$ grows
-exponentially at suitable points nearby, and if no orbit from an open set does so, then $0<\lambda<1$ and we are in the case (2). The complete proof is formalized, see below.
-\end{remark}
+\section{Other multipliers and repelling fixed points}\label{sec:other}
+If $\lambda$ is not positive, there is no oscillation of the form \eqref{eq:genasym}, but the method diverges even more strongly.
 
-\begin{remark}[Repelling fixed points]
-Let $f$ be invertible near $x_0$ and $g=f^{-1}$ near $f(x_0)$. Composing \eqref{eq:trunc} with $g$ shows that, up to an additive constant, the solution for $f$ developed at $x_0$ is the negative of the solution for $g$ developed at $f(x_0)$. So Theorem \ref{thm:general} covers repelling fixed points if $g$ satisfies its assumptions around $f(x_0)$. For $b=1.1$, where the second
-fixed point is $38.2\ldots$, they seem to be satisfied for $x_0=36$, but not for $x_0=30$: the disc around $f(30)=17.4\ldots$ that reaches the fixed point contains the singularity $0$ of $g=\log_b$.
-\end{remark}
+\begin{theorem}\label{thm:mult}
+Let $f$, $p$ and $R$ be as in Theorem \ref{thm:general}, let $f$ be not constant, and let $\lambda=f'(p)$ be arbitrary: positive, negative, non-real or $0$. Then there is no non-empty open subset of $\{\abs x<R\}$ on which $\alpha_n$ converges pointwise.
+\end{theorem}
+The complete proof is formalized in Lean, see the end of this article. Its idea is as follows. By \eqref{eq:genres}, $\alpha_n(x)-\alpha_n(p)$ is, up to small errors, the sum of $(f^{[i]}(x)/p)^n-1$ over $i\ge0$. If the orbit of a point of the open set leaves the disc $\abs x\le\abs p$, then $\alpha_n$ grows exponentially at suitable points nearby. If no orbit leaves it, then all
+$1-f^{[i]}(x)/p$ are in the closed right half plane. As they behave like $\kappa(x)\lambda^i$ on an open set, this is only possible for $0<\lambda<1$; the case $\lambda=0$ needs a separate argument. Then we are in the situation of Theorem \ref{thm:general} (2).
 
-\paragraph{Programs.} The checks and figures were made with the programs in the directory \code{intuitive_logarithm} of \url{https://github.com/bo198214/bunch}. They also compare \eqref{eq:A} with direct solutions of the truncated system.
+\paragraph{Repelling fixed points.} A repelling fixed point of $f$ is an attracting one of the inverse function, and the method respects this:
+\begin{proposition}\label{prop:inverse}
+Let $f$ be holomorphic at $x_0$ with $f'(x_0)\ne0$, $c=f(x_0)$, and let $g$ be the inverse function with $g(c)=x_0$. If $\alpha_n$ solves the truncated system for $f$ at $x_0$, then $\alpha_n(c)-\alpha_n$ solves the one for $g$ at $c$. So if $g$ maps a closed disc around $c$ into its interior and has a fixed point $p\neq c$ there, the intuitive method for $f$ at $x_0$ diverges in the sense of Theorem
+\ref{thm:mult} on this disc, and if $0<g'(p)<1$, then \eqref{eq:genasym} for $g$ describes the oscillation.
+\end{proposition}
+\begin{proof}
+We insert $g(y)$ into $\alpha_n(f(x))-\alpha_n(x)=1+O((x-x_0)^n)$ and get $\alpha_n(y)-\alpha_n(g(y))=1+O((y-c)^n)$. This is the equation for $-\alpha_n$ and $g$. The rest is Theorems \ref{thm:general} and \ref{thm:mult}.
+\end{proof}
+Examples are $f(x)=bx$ with $b>1$, or with complex $\abs b>1$, for every $x_0\ne0$. For $b^x$ with $1<b<\e^{1/\e}$ the upper fixed point is repelling. For $b=1.1$ it is $38.2\ldots$, and numerically the assumptions are satisfied for $x_0=36$, where the oscillation is visible in the computed solutions. They are not satisfied for $x_0=30$: the disc around $f(30)=17.4\ldots$ that reaches the fixed point contains
+the singularity $0$ of $\log_b$.
 
-\paragraph{Formal verification.} The divergence is formalized in the proof assistant Lean 4 with its library Mathlib, in the directory \code{infinite_matrices/lean} of the same repository: the statement of Remark \ref{rem:mult}, the unique solvability for large $n$, the transfer to the inverse function, and as examples $bx$ for complex $b$ with $\abs b\ne0,1$ and
+\section{A probabilistic view}\label{sec:prob}
+For the logarithm and real $z$ between $1$ and $b$ the formula has a simple meaning, which also explains why there is no convergence. Let $b<1$, $0<t<1$, and let $M_n$ be the maximum of $n$ independent random variables with $P(X>y)=b^y$ for $y\geq0$. The probability of $\{M_n\in(i,i+t]\}$ is $(1-b^{i+t})^n-(1-b^i)^n$. So by \eqref{eq:sum}
+\[A_n(b^t)=P\bigl(M_n-\lfloor M_n\rfloor\le t\bigr).\]
+The convergence $A_n(b^t)\to t$ would mean that the fractional part of the maximum is uniformly distributed in the limit. But the distribution of $M_n-\log_{1/b}n$ converges to a fixed law, the Gumbel distribution, and a Gumbel variable modulo $1$ is not uniform: its Fourier coefficients are values of $\Gamma$ at $1+\chi_k$. When $n$ grows, this fixed non-uniform
+distribution only rotates. For $n=1$ it is the well-known fact that exponential random variables satisfy Benford's law only approximately \cite{EngelLeuenberger}.
+
+\section{How one is deceived}\label{sec:num}
+Four things make convergence plausible, although it is wrong. We describe them for the logarithm; the first and the third are the same for the superlogarithm.
+
+\begin{figure}[t]
+\centering\includegraphics{divergence-log.pdf}
+\caption{Logarithm: coefficients of $\alpha_n$, divided by the coefficients of $\log_b(x/s+1)$. If the claim of versions 1 and 2 were true, all curves would tend to $1$. On the right the coefficient of $x$ also oscillates, but only by $\pm10^{-5}$.}\label{fig:osc}
+\end{figure}
+
+\emph{The amplitude.} By \eqref{eq:coeff} the coefficient of $x^m$ oscillates around that of $\log_b(\frac xs+1)$ with the relative amplitude
+\[\rho_m\approx\frac{2\,\abs{\Gamma(m+\chi_1)}}{\Gamma(m)},\qquad\text{in particular}\quad\rho_1\approx2\sqrt{\frac{\pi y}{\sinh\pi y}},\quad y=\frac{2\pi}{\abs{\ln b}}\]
+(only the terms $k=\pm1$ are taken into account; this is not accurate where $\rho_m$ is of size $1$). For $b\to1$ it decreases like $\e^{-\pi^2/\abs{\ln b}}$, up to a factor $\abs{\ln b}^{-1/2}$:
+\begin{center}\small\begin{tabular}{@{}lcccccc@{}}\toprule
+$b$&$m=1$&$m=2$&$m=5$&$m=10$&$m=20$&$m=50$\\\midrule
+$9/10$&$8.0\cdot10^{-40}$&$4.8\cdot10^{-38}$&$4.3\cdot10^{-34}$&$2.2\cdot10^{-29}$&$5.0\cdot10^{-23}$&$1.6\cdot10^{-13}$\\
+$1/2$&$9.9\cdot10^{-6}$&$9.0\cdot10^{-5}$&$3.3\cdot10^{-3}$&$0.043$&$0.26$&$0.88$\\
+$1/\e$&$6.5\cdot10^{-4}$&$4.1\cdot10^{-3}$&$0.059$&$0.29$&$0.74$&$1.3$\\
+$1/10$&$0.11$&$0.33$&$0.92$&$1.4$&$1.7$&$1.9$\\\bottomrule
+\end{tabular}\end{center}
+The values for $1/b$ are the same. The value $A_n(\sqrt b)$, which should tend to $\frac12$, oscillates by $3.1\cdot10^{-6}$ for $b=\frac12$ and by $0.036$ for $b=\frac1{10}$. For $b=\frac1{10}$, $s=1$ the coefficient of $x$ is $-0.3898$, $-0.4700$, $-0.4563$ for $n=500$, $1000$, $2000$, while $1/\ln b=-0.4343$.
+
+\emph{The low coefficients are the best ones.} For fixed $b$ we have $\abs{\Gamma(m+\chi_k)}/\Gamma(m)\to1$ for $m\to\infty$. So for each base, even $b=\frac9{10}$, the oscillation of the high coefficients is as large as the coefficients themselves (Figure \ref{fig:osc}, right). To see it one needs $n$ considerably larger than $m$.
+
+\emph{The residual.} By \eqref{eq:residual} the polynomial $\alpha_n$ satisfies Abel's equation up to the error $(-x/s)^n$, which is exponentially small for $\abs x<\abs s$. This does not help, because $\log_b$ is not the only Abel function nearby.
+
+\emph{The integers.} At $z=b^m\in D$, $m\in\Z$, there is convergence to the correct value $m$. This was the ``confirmation'' in versions 1 and 2, but all functions $a_u$ take these values. Euler already described a series that agrees with the logarithm at the powers $b,b^2,b^3,\dots$ of the base, but not between them \cite{Euler,KoelinkVanAssche}.
+
+\section{A mean that converges}
+The oscillation is regular, so it can be averaged out.
+\begin{corollary}\label{cor:mean}
+Let $H_N=\sum_{n=1}^N\frac1n$. Uniformly on compact subsets of $D$
+\[\frac1{H_N}\sum_{n=1}^N\frac{A_n(z)}n=\log_bz+O\Bigl(\frac1{\ln N}\Bigr).\]
+In the same way, in the situation of Theorem \ref{thm:slog} the mean $\frac1{H_N}\sum_{n\le N}\frac{\alpha_n(z)}n$, taken over those $n$ for which $\alpha_n$ exists, converges to the regular Abel function $\frac{\ln X(z)-\ln X(x_0)}{\ln\lambda}$, uniformly on compact subsets of $\abs{z-x_0}<p-x_0$.
+\end{corollary}
+\begin{proof}
+For $\chi\in\I\R\setminus\{0\}$, comparison of the sum with the integral gives $\bigl|\sum_{n\le N}n^{-1-\chi}\bigr|\le1+\frac2{\abs\chi}+\sum_n\frac{\abs{1+\chi}}{n^2}$, independently of $N$. By \eqref{eq:gammaabs} this remains summable after multiplication with $\abs{\Gamma(\chi_k)(z^{-\chi_k}-1)}$. The error terms $O(1/n)$ in \eqref{eq:asym} contribute $\sum O(1/n^2)=O(1)$. For the superlogarithm the proof is the same, with Theorem \ref{thm:slog} in place of \eqref{eq:asym}.
+\end{proof}
+So the mean of the intuitive solutions gives the logarithm and the regular superlogarithm, up to an additive constant independently of the development point, as the intuitive method itself was supposed to do. The convergence is slow.
+
+\section{What is special about real fixed points}
+\subsection{Boundedness is not enough}
+A natural strategy for a convergence proof is compactness: show that the solutions $\alpha_n$ stay bounded in a suitable space of power series, and that the infinite system has only one solution there. For $f(x)=bx$ the first part is true and the second is not.
+
+\begin{proposition}\label{prop:bounded}
+Let $\alpha_{n,m}$ be the coefficient of $x^m$ in $\alpha_n$. Then $\sup_n\sum_{m\ge1}\abs{s^m\alpha_{n,m}}^2<\infty$.
+\end{proposition}
+\begin{proof}
+Let $b<1$. By \eqref{eq:sum}, $s^m\alpha_{n,m}=(-1)^m\sum_{i\ge0}\pi_{b^i}(m)$, where $\pi_p(m)=\binom nmp^m(1-p)^{n-m}$ are the binomial probabilities. By the triangle inequality it suffices to bound $\sum_i\lVert\pi_{b^i}\rVert$, where $\lVert\cdot\rVert$ is the $\ell^2$-norm over $m\ge1$. The term $i=0$ is $1$. For $i\geq1$ and $nb^i<1$ the norm is at most
+$\sum_{m\ge1}\pi_{b^i}(m)\le nb^i$. For $i\ge1$ and $nb^i\ge1$ we use $\pi_p(m)\le\frac1{2\pi}\int_{-\pi}^{\pi}\abs{1-p+p\e^{\I\varphi}}^n\di\varphi\le C(np(1-p))^{-1/2}$, thus $\lVert\pi_p\rVert^2\le\max_m\pi_p(m)\le C'(nb^i)^{-1/2}$ with $p=b^i\le b$. Both parts are dominated by geometric series, with bounds independent of $n$. For $b>1$ the reduction gives
+$s^m\alpha_{n,m}=-(-1)^m\sum_{i\ge1}\pi_{b^{-i}}(m)$, and the same estimate holds.
+\end{proof}
+On the other hand, all functions $\log_bz+\varepsilon\sin(2\pi\log_bz)$ solve the infinite system. The function $\sin(2\pi\log_bz)$ is bounded on $\abs{z-1}<1$, and the coefficients of $z^{-\chi_k}$ at $z=1$ are $O(1/m)$, as those of $\log_b$. So no weight that depends on the growth of the coefficients can distinguish $\log_b$ from the other solutions.
+
+\subsection{Real and non-real fixed points}
+The reason lies at the fixed point on the boundary of the disc of convergence. Let $p$ be a fixed point of $f$ with multiplier $\lambda=f'(p)$, $\abs\lambda\ne0,1$, and let $\chi$ be the Schröder function at $p$, $\chi(f(z))=\lambda\chi(z)$. The regular Abel function is $\log\chi/\log\lambda$, and a $1$-periodic perturbation of it is a combination of the functions
+\[\exp\Bigl(2\pi\I k\,\frac{\log\chi(z)}{\log\lambda}\Bigr),\quad k\in\Z,\qquad\text{of size }\abs{z-p}^{k\sigma},\quad\sigma=\Re\frac{2\pi\I}{\log\lambda}.\]
+\begin{itemize}
+\item If $\lambda$ is real and positive, then $\sigma=0$. All perturbations are bounded near $p$ and nothing singles out one solution. This is the case for $bx$ with $p=0$ and $\lambda=b$, and for $b^x$ with $1<b<\e^{1/\e}$. Both oscillate.
+\item The exponential $b^x$ with $b>\e^{1/\e}$ has no real fixed point. The nearest ones are a conjugate pair $p,\bar p$ with non-real $\lambda$ and $\sigma\ne0$. The terms with $k$ of one sign are unbounded at $p$, those with $k$ of the other sign at $\bar p$. So each non-constant periodic perturbation grows at $p$ or at $\bar p$, and a growth condition can enforce uniqueness.
+\end{itemize}
+In this sense $bx$ and $b^x$ with small $b$ are not simple models for $\e^x$ but the bad case. The results of this article neither prove nor refute the convergence of the intuitive method for $\e^x$, which remains open. The uniqueness in the second case, in a space of power series with weighted square-summable coefficients, is worked out in the draft \cite{Infinite}, which has not been refereed but whose theorems are proved in Lean. There
+it implies the convergence of a modified method, and of the original one under the assumption that the solutions stay bounded in this space. Proposition \ref{prop:bounded} shows that for $bx$ boundedness would not suffice.
+
+\section{The error in versions 1 and 2}
+Section 2.3 of version 2 writes, correctly, for $0<b,x<1$
+\[A_n(b^x)=x-\sum_{j\ge1}\binom x{j+1}R^{(n)}_j,\qquad R_j^{(n)}=\sum_{i=0}^j\binom ji(-1)^{j-i}(1-b^i)^n.\]
+For fixed $j$ we have $R^{(n)}_j\to0$. To interchange the limit with the sum, it was claimed that the convergence is uniform in $j$. The argument uses $\abs{R_j^{(n)}}\le d_{j,n}:=\sum_i\binom ji(1-b^i)^n$, which decreases in $n$, and the symmetry $\abs{R_j^{(n)}}=\abs{R_n^{(j)}}\le d_{n,j}$, which decreases in $j$. So
+$\abs{R_j^{(n)}}\le d_{n,1}$ for all $j\ge1$. But what had been made small was $d_{1,n}$, not $d_{n,1}$. The indices were exchanged. In fact $d_{n,1}=2^n-(1+b)^n\to\infty$, and $R^{(n)}_j$ is not even bounded: for $b=\frac12$ we have $\abs{R^{(20)}_{5793}}\approx856$.
+
+What remains correct in these versions is the formula \eqref{eq:A} for the truncated solutions, which was derived there in a longer way. Wrong are the limit in Theorem 1 there, the statement that $\log_b(x)-\log_b(s)$ is the ``$s$-intuitive Abel function'' of $bx$ (there is none), and the remark in Section 3 that there seems to be convergence for $b>1$: there
+the solutions oscillate in the same way.
+
+\paragraph{Programs.} The checks and figures were made with the programs in the directory \code{infinite_matrices/code} of \url{https://github.com/bo198214/bunch}. They also compare \eqref{eq:A} with direct solutions of the truncated system.
+
+\paragraph{Formal verification.} The divergence is formalized in the proof assistant Lean 4 with its library Mathlib, in the directory \code{infinite_matrices/lean} of the same repository: Theorem \ref{thm:mult}, the unique solvability for large $n$, the divergence in Proposition \ref{prop:inverse}, and as examples $bx$ for complex $b$ with $\abs b\ne0,1$ and
 $b^x$ for $1<b<\e^{1/\e}$ and real $x_0<p$. For $b^x$ developed at $0$ it is also formalized that $\alpha_n$ can converge at a real point $x$ with $\abs x<p$ only if the regular Abel function (normalized to $0$ at $0$) is an integer there. The formulas \eqref{eq:asym} and \eqref{eq:genasym} with the size of the oscillation, the divergence of the single coefficients,
 the convergence at the points with integer values and the logarithmic mean are not formalized.
 

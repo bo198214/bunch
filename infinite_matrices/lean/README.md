@@ -6,7 +6,7 @@ The projects `kneser/lean` and `shishikura/lean` are used through their relative
 | Directory | Content |
 |---|---|
 | `InfiniteMatrices/MinimalNorm` | the modified method with minimal norm ([article](../text/minimal-norm-convergence.tex)) converges to Kneser's superlogarithm – complete, see [below](#convergence-of-the-method-with-minimal-norm) |
-| `InfiniteMatrices/Divergence` | the intuitive method (square truncation) diverges – complete, see [below](#divergence-of-the-intuitive-method) |
+| `InfiniteMatrices/Divergence` | the intuitive method (square truncation) diverges for log and for slog with 1 < b < e^(1/e) ([article](../text/intuitive-method-divergence.tex)) – complete, see [below](#divergence-of-the-intuitive-method) |
 
 All files under `InfiniteMatrices` are built by default (`globs` in `lakefile.toml`); there is no root file to edit.
 

@@ -1,6 +1,6 @@
 """Truncated Abel systems of f(x) = b x: exact checks of the formulas of the article and a table of amplitudes.
 
-    python3 linear.py
+    python3 divergence_log.py
 
 Needs mpmath. All checks raise an AssertionError if they fail."""
 from fractions import Fraction as F

@@ -1,6 +1,6 @@
 """Truncated Abel systems of f(z) = b^z for 1 < b < e^(1/e), developed at x0, and the periodic term of the article.
 
-    python3 exponential.py            table for some b, x0
+    python3 divergence_slog.py            table for some b, x0
 Needs mpmath and python-flint."""
 import sys
 from flint import arb, arb_mat, arb_series, ctx

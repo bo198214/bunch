@@ -1,10 +1,10 @@
-"""The figures of the article (../text/*.pdf). Needs mpmath, python-flint and matplotlib."""
+"""The figures of the article ../text/intuitive-method-divergence.pdf. Needs mpmath, python-flint and matplotlib."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from mpmath import mp, mpf, mpc, log, polyval
-from linear import coefficient, coefficient_limit
-from exponential import Base, columns, solution
+from divergence_log import coefficient, coefficient_limit
+from divergence_slog import Base, columns, solution
 
 plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "cm", "font.size": 9, "axes.edgecolor": "#666666",
                      "xtick.color": "#666666", "ytick.color": "#666666", "axes.labelcolor": "#191919", "pdf.fonttype": 42,
@@ -62,5 +62,5 @@ def exponential(path):
 
 
 if __name__ == "__main__":
-    oscillation("../text/oscillation.pdf")
-    exponential("../text/exponential.pdf")
+    oscillation("../text/divergence-log.pdf")
+    exponential("../text/divergence-slog.pdf")

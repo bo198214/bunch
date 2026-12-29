@@ -1,8 +1,53 @@
-# A modified intuitive method that converges
+# The intuitive method: where it diverges, and a modification that converges
 
 A superlogarithm to base b is a function with slog(b^z) = slog(z) + 1 and slog(1) = 0. Inserting a power series into this equation gives infinitely
 many linear equations for its infinitely many coefficients. In matrix form this is a system with an infinite matrix, essentially the Carleman matrix of b^z minus
-the identity. This directory is about how to cut this system to a finite one such that the solutions provably converge, and to which superlogarithm.
+the identity. The intuitive method of Walker and Robbins takes the first N equations with the first N unknowns and lets N → ∞. The same can be done for f(z) = bz in place of b^z; then the result should be the logarithm to base b.
+This directory is about when this converges, and how to cut the system such that the solutions provably converge.
+
+| Function | Intuitive method (N equations, N unknowns) |
+|---|---|
+| **log**: f(z) = bz, b > 0, b ≠ 1 | **diverges**, for every development point ≠ 0 |
+| **slog**: f(z) = b^z, 1 < b < e^(1/e) ≈ 1.4447 | **diverges**, for every real development point below the lower fixed point |
+| **slog**: f(z) = b^z, b > e^(1/e), for example b = e | **open**; a modified method converges to Kneser's superlogarithm |
+
+- [Divergence for log and slog](#divergence-for-log-and-slog)
+- [A modified method that converges, for b > e^(1/e)](#a-modified-method-that-converges)
+
+## Files
+
+| Path | Content |
+|---|---|
+| `text/intuitive-method-divergence.pdf` | article on the divergence for log and slog (draft; meant as version 3 of [arXiv:1008.1409](https://arxiv.org/abs/1008.1409)) |
+| `text/minimal-norm-convergence.pdf` | article on the modified method (draft) |
+| [`lean`](lean/README.md) | Lean 4 proofs of the divergence and of the theorems on the modified method |
+| `code/divergence_log.py` | log: exact checks of the formulas, size of the oscillation |
+| `code/divergence_slog.py` | slog, 1 < b < e^(1/e): truncated systems compared with the formula |
+| `code/divergence_figures.py` | the figures of the article on the divergence |
+| `code/minnorm.py` | the modified method, and a comparison with Kneser's function and with the original methods |
+
+## Divergence for log and slog
+
+Let p be the attracting fixed point and λ its multiplier: p = 0, λ = b for bz with b < 1, and p = b^p, λ = p·ln b for b^z.
+
+1. **The solutions oscillate forever** around the regular Abel function at p, that is around the logarithm and the regular superlogarithm. The period is 1 in log_λ N, and the oscillation is given explicitly by
+   the values Γ(2πik/ln λ). At a point they converge only if the regular Abel function, normalized to 0 at the development point, is an integer there.
+2. **It is easy to overlook.** For log with b = 1/2 the first coefficient varies only by a factor 1 ± 10⁻⁵, for slog with b = √2 the values by about 10⁻¹¹.
+3. **A logarithmic mean converges** to the logarithm and to the regular superlogarithm.
+4. **Other fixed points.** The method diverges for every nonconstant f that maps a closed disc around the development point analytically into its interior, if the fixed point there is not the development point. The multiplier can be positive, negative, complex or 0.
+   For repelling fixed points the same holds if the inverse function has this property. This covers bz with b > 1.
+
+The divergence, including point 4, is [proved in Lean](lean/README.md#divergence-of-the-intuitive-method). Not checked in Lean are the formulas for the oscillation, the divergence of the single coefficients and the logarithmic mean.
+
+Versions 1 and 2 of arXiv:1008.1409, "The Intuitive Logarithm", claimed convergence for bz. This is wrong; the article explains the error.
+
+For b > e^(1/e) this reason for divergence is missing, since b^z has no real fixed point.
+
+The programs need `mpmath`, for slog also `python-flint`, and for the figures `matplotlib`.
+
+## A modified method that converges
+
+This part is about bases b > e^(1/e).
 
 | | Original methods | Modified method |
 |---|---|---|
@@ -13,13 +58,7 @@ the identity. This directory is about how to cut this system to a finite one suc
 
 The original methods and Fox's acceleration are explained in [`jaydfox`](../jaydfox/README.md).
 
-| Path | Content |
-|---|---|
-| `text` | `minimal-norm-convergence.pdf`: article with the proofs (draft) |
-| [`lean`](lean/README.md) | Lean 4 proofs of the theorems of the article, and of the divergence of the original method at real fixed points |
-| `code/minnorm.py` | the modified method, and a comparison with Kneser's function and with the original methods |
-
-## The method
+### The method
 
 Let p be the fixed point of b^z in the upper half plane, λ = p·ln b and σ = Re(2πi/log λ) > 0. The unknowns are the Taylor coefficients q₁, q₂, … at 0 of
 
@@ -33,7 +72,7 @@ Take the first K equations for q₁, …, q_M, and of all solutions the one for 
 is smallest. This is computed from a linear system of size K. The number β is chosen in advance: between ½ − σ and ½ + σ, and without acceleration also less than ½. For b ≥ e^(π/2) ≈ 4.81 the
 equations are obtained by comparing coefficients at another point w₀ instead of 0.
 
-## What is proved
+### What is proved
 
 For exact arithmetic:
 
@@ -47,9 +86,9 @@ Not proved is that the sums stay bounded for the original methods. Numerically t
 
 The additional unknowns are what makes the proof work: with them the first K equations have a solution that is not much larger than Kneser's function itself. With as many unknowns as equations there is no such choice.
 
-Statements 1 to 3 are proved in Lean 4, see [`lean`](lean/README.md). The numerical observations are not. The article is a draft and has not been refereed or checked by another person.
+Statements 1 to 3 are proved in Lean 4, see [`lean`](lean/README.md). The numerical observations are not. Both articles are drafts and have not been refereed or checked by another person.
 
-## Program
+### Program
 
 Needs Python 3.9 or later and `mpmath` (`gmpy2` is optional and makes it faster). It uses `jaydfox/code/slog.py` and `levenstein/code/fatou.py`, so keep the directories of the repository together.
 
