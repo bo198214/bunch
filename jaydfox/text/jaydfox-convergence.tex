@@ -63,7 +63,7 @@ Convergence of the original square systems&open\\\bottomrule
 
 \section{Kneser's function on the disc}
 Let $L=\{a+\I y\colon\abs y\le\Im p\}$ be the segment from $\conj p$ to $p$. Then $f(L)$ is the arc $\{\rho e^{\I t}\colon\abs t\le v\}$ of $\partial D$. Let
-$H=\{\Re z\ge a,\abs z\le\rho\}\setminus\{p,\conj p\}$ be the region between them. We use the following facts, proved in \cite[section on Kneser's super-logarithm]{main}. (They are Kneser's construction \cite{Kneser} in another form, and are also formalized in Lean there.)
+$H=\{\Re z\ge a,\abs z\le\rho\}\setminus\{p,\conj p\}$ be the region between them. We use the following facts, proved in \cite[section on Kneser's super-logarithm]{main}. (They are Kneser's construction \cite{Kneser} in another form. The existence and uniqueness of $\Phi$ stated there are also formalized in Lean.)
 \begin{enumerate}
 \item[(K1)] Kneser's Abel function $\Phi$ is holomorphic in a neighborhood of $H$, injective on $H$ with $\Phi'\ne0$, real on the real axis, $\Phi(f(z))=\Phi(z)+1$ for $z$ near $L\setminus\{p,\conj p\}$, and $\bigcup_{k\in\Z}(\Phi(H)+k)=\C$. If $\Phi(z)-\Phi(z')\in\Z$ for $z\ne z'$ in $H$, then one of these points is the image of the other under $f$.
 \item[(K2)] Near $p$ we have $\Phi=\alpha_p+u(e^{2\pi\I\alpha_p})$ on $H$, where $u$ is holomorphic near $0$, $\alpha_p=\log\chi/\log\lambda$, and $\chi$ is the Schr\"oder function, $\chi\circ f=\lambda\chi$, $\chi(z)=(z-p)(1+O(z-p))$. For $z\to p$ in $H$, $\Im\alpha_p\to+\infty$.
