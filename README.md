@@ -22,6 +22,12 @@ draft from 2010 that is now being revised.
 
 To build the paper, run `pdflatex main`, `bibtex main` and twice `pdflatex main` in `overview`.
 
+Older links: the unfinished article "5+ methods for real analytic tetration" of 2010 is available as
+[release v2010](https://github.com/bo198214/bunch/releases/tag/v2010); all releases are listed
+[here](https://github.com/bo198214/bunch/releases). Until December 2026 the paper was `main.pdf` in the top directory of
+this repository. Before 2022 the project was at `bitbucket.org/bo198214/bunch`, which no longer exists; Software
+Heritage keeps an [archive](https://bitbucket-archive.softwareheritage.org/projects/bo/bo198214/bunch.html) of it.
+
 ## Single methods
 
 These directories treat one method each in more detail. They contain all proofs that belong to the method; the overview paper only cites them. `text` contains the written proof, `lean` its formalization in
