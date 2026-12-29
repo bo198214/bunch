@@ -26,6 +26,7 @@ This directory is about when this converges, and how to cut the system such that
 | `code/divergence_log.py` | log: exact checks of the formulas, size of the oscillation |
 | `code/divergence_slog.py` | slog, 1 < b < e^(1/e): truncated systems compared with the formula |
 | `code/divergence_figures.py` | the figures of the article on the divergence |
+| `code/julia.py` | Paulsen's method: the truncated Julia equation without modification, for computing slog and sexp |
 | `code/minnorm.py` | the modified method, and a comparison with Kneser's function and with the original methods |
 | `code/minnorm_julia.py` | the modified method for the Julia equation, and the same comparison |
 
@@ -163,3 +164,32 @@ sigma = 4.447, w0 = 0.0
 ```
 
 The options `-K`, `--ratio`, `-s` and `--w0` are those of `minnorm.py`. In Python: `MinNormJulia(2, K=40).slog(0.5)`.
+
+### Paulsen's method as a program
+
+For computing use `code/julia.py`, the method without the modification: N equations, N unknowns.
+
+```
+$ python3 code/julia.py 2 --sexp 0.5 --slog 3
+fixed point p = (0.82467855 + 1.5674321j), x0 = 0.0, N = 40
+slog changes by 5.9e-13 from N = 20 to N = 40
+sexp(0.5) = 1.45878181603642
+slog(3) = 1.62714078912815
+```
+
+The options are `-N` (number of equations, default 40), `--x0` (development point, a real number or `mid` for Re p, default 0), `--sexp`, `--slog` and `--table`. The change from N/2 to N is an indication of the error, not a bound. In Python: `from julia import Julia`,
+then `Julia(2, N=40).sexp(0.5)`.
+
+**How fast it converges** is a numerical observation, not a theorem. `--table` gives the largest distance to Kneser's superlogarithm on [0, 1]:
+
+| Base | N = 10 | N = 20 | N = 40 | N = 80 | N = 160 | Abel equation, N = 80 | with Fox's acceleration, N = 80 |
+|---|---|---|---|---|---|---|---|
+| 1.5 | 4e-12 | 2e-17 | 1e-23 | 4e-31 | | 1e-15 | 3e-31 |
+| 2 | 7e-10 | 6e-13 | 1e-15 | 2e-18 | 4e-21 | 2e-9 | 1e-18 |
+| e | 2e-8 | 5e-11 | 5e-13 | 3e-15 | 3e-17 | 5e-8 | 2e-15 |
+| 4 | 6e-8 | 9e-10 | 2e-11 | 3e-13 | | 5e-7 | 2e-13 |
+| 10 | 1e-6 | 2e-8 | 1e-9 | 5e-11 | | 7e-6 | 3e-11 |
+| 100 | 5e-5 | 1e-6 | 8e-8 | 7e-9 | | 7e-5 | 4e-9 |
+
+So it is much better than the Abel equation without acceleration, and about as good as with Fox's, though nothing about the singularities is put in. The error decreases like a power of N, not geometrically: for b = e doubling N
+divides it by about 100, for b = 100 by about 10. `levenstein/code/fatou.py` is better for many digits.
