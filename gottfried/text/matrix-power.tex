@@ -18,7 +18,8 @@
 \begin{document}
 \maketitle
 
-Matrix power iteration computes the iterates $f^{[w]}$ of a function to a fractional height $w$ as powers of its Carleman matrix. For $f(x)=b^x$ developed at $0$ it is Gottfried Helms' method, see the README of the directory \code{gottfried}.
+Matrix power iteration computes the iterates $f^{[w]}$ of a function to a fractional height $w$ as powers of its Carleman matrix. For $f(x)=b^x$ developed at $0$ this method is due to Gottfried Helms, who described it on the Tetration Forum in 2007 \cite{helms07}
+and compared it numerically with other methods, among them Kneser's, in 2013 \cite{helms13}. See also the README of the directory \code{gottfried}.
 This text contains the proofs: at a fixed point the method gives exactly regular iteration (Proposition \ref{prop:matit}), and for $b^x$ developed at $0$ the truncated matrices have positive eigenvalues, so that their powers are real
 (Proposition \ref{prop:positive}). The convergence at a point that is not a fixed point is open. The definitions and open questions are discussed in the section ``Matrix power iteration'' of the overview paper \cite{main}.
 
@@ -123,6 +124,8 @@ Lemmas \ref{lem:carleman} and \ref{lem:exponents} with their proofs, and Proposi
 
 \begin{thebibliography}{9}
 \bibitem{gantmacher} F.~R.~Gantmacher and M.~G.~Krein, \emph{Oscillation Matrices and Kernels and Small Vibrations of Mechanical Systems}, AMS Chelsea Publishing, 2002.
+\bibitem{helms07} G.~Helms, \emph{Matrix operator method}, Tetration Forum, 2007, \url{https://tetrationforum.org/showthread.php?tid=17}.
+\bibitem{helms13} G.~Helms, \emph{Pictures for 5 different interpolation-methods for tetration}, 2013, \url{http://go.helms-net.de/math/tetdocs/ComparisionOfInterpolations.pdf}, announced in the Tetration Forum, \url{https://tetrationforum.org/showthread.php?tid=823}.
 \bibitem{horn} R.~A.~Horn and C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge University Press, 1991.
 \bibitem{main} H.~Trappmann and D.~Kouznetsov, \emph{A bunch of methods for real analytic tetration}, draft, \code{overview/main.pdf} in \url{https://github.com/bo198214/bunch}.
 \bibitem{v2010} H.~Trappmann and D.~Kouznetsov, \emph{5+ methods for real analytic tetration}, version of August 8, 2010, tag \texttt{v2010} in \url{https://github.com/bo198214/bunch}.
