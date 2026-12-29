@@ -1651,6 +1651,13 @@ following:
   an iteration at all. For $f(x)=b^x$ with $0<b<1$ this seems not to be the case.
 \end{enumerate}
 
+Helms arrived at this method independently of the literature on Carleman matrices, and described it for $x\mapsto b^x$ on the Tetration Forum
+\cite{Helms:matrix}. Later he compared it numerically for $b=4$ with other methods, among them Kneser's in the implementation of Levenstein
+\cite{Helms:comparison}. He develops at 0, which is not a fixed point, diagonalizes the truncated Carleman matrix and takes powers of
+the eigenvalues; he calls this polynomial interpolation. The trajectories start at $0.1\I$, $0.05\I$ and $0.01\I$. The
+differences to Kneser's method were of the order $10^{-7}$, and became smaller when the size of the matrix was increased from 32 to 48 and 64.
+He asks whether the limit is Kneser's solution. We know no proof.
+
 \section{The Newton and Lagrange formulae for the regular
   superfunction}\label{sec:NewtonLagrange}
 We can apply Newton's generalized binomial formula, which is valid for
