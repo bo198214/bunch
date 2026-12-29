@@ -2,7 +2,8 @@
 
 Fox takes N equations for the N unknown coefficients of q (see slog.py).  Here
 only K equations are used for M > K unknowns, and among the solutions the one
-with the smallest norm  sum_m |q_m|^2 |p|^(2m) m^(2s)  is taken.  For
+with the smallest norm  sum_m |q_m|^2 |p|^(2m) m^(2s)  is taken.  This variant
+comes from the attempt at a convergence proof and is not due to Fox.  For
 
     1/2 - sigma < s < 1/2 + sigma,    sigma = Re(2 pi i / log(lam)),
 

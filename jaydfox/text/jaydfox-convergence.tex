@@ -20,9 +20,9 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-The intuitive method and its acceleration by Jay D.\ Fox compute the Taylor coefficients of a superlogarithm, $\slog(b^z)=\slog(z)+1$, from the first $N$ of infinitely many linear equations with $N$ unknowns.
+The intuitive method of Peter Walker and Andrew Robbins and its acceleration by Jay D.\ Fox compute the Taylor coefficients of a superlogarithm, $\slog(b^z)=\slog(z)+1$, from the first $N$ of infinitely many linear equations with $N$ unknowns.
 We show that the infinite system has exactly one solution in certain spaces of power series, for every $b>e^{1/e}$, and that this solution is Kneser's function. Two things follow. First,
-if one takes $M\ge CK$ unknowns for $K$ equations, with a constant $C$, and among the solutions the one with the smallest norm, then the results converge to Kneser's superlogarithm for $K\to\infty$. Secondly, the square systems $M=K$ of the original methods
+if one takes $M\ge CK$ unknowns for $K$ equations, with a constant $C$, and among the solutions the one with the smallest norm (a variant introduced here), then the results converge to Kneser's superlogarithm for $K\to\infty$. Secondly, the square systems $M=K$ of the original methods
 converge to Kneser's superlogarithm if their solutions are bounded in such a space. Numerically they are bounded, but this remains unproved.
 \end{abstract}
 
@@ -48,7 +48,7 @@ and let $R_n$ be the coefficients of $R$. As $D_-$ is connected, \eqref{eq:q} is
 for the Taylor coefficients $q_1,q_2,\dots$ of $q$ at $0$. The coefficient $q_0$ does not occur; we set it to $0$.
 
 \paragraph{Fox's method} uses $w_0=0$, takes the equations $n<N$ and looks for a polynomial $q$ of degree at most $N$. This requires $a>0$, i.e.\ $b<e^{\pi/2}$. (The program \code{slog.py} also works for larger bases, but there $f(0)=1$ is outside $D$ and the
-following does not apply.) The \emph{plain} or \emph{intuitive} method does the same with $s=0$ and $R=1$. That the form \eqref{eq:q} without infinite sums is equivalent to Fox's equations is shown in \cite{main}.
+following does not apply.) The \emph{plain} or \emph{intuitive} method does the same with $s=0$ and $R=1$. It is due to Walker \cite{Walker} and was found again independently by Robbins \cite{Robbins}, see \cite{Intuitive}, where its convergence is proved for $f(z)=bz$ in place of $b^z$. That the form \eqref{eq:q} without infinite sums is equivalent to Fox's equations is shown in \cite{main}.
 
 \paragraph{Results.}
 \begin{center}\small
@@ -130,6 +130,8 @@ The lower bound for $\beta$ is sharp. $\Phi+\epsilon\sin(2\pi\Phi)$ is an Abel f
 \end{remark}
 
 \section{Convergence with more unknowns than equations}
+Walker, Robbins and Fox take as many equations as unknowns. The following variant with minimal norm is not theirs; it is introduced here because its convergence can be proved.
+
 For $K\ge1$ and $M\ge K$ let $q^{(K,M)}$ be the polynomial $q$ of degree at most $M$ with $q(0)=0$ which has the smallest norm $\norm q_\beta$ among the solutions of the first $K$ equations
 \begin{equation}\label{eq:K} \Lambda_n(q)=R_n,\qquad 0\le n<K.\end{equation}
 If \eqref{eq:K} is solvable it is unique, and it is computed from a linear system with $K$ unknowns: with $\Lambda_{nm}=\Lambda_n(z^m)$ and weights $\omega_m=\rho^{-2m}m^{-2\beta}$,
@@ -168,13 +170,13 @@ Theorem \ref{thm:conv} also holds without the acceleration, i.e.\ with $s(z)$ re
 \begin{proof}
 The coefficients of the function $s(z)$ have the size $O(\rho^{-m}m^{-1})$. So $\Phi-\Phi(0)\in\X\beta$ for $\beta<\frac12$. Everything else is unchanged.
 \end{proof}
-So the intuitive idea, to solve the first equations of the infinite system, does give Kneser's function, if the freedom that is left is used to keep the solution small.
+So the idea of Walker and Robbins, to solve the first equations of the infinite system, does give Kneser's function, if the freedom that is left is used to keep the solution small.
 
 \section{The original square systems}
 \begin{theorem}\label{thm:cond}
 Let $e^{1/e}<b<e^{\pi/2}$ and $w_0=0$. Let $q^{(N)}$ be solutions of Fox's square systems, i.e.\ polynomials of degree at most $N$ with $q^{(N)}(0)=0$ and $\Lambda_n(q^{(N)})=R_n$ for $n<N$, for infinitely many $N$. Suppose that for some $\beta>\frac12-\sigma$
 \begin{equation}\label{eq:stab} \sup_N\norm{q^{(N)}}_\beta<\infty. \end{equation}
-Then $s+q^{(N)}$ converges along these $N$, up to additive constants, to Kneser's superlogarithm, coefficientwise and uniformly on compact subsets of $D$. The same is true for the plain systems.
+Then $s+q^{(N)}$ converges along these $N$, up to additive constants, to Kneser's superlogarithm, coefficientwise and uniformly on compact subsets of $D$. The same is true for the plain systems of Walker and Robbins.
 \end{theorem}
 \begin{proof}
 We can make $\beta$ smaller, so that $\frac12-\sigma<\beta<\frac12$. As in the previous proof each weak limit of a subsequence is a solution of all equations, and by Theorem \ref{thm:unique} it is $q^*-q^*(0)$. So the sequence converges weakly, hence coefficientwise. As a bounded set in $\X\beta$ is uniformly bounded on compact subsets of $D$, the convergence is
@@ -231,6 +233,9 @@ H.~Trappmann asked for an attempt at a proof. The theorems, proofs, programs and
 \bibitem{FS} P.~Flajolet and R.~Sedgewick, \emph{Analytic Combinatorics}, Cambridge University Press, 2009.
 \bibitem{Kneser} H.~Kneser, \emph{Reelle analytische L\"osungen der Gleichung $\varphi(\varphi(x))=e^x$ und verwandter Funktionalgleichungen}, J.\ reine angew.\ Math.\ \textbf{187} (1950), 56--67.
 \bibitem{Lev} S.~Levenstein, \emph{fatou.gp}, Tetration Forum, 2015, \url{https://tetrationforum.org/showthread.php?tid=1017}; Python version in the repository.
+\bibitem{Robbins} A.~Robbins, \emph{Solving for the analytic piecewise extension of tetration and the super-logarithm}, 2005, \url{https://andydude.github.io/tetration/archives/tetration2/paper.html}; discussed in the Tetration Forum, \url{https://tetrationforum.org/showthread.php?tid=3}.
+\bibitem{Intuitive} H.~Trappmann, \emph{The intuitive logarithm}, arXiv:1008.1409, 2010.
+\bibitem{Walker} P.~L.~Walker, \emph{On the solutions of an Abelian functional equation}, J.\ Math.\ Anal.\ Appl.\ \textbf{155} (1991), 93--110.
 \bibitem{main} H.~Trappmann and D.~Kouznetsov, \emph{A bunch of methods for real analytic tetration}, draft, \code{overview/main.pdf} in the repository.
 \end{thebibliography}
 \end{document}

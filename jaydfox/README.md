@@ -63,7 +63,9 @@ into the disc around x0 that reaches to p.
 
 **The plain system.** Write slog(z) = a₀ + a₁(z−x0) + a₂(z−x0)² + … and insert this into slog(b^z) − slog(z) = 1. Comparing the
 coefficients of (z−x0)^n on both sides gives, for every n = 0, 1, 2, …, one linear equation in a₁, a₂, …. (a₀ cancels; it is fixed at the end by slog(1) = 0.) To solve
-the infinite system one takes the first N equations and sets all a_m with m > N to 0. This is called the intuitive method. It converges slowly, because the
+the infinite system one takes the first N equations and sets all a_m with m > N to 0. This is called the intuitive method.
+It is due to Peter Walker ([1991](https://doi.org/10.1016/0022-247X(91)90029-Y)) and was found again independently by Andrew Robbins
+([2005](https://andydude.github.io/tetration/archives/tetration2/paper.html), [discussion in the Tetration Forum](https://tetrationforum.org/showthread.php?tid=3)). It converges slowly, because the
 a_m that are set to 0 are not small enough.
 
 **The acceleration.** How a_m behaves for large m is determined by the singularities of slog nearest to x0. These are expected at the complex fixed point p of b^z in the upper half plane
@@ -125,11 +127,11 @@ Let σ = Re(2πi/log λ), which is positive for all bases. The article in `text`
 1. **The infinite system determines Kneser's function**, all b > e^(1/e). It has many solutions, but only one whose coefficients satisfy Σ |q_m|² |p|^(2m) m^(2β) < ∞, if
    β is between ½ − σ and ½ + σ. This solution belongs to Kneser's superlogarithm.
 2. **Convergence with more unknowns than equations**, all b > e^(1/e). Take the first K equations for M ≥ C·K unknowns, and among the solutions the one for which the sum in item 1 is smallest.
-   For K → ∞ this converges to Kneser's superlogarithm, with and (for β < ½) without the acceleration. The constant C is not known explicitly, and the proof gives no speed of convergence.
-3. **Fox's square system**, N equations for N unknowns, e^(1/e) < b < e^(π/2): if the sums in item 1 stay bounded for N → ∞, then the solutions converge to Kneser's superlogarithm.
-   The same is true without the acceleration.
+   For K → ∞ this converges to Kneser's superlogarithm, with and (for β < ½) without the acceleration.
+   This variant comes from the attempt at a proof. It is not due to Walker, Robbins or Fox, who all take as many equations as unknowns. The constant C is not known explicitly, and the proof gives no speed of convergence.
+3. **The original square systems** of Fox, and without acceleration of Walker and Robbins, N equations for N unknowns, e^(1/e) < b < e^(π/2): if the sums in item 1 stay bounded for N → ∞, then the solutions converge to Kneser's superlogarithm.
 
-**Not proved** is that the solutions of the square systems, that is the results of `slog.py`, stay bounded. So the convergence of Fox's method itself is open. Numerically the sums are not only bounded, but nearly
+**Not proved** is that the solutions of the square systems, that is the results of `slog.py`, stay bounded. So the convergence of the methods of Walker, Robbins and Fox themselves is open. Numerically the sums are not only bounded, but nearly
 constant (b = 2, e, 4 and N up to 160).
 
 `code/minnorm.py` computes the variant of item 2 with M = 2K, which is a guess for C, and compares it with Kneser's function and with Fox's system:

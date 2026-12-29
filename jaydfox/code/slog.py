@@ -2,8 +2,8 @@
 
 slog(b^z) = slog(z) + 1, slog(1) = 0.  The Taylor coefficients of slog at a real
 point x0 satisfy a linear system with infinitely many equations and unknowns.
-The intuitive method cuts it to N equations and N unknowns, that is, it replaces
-all later coefficients by 0.  Fox replaces them by the coefficients of
+The intuitive method (P. Walker 1991, A. Robbins 2005) cuts it to N equations and
+N unknowns, that is, it replaces all later coefficients by 0.  Fox replaces them by the coefficients of
 
     s(z) = log(p - z)/log(lam) + its complex conjugate,
 
