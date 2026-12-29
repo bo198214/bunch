@@ -1,5 +1,7 @@
 # A bunch of methods for real analytic tetration
 
+[![Lean](https://github.com/bo198214/bunch/actions/workflows/lean.yml/badge.svg?branch=master)](https://github.com/bo198214/bunch/actions/workflows/lean.yml)
+
 Tetration is repeated exponentiation: b[4]n = b^(b^(…^b)) with n copies of b. This repository collects texts, programs
 and formal proofs about extending it to real and complex n, that is, about solving f(x+1) = b^f(x), or equivalently
 Abel's equation A(b^x) = A(x) + 1.
@@ -37,4 +39,5 @@ Lean 4, and `code` programs.
 
 The linked READMEs say exactly what is proved, what is checked in Lean and what is not. To check a Lean proof
 yourself, follow the [instructions in the Kneser README](kneser/lean/README.md#checking-the-proof-yourself); no knowledge
-of Lean is needed.
+of Lean is needed. GitHub also checks all Lean proofs whenever one of them changes ([results](https://github.com/bo198214/bunch/actions/workflows/lean.yml)):
+the check fails if a proof does not compile, contains `sorry` or uses an axiom other than the three standard ones.

@@ -1,0 +1,131 @@
+# Checks the Lean proofs: everything compiles, no `sorry`, no additional axioms.
+#
+# To use few resources, there is one job for all projects. They share one installation of Lean
+# and Mathlib, and Lake compiles only the files that changed since the last run (or that import
+# a changed file). Commits that do not touch Lean files start nothing.
+name: Lean
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '*/lean/**'
+      - '!**.md'
+      - '.github/workflows/lean.yml'
+      - '.github/lean/**'
+  workflow_dispatch:
+    inputs:
+      fresh:
+        description: Compile all proofs again, without results of earlier runs
+        type: boolean
+        default: true
+
+# A newer commit replaces a run that is still going on.
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # a project comes after the projects it uses
+  PROJECTS: kneser shishikura levenstein infinite_matrices
+
+jobs:
+  check:
+    name: Check the proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Same version of Lean and Mathlib in all projects
+        run: |
+          for d in */lean; do
+            case " $PROJECTS " in
+              *" ${d%/lean} "*) ;;
+              *) echo "::error::$d is missing in PROJECTS in .github/workflows/lean.yml"; exit 1 ;;
+            esac
+          done
+          versions() { cat "$1/lean/lean-toolchain"; jq -r '.packages[] | select(.type == "git") | "\(.name) \(.rev)"' "$1/lean/lake-manifest.json" | sort; }
+          for p in $PROJECTS; do
+            diff <(versions kneser) <(versions "$p") || { echo "::error::$p and kneser use different versions"; exit 1; }
+          done
+
+      - name: Restore Lean and Mathlib
+        id: mathlib
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.elan
+            ~/.cache/mathlib
+          key: mathlib-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('kneser/lean/lean-toolchain', 'kneser/lean/lake-manifest.json') }}
+
+      - name: Restore the proofs compiled earlier
+        if: ${{ !inputs.fresh }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: '*/lean/.lake/build'
+          key: proofs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('kneser/lean/lean-toolchain', 'kneser/lean/lake-manifest.json') }}-${{ github.run_id }}
+          restore-keys: |
+            proofs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('kneser/lean/lean-toolchain', 'kneser/lean/lake-manifest.json') }}-
+
+      - name: Install Lean and Mathlib
+        run: |
+          if [ ! -x ~/.elan/bin/lake ]; then
+            curl --retry 3 -sSfL https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+            sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          # one directory with Mathlib for all projects
+          mkdir -p "$RUNNER_TEMP/packages"
+          for p in $PROJECTS; do
+            mkdir -p "$p/lean/.lake"
+            ln -s "$RUNNER_TEMP/packages" "$p/lean/.lake/packages"
+          done
+          cd kneser/lean
+          lake exe cache get
+
+      - name: Save Lean and Mathlib
+        if: steps.mathlib.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.elan
+            ~/.cache/mathlib
+          key: ${{ steps.mathlib.outputs.cache-primary-key }}
+
+      - name: Compile the proofs
+        run: |
+          echo '| Project | Time |' >> "$GITHUB_STEP_SUMMARY"
+          echo '|---|---|' >> "$GITHUB_STEP_SUMMARY"
+          failed=
+          for p in $PROJECTS; do
+            echo "::group::$p"
+            start=$SECONDS
+            (cd "$p/lean" && lake build) || failed="$failed $p"
+            echo "::endgroup::"
+            echo "| $p | $((SECONDS - start)) s |" >> "$GITHUB_STEP_SUMMARY"
+          done
+          if [ -n "$failed" ]; then echo "::error::failed:$failed"; exit 1; fi
+
+      # also after an error, so that the next run compiles only what is missing
+      - name: Save the compiled proofs
+        if: ${{ !cancelled() && steps.mathlib.conclusion == 'success' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: '*/lean/.lake/build'
+          key: proofs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('kneser/lean/lean-toolchain', 'kneser/lean/lake-manifest.json') }}-${{ github.run_id }}
+
+      - name: No sorry, no additional axioms
+        run: |
+          for p in $PROJECTS; do
+            echo "$p"
+            # all source files, so that a file that was not compiled is noticed
+            modules=$(cd "$p/lean" && git ls-files '*.lean' | sed 's/\.lean$//; s|/|.|g')
+            (cd "$p/lean" && lake env lean --run ../../.github/lean/Audit.lean $modules)
+          done
