@@ -1326,6 +1326,39 @@ tends to $\rme$ for $w\to-\infty$. Both functions are shown in figure \ref{fig:e
   \rsexp_\eta(\tfrac{1}{2})&\approx 1.25715307505417, & \rsexp_\eta(-\tfrac{1}{2})&\approx 0.62207798171893,\\
   \rusexp_\eta(\tfrac{1}{2})&\approx 3.00736224769495, & \rusexp_\eta(-\tfrac{1}{2})&\approx 2.99300053676250.
 \end{align*}
+\paragraph{Kouznetsov's expansion of the super-exponentials.} Instead of solving $\tilde{\alpha}_K(y)=\dots$ numerically one can expand the
+superfunctions directly. This expansion was found by Kouznetsov and published in \cite[Section 3]{Trappmann:expbase}. For the superfunctions
+$F$ of $f(x)=\rme^{x/\rme}$ that tend to $\rme$ one makes the ansatz
+\begin{align}\label{eq:eta:expansion}
+  F(z)\sim\rme\cdot\left(1-\frac{2}{z}\left(1+\sum_{m=1}^\infty\frac{P_m(-\ln(\pm z))}{(3z)^m}\right)\right)
+\end{align}
+with polynomials $P_m$, and determines their coefficients from $F(z+1)=\exp(F(z)/\rme)$. This leaves the constant term of $P_1$ free, which corresponds to
+a translation of $z$. With $P_1(0)=0$ one obtains
+\begin{align*}
+  P_1(t)&=t,\qquad P_2(t)=t^2+t+\tfrac{1}{2},\qquad P_3(t)=t^3+\tfrac{5}{2}t^2+\tfrac{5}{2}t+\tfrac{7}{10},\\
+  P_4(t)&=t^4+\tfrac{13}{3}t^3+\tfrac{15}{2}t^2+\tfrac{53}{10}t+\tfrac{67}{60},\quad\dots
+\end{align*}
+This is the inversion of the Abel series: write $F=\rme\cdot(1+y)$. For the sign $+$, i.e.\ $z\to+\infty$ and $y<0$, \eqref{eq:eta:expansion} is the asymptotic expansion of the solution $y$ of
+$\alpha_-(y)=z+\frac{\ln 2}{3}$, and for the sign $-$, i.e.\ $z\to-\infty$ and $y>0$, of the solution of $\alpha_+(y)=z+\frac{\ln 2}{3}$. Indeed, by
+\eqref{eq:Ecalle:error} the inverse of $\alpha_\pm$ has the formal inverse of the Abel series as asymptotic expansion. Inserting
+$-\frac{2}{y}+\frac{1}{3}\ln(\mp y)$ shows that it has the above form.
+If we consider $t=-\ln(\pm z)$ in this formal inverse as independent variable, then differentiating by $t$ and by $z$ gives the recurrence
+\begin{align*}
+  P_{m+1}'=P_m'+(m+1)P_m,
+\end{align*}
+which determines $P_{m+1}$ up to its constant term. So the regular super-exponentials are
+\begin{align*}
+  \rsexp_\eta(w)&=F_+(w+x_1),& x_1&=\alpha_-\left(\tfrac{1}{\rme}-1\right)-\tfrac{\ln 2}{3}\approx 2.79824815423139,\\
+  \rusexp_\eta(w)&=F_-(w+x_3),& x_3&=\alpha_+\left(\tfrac{3}{\rme}-1\right)-\tfrac{\ln 2}{3}\approx -20.2874045899400\quad\text{for }u=3,
+\end{align*}
+where $F_\pm$ is the superfunction with the expansion \eqref{eq:eta:expansion} for the respective sign.
+The series is used for large $\abs{z}$, and the other values are obtained from $F_+(z)=f^{[-n]}(F_+(z+n))$ and $F_-(z)=f^{[n]}(F_-(z-n))$. With
+the polynomials up to $P_9$ the error of $\rsexp_\eta(\frac{1}{2})$ is about $3\cdot 10^{-14}$ for $n=10$ and $2\cdot 10^{-19}$ for $n=100$, and we get the
+four values above.
+
+For the sequence of the iterates $f^{[n]}(x)$, $n\to\infty$, at an attracting parabolic fixed point such expansions with polynomials in $\ln(n)$, and also the
+recurrence for the polynomials, were already given by Bencherif and Robin \cite[Théorème 2]{Bencherif:sinus}, who generalize a result of de Bruijn for the sine.
+Kouznetsov's expansion is for the superfunctions with complex argument, at both petals, and is used to compute them.
 \begin{table}
   \centering
   \begin{tabular}{r|c|c|c|c}
