@@ -64,7 +64,7 @@ into the disc around x0 that reaches to p.
 **The plain system.** Write slog(z) = a₀ + a₁(z−x0) + a₂(z−x0)² + … and insert this into slog(b^z) − slog(z) = 1. Comparing the
 coefficients of (z−x0)^n on both sides gives, for every n = 0, 1, 2, …, one linear equation in a₁, a₂, …. (a₀ cancels; it is fixed at the end by slog(1) = 0.) To solve
 the infinite system one takes the first N equations and sets all a_m with m > N to 0. This is called the intuitive method.
-It is due to Peter Walker ([1991](https://doi.org/10.1016/0022-247X(91)90029-Y)) and was found again independently by Andrew Robbins
+For b = e it is due to Peter Walker ([1991](https://doi.org/10.1016/0022-247X(91)90029-Y), section 4, pp. 108–109), who already noted that the values seem to converge but that no proof is known. It was found again independently by Andrew Robbins
 ([2005](https://andydude.github.io/tetration/archives/tetration2/paper.html), [discussion in the Tetration Forum](https://tetrationforum.org/showthread.php?tid=3)). It converges slowly, because the
 a_m that are set to 0 are not small enough.
 

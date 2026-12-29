@@ -48,7 +48,7 @@ and let $R_n$ be the coefficients of $R$. As $D_-$ is connected, \eqref{eq:q} is
 for the Taylor coefficients $q_1,q_2,\dots$ of $q$ at $0$. The coefficient $q_0$ does not occur; we set it to $0$.
 
 \paragraph{Fox's method} uses $w_0=0$, takes the equations $n<N$ and looks for a polynomial $q$ of degree at most $N$. This requires $a>0$, i.e.\ $b<e^{\pi/2}$. (The program \code{slog.py} also works for larger bases, but there $f(0)=1$ is outside $D$ and the
-following does not apply.) The \emph{plain} or \emph{intuitive} method does the same with $s=0$ and $R=1$. It is due to Walker \cite{Walker} and was found again independently by Robbins \cite{Robbins}, see \cite{Intuitive}, where its convergence is proved for $f(z)=bz$ in place of $b^z$. That the form \eqref{eq:q} without infinite sums is equivalent to Fox's equations is shown in \cite{main}.
+following does not apply.) The \emph{plain} or \emph{intuitive} method does the same with $s=0$ and $R=1$. For $b=e$ it is due to Walker \cite[section 4, pp.~108--109]{Walker}, who observed numerically that the solutions seem to converge and noted that no proof is known. It was found again independently by Robbins \cite{Robbins}, see \cite{Intuitive}, where its convergence is proved for $f(z)=bz$ in place of $b^z$. That the form \eqref{eq:q} without infinite sums is equivalent to Fox's equations is shown in \cite{main}.
 
 \paragraph{Results.}
 \begin{center}\small
