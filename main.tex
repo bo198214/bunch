@@ -2739,8 +2739,9 @@ This is also an existence proof for a real analytic tetrational for every $b>\et
 does not need the region $P$ of Kneser's construction.
 
 For $\exp_b$ with $b>\eta$ the existence, the uniqueness and the equality with Kneser's Abel function are formalized in Lean (see
-footnote \ref{fn:shishikura}). There the existence is derived from Kneser's construction and not from \propref{prop:sickle}. For general $F$ 
-the uniqueness is formalized with the used properties of $H$ as assumptions, but the existence only under the additional assumption that the region has a smooth quasiconformal parametrization.
+footnote \ref{fn:shishikura}). There the existence is derived from Kneser's construction.
+Also \propref{prop:sickle} itself is formalized in Lean for every admissible curve, existence and uniqueness (theorem \texttt{prop14}). The formal proof
+does not use the uniformization theorem, but a projection in $L^2$ and Weyl's lemma. It is described in \texttt{shishikura/text}.
 
 Equation \eqref{eq:sickle:theta} is the $\theta$-mapping of section
 \ref{sec:Theta mapping} for the Abel function.
