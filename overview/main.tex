@@ -2536,6 +2536,8 @@ radii 0.8 and 0.7 (relative to $\Im(p)$ and to the first radius) for the circle 
 The proof uses estimates that are verified with interval arithmetic. For $b=\rme$ both statements are also formalized in Lean. The article is a draft that has not been refereed.
 It is not proved that the program's own rule for choosing $N$ and $Q$ would let them tend to infinity. The effect of rounding errors, other bases and other
 radii, among them the default radii for the linear equation system, are not covered either.
+For every base $b>\eta$ the same article shows (Theorem 10) that the solutions converge geometrically to Kneser's super-logarithm if the affine coordinate
+of the disk is replaced by a suitable polynomial. This is an existence statement about a modified method, which the program does not contain.
 
 For the first variant we know of no proof of convergence. For $b=e$ Levenstein observed that
 the error of one step is mapped to the error of the next step 
@@ -2784,8 +2786,10 @@ $\alpha$ is injective, in contrast to the criterion in
   this interval by some iterate of $\exp_b$ or $\log_b$, and the Abel
   equation continues $\Phi$ to $\R$.
 
-  Kneser's Abel function is holomorphic on $H$ by \propref{prop:kneser}, because $\abs{\Im(z)}<\Im(p)$ on
-  $H$, and it is $h\circ\alpha_p$ near $p$, where
+  Kneser's Abel function is holomorphic on the strip $\abs{\Im(z)}<\Im(p)$ by \propref{prop:kneser}. For $\Re(p)\ge 0$, i.e.\ $b\le e^{\pi/2}$, the strip contains $H$.
+  For $\Re(p)<0$ the points $z\in H$ with $\abs{\Im(z)}\ge\Im(p)$ satisfy $\abs{\arg(z)}<\arg(p)=y$, thus $\log_b(z)$ is in the strip, and we
+  continue the function by its value at $\log_b(z)$ plus 1. Where both definitions apply they agree by the Abel equation.
+  So Kneser's Abel function is holomorphic on $H$, and it is $h\circ\alpha_p$ near $p$, where
   $h-\id$ is bounded for big imaginary parts by \propref{prop:theta:kneser}. 
   Since it is real analytic, the same is true at $\overline{p}$. By
   (\ref{item:sickle:uniqueness}) it is $\Phi$ up to a constant.
