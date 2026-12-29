@@ -185,6 +185,8 @@ slog(3) = 0.5883379729097581999668600501108809
   radii agree, and the values agree to more than 30 digits.
 * `fixed_points.py` computes the real fixed points of sexp_b, three for e^(1/e) < b < 1.63532… and one for larger b, and the complex pair
   into which two of them turn; `--plot fig.png` draws them (needs `matplotlib`). They matter for pentation, the iteration of sexp_b.
+* `pentation.py` computes pentation, the regular iteration of sexp_b at its lower real fixed point, and the fixed points of pentation:
+  two real ones for 1.63532… < b < 1.73735…, none for larger b. They matter for hexation.
 * `defect.py` inserts a result of `fatou.py` into the equations and estimates its error from the violation:
   `python3 code/defect.py 2`. For the theorem behind it see item 3 below.
 
