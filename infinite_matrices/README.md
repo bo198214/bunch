@@ -18,7 +18,7 @@ This directory is about when this converges, and how to cut the system such that
 
 | Path | Content |
 |---|---|
-| `text/intuitive-method-divergence.pdf` | article on the divergence for log and slog (draft; meant as version 3 of [arXiv:1008.1409](https://arxiv.org/abs/1008.1409)) |
+| `text/intuitive-method-divergence.pdf` | article on the divergence for log and slog (draft) |
 | `text/minimal-norm-convergence.pdf` | article on the modified method (draft) |
 | [`lean`](lean/README.md) | Lean 4 proofs of the divergence and of the theorems on the modified method |
 | `code/divergence_log.py` | log: exact checks of the formulas, size of the oscillation |

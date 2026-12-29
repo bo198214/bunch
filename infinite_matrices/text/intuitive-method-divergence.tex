@@ -19,7 +19,7 @@
 
 \title{The Intuitive Method Diverges\\ for the Logarithm, and for the Superlogarithm\\ to Bases between $1$ and $\e^{1/\e}$}
 \author{Henryk Trappmann}
-\date{Version 3, December 2026}
+\date{Draft, December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -27,7 +27,7 @@ The intuitive method of Walker and Robbins computes the power series of an Abel 
 We show that the solutions do not converge for $bx$, for all $b>0$, $b\ne1$, nor for $b^x$, if $1<b<\e^{1/\e}$ and the development point is below the lower fixed point. In both cases they oscillate forever around the regular Abel function. We give the oscillation explicitly in terms of values $\Gamma(2\pi\I k/\ln\lambda)$, where $\lambda$ is the multiplier of the fixed point.
 It can be so small that numerical experiments suggest convergence: for $b=\sqrt2$ the superlogarithm oscillates by about $10^{-11}$. A logarithmic mean of the solutions does converge. More generally the method diverges at attracting fixed points with any multiplier, and at repelling ones, under a condition on the domain; this divergence is also verified in Lean.
 For $b>\e^{1/\e}$, in particular for $\e^x$, the convergence remains open.
-Versions 1 and 2 of this article (titled ``The Intuitive Logarithm'') claimed that the method converges for $bx$. This was wrong, and we explain the error.
+Versions 1 and 2 of my article ``The Intuitive Logarithm'' (arXiv:1008.1409) claimed that the method converges for $bx$. This was wrong, and we explain the error.
 \end{abstract}
 
 \section{Introduction}
@@ -43,7 +43,7 @@ and hopes that the coefficients of $\alpha_n$ converge. To \emph{develop at $s$}
 
 We consider two test cases in which there is a natural candidate for the limit.
 
-\emph{The logarithm.} For $f(x)=bx$ the expected answer is $\log_b$. Here one has to develop at some $s\ne0$, because at the fixed point $0$ the first equation is $0=1$. In versions 1 and 2 of this article I gave an explicit formula for $\alpha_n$, which is correct, and a proof of convergence to $\log_b$, which is not.
+\emph{The logarithm.} For $f(x)=bx$ the expected answer is $\log_b$. Here one has to develop at some $s\ne0$, because at the fixed point $0$ the first equation is $0=1$. In versions 1 and 2 of \cite{IL} I gave an explicit formula for $\alpha_n$, which is correct, and a proof of convergence to $\log_b$, which is not.
 
 \emph{The superlogarithm.} An Abel function of $f(x)=b^x$ with value $0$ at $1$ is called a superlogarithm to base $b$, since it is the inverse of a continuous version of the power tower $b^{b^{\cdot^{\cdot^b}}}$. For $1<b<\e^{1/\e}$ the function $b^x$ has two real fixed points. The candidate is the regular superlogarithm at the lower, attracting one.
 
@@ -215,7 +215,7 @@ Four things make convergence plausible, although it is wrong. We describe them f
 
 \begin{figure}[t]
 \centering\includegraphics{divergence-log.pdf}
-\caption{Logarithm: coefficients of $\alpha_n$, divided by the coefficients of $\log_b(x/s+1)$. If the claim of versions 1 and 2 were true, all curves would tend to $1$. On the right the coefficient of $x$ also oscillates, but only by $\pm10^{-5}$.}\label{fig:osc}
+\caption{Logarithm: coefficients of $\alpha_n$, divided by the coefficients of $\log_b(x/s+1)$. If the claim of \cite{IL}, versions 1 and 2, were true, all curves would tend to $1$. On the right the coefficient of $x$ also oscillates, but only by $\pm10^{-5}$.}\label{fig:osc}
 \end{figure}
 
 \emph{The amplitude.} By \eqref{eq:coeff} the coefficient of $x^m$ oscillates around that of $\log_b(\frac xs+1)$ with the relative amplitude
@@ -234,7 +234,7 @@ The values for $1/b$ are the same. The value $A_n(\sqrt b)$, which should tend t
 
 \emph{The residual.} By \eqref{eq:residual} the polynomial $\alpha_n$ satisfies Abel's equation up to the error $(-x/s)^n$, which is exponentially small for $\abs x<\abs s$. This does not help, because $\log_b$ is not the only Abel function nearby.
 
-\emph{The integers.} At $z=b^m\in D$, $m\in\Z$, there is convergence to the correct value $m$. This was the ``confirmation'' in versions 1 and 2, but all functions $a_u$ take these values. Euler already described a series that agrees with the logarithm at the powers $b,b^2,b^3,\dots$ of the base, but not between them \cite{Euler,KoelinkVanAssche}.
+\emph{The integers.} At $z=b^m\in D$, $m\in\Z$, there is convergence to the correct value $m$. This was the ``confirmation'' in \cite{IL}, but all functions $a_u$ take these values. Euler already described a series that agrees with the logarithm at the powers $b,b^2,b^3,\dots$ of the base, but not between them \cite{Euler,KoelinkVanAssche}.
 
 \section{A mean that converges}
 The oscillation is regular, so it can be averaged out.
@@ -272,8 +272,8 @@ The reason lies at the fixed point on the boundary of the disc of convergence. L
 In this sense $bx$ and $b^x$ with small $b$ are not simple models for $\e^x$ but the bad case. The results of this article neither prove nor refute the convergence of the intuitive method for $\e^x$, which remains open. The uniqueness in the second case, in a space of power series with weighted square-summable coefficients, is worked out in the draft \cite{Infinite}, which has not been refereed but whose theorems are proved in Lean. There
 it implies the convergence of a modified method, and of the original one under the assumption that the solutions stay bounded in this space. Proposition \ref{prop:bounded} shows that for $bx$ boundedness would not suffice.
 
-\section{The error in versions 1 and 2}
-Section 2.3 of version 2 writes, correctly, for $0<b,x<1$
+\section{The error in versions 1 and 2 of ``The Intuitive Logarithm''}
+Section 2.3 of \cite{IL}, version 2, writes, correctly, for $0<b,x<1$
 \[A_n(b^x)=x-\sum_{j\ge1}\binom x{j+1}R^{(n)}_j,\qquad R_j^{(n)}=\sum_{i=0}^j\binom ji(-1)^{j-i}(1-b^i)^n.\]
 For fixed $j$ we have $R^{(n)}_j\to0$. To interchange the limit with the sum, it was claimed that the convergence is uniform in $j$. The argument uses $\abs{R_j^{(n)}}\le d_{j,n}:=\sum_i\binom ji(1-b^i)^n$, which decreases in $n$, and the symmetry $\abs{R_j^{(n)}}=\abs{R_n^{(j)}}\le d_{n,j}$, which decreases in $j$. So
 $\abs{R_j^{(n)}}\le d_{n,1}$ for all $j\ge1$. But what had been made small was $d_{1,n}$, not $d_{n,1}$. The indices were exchanged. In fact $d_{n,1}=2^n-(1+b)^n\to\infty$, and $R^{(n)}_j$ is not even bounded: for $b=\frac12$ we have $\abs{R^{(20)}_{5793}}\approx856$.
@@ -287,9 +287,9 @@ the solutions oscillate in the same way.
 $b^x$ for $1<b<\e^{1/\e}$ and real $x_0<p$. For $b^x$ developed at $0$ it is also formalized that $\alpha_n$ can converge at a real point $x$ with $\abs x<p$ only if the regular Abel function (normalized to $0$ at $0$) is an integer there. The formulas \eqref{eq:asym} and \eqref{eq:genasym} with the size of the oscillation, the divergence of the single coefficients,
 the convergence at the points with integer values and the logarithmic mean are not formalized.
 
-\paragraph{Use of artificial intelligence.} The error in versions 1 and 2 was found by the AI system Claude (Claude Opus 5.6, Anthropic) in a review of my work on Abel functions. The theorems, the proofs, the formalization, the numerical experiments and the text of this version were also produced by Claude at my request. I take full responsibility for the content.
+\paragraph{Use of artificial intelligence.} The error in \cite{IL} was found by the AI system Claude (Claude Opus 5.6, Anthropic) in a review of my work on Abel functions. The theorems, the proofs, the formalization, the numerical experiments and the text of this article were also produced by Claude at my request. I take full responsibility for the content.
 
-\paragraph{Acknowledgement.} I thank the participants of the Tetration Forum \cite{Forum} for the discussions that led to the first version.
+\paragraph{Acknowledgement.} I thank the participants of the Tetration Forum \cite{Forum} for the discussions that led to \cite{IL}.
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{1pt plus 1pt}
 \bibitem{ESS} B. Eisenberg, G. Stengle, G. Strang, The asymptotic probability of a tie for first place, \emph{Ann. Appl. Probab.} 3 (1993), 731--745.
@@ -306,6 +306,7 @@ the convergence at the points with integer values and the logarithmic mean are n
 \bibitem{SzpankowskiRego} W. Szpankowski, V. Rego, Yet another application of a binomial recurrence. Order statistics, \emph{Computing} 43 (1990), 401--410.
 \bibitem{Forum} Tetration Forum, \url{https://tetrationforum.org}.
 \bibitem{Infinite} H. Trappmann and Claude (AI system), Convergence of a modified intuitive method for the superlogarithm, draft, 2026, directory \code{infinite_matrices} of \url{https://github.com/bo198214/bunch}.
+\bibitem{IL} H. Trappmann, The intuitive logarithm, arXiv:1008.1409, versions 1 and 2, 2010/2011.
 \bibitem{Walker} P. L. Walker, On the solutions of an Abelian functional equation, \emph{J. Math. Anal. Appl.} 155 (1991), 93--110.
 \bibitem{Walker2} P. L. Walker, Infinitely differentiable generalized logarithmic and exponential functions, \emph{Math. Comp.} 57 (1991), 723--733.
 \end{thebibliography}
