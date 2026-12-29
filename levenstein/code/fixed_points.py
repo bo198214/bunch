@@ -4,7 +4,8 @@ Used for the article "Pentation" of the Hyperoperations Wiki.  Pentation iterate
 sexp_b, so it needs the fixed points of sexp_b, as tetration needs those of b^x.
 
     python3 fixed_points.py                     table of the fixed points
-    python3 fixed_points.py --plot fig.png      figure for b = 1.6 and b = 1.8
+    python3 fixed_points.py --plot fig.png      figure for b = 1.6, 1.63532..., 1.8
+    python3 fixed_points.py --plot-exp fig.png  the same for b^x, b = 1.4, e^(1/e), 1.55
 
 For b > exp(1/e) sexp_b is Kneser's function from fatou.py, for smaller b the
 regular iteration at the lower fixed point of b^x, which is bounded by that point.
@@ -123,35 +124,37 @@ def table():
         print(f"b = {b:5}", f"{complex(z):.6f}   {complex(d):.5f}   {float(abs(d)):.5f}")
 
 
-def plot(path):
+def panels(path, name, data):
+    """Three panels in the style of pentation.py; data: title, curve, fixed points."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    ink, muted = "#0b0b0b", "#898781"
-    kinds = {"repelling": ("#257de0", "o"), "attracting": ("#f47230", "s")}
+    ink, muted, grey = "#0b0b0b", "#898781", "#52514e"
+    kinds = {"repelling": ("#257de0", "o"), "attracting": ("#f47230", "s"), "parabolic": ("#6a4ce2", "D")}
     box = dict(facecolor="white", edgecolor="none", pad=1)
-    fig, axes = plt.subplots(1, 2, figsize=(9, 4.9), sharey=True)
-    for ax, b, title in zip(axes, ("1.6", "1.8"),
-                            ("$b=1.6$: three real fixed points",
-                             "$b=1.8$: one real fixed point")):
-        F = solve(b)
-        xs = [-2 + 10 ** -(4 - k / 10) for k in range(30)]
-        xs += [-1.9 + k * .02 for k in range(1, 380)]
-        pts = [(x, float(F.sexp(F.ctx.mpc(x)).real)) for x in xs]
-        pts = [p for p in pts if -4 < p[1] < 9]
+    fig, axes = plt.subplots(1, 3, figsize=(12, 5.1), sharey=True)
+    for ax, (title, pts, fps) in zip(axes, data):
         ax.plot([-4, 9], [-4, 9], color=muted, lw=1.3, ls=(0, (5, 3)))
         ax.plot(*zip(*pts), color=ink, lw=2)
-        for x, d in real_fixed_points(F, 5.5):
-            x, kind = float(x), "attracting" if abs(d) < 1 else "repelling"
+        for x, d in fps:
+            x, kind = float(x), "parabolic" if d is None else "attracting" if abs(d) < 1 else "repelling"
             color, marker = kinds[kind]
+            up = x > 4
             ax.plot(x, x, marker, color=color, ms=9, mec="white", mew=1.5, zorder=5)
-            ax.annotate(f"${x:.3f}$\n{kind}", (x, x), xytext=(12, -8),
-                        textcoords="offset points", va="top", fontsize=10, color=ink, bbox=box)
-        ax.annotate("$y=x$", (.35, .35), xytext=(6, -10), textcoords="offset points",
-                    color="#52514e", fontsize=11, va="top", bbox=box)
-        ax.text(-.25, 2.0, r"$y=\mathrm{tet}_b(x)$", color=ink, fontsize=11, ha="right", bbox=box)
-        ax.set(xlim=(-2.6, 6.2), ylim=(-3, 7), xlabel="$x$")
+            ax.annotate(f"${x:.3f}$\n{kind}", (x, x), xytext=(-8, 8) if up else (12, -8),
+                        textcoords="offset points", va="bottom" if up else "top",
+                        ha="right" if up else "left", fontsize=10, color=ink, bbox=box)
+        ax.text(.75, .1 if name == "tet_b(x)" else .55, "$y=x$", color=grey, fontsize=11, va="top", bbox=box)
+        if name == "tet_b(x)":
+            ax.axvline(-2, color=muted, lw=1, ls=":")
+            ax.text(-2.08, 6.6, "asymptote $x=-2$", color=grey, fontsize=10, rotation=90,
+                    ha="right", va="top", bbox=box)
+            ax.text(-.3, 2, r"$y=\mathrm{tet}_b(x)$", color=ink, fontsize=11, ha="right", bbox=box)
+        else:
+            ax.text(6.4, -.15, "asymptote $y=0$", color=grey, fontsize=10, ha="right", va="top", bbox=box)
+            ax.text(-.3, 1.4, "$y=b^x$", color=ink, fontsize=11, ha="right", bbox=box)
+        ax.set(xlim=(-3, 6.5), ylim=(-3, 7), xlabel="$x$")
         ax.set_aspect("equal")
         ax.set_title(title, fontsize=12, color=ink)
         ax.grid(color="#e1e0d9", lw=.6)
@@ -160,13 +163,52 @@ def plot(path):
         ax.axvline(0, color="#c3c2b7", lw=1)
         for s in ax.spines.values():
             s.set_visible(False)
-        ax.tick_params(length=0, colors="#52514e")
+        ax.tick_params(length=0, colors=grey)
     fig.tight_layout()
-    fig.savefig(path, dpi=200, facecolor="white")
+    fig.savefig(path, dpi=180, facecolor="white")
+
+
+def plot(path):
+    data = []
+    for b, title in (("1.6", "$b=1.6$: three real fixed points"),
+                     ("1.63532449672", r"$b\approx 1.63532$: the upper two merge"),
+                     ("1.8", "$b=1.8$: one real fixed point")):
+        F = solve(b)
+        xs = [-2 + 10 ** -(4 - k / 10) for k in range(30)]
+        xs += [-1.9 + k * .02 for k in range(1, 380)]
+        pts = [(x, float(F.sexp(F.ctx.mpc(x)).real)) for x in xs]
+        if b.startswith("1.635"):
+            fps = real_fixed_points(F, 0) + [(3.0885322718, None)]
+        else:
+            fps = real_fixed_points(F, 5.5)
+        data.append((title, [p for p in pts if -4 < p[1] < 9], fps))
+    panels(path, "tet_b(x)", data)
+
+
+def plot_exp(path):
+    from math import e, exp, log
+    data = []
+    for b, title in ((1.4, "$b=1.4$: two real fixed points"),
+                     (exp(1 / e), r"$b=\eta\approx 1.44467$: the two merge"),
+                     (1.55, "$b=1.55$: no real fixed point")):
+        pts = [(k * .05, b ** (k * .05)) for k in range(-80, 141)]
+        if b < 1.44:
+            fps = [(-mpmath.lambertw(-log(b), k) / log(b)).real for k in (0, -1)]
+            fps = [(x, x * log(b)) for x in fps]
+        else:
+            fps = [(e, None)] if b < 1.5 else []
+        data.append((title, [p for p in pts if p[1] < 9], fps))
+    panels(path, "b^x", data)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--plot", metavar="FILE")
+    ap.add_argument("--plot-exp", metavar="FILE")
     a = ap.parse_args()
-    plot(a.plot) if a.plot else table()
+    if a.plot:
+        plot(a.plot)
+    if a.plot_exp:
+        plot_exp(a.plot_exp)
+    if not (a.plot or a.plot_exp):
+        table()
