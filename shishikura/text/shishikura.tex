@@ -4,6 +4,8 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
 \renewcommand{\Re}{\operatorname{Re}}
@@ -17,7 +19,7 @@
 \begin{document}
 \maketitle
 
-This note describes the proof in \lean{shishikura/lean}. For $b_1,b_2\in\C$ let
+This note describes the proofs in \lean{shishikura/lean}. For $b_1,b_2\in\C$ let
 \[
   Q(b_1,b_2)=\{w\in\C:\ \Re(w-b_1)>-|\Im(w-b_1)|,\ \Re(w-b_2)<|\Im(w-b_2)|\}.
 \]
@@ -27,7 +29,8 @@ This note describes the proof in \lean{shishikura/lean}. For $b_1,b_2\in\C$ let
   $|F(w)-(w+1)|<\frac14$ and $|F'(w)-1|<\frac14$. Then there is an injective holomorphic function
   $\Phi$ on $Q$ with $\Phi(F(w))=\Phi(w)+1$ whenever $w,F(w)\in Q$.
 \end{theorem}
-In Lean: \lean{Near.exists_abel}. The uniqueness of $\Phi$ up to a constant is not formalized.
+In Lean: \lean{Near.exists_abel}. For this theorem the uniqueness of $\Phi$ up to a constant is not formalized. For
+Abel functions between two fixed points existence and uniqueness are proved in Theorem \ref{general}.
 
 \begin{theorem}\label{beltrami}
   Let $\mu$ be continuous on $\C$ with $\mu(w+1)=\mu(w)$ and $|\mu|\le k<1$, and let
@@ -161,10 +164,90 @@ strip and $\Phi(z)=\Phi_0(\log_bz)+1$. The function is injective because $e^{2\p
 orbit.
 
 Uniqueness and covering are proved for a general region between a curve and its image
-(\lean{Sickle.unique}, \lean{Sickle.cover}). For such a region Theorem \ref{beltrami} also gives the existence
-of an injective Abel function whose values cover $\C/\Z$, if there is a smooth quasiconformal
-parametrization $h$ with $h(w+1)=F(h(w))$ (\lean{Param.exists_abel}). That every admissible curve has
-such a parametrization is not formalized.
+(\lean{Sickle.unique}, \lean{Sickle.cover}).
+
+\section*{Abel functions between two fixed points in general}
+
+Let $F$ have two different fixed points $p$ and $q$ with multipliers $\lambda_p$ and $\lambda_q$. An
+\emph{admissible curve} $\gamma$ is an injective $C^1$ curve from $q$ to $p$ with nonzero derivative, end points
+included, such that $F$ is holomorphic and injective in a neighborhood of $\gamma$, and $\gamma$ and $F(\gamma)$ have
+only $p$ and $q$ in common. Let $D$ be a bounded component of the complement of $J=\gamma\cup F(\gamma)$ that lies on the
+right side of $\gamma$ at one point of $\gamma$, and let $H=\overline D\setminus\{p,q\}$.
+
+Let $\chi_p$ be a Schröder function at $p$, that is, $\chi_p(F(z))=\lambda_p\chi_p(z)$ near $p$, $\chi_p(p)=0$ and
+$\chi_p'(p)\ne0$. A regular Abel function at $p$ is $\alpha_p=\log\chi_p/\log\lambda_p$ with a continuous branch of
+$\log\chi_p$ on $H$ near $p$ and $0<\Im\log\lambda_p<2\pi$. At $q$ we take the same with $-2\pi<\Im\log\lambda_q<0$.
+
+\begin{theorem}\label{general}
+  Let $|\lambda_p|,|\lambda_q|\ne1$ and $\lambda_p,\lambda_q\notin(0,\infty)$. Then regular Abel functions exist at
+  $p$ and $q$, and:
+  \begin{enumerate}
+  \item There is an injective $\Phi$ on $H$, holomorphic in a neighborhood of $H$, with
+    $\Phi(F(z))=\Phi(z)+1$ near $\gamma\setminus\{p,q\}$ and $\bigcup_{k\in\Z}(\Phi(H)+k)=\C$.
+  \item For all regular Abel functions, $\Phi-\alpha_p$ converges at $p$ and $\Phi-\alpha_q$ converges at $q$ (in
+    $H$). In particular both are bounded there.
+  \item If $\alpha$ is holomorphic in a neighborhood of $H$ with $\alpha(F(z))=\alpha(z)+1$ near
+    $\gamma\setminus\{p,q\}$, and $\alpha-\alpha_p$ and $\alpha-\alpha_q$ are bounded near $p$ and $q$ for some regular Abel
+    functions, then $\alpha-\Phi$ is constant.
+  \end{enumerate}
+\end{theorem}
+In Lean: \lean{prop14}. The definitions used in the statement are \lean{AdmissibleCurve}, \lean{RightRegion},
+\lean{IsSchroeder}, \lean{IsRegularAt}, \lean{logUp} and \lean{logDown}. No further regularity of $\gamma$ is assumed.
+
+The proof does not use the uniformization theorem, quasiconformal maps or the Jordan curve theorem.
+Let $C$ be the surface obtained from $H$ by identifying $z\in\gamma$ with $F(z)$. As before, a function on $C$ is a
+function on $H$ with a compatibility condition near $\gamma$.
+
+\paragraph{Uniqueness and covering.}
+These are the arguments of the last section. They only use that $H$ is connected, that $H\cup\{p,q\}$ is compact, that a
+point near $\gamma$ or its image belongs to $H$, and that $\Im\Phi\to+\infty$ at $p$ and $\Im\Phi\to-\infty$ at
+$q$, which follows from (ii).
+
+\paragraph{The sides of the curve.}
+Near each inner point a $C^1$ curve has two sides. The boundary of $D$ is contained in $J$, so $D$ contains a
+side completely or not at all, and the answer is locally constant along $\gamma$ and along $F(\gamma)$. So it is the same
+along each of the curves (\lean{Arc.side_iff}).
+
+\paragraph{The ends.}
+K{\oe}nigs' theorem gives $\chi_p$, for $|\lambda_p|>1$ by the inverse of $F$. In the coordinate $\zeta=\log\chi_p$ the curve
+$\gamma$ is near $p$ the graph $\Im\zeta=g(\Re\zeta)$ of a continuous function $g$ with a limit at $-\infty$, and
+$F(\gamma)$ is the graph of $x\mapsto g(x-\kappa)+\theta$, where $\log\lambda_p=\kappa+i\theta$. These graphs separate a
+neighborhood of $p$ without $p$ into two parts. The part above $\gamma$ is on the right side of $\gamma$ and
+belongs to $D$. If $D$ also contained the other part, then it would lie on both sides of $\gamma$ and of
+$F(\gamma)$. Then $\overline D\setminus\{p,q\}$ would be open and closed in $\C\setminus\{p,q\}$, and $D$ would be
+unbounded. So $H$ is near $p$ the strip between the two graphs (\lean{EC.sides}), and after the gluing it is a half
+cylinder with the coordinate $\alpha_p$ (\lean{EC.exists_end}). Hence $D$ is on the right side of $\gamma$ and
+on the left side of $F(\gamma)$, and not on the other sides. The end at $q$ is treated by complex conjugation.
+
+\paragraph{Closed differentials are exact.}
+Let $\sigma$ be a smooth closed differential on $C$ that vanishes near $p$ and $q$. The integrals of $\sigma$ along
+$\gamma$ and along $F(\gamma)$ agree, so they define a function on $J$. With it the local primitives of
+$\sigma$ fit together to a primitive $\psi$ in a neighborhood of $J$. Let $\varrho$ be a cutoff function that is $1$
+near $J$. Then $\sigma-d(\varrho\psi)$, continued by $0$ outside $D$, is closed in the plane, hence it is $d\chi$. The
+function $\chi$ is constant near the connected set $J$. So $\varrho\psi+\chi$ is a primitive of $\sigma$ on $C$
+(\lean{Adm.exact}).
+
+\paragraph{Existence.}
+A square integrable holomorphic differential on $C$ is $0$: near the ends it has a primitive that tends to
+$0$, by the last paragraph it has a primitive on $C$, up to a constant this tends to finite limits at the ends,
+and by the maximum principle it is constant (\lean{Cyl.liouville}). Let $\varphi$ run through the smooth functions
+on $C$ that are constant near $p$ and near $q$. By Weyl's lemma and conjugation it follows that the
+$\dbar\varphi$ are dense in $L^2(C)$ (\lean{Cyl.dense}), and integration by parts gives
+$\|\partial\varphi\|=\|\dbar\varphi\|$. Take a smooth function $A$ on $H$ with $A\circ F=A+1$ near $\gamma$ which is $\alpha_p$
+near $p$ and $\alpha_q$ near $q$, and choose $\varphi_n$ with $\dbar\varphi_n\to-\dbar A$. Then $\partial\varphi_n$ converges to some
+$a\in L^2(C)$, and by Weyl's lemma $\partial A+a$ is a holomorphic differential. Its primitive is $\Phi$. Since $a$ is
+square integrable, $\Phi-\alpha_p$ converges at $p$ and $\Phi-\alpha_q$ converges at $q$
+(\lean{Cyl.exists_abel}).
+
+\paragraph{Injectivity.}
+Let $B$ be the set of all values in $\C/\Z$ that $\Phi$ takes at two different points of $C$, and let $T$ be the set of critical
+values. $B$ is open by the open mapping theorem, $T$ is countable, and $T$ and $B\cup T$ are closed because $\Im\Phi$ tends to
+$\pm\infty$ at the ends. For big imaginary part each value is taken only once, since $\Phi-\alpha_p$ and
+its derivative with respect to $\alpha_p$ converge there. The complement of $T$ is connected, so $B\subseteq T$, and an open countable set is empty
+(\lean{Cyl.injective}).\qed
+
+If the region has a smooth quasiconformal parametrization $h$ with $h(w+1)=F(h(w))$, then the existence of an
+injective Abel function also follows from Theorem \ref{beltrami} (\lean{Param.exists_abel}). This was not used here.
 
 \begin{thebibliography}{9}
 \bibitem{shishikura} M.~Shishikura, \emph{Bifurcation of parabolic fixed points}, in: The Mandelbrot
