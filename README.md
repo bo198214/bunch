@@ -50,8 +50,8 @@ Copyright Henryk Trappmann. The parts of this repository have different licenses
 | Part | License |
 |---|---|
 | Lean proofs: everything in the `lean` directories and in `.github` | [Apache 2.0](LICENSES/Apache-2.0.txt) (`Apache-2.0`) |
-| Texts: this README, the READMEs of the methods, and the `.tex` and `.pdf` files in the `text` directories | [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt) (`CC-BY-NC-SA-4.0`) |
-| Other code: the programs in the `code` directories, and the scripts and their data in the `text` directories | [GPL 3](LICENSES/GPL-3.0-or-later.txt) or any later version (`GPL-3.0-or-later`) |
+| Texts: this README, the READMEs of the methods, and everything in the `text` directories, including the pictures, except the scripts named below | [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt) (`CC-BY-NC-SA-4.0`) |
+| Other code: the programs in the `code` directories, and the Python scripts (`.py`) in the `text` directories with their data file `kouznetsov/text/curve.txt` | [GPL 3](LICENSES/GPL-3.0-or-later.txt) or any later version (`GPL-3.0-or-later`) |
 
 Not covered, so no license is granted here for:
 
