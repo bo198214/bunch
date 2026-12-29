@@ -13,7 +13,7 @@
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \emergencystretch=5em
 \title{Fox's accelerated system for the superlogarithm}
-\author{}
+\author{Henryk Trappmann}
 \date{}
 \begin{document}
 \maketitle
@@ -64,10 +64,13 @@ with a suitable branch of $s\circ f$ as definition.
 For $b=e$ the exponent for $k=1$ is $2\pi i/p\approx4.447+1.058i$. That some algebraic singularity remains was observed by Fox \cite{Fox2}. So the acceleration does not increase the
 radius of convergence, the coefficients of $q$ only decrease by a power of $m$ faster than those of $\Phi$: they are $O(|p|^{-m}m^{-\sigma-1})$ with $\sigma=\Re(2\pi i/\log\lambda)$ \cite[Lemma 2]{MN}, those of $\Phi$ are only $O(|p|^{-m}m^{-1})$.
 
+\section*{Acknowledgement}
+The propositions, their proofs and the text were produced with Claude (Anthropic), an AI system. The author takes full responsibility for the content.
+
 \begin{thebibliography}{9}
 \bibitem{Fox1} J.~D.~Fox, \emph{Improving convergence of Andrew's slog}, Tetration Forum, 2007, \url{https://tetrationforum.org/showthread.php?tid=63}.
 \bibitem{Fox2} J.~D.~Fox and S.~Levenstein, \emph{Revisiting my accelerated slog solution using Abel matrix inversion}, Tetration Forum, 2019, \url{https://tetrationforum.org/showthread.php?tid=1203}.
-\bibitem{kneser} \emph{Kneser's real analytic Abel function: proof and formalization}, \code{kneser/text/kneser.pdf} in \url{https://github.com/bo198214/bunch}.
+\bibitem{kneser} H.~Trappmann, \emph{Kneser's real analytic Abel function: proof and formalization}, \code{kneser/text/kneser.pdf} in \url{https://github.com/bo198214/bunch}.
 \bibitem{MN} H.~Trappmann, \emph{Convergence of a modified intuitive method for the superlogarithm}, draft, \code{infinite_matrices/text/minimal-norm-convergence.pdf} in the same repository.
 \bibitem{main} H.~Trappmann and D.~Kouznetsov, \emph{A bunch of methods for real analytic tetration}, draft, \code{overview/main.pdf} in the same repository.
 \end{thebibliography}

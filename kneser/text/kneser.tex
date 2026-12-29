@@ -19,7 +19,7 @@
 \newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
 \emergencystretch=5em
 \title{Kneser's real analytic Abel function:\\ proof and formalization}
-\author{}
+\author{Henryk Trappmann}
 \date{}
 \begin{document}
 \maketitle
@@ -238,10 +238,14 @@ From Kneser's paper the following is not formalized in \lean{kneser/lean}: Theor
 fixed points (Satz~5), the uniqueness in Satz~6, the entire inverse of $\chi$ (p.~62), and the series
 of $\Psi$ at the fixed point, which Kneser states without proof (p.~67).
 
+\section*{Acknowledgement}
+The proof that $\chi^{-1}$ is entire in Proposition \ref{prop:infinitely} is taken from Trappmann and Kouznetsov \cite{v2010}, which also contains a short outline of Kneser's construction for all bases $b>e^{1/e}$. The other proofs, the Lean formalization and the text were produced with Claude (Anthropic), an AI system. The author takes full responsibility for the content.
+
 \begin{thebibliography}{9}
 \bibitem{kneser} H.~Kneser, \emph{Reelle analytische L\"osungen der Gleichung $\varphi(\varphi(x))=e^x$
   und verwandter Funktionalgleichungen}, J. reine angew. Math. \textbf{187} (1950), 56--67.
 \bibitem{levenstein} S.~Levenstein, \emph{Theta and the Riemann mapping}, Tetration Forum, 2011,
   \url{https://tetrationforum.org/showthread.php?tid=700}.
+\bibitem{v2010} H.~Trappmann and D.~Kouznetsov, \emph{5+ methods for real analytic tetration}, version of August 8, 2010, tag \texttt{v2010} in \url{https://github.com/bo198214/bunch}.
 \end{thebibliography}
 \end{document}

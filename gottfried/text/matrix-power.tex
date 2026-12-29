@@ -13,7 +13,7 @@
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \emergencystretch=5em
 \title{Matrix power iteration}
-\author{}
+\author{Henryk Trappmann}
 \date{}
 \begin{document}
 \maketitle
@@ -118,9 +118,13 @@ For $f(x)=b^x$ we have $f^m(x)=b^{mx}$, and $C[f]_{m,n}=(m\ln b)^n/n!$.
   So all eigenvalues of $C[f]|_N$ are positive. The function $z^{w;0}$ is real on the positive real axis, so its value at a real matrix with positive eigenvalues is real.
 \end{proof}
 
+\section*{Acknowledgement}
+Lemmas \ref{lem:carleman} and \ref{lem:exponents} with their proofs, and Proposition \ref{prop:matit} with the first version of its proof, are taken from Trappmann and Kouznetsov \cite{v2010}. The present version of Proposition \ref{prop:matit} and its proof, the part on the matrix logarithm, Proposition \ref{prop:positive} and the rest of the text were produced with Claude (Anthropic), an AI system. The author takes full responsibility for the content.
+
 \begin{thebibliography}{9}
 \bibitem{gantmacher} F.~R.~Gantmacher and M.~G.~Krein, \emph{Oscillation Matrices and Kernels and Small Vibrations of Mechanical Systems}, AMS Chelsea Publishing, 2002.
 \bibitem{horn} R.~A.~Horn and C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge University Press, 1991.
 \bibitem{main} H.~Trappmann and D.~Kouznetsov, \emph{A bunch of methods for real analytic tetration}, draft, \code{overview/main.pdf} in \url{https://github.com/bo198214/bunch}.
+\bibitem{v2010} H.~Trappmann and D.~Kouznetsov, \emph{5+ methods for real analytic tetration}, version of August 8, 2010, tag \texttt{v2010} in \url{https://github.com/bo198214/bunch}.
 \end{thebibliography}
 \end{document}

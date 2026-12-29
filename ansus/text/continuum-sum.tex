@@ -14,7 +14,7 @@
 \emergencystretch=5em
 \DeclareMathOperator{\sexp}{sexp}
 \title{The continuum sum of Kneser's super-exponential}
-\author{}
+\author{Henryk Trappmann}
 \date{}
 \begin{document}
 \maketitle
@@ -62,8 +62,11 @@ of \eqref{eq:fixpoint} converges to it. Both are open.
 
 \paragraph{Formalization.} The proposition is completely formalized in Lean, theorem \code{kneser_continuum_sum} in the directory \code{ansus/lean}, including the facts cited from \cite{kneser}.
 
+\section*{Acknowledgement}
+The proof, the Lean formalization and the text were produced with Claude (Anthropic), an AI system. The author takes full responsibility for the content.
+
 \begin{thebibliography}{9}
-\bibitem{kneser} \emph{Kneser's real analytic Abel function: proof and formalization}, \code{kneser/text/kneser.pdf} in \url{https://github.com/bo198214/bunch}.
+\bibitem{kneser} H.~Trappmann, \emph{Kneser's real analytic Abel function: proof and formalization}, \code{kneser/text/kneser.pdf} in \url{https://github.com/bo198214/bunch}.
 \bibitem{main} H.~Trappmann and D.~Kouznetsov, \emph{A bunch of methods for real analytic tetration}, draft, \code{overview/main.pdf} in the same repository.
 \end{thebibliography}
 \end{document}
