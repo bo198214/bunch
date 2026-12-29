@@ -11,7 +11,7 @@ articles. Corrections and comments are welcome, for example as an issue.
 
 ## The overview paper
 
-[`overview/main.pdf`](overview/main.pdf), "A bunch of methods for real analytic tetration" by Henryk Trappmann and Dmitrii Kouznetsov, describes different
+[`overview/main.pdf`](overview/main.pdf), "A bunch of methods for real analytic tetration" by Henryk Trappmann, Dmitrii Kouznetsov and Claude (Anthropic), describes different
 methods, how they are related, and what they give for exponentials. It is the best place to start. The paper is a
 draft from 2010 that is now being revised.
 

@@ -7,7 +7,7 @@
 
 \input{decl}
 
-\author{Henryk Trappmann, Dmitrii Kouznetsov}
+\author{Henryk Trappmann, Dmitrii Kouznetsov, Claude (Anthropic)}
 \title{A bunch of methods for real analytic tetration}
 
 \numberwithin{equation}{section}
@@ -1988,8 +1988,7 @@ $z_0=0,3,5$.
 The square-truncated equation system converges slowly. Fox
 \cite{Fox:accelerated,Fox:revisiting} accelerates it for $b=e$ by
 replacing the cut off coefficients by an approximation instead of by
-0. We describe his approach for bases $b>\eta$; the generalization from
-$b=e$ is ours.
+0. We describe his approach generalized to bases $b>\eta$.
 
 Let $p=b[1]$ be the primary fixed point in the upper halfplane and
 $\lambda=\log(p)={\exp_b}'(p)$. The approach assumes that the Abel
@@ -2074,8 +2073,8 @@ other point than 0 if $b\ge e^{\pi/2}$.
 
 \subsection{The truncated Julia equation}\label{sec:Truncated Julia}
 Instead of the Abel equation one can also truncate the Julia equation \eqref{eq:julia_equation}, i.e.\ solve for the iterative logarithm
-$\lambda=1/\alpha'$. This was proposed by Paulsen \cite[Section 2]{Paulsen:natural} for $f(x)=e^x$ and the development point 0. We describe it for every base $b>\eta$; the
-generalization is ours. For $f(x)=b^x$ the Julia equation is
+$\lambda=1/\alpha'$. This was proposed by Paulsen \cite[Section 2]{Paulsen:natural} for $f(x)=e^x$ and the development point 0. We describe it
+generalized to every base $b>\eta$. For $f(x)=b^x$ the Julia equation is
 \begin{align*}
   \lambda(b^x)=\ln(b)\,b^x\lambda(x).
 \end{align*}
@@ -2267,7 +2266,6 @@ coincide and the approach is not applicable.
 \section{The Continuum Sum Approach}\label{sec:Continuum sum}
 This approach was developed in the Tetration Forum. The basic formula \eqref{eq:csum:ansus} is due to a participant with the name Ansus. His own contributions are no longer
 available there, we know the formula from the quotations by mike3 \cite{mike3:transseries}. The algorithm below is by mike3 \cite{mike3:continuumsum,mike3:algorithm}.
-The relation to Kneser's super-exponential in \propref{prop:csum:kneser} and the numerical comparison are ours.
 
 \subsection{Tetration as a sum}
 Let $\sigma$ be a superfunction of $b^x$. If we differentiate $\sigma(z+1)=b^{\sigma(z)}$ we get
@@ -2356,7 +2354,7 @@ Fatou coordinates between two fixed points, not
 for a single function but for all functions in a neighborhood of a function with
 a parabolic fixed point. We first describe his result, then apply it to $b^x$ 
 for $b$ slightly above $\eta$, and then describe how the central idea works
-for every base $b>\eta$. The proofs of our own statements in this section are in \cite{Trappmann:shishikura}.
+for every base $b>\eta$. The proofs of the statements that go beyond Shishikura's article are in \cite{Trappmann:shishikura}.
 
 \subsection{Shishikura's theorem}
 Let $f_0(z)=z+z^2+\dots$ be holomorphic at its parabolic fixed point 0. A
@@ -2457,7 +2455,7 @@ the first one fails for bigger bases, e.g.\ for $b=1.6$ and for $b=\rme$.
 \subsection{All bases $b>\eta$}
 The identification of a curve with its image does not need that $F$ is
 close to a translation. The following proposition is
-ours. One of its two proofs in \cite[Theorem 4]{Trappmann:shishikura} replaces the quasiconformal maps by the uniformization theorem.
+not contained in Shishikura's article. One of its two proofs in \cite[Theorem 4]{Trappmann:shishikura} replaces the quasiconformal maps by the uniformization theorem.
 
 Let $F$ have the two different fixed points $p$ and $q$, with multipliers
 $\lambda_p=F'(p)$ and $\lambda_q=F'(q)$. We call $\gamma$ an {\em admissible curve} if it is an
