@@ -99,6 +99,7 @@ jobs:
             ~/.cache/mathlib
           key: ${{ steps.mathlib.outputs.cache-primary-key }}
 
+      # Without warnings: Lake repeats those on `import Mathlib` millions of times. The last step finds `sorry`.
       - name: Compile the proofs
         run: |
           echo '| Project | Time |' >> "$GITHUB_STEP_SUMMARY"
@@ -107,7 +108,7 @@ jobs:
           for p in $PROJECTS; do
             echo "::group::$p"
             start=$SECONDS
-            (cd "$p/lean" && lake build) || failed="$failed $p"
+            (cd "$p/lean" && lake build --log-level=error) || failed="$failed $p"
             echo "::endgroup::"
             echo "| $p | $((SECONDS - start)) s |" >> "$GITHUB_STEP_SUMMARY"
           done
