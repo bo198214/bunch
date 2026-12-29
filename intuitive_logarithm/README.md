@@ -21,7 +21,8 @@ For b > 0, b ≠ 1, and every development point s ≠ 0:
 For functions with an attracting real fixed point of positive multiplier, under a condition on the domain, there is the same kind of oscillation around the regular Abel function.
 This includes b^z with 1 < b < e^(1/e), developed at any real point below the smaller fixed point.
 
-The proofs have not been checked by another person, nor in Lean.
+The divergence itself is also proved in Lean, for attracting fixed points with any multiplier: see [`infinite_matrices/lean`](../infinite_matrices/lean/README.md#divergence-of-the-intuitive-method).
+Not checked in Lean are the formulas for the oscillation, the divergence of the single coefficients and the logarithmic mean. The proofs have not been checked by another person.
 
 For b near 1 the oscillation is hard to see: for b = 1/2 the first coefficient varies only by a factor 1 ± 10⁻⁵.
 

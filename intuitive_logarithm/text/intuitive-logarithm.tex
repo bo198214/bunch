@@ -27,7 +27,7 @@ The intuitive method of Walker and Robbins computes the power series of an Abel 
 Versions 1 and 2 of this article (titled ``The Intuitive Logarithm'') claimed that for $f(x)=bx$ the solutions converge to the logarithm to base $b$. This is false. We show that for every $b>0$, $b\neq1$, and every development point the solutions, and every single one of their coefficients, oscillate forever, with period $1$ in $\log_b n$.
 The limit points form a closed curve of analytic Abel functions around $\log_b$, which we determine explicitly in terms of the values $\Gamma(2\pi\I k/\ln b)$. The solutions converge at a point $z$ of the domain only if $\log_bz$ is an integer. For $b$ near $1$ the oscillation is so small that numerical
 experiments suggest convergence: for $b=\frac12$ it is of relative size $10^{-5}$ in the first coefficient.
-We explain the error in the previous versions, and show that a logarithmic mean of the solutions does converge to $\log_b$. Then we prove the same kind of oscillation for a class of functions with an attracting real fixed point of positive multiplier. It contains the exponentials $b^x$ with $1<b<\e^{1/\e}$, developed at any point below the fixed point. For $b>\e^{1/\e}$, in particular for $\e^x$, the convergence remains open.
+We explain the error in the previous versions, and show that a logarithmic mean of the solutions does converge to $\log_b$. Then we prove the same kind of oscillation for a class of functions with an attracting real fixed point of positive multiplier. It contains the exponentials $b^x$ with $1<b<\e^{1/\e}$, developed at any point below the fixed point. For $b>\e^{1/\e}$, in particular for $\e^x$, the convergence remains open. The divergence, but not the formulas for the oscillation, is also verified in Lean.
 \end{abstract}
 
 \section{Introduction}
@@ -252,6 +252,11 @@ As in the proof of Theorem \ref{thm:main}, $\alpha_n(z)$ converges if and only i
 Figure \ref{fig:exp} compares the formula with solutions of the truncated systems, which were computed with rigorous error bounds. For $b=1.05$, $1.1$, $1.2$ and $x_0=0$, and for $b=1.1$ and $x_0=-1$, $\frac12$, the difference, multiplied by $n$, stayed below $0.2$ in absolute value at the tested points for $27\le n\le120$.
 Again the oscillation can be invisible: for $b=\sqrt2$, where $p=2$ and $\lambda=\ln2$, its amplitude is only about $10^{-11}$. In addition the smallest $q$ for $x_0=0$ is the minimum $\e\ln b\approx0.94$ of $b^R/R$, so for $n\le340$ the errors $O(q^n)$ still hide it.
 
+\begin{remark}[Other multipliers]\label{rem:mult}
+Divergence does not need a positive multiplier. Let $f$ be as in Theorem \ref{thm:general} and not constant, with any $\lambda=f'(p)$, negative, non-real or $0$. Then there is no non-empty open subset of $\abs x<R$ on which $\alpha_n$ converges pointwise. The reason is \eqref{eq:genres}: if an orbit leaves the disc $\abs x\le\abs p$, then $\alpha_n$ grows
+exponentially at suitable points nearby, and if no orbit from an open set does so, then $0<\lambda<1$ and we are in the case (2). The complete proof is formalized, see below.
+\end{remark}
+
 \begin{remark}[Repelling fixed points]
 Let $f$ be invertible near $x_0$ and $g=f^{-1}$ near $f(x_0)$. Composing \eqref{eq:trunc} with $g$ shows that, up to an additive constant, the solution for $f$ developed at $x_0$ is the negative of the solution for $g$ developed at $f(x_0)$. So Theorem \ref{thm:general} covers repelling fixed points if $g$ satisfies its assumptions around $f(x_0)$. For $b=1.1$, where the second
 fixed point is $38.2\ldots$, they seem to be satisfied for $x_0=36$, but not for $x_0=30$: the disc around $f(30)=17.4\ldots$ that reaches the fixed point contains the singularity $0$ of $g=\log_b$.
@@ -259,7 +264,11 @@ fixed point is $38.2\ldots$, they seem to be satisfied for $x_0=36$, but not for
 
 \paragraph{Programs.} The checks and figures were made with the programs in the directory \code{intuitive_logarithm} of \url{https://github.com/bo198214/bunch}. They also compare \eqref{eq:A} with direct solutions of the truncated system.
 
-\paragraph{Use of artificial intelligence.} The error in versions 1 and 2 was found by the AI system Claude (Claude Opus 5.6, Anthropic) in a review of my work on Abel functions. The theorems, the proofs, the numerical experiments and the text of this version were also produced by Claude at my request. I take full responsibility for the content.
+\paragraph{Formal verification.} The divergence is formalized in the proof assistant Lean 4 with its library Mathlib, in the directory \code{infinite_matrices/lean} of the same repository: the statement of Remark \ref{rem:mult}, the unique solvability for large $n$, the transfer to the inverse function, and as examples $bx$ for complex $b$ with $\abs b\ne0,1$ and
+$b^x$ for $1<b<\e^{1/\e}$ and real $x_0<p$. For $b^x$ developed at $0$ it is also formalized that $\alpha_n$ can converge at a real point $x$ with $\abs x<p$ only if the regular Abel function (normalized to $0$ at $0$) is an integer there. The formulas \eqref{eq:asym} and \eqref{eq:genasym} with the size of the oscillation, the divergence of the single coefficients,
+the convergence at the points with integer values and the logarithmic mean are not formalized.
+
+\paragraph{Use of artificial intelligence.} The error in versions 1 and 2 was found by the AI system Claude (Claude Opus 5.6, Anthropic) in a review of my work on Abel functions. The theorems, the proofs, the formalization, the numerical experiments and the text of this version were also produced by Claude at my request. I take full responsibility for the content.
 
 \paragraph{Acknowledgement.} I thank the participants of the Tetration Forum \cite{Forum} for the discussions that led to the first version.
 
