@@ -2508,6 +2508,9 @@ Every superfunction with $\sigma'\neq 0$ satisfies \eqref{eq:csum:ansus} for a s
   If $\tilde{S}$ is another solution of this kind, then $S-\tilde{S}$ can be continued to an entire 1-periodic function $\sum_{n\in\Z}d_ne^{2\pi\I nz}$. It is $o(e^{2\pi\abs{\Im(z)}})$, 
   so $d_n=0$ for $n\neq 0$, and it is 0 at $z=0$.
 \end{proof}
+The proposition is completely formalized in Lean, together with \eqref{eq:csum:fixpoint}.\footnote{Directory \texttt{ansus/lean} of
+\url{https://github.com/bo198214/bunch}, theorem \texttt{kneser\_continuum\_sum}. For the uniqueness the bound is only needed on the strip $0\le\Re(z)\le 1$.}
+
 So Kneser's super-exponential is a solution of \eqref{eq:csum:fixpoint} if one takes the continuum sum with the least growth. This does not say that it is the only solution, nor that an iteration converges to it.
 
 \subsection{The algorithm}

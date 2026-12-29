@@ -30,7 +30,7 @@ permissions:
 
 env:
   # a project comes after the projects it uses
-  PROJECTS: kneser shishikura levenstein infinite_matrices
+  PROJECTS: kneser shishikura levenstein infinite_matrices ansus
 
 jobs:
   check:

@@ -29,6 +29,7 @@ Lean 4, and `code` programs.
 
 | Directory | Content |
 |---|---|
+| [`ansus`](ansus/lean/README.md) | Ansus' formula with the continuum sum: proof in Lean that Kneser's super-exponential satisfies it, for all bases b > e^(1/e), and that the continuum sum of least growth is unique. The convergence of the iteration is open |
 | [`gottfried`](gottfried/README.md) | Gottfried Helms' matrix power method: fractional powers of the truncated Carleman matrix of b^x. Python version and numerical comparison with Kneser's function and regular iteration; its convergence is open |
 | [`infinite_matrices`](infinite_matrices/README.md) | The intuitive method of Walker and Robbins: proof (also in Lean) that it diverges for the logarithm (f(x) = bx) and for the superlogarithm (b^x) with 1 < b < e^(1/e). For b > e^(1/e) a modified method, with more unknowns than equations and the solution of smallest norm: proof (also in Lean) that it converges to Kneser's function, Python version, and a conditional statement on the original method, whose convergence is open there |
 | [`jaydfox`](jaydfox/README.md) | Jay D. Fox's accelerated linear system for the superlogarithm (intuitive Abel function): Python version and numerical comparison with Kneser's function; its convergence is open |
