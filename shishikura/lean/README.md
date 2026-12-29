@@ -3,7 +3,7 @@
 Existence of a Fatou coordinate (Abel function) for a function close to the translation by 1, proved with a
 quasiconformal map and the Beltrami equation, and existence and uniqueness of the Abel function between two fixed
 points joined by an admissible curve. Lean and Mathlib v4.37.1. The proof is described in
-[`../text/shishikura.tex`](../text/shishikura.tex).
+[`../text/shishikura.tex`](../text/shishikura.tex) ([PDF](../text/shishikura.pdf)).
 
 | Theorem | Content |
 |---|---|
