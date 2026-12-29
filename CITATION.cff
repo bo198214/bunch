@@ -7,12 +7,11 @@ authors:
     given-names: Henryk
   - family-names: Kouznetsov
     given-names: Dmitrii
-  - name: "Claude (Anthropic)"
 abstract: >-
   Texts, programs and formal proofs in Lean 4 about extending tetration
   (repeated exponentiation) to real and complex heights: an overview paper on
   different methods, and separate directories that treat single methods in more
-  detail. Licenses: the texts are under CC BY-NC-SA 4.0, the Lean proofs under
+  detail. Large parts were produced with Claude (Anthropic). Licenses: the texts are under CC BY-NC-SA 4.0, the Lean proofs under
   Apache 2.0, and the other code under GPL 3 or any later version. Some parts
   are not covered by these licenses; the section "Licenses" of README.md
   names them.
