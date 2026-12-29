@@ -77,7 +77,6 @@ found in Knoebel's survey \cite{Knoebel:ExponentialsReiterated}.
   convergent also for $0<b<e^{-e}$. The sequence $b_n$ is strictly
   increasing for $b>1$. 
 \end{wellknown}
-%TODO reference to Thron for general region of convergence.
 The oscillating  behaviour of $b_n$ and the monotone
 decrease of $x\mapsto b^x$ for $0<b<1$ is enough reason to exclude these bases
 $b$ from our considerations. Indeed it can be shown (and be verified
@@ -1103,9 +1102,6 @@ The classic formulas are due to Lévy. With $v=\beta^t(u)$ and initial value $u$
 They do not need the coefficients of the iterative logarithm, but
 converge slowly. We prove them in \propref{prop:Levy2}.
 
-%TODO: regular iteration is invariant to compositional conjugation
-%(that keeps the fixed point)
-
 \subsubsection{Non-Zero Fixed Point}
 The previous formulas all assume that the fixed point is at 0. If we
 have a function $f$ with fixed point at $z_0$ then we just consider
@@ -1449,11 +1445,6 @@ associated matrices, the so called Carleman matrices:
 %\left(\sum_{n_1+\dots+n_k=n} g_{n_1}\dotsm g_{n_k}\right)
   \end{align*}
 \end{proof}
-
-%TODO: matrix power iteration is purely on formal powerseries no
-%investigation of limit methods or of the convergence radius of the
-%resulting powerseries (except in the case of regular iteration) is
-%done yet.
 
 \subsection{Holomorphic Functions on Matrices}
 The most obvious way to apply a holomorphic function $f(z)=f_{:0} +
@@ -1864,74 +1855,6 @@ or the Lagrange form
   \frac{N+1}{w+1-m} \exp_b^{[m]}(0).
 \end{align}
 
-% \section{Rational Interpolation Approach}
-
-% Along with polynomial interpolation, described in previous section, we can consider applying the barycenric rational interpolation formula described in \cite{Rational:Berrut}. The basic expression for superexponent using this approach would be:
-
-% \begin{align}\label{eq:rsexp:barycentric1}
-% \rsexp_b(w)=\lim_{N\to\infty}\frac{\sum_{k=0}^{2N} \frac{(-1)^k \exp_b^{[k]}(1)}{(w-k) k! (2N-k)!}}{\sum_{k=0}^{2N} \frac{(-1)^k}{(w-k) k!(2N-k)!}}
-% \end{align}
-
-% We can now improve the formula by adding a vertical asymptote at $w=-2$ adding $(k-2)$ factor to both numerator and denominator. Such improvement is impossible with polynomial approximation.
-
-% \begin{align}\label{eq:rsexp:barycentric2}
-% \rsexp_b(w)=\lim_{N\to\infty}\frac{\sum_{k=0}^{2N} \frac{(-1)^k (k+2)\exp_b^{[k]}(1)}{(w-k) k! (2N-k)!}}{\sum_{k=0}^{2N} \frac{(-1)^k (k+2)}{(w-k) k! (2N-k)!}}
-% \end{align}
-
-% Like polynomial formulas, finally we can include the pole at $w=-1$ by making a shift:
-
-% \begin{align}\label{eq:rsexp:barycentric3}
-% \rsexp_b(w)=\lim_{N\to\infty}\frac{\sum_{k=0}^{2N} \frac{(-1)^k (k+2)\exp_b^{[k]}(0)}{(w-k+1) k! (2N-k)!}}{\sum_{k=0}^{2N} \frac{(-1)^k (k+2)}{(w-k+1) k! (2N-k)!}}
-% \end{align}
-
-% Just as polynomial methods, barycentric approach diverges at bases $b>e^{1/e}$.
-
-% \section{Generalized Antidifference Approach}
-% From \eqref{eq:tetration:maineq} by differentiating and applying induction we can derive the following property of superexponential:
-
-% \begin{align}\label{eq:tetration:summeq}
-%   \log_a \frac{f'_a(w)}{f'_a(0)(\ln a)^{w}} = \sum_{k=0}^{w-1} f_a(k)
-% \end{align}
-
-% The right part can be interpreted (up to a constant) as forward antidifference operator $\Delta^{-1}$, an operator, inverse to difference operator $\Delta f(x)=f(x+1)-f(x)$\cite{Indefsum:Saber Elaydi. An introduction to difference equations}. It can be generalized to arbitrary real $w$ using the Faulhaber's formula\cite{Indefsum:DavidKnuth}:
-
-% \begin{align}
-%   \sum_{k=0}^{x-1} k^p = \frac{B_{p+1}(x)-B_{p+1}(0)}{p+1}.
-% \end{align}
-
-% Although it was historically applied to polynomials, we can notice that it can be with the same success applied to infinite power series:
-
-% \begin{align}
-%   \Delta^{-1} f(x)= \sum_{k=1}^{\infty} \frac{f^{(k-1)} (0)}{k!} B_k(x) + C,
-% \end{align}
-
-% where $B_n(x)$ are the Bernulli polynomials. We would call this generalization "canonical sum" to distinguish it from other possible generalizations. Some mathematical software, such as Mathematica, can compute antidifference (also known as indefinite sum) both numerically and symbolically, including the case with arbitrary fractional limits.
-
-% This yields us the following property:
-% \begin{align}
-%   \log_b \frac{f'_a(w)}{(\ln b)^{w}} = \sum_{k=1}^{\infty} \frac{f^{(k-1)} (0)}{k!} B_k(x) + C
-% \end{align}
-
-% Which in turn gives a recursive equation, suitable for numeric calculation:
-% \begin{align}
-%   \sigma_{n+1}(x)=C_n \int_{-1}^x (\ln b)^x \exp_b \sum_{k=1}^{\infty} \frac{\sigma_n^{(k-1)} (0)}{k!} B_k(x)
-% \end{align}
-
-% Since arbitrary $C_n$ in any iteration affects only the fixed coefficient of the resulting function, the coefficient can be found after proceeding all iterations from the requirement $f(0)=1$.
-
-% For the natural base $b=e$, the first two iterations applied to initial function $\sigma_1(x)=x+1$
-% give us the following approximations:
-
-% \begin{align}
-%   \sigma_2(x)=C_1 \left(\erfi \left(\frac{2 x+1}{2 \sqrt{2}}\right)+\erfi\left(\frac{1}{ \sqrt{2}}\right)\right),
-% \end{align}
-
-% \begin{align}
-%   \sigma_3(x)=\int_{-1}^x \exp \left(\Delta^{-1} \sigma_2(x) \right)=\int_{-1}^x \exp \left(z\erfi\left(\frac{1}{2 \sqrt{2}}\right)+\Delta^{-1} \left(\erfi \left(\frac{2 z+1}{2 \sqrt{2}}\right)\right)\right) \, dz,
-% \end{align}
-
-% where $\erfi(z)=-i\operatorname{erf}(iz)=-\frac{2i}{\sqrt{\pi}}\int_0^{iz} e^{-t^2} dt$ is the imaginary error function.
-
 \section{Kneser's Super-Logarithm Construction}\label{sec:Kneser}
 In his original article \cite{Kneser:Reelle} Kneser constructs a real analytic Abel
 function of $\exp(z)$. His method can be easily generalized to
@@ -2125,69 +2048,6 @@ The construction above can not be carried out at the secondary fixed points.
 This does not exclude other real analytic Abel functions that are related to a secondary fixed point on a smaller region.
 
 \section{The $\mathfrak{I}$ntuitive Abel Function}\label{sec:Intuitive Abel}
-%by AJR (andydude)
-% The Carleman matrix $\carl{f}$ discussed earlier is the basis of many approaches. As we have seen, $\carl{f}$ forms the basis of the matrix power approach, and to some extent, the formal powerseries approach. The intuitive approach uses the Caleman matrix in a different way. Instead of using matrix powers, only matrix inversion is used, which can be thought of as a matrix power of $-1$. It is not the Carleman matrix that is being inverted, however, but the {\em Abel matrix}, which is a slightly modified Carleman matrix. Part of these modifications are truncations on the left column and bottom row of the matrix, so in order to make these truncations more clear, we will define the following matrices, which are truncations of the identity matrix. 
-
-% \begin{equation}\notag
-% \operatorname{J} = 
-% \left[\begin{array}{ccccccc}
-% 1&0&\cdots&0&0&0\\
-% 0&1&\cdots&0&0&0\\
-% \vdots&\vdots&\ddots&\vdots&\vdots&\vdots\\
-% 0&0&\cdots&1&0&0\\
-% 0&0&\cdots&0&1&0
-% \end{array}\right]
-% \quad\quad
-% \operatorname{K} = 
-% \left[\begin{array}{cccccc}
-% 0&0&\cdots&0\\
-% 1&0&\cdots&0\\
-% 0&1&\cdots&0\\
-% \vdots&\vdots&\ddots&\vdots\\
-% 0&0&\cdots&1
-% \end{array}\right]
-% \quad\quad
-% \operatorname{D}[f] = 
-% \left[\begin{array}{cccccc}
-% f_0\\
-% f_1\\
-% f_2\\
-% \vdots\\
-% f_n
-% \end{array}\right]
-% \end{equation}
-
-% Multiplying by $\operatorname{J}$ removes the bottom row and multiplying by $\operatorname{K}$ removes the left column. To be precise, $l$ is the Taylor coefficient vector of the function $x \mapsto 1$. These matrices allow us to encode the Abel functional equation (\ref{abelfunction}), which we can simplify as
-% \begin{align}
-% 1
-% = \sum_{j=0}^{\infty} \alpha_j f(x)^j - \sum_{k=0}^{\infty} \alpha_j x^j
-% = \sum_{j=0}^{\infty} \alpha_j (f(x)^j - x^j)
-% \end{align}
-% and continue by differentiating $k$ times
-% \begin{align}
-% \delta_{0k} & = \sum_{j=0}^{\infty} \alpha_j \frac{\partial^k}{\partial x^k}(f(x)^j - x^j)
-% \end{align}
-% and evaluating the result at $x=0$
-% \begin{align}
-% \delta_{0k} & = \sum_{j=0}^{\infty} \alpha_j (C_{jk}[f] - \delta_{jk})
-% \end{align}
-% which is equivalent to the matrix equation
-% \begin{align}
-% D[1]  & = (\carl{f} - {\rm I})^{T} D[\alpha] = (\carl{f}^{T} - {\rm I}) D[\alpha]
-% \end{align}
-
-% The problem with this is that the zeroth coefficient of $\alpha$ ($\alpha_0$) does not appear in any of the elements of the matrix, not even in the zeroth row. To solve this problem, we remove the first column and the last row of $(C[f]^{T} - I)$ so that $\alpha_0$ is not one of the ``variables'' in the matrix equation. This leads us to:
-
-% \newcommand{\abelmatrix}[1]{\operatorname{A}[#1]}
-% \begin{definition}[Abel matrix]
-%   We call the matrix $\abelmatrix{f}$ an {\em Abel matrix of $f$} defined as
-%   \begin{align}
-%     \abelmatrix{f} = \operatorname{J} (\carl{f}^{T} - \operatorname{I})\!\operatorname{K}
-%   \end{align}
-%   for all endofunctions $f$ infinitely differentiable near $0$.
-% \end{definition}
-
-% Another way of saying this is that $\det(C[f]^{T} - I) = 0$ for all $f$, but by truncating the matrices in this way, there are many more possible cases in which $\det(\abelmatrix{f}) \ne 0$. One example where the Abel matrix is not defined is when 0 is a fixed point of $f$ ($f(0) = 0$). In general fixed points of $f$ are singularities of the Abel function of $f$. When $0$ is not a singularity, and $\det(\abelmatrix{f}) \ne 0$, then we can invert the Abel matrix in which case $D[\beta] =  \abelmatrix{f}^{-1}D[1]$. Because we removed $\alpha_0$ from the matrix equation we now have to put it back in now that we have obtained the rest of the Taylor coefficients ($\alpha_n = \beta_{(n-1)}$). We can see that $\alpha(x) = \beta(x)x + \alpha_0$, which satisfies the functional equation $\alpha(f(x)) = \alpha(x) + 1$.
 
 One surprisingly simple approach emerges when solving the infinite
 linear equation system that is obtained from the Abel equation applied to
@@ -2279,9 +2139,6 @@ $1<b$. $b=\sqrt{2},\eta,2,e$
 
 TODO Compare numerically at different development points $b=\sqrt{2}$,
 $z_0=0,3,5$.
-
-%TODO[HTR] Mention different way of solving the equation system by
-%(Gram-)Schmidt
 
 \subsection{Acceleration by the logarithmic singularities}
 \label{sec:Accelerated Abel}
@@ -3135,7 +2992,6 @@ We do not know a proof for the following.
 
 \appendix
 \section{Closed Form of the Real Fixed Points of the Exponentials}\label{sec:real fixed points}
-%TODO move this before the first reference of \sfrt
 \begin{wellknown}[real fixed points of exponentials]
   \label{wk:exponential:fixedpoint:real}
   The real function $f(x)=b^x$ has exactly 2 fixed points

@@ -17,7 +17,6 @@ draft from 2010 that is now being revised.
 |---|---|
 | `overview/main.tex`, `overview/main.bib` | the source; it also reads `decl.tex`, `tabfac.tex`, `logfp.tex` and `dima.tex` (the section on the Cauchy integral method) |
 | `overview/figures` | the figures, most of them with the C++ or Sage programs that draw them |
-| `overview/sage.py`, `overview/newton_basechange.py` | Sage experiments on the change of base |
 
 To build the paper, run `pdflatex main`, `bibtex main` and twice `pdflatex main` in `overview`.
 
