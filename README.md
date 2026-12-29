@@ -1,4 +1,4 @@
-# 5+ methods for real analytic tetration
+# A bunch of methods for real analytic tetration
 
 Tetration is repeated exponentiation: b[4]n = b^(b^(…^b)) with n copies of b. This repository collects texts, programs
 and formal proofs about extending it to real and complex n, that is, about solving f(x+1) = b^f(x), or equivalently
@@ -9,7 +9,7 @@ articles. Corrections and comments are welcome, for example as an issue.
 
 ## The overview paper
 
-[`main.pdf`](main.pdf), "5+ methods for real analytic tetration" by Henryk Trappmann and Dmitrii Kouznetsov, describes different
+[`main.pdf`](main.pdf), "A bunch of methods for real analytic tetration" by Henryk Trappmann and Dmitrii Kouznetsov, describes different
 methods, how they are related, and what they give for exponentials. It is the best place to start. The paper is a
 draft from 2010 that is now being revised.
 
