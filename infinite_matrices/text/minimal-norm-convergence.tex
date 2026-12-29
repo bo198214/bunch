@@ -14,16 +14,16 @@
 \renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \emergencystretch=3em
-\title{On the convergence of Fox's accelerated system\\ for the superlogarithm}
+\title{Convergence of a modified intuitive method\\ for the superlogarithm}
 \author{Henryk Trappmann and Claude\thanks{AI system (Claude Opus 5.6, Anthropic). See ``Use of artificial intelligence'' for the division of work.}}
 \date{Draft, 29 December 2026. Not refereed.}
 \begin{document}
 \maketitle
 \begin{abstract}
 The intuitive method of Peter Walker and Andrew Robbins and its acceleration by Jay D.\ Fox compute the Taylor coefficients of a superlogarithm, $\slog(b^z)=\slog(z)+1$, from the first $N$ of infinitely many linear equations with $N$ unknowns.
-We show that the infinite system has exactly one solution in certain spaces of power series, for every $b>e^{1/e}$, and that this solution is Kneser's function. Two things follow. First,
-if one takes $M\ge CK$ unknowns for $K$ equations, with a constant $C$, and among the solutions the one with the smallest norm (a variant introduced here), then the results converge to Kneser's superlogarithm for $K\to\infty$. Secondly, the square systems $M=K$ of the original methods
-converge to Kneser's superlogarithm if their solutions are bounded in such a space. Numerically they are bounded, but this remains unproved.
+We show that the infinite system has exactly one solution in certain spaces of power series, for every $b>e^{1/e}$, and that this solution is Kneser's function. We introduce a modified method: we take $M\ge CK$ unknowns for $K$ equations, with a constant $C$, and among the solutions the one with the smallest norm.
+We prove that its results converge to Kneser's superlogarithm for $K\to\infty$, with and without Fox's acceleration. The convergence of the original methods, with $N$ equations for $N$ unknowns, remains open. We only show that they
+converge to Kneser's superlogarithm if their solutions are bounded in such a space. Numerically they are bounded.
 \end{abstract}
 
 \noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. It has not been refereed.
@@ -189,7 +189,7 @@ for a polynomial of degree $N$, then the only general bound for $q\circ f$ outsi
 
 \section{Numerical results}\label{sec:num}
 These are not proofs. The reference is Kneser's superlogarithm computed by the program \code{fatou.py} in \code{levenstein/code} \cite{Lev}; the table shows the largest difference on 16 points of $[0,1)$, which is one period. The rectangular systems, computed by the program
-\code{minnorm.py} in \code{jaydfox/code} (option \code{-s} for $\beta$), have $M=2K$. This is a guess, as $C$ is not known explicitly.
+\code{minnorm.py} in \code{infinite_matrices/code} (option \code{-s} for $\beta$), have $M=2K$. This is a guess, as $C$ is not known explicitly.
 \begin{center}\small
 \begin{tabular}{@{}llrlll@{}}\toprule
 $b$&$w_0$&$K$&$\beta=0$&$\beta=\frac12$&Fox, $N=K$\\\midrule

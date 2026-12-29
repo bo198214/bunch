@@ -29,7 +29,8 @@ Lean 4, and `code` programs.
 | Directory | Content |
 |---|---|
 | [`gottfried`](gottfried/README.md) | Gottfried Helms' matrix power method: fractional powers of the truncated Carleman matrix of b^x. Python version and numerical comparison with Kneser's function and regular iteration; its convergence is open |
-| [`jaydfox`](jaydfox/README.md) | Jay D. Fox's accelerated linear system for the superlogarithm (intuitive Abel function): Python version, a convergence proof for a variant with more unknowns than equations, and a conditional one for the original |
+| [`infinite_matrices`](infinite_matrices/README.md) | A modified intuitive method, with more unknowns than equations and the solution of smallest norm: proof that it converges to Kneser's function for all bases b > e^(1/e), Python version, and a conditional statement on the original methods of Walker, Robbins and Fox |
+| [`jaydfox`](jaydfox/README.md) | Jay D. Fox's accelerated linear system for the superlogarithm (intuitive Abel function): Python version and numerical comparison with Kneser's function; its convergence is open |
 | [`kneser`](kneser/lean/README.md) | Kneser's construction of a real analytic Abel function, for all bases b > e^(1/e) |
 | [`kouznetsov`](kouznetsov/README.md) | The Cauchy integral method: Python version, and what can be proved about the convergence of its iteration |
 | [`levenstein`](levenstein/README.md) | Sheldon Levenstein's algorithms, which compute Kneser's function: Python versions and a convergence proof for one of them |
