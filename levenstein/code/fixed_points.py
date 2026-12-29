@@ -1,4 +1,4 @@
-"""Real fixed points of tetration, sexp_b(x) = x, for real bases b > exp(1/e).
+"""Real fixed points of tetration, sexp_b(x) = x, for real bases b.
 
 Used for the article "Pentation" of the Hyperoperations Wiki.  Pentation iterates
 sexp_b, so it needs the fixed points of sexp_b, as tetration needs those of b^x.
@@ -6,13 +6,18 @@ sexp_b, so it needs the fixed points of sexp_b, as tetration needs those of b^x.
     python3 fixed_points.py                     table of the fixed points
     python3 fixed_points.py --plot fig.png      figure for b = 1.6 and b = 1.8
 
-Numerical observation, not a proof: there are three real fixed points for
-b < 1.63532449..., one for larger b.  The two that vanish continue as a pair of
+For b > exp(1/e) sexp_b is Kneser's function from fatou.py, for smaller b the
+regular iteration at the lower fixed point of b^x, which is bounded by that point.
+
+Numerical observation, not a proof: there are two real fixed points for
+1 < b <= exp(1/e), three for exp(1/e) < b < 1.63532449..., one for larger b.  The two that vanish continue as a pair of
 complex conjugate fixed points, which is followed here by Newton's method.
 
 Needs mpmath; --plot also needs matplotlib.
 """
 import argparse
+
+import mpmath
 
 from fatou import Fatou
 
@@ -68,8 +73,45 @@ def complex_fixed_point(F, z):
     raise ArithmeticError("no convergence")
 
 
+def regular_fixed_points(b):
+    """The fixed points for 1 < b < exp(1/e); all are below the bound p."""
+    c = mpmath.MPContext()
+    c.dps = 60
+    b = c.mpf(b)
+    lnb = c.log(b)
+    p = (-c.lambertw(-lnb) / lnb).real
+    lam = p * lnb
+    n = int(45 / -c.log10(lam)) + 5
+    y0 = c.mpf(1)
+    for _ in range(n):
+        y0 = b ** y0
+
+    def g(x):
+        y = p + lam ** x * (y0 - p)
+        for _ in range(n):
+            y = c.log(y) / lnb
+        return y.real - x
+
+    out, x = [], c.mpf(-2) + c.mpf(STEP) / 4
+    while x < p:
+        lo, hi, neg = x, x + STEP, g(x) < 0
+        if (g(hi) < 0) != neg:
+            for _ in range(45):
+                m = (lo + hi) / 2
+                if (g(m) < 0) == neg:
+                    lo = m
+                else:
+                    hi = m
+            h = c.mpf(10) ** -10
+            out.append((lo, (g(lo + h) - g(lo - h)) / (2 * h) + 1))
+        x += STEP
+    return out
+
+
 def table():
     print("real fixed points x (derivative of sexp_b at x)")
+    for b in ("1.2", "1.3", "1.4", "1.44"):
+        print(f"b = {b:5}", "   ".join(f"{float(x):.6f} ({float(d):.4f})" for x, d in regular_fixed_points(b)))
     for b in ("1.5", "1.55", "1.6", "1.63", "1.64", "1.7", "1.8", "2", "e"):
         F = solve(b)
         print(f"b = {b:5}", "   ".join(f"{float(x):.6f} ({float(d):.4f})"
