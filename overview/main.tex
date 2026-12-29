@@ -2247,6 +2247,42 @@ $q$ by $\sum_{m\ge 1}\abs{q_{:m}}^2\abs{p}^{2m}m^{2\beta}$ with a suitable const
 The sum is taken for $q=\alpha-s$ with the acceleration, and for $q=\alpha$ without. In the first two items one has to compare the coefficients at a suitable
 other point than 0 if $b\ge e^{\pi/2}$.
 
+\subsection{The truncated Julia equation}\label{sec:Truncated Julia}
+Instead of the Abel equation one can also truncate the Julia equation \eqref{eq:julia_equation}, i.e.\ solve for the iterative logarithm
+$\lambda=1/\alpha'$. This was proposed by Paulsen \cite[Section 1]{Paulsen:natural} for $f(x)=e^x$ and the development point 0. We describe it for every base $b>\eta$; the
+generalization is ours. For $f(x)=b^x$ the Julia equation is
+\begin{align*}
+  \lambda(b^x)=\ln(b)\,b^x\lambda(x).
+\end{align*}
+It is linear and homogeneous. We set $\lambda_{:0}=1$, truncate the powerseries $\lambda$ after $\lambda_{:N}$ and solve the first $N$ equations
+\begin{align*}
+  \sum_{m=0}^N \lambda_{:m}\,{f^m}_{:n} = \sum_{m=0}^n \lambda_{:m}\,{f'}_{:n-m},\quad 0\le n\le N-1,
+\end{align*}
+for $\lambda_{:1},\dots,\lambda_{:N}$. As $f(0)=1$, the super-logarithm is then
+\begin{align*}
+  \slog_b(x)=\frac{1}{c}\int_1^x\frac{d\xi}{\lambda(\xi)},\quad c=\int_0^1\frac{d\xi}{\lambda(\xi)}.
+\end{align*}
+
+\paragraph{Numerical observations.} Paulsen reports that the coefficients for $b=\rme$ seem to converge to at least 16 places, much better than those of the Abel equation. He does not
+compare the result with Kneser's super-logarithm. We did this for $\slog_b(\frac{1}{2})$, with the values of the $\theta$-mapping approach (section \ref{sec:Theta mapping}) as reference:
+\begin{center}
+\begin{tabular}{l|l|c|c|c}
+Base & Equation & $N=20$ & $N=40$ & $N=80$\\ \hline
+$b=2$ & Abel & $3\cdot 10^{-7}$ & $2\cdot 10^{-8}$ & $2\cdot 10^{-9}$\\
+ & Julia & $3\cdot 10^{-13}$ & $1\cdot 10^{-15}$ & $2\cdot 10^{-18}$\\ \hline
+$b=\rme$ & Abel & $9\cdot 10^{-6}$ & $7\cdot 10^{-7}$ & $2\cdot 10^{-8}$\\
+ & Julia & $3\cdot 10^{-11}$ & $5\cdot 10^{-13}$ & $2\cdot 10^{-15}$\\ \hline
+$b=4$ & Abel & $2\cdot 10^{-5}$ & $4\cdot 10^{-8}$ & $4\cdot 10^{-7}$\\
+ & Julia & $2\cdot 10^{-10}$ & $2\cdot 10^{-11}$ & $2\cdot 10^{-13}$
+\end{tabular}
+\end{center}
+So the method seems to compute Kneser's super-logarithm, but we know of no proof that it converges.
+
+A possible reason for the better convergence is that the logarithmic singularities disappear without any acceleration. If $\alpha$ is Kneser's super-logarithm, then by
+\propref{prop:theta:kneser} below $\alpha=\alpha_p+\theta(\alpha_p)$ near $p$ with a powerseries $\theta$ in $e^{2\pi\I\alpha_p}$. As $1/\alpha_p'$ is holomorphic at $p$ and has a simple zero there, 
+only a singularity of type $(z-p)^{1+2\pi\I/\log(p)}$ remains in $1/\alpha'$, 
+one power weaker than the one that remains with Fox's acceleration.
+
 \section{The $\mathfrak{C}$auchy Integral Approach}
 \label{sec:Cauchy integral}
 \input{dima}
@@ -2420,6 +2456,99 @@ super-exponential at the lower fixed point \cite{Levenstein:kneser}. The second
 variant, using both fixed points, gives a function that is not real on the
 real axis \cite{Levenstein:understanding}. For $b=\eta$ both fixed points
 coincide and the approach is not applicable.
+
+\section{The Continuum Sum Approach}\label{sec:Continuum sum}
+This approach was developed in the Tetration Forum. The basic formula \eqref{eq:csum:ansus} is due to a participant with the name Ansus. His own contributions are no longer
+available there, we know the formula from the quotations by mike3 \cite{mike3:transseries}. The algorithm below is by mike3 \cite{mike3:continuumsum,mike3:algorithm}.
+The relation to Kneser's super-exponential in \propref{prop:csum:kneser} and the numerical comparison are ours.
+
+\subsection{Tetration as a sum}
+Let $\sigma$ be a superfunction of $b^x$. If we differentiate $\sigma(z+1)=b^{\sigma(z)}$ we get
+\begin{align}\label{eq:csum:derivative}
+  \sigma'(z+1)=\ln(b)\,b^{\sigma(z)}\,\sigma'(z),
+\end{align}
+and by induction for $n\in\N$
+\begin{align}\label{eq:csum:ansus}
+  \sigma'(n)=\sigma'(0)\,\ln(b)^n\, b^{S(n)},\quad S(n)=\sum_{k=0}^{n-1}\sigma(k).
+\end{align}
+Now suppose that we have a {\em continuum sum}, which assigns to a function $\sigma$ a function $S$ with
+\begin{align}\label{eq:csum:difference}
+  S(z+1)-S(z)&=\sigma(z), & S(0)&=0
+\end{align}
+for non-integer $z$, too. If we demand \eqref{eq:csum:ansus} for all $z$ instead of $n$, then integration gives with $\sigma(-1)=0$ and $\sigma(0)=1$
+\begin{align}\label{eq:csum:fixpoint}
+  \sigma(z)=\frac{G(z)}{G(0)},\quad G(z)=\int_{-1}^z\ln(b)^w\,b^{S(w)}\di w.
+\end{align}
+The right side depends only on $\sigma$, so one can try to solve this equation by iteration. No fixed point of $b^x$ is needed.
+
+By \eqref{eq:csum:difference} $S$ is determined only up to a 1-periodic function, so everything depends on the choice of the continuum sum. For exponentials one takes
+\begin{align}\label{eq:csum:exp}
+  \sum_{k=0}^{z-1}e^{uk}:=\frac{e^{uz}-1}{e^u-1},\quad e^u\neq 1,
+\end{align}
+and $z$ for $u=0$. For powers of $z$ there is Faulhaber's formula with the Bernoulli polynomials, but applied to the powerseries of the tetrational it does not converge.
+
+\subsection{Relation to Kneser's super-exponential}
+Every superfunction with $\sigma'\neq 0$ satisfies \eqref{eq:csum:ansus} for a suitable continuum sum. For Kneser's this is the one that grows least:
+\begin{proposition}\label{prop:csum:kneser}
+  Let $b>\eta$ and let $\sigma=\sexp_b$ be Kneser's super-exponential. Then
+  \begin{align*}
+    S(z)=\log_b\left(\frac{\sigma'(z)}{\sigma'(0)}\right)-z\log_b(\ln(b)),\quad \Re(z)>-2,
+  \end{align*}
+  with the branch that is real on the real axis, is holomorphic and satisfies \eqref{eq:csum:difference}. On each strip $x_1\le\Re(z)\le x_2$ with $x_1>-2$ we have $S(z)=O(\abs{z})$ for $\Im(z)\to\pm\infty$,
+  and $S$ is the only holomorphic solution of \eqref{eq:csum:difference} on $\Re(z)>-2$ with $S(z)=o(e^{2\pi\abs{\Im(z)}})$ on these strips.
+\end{proposition}
+\begin{proof}
+  On the real axis $\sigma'>0$. In the upper halfplane we have, up to a real shift of the argument, $\sigma=\sigma_p\circ h^{-1}$ by \propref{prop:theta:kneser}, with $h^{-1}(z)=z+u(e^{2\pi\I z})$ and
+  $\sigma_p(w)=\chi^{[-1]}(\lambda^w)$, where $\lambda=\log(p)$, $\abs{\lambda}>1$ and $\arg(\lambda)=\Im(p)\ln(b)>0$. Let $\Im(z)>0$. For $n\to\infty$ we have $\lambda^{h^{-1}(z-n)}=\lambda^{-n}\lambda^{h^{-1}(z)}\to 0$. As
+  $\chi^{[-1]}$ is injective near 0 and $h^{-1}$ is injective, $\sigma'(z-n)\neq 0$ for big $n$. Further $\sigma(z-k)=b^{\sigma(z-k-1)}\neq 0$ for all $k$. So by 
+  \eqref{eq:csum:derivative} $\sigma'(z)\neq 0$. The lower halfplane follows by complex conjugation. Hence $S$ is holomorphic on the simply connected region $\Re(z)>-2$, and $S(0)=0$. By \eqref{eq:csum:derivative}
+  $S(z+1)-S(z)-\sigma(z)$ is a constant multiple of $\frac{2\pi\I}{\ln(b)}$, and it is 0 because it is real for real $z$.
+
+  For $\Im(z)\to\infty$ in the strip we have $h^{-1}(z)=z+u(0)+o(1)$, $(h^{-1})'(z)\to 1$ and $\lambda^{h^{-1}(z)}\to 0$. Thus $\sigma'(z)=C\lambda^z(1+o(1))$ with a constant $C\neq 0$, and $S(z)=O(\abs{z})$.
+  If $\tilde{S}$ is another solution of this kind, then $S-\tilde{S}$ can be continued to an entire 1-periodic function $\sum_{n\in\Z}d_ne^{2\pi\I nz}$. It is $o(e^{2\pi\abs{\Im(z)}})$, 
+  so $d_n=0$ for $n\neq 0$, and it is 0 at $z=0$.
+\end{proof}
+So Kneser's super-exponential is a solution of \eqref{eq:csum:fixpoint} if one takes the continuum sum with the least growth. This does not say that it is the only solution, nor that an iteration converges to it.
+
+\subsection{The algorithm}
+The sum \eqref{eq:csum:exp} can be applied to periodic functions, term by term to their Fourier series. The tetrational is not periodic, so it is approximated by functions with a big imaginary period 
+$\I T$. One step of the iteration maps
+\begin{align*}
+  F(z)=\sum_{n=-H}^H a_n e^{2\pi nz/T}
+\end{align*}
+to the next $F$ in the following way:
+\begin{enumerate}
+\item The continuum sum is $S(z)=a_0z+\sum_{n\neq 0}a_n\frac{e^{2\pi nz/T}-1}{e^{2\pi n/T}-1}$.
+\item Compute the Fourier coefficients $c_n$ of $b^{S(z)-a_0z}$ from the values at $N=2H+1$ equidistant points on the imaginary axis between $-\frac{\I T}{2}$ and $\frac{\I T}{2}$ (discrete Fourier transform). 
+  Then $G$ in \eqref{eq:csum:fixpoint} is
+  \begin{align*}
+    G(z)=\sum_{n=-H}^H c_n\frac{e^{\kappa_nz}-e^{-\kappa_n}}{\kappa_n},\quad \kappa_n=\frac{2\pi n}{T}+\ln(\ln(b))+a_0\ln(b).
+  \end{align*}
+\item $G$ is not periodic. So replace it by $G\circ\pi_T$ with a function $\pi_T$ that has the period $\I T$ and is close to the identity near 0. For $z=\I y$ mike3 takes 
+  \begin{align*}
+    \pi_T(\I y)=\frac{\I T}{2\pi}\left(s+\frac{s^3}{6}+\frac{3s^5}{40}\right),\quad s=\sin\left(\frac{2\pi y}{T}\right).
+  \end{align*}
+  Divide by the value at 0. The Fourier coefficients give the next $F$.
+\end{enumerate}
+The start is $F=1$. The result is used for $\abs{\Re(z)}\le\frac{1}{2}$ near the real axis, and continued by $\sigma(z+1)=b^{\sigma(z)}$.
+
+\subsection{Numerics}
+We implemented this in double precision, and compared it with Kneser's super-exponential, computed by the $\theta$-mapping approach. The table shows the maximal error at 11 equidistant points of $[-\frac{1}{2},\frac{1}{2}]$:
+\begin{center}
+\begin{tabular}{l|c|c|c}
+ & $T=16$, $N=81$ & $T=32$, $N=161$ & $T=64$, $N=323$\\ \hline
+$b=1.6$ & $6\cdot 10^{-6}$ & $8\cdot 10^{-8}$ & $5\cdot 10^{-9}$\\ \hline
+$b=2$ & $7\cdot 10^{-6}$ & $1\cdot 10^{-7}$ & $3\cdot 10^{-9}$\\ \hline
+$b=\rme$ & $9\cdot 10^{-6}$ & $1\cdot 10^{-7}$ & $2\cdot 10^{-9}$\\ \hline
+$b=4$ & $1\cdot 10^{-5}$ & $2\cdot 10^{-7}$ & $3\cdot 10^{-8}$\\ \hline
+$b=10$ & fails & $6\cdot 10^{-5}$ & $1\cdot 10^{-4}$
+\end{tabular}
+\end{center}
+For $b=4$ (with $T=16$ and $T=32$) and for $b=10$ the iteration does not converge from the start $F=1$. There we took the mean of the old and the new $F$ in each step; for $b=10$ and $T=16$ this does not help either.
+With $T=128$, or with more points for the same $T$, the errors did not become smaller in most cases, presumably because of rounding errors.
+
+So the method seems to compute Kneser's super-exponential. For more than about 8 digits it would need a higher precision, and the $\theta$-mapping approach is more accurate. We know no
+proof of convergence, neither of the iteration for fixed $T$ nor for $T\to\infty$.
 
 \section{Perturbed Fatou Coordinates}\label{sec:Fatou}
 In complex dynamics an Abel function is called a {\em Fatou coordinate}.
@@ -2860,6 +2989,30 @@ This representation also shows the differentiability.
 So the inverse function $\mu_{b,a}$ is infinitely differentiable, too. The disks in the proof shrink to a point, so it
 gives no analyticity. For the differentiability of similar limits see also Viana \cite{Viana:hairs}.
 
+\subsection{Other auxiliary functions}\label{sec:auxiliary}
+The same principle works with other functions that are close to $b^x$ for big $x$. We mention two proposals briefly.
+
+\paragraph{The $2\sinh$ method.} In the Tetration Forum tommy1729 \cite{tommy:sinh} proposed to take $f(x)=2\sinh(x)=e^x-e^{-x}$ for $b=\rme$. For $b>\sqrt{\rme}$ the function $f(x)=b^x-b^{-x}$ has the repelling fixed
+point 0 with $f'(0)=2\ln(b)>1$. With the regular Abel function $\alpha$ of $f$ at 0
+\begin{align*}
+  \slog_b(x)=\lim_{n\to\infty}\alpha(\exp_b^{[n]}(x))-n
+\end{align*}
+is an Abel function of $b^x$, up to a constant. Paulsen \cite{Paulsen:natural} independently treats $e^x+\eps(x)$ with $\eps(0)=-1$ and $\eps(x)\to 0$, for example $\eps(x)=-e^{-x}$ and $-e^{-2x}$, and shows numerically that the result depends on $\eps$. 
+Numerically it is not Kneser's super-logarithm: for $b=\rme$ the difference varies by about $2.1\cdot 10^{-4}$ on a period for $2\sinh$, and by $5.3\cdot 10^{-5}$ for $e^x-e^{-2x}$. 
+
+\paragraph{Nixon's $\beta$ method.} Nixon \cite{Nixon:limits,Nixon:asymptotic} does not change the function but the equation of the superfunction. For $\Re(\lambda)>0$ he constructs by infinite composition a holomorphic function $\beta_\lambda$ with
+\begin{align*}
+  \beta_\lambda(s+1)=\frac{b^{\beta_\lambda(s)}}{1+e^{-\lambda s}},\quad \beta_\lambda(s)\to 0\mt{for}\Re(\lambda s)\to-\infty.
+\end{align*}
+For big $\Re(\lambda s)$ this is nearly the equation of a superfunction, and
+\begin{align*}
+  \sigma_\lambda(s)=\lim_{n\to\infty}\log_b^{[n]}(\beta_\lambda(s+n))
+\end{align*}
+is a superfunction of $b^x$. For $b>\eta$ and fixed real $\lambda>0$ he states that it is infinitely differentiable but nowhere analytic on the real axis \cite[Corollary 4.4.7]{Nixon:asymptotic}, and expects Kneser's
+super-exponential if $\lambda$ tends to 0 suitably with $n$. For $b=\rme$ he gives a variant, where $\lambda$ depends on $s$, that he states to be holomorphic on $\C\setminus(-\infty,-2]$ \cite{Nixon:limits}, and which
+he expects to be different from Kneser's. We did not check the proofs of these statements. Numerically, $\slog_\rme(\sigma_\lambda(s))-s$ with Kneser's super-logarithm varies by about 
+$8.4\cdot 10^{-6}$ on a period for $b=\rme$ and $\lambda=1$. So the result is close to Kneser's super-exponential, but different.
+
 \subsection{Numerics}
 Repeated exponentiation quickly exhaust the range of floating point
 numbers. For example for $b=e$, $x=1/8$ there are at most 4 iterations
@@ -2945,14 +3098,16 @@ Regular ($f_1=1$, PS) &\ref{sec:Parabolic powerseries}& $=\eta$ & at FP & iterat
 Regular ($f_1=1$, limit) &\ref{sec:Parabolic limit}& $=\eta$ & - & Abel\\ \hline
 Matrix Power &\ref{sec:Matrix power}& - & everywhere & iterate\\ \hline
 Newton/Lagrange &\ref{sec:NewtonLagrange}& $\le \eta$ & - & iterate\\ \hline
-% Generalized Antidifference & \\ \hline
 Kneser's &\ref{sec:Kneser}& $>\eta$ & - & Abel \\ \hline
 Intuitive Abel &\ref{sec:Intuitive Abel}& - & at non-FP & Abel \\ \hline
 Accelerated intuitive Abel &\ref{sec:Accelerated Abel}& $>\eta$ & at non-FP & Abel \\ \hline
+Truncated Julia equation &\ref{sec:Truncated Julia}& $>\eta$ & at non-FP & Abel \\ \hline
 Cauchy integral &\ref{sec:Cauchy integral}& $>\eta$ & - & super\\ \hline
 $\theta$-mapping &\ref{sec:Theta mapping}& $>\eta$ & at non-FP & super, Abel\\ \hline
+Continuum sum &\ref{sec:Continuum sum}& $>\eta$ & - & super\\ \hline
 Perturbed Fatou (existence) &\ref{sec:Fatou}& $>\eta$ & - & Abel\\ \hline
 Change of base &\ref{sec:Change of base}& $>\eta$ & - & super\\ \hline
+$2\sinh$, $\beta$ method &\ref{sec:auxiliary}& $>\sqrt{\rme}$, $>\eta$ & - & Abel, super\\ \hline
 \end{tabular}
 
 %\caption{
@@ -2979,7 +3134,7 @@ all $b>\eta$, see section \ref{sec:Accelerated Abel}.
 We do not know a proof for the following.
 \begin{itemize}
 \item The convergence of the intuitive method with square-truncated systems, also in its accelerated form (for $\eta<b<e^{\pi/2}$ only the boundedness of the solutions is
-  missing, see section \ref{sec:Accelerated Abel}), of the matrix power iteration at non-fixed points and of the 
+  missing, see section \ref{sec:Accelerated Abel}), of the truncated Julia equation, of the continuum sum iteration, of the matrix power iteration at non-fixed points and of the 
   first variant of the $\theta$-mapping (\texttt{kneser.gp}). For the Cauchy integral iteration there is only a result for base $\rme$ and four concrete settings: it comes
   close to the shifts of Kneser's superfunction \cite{Trappmann:kouznetsov}, see section \ref{sec:Cauchy integral}. Other bases and settings are open. For the second variant (\texttt{fatou.gp}) the convergence to Kneser's super-logarithm is proved in
   \cite{Trappmann:levenstein} for the bases and settings given in section \ref{sec:Theta mapping}, and open for the others.
