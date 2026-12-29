@@ -14,7 +14,7 @@
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \emergencystretch=3em
 \title{Convergence of Levenstein's algorithm\\ for Kneser's super-logarithm}
-\author{Henryk Trappmann and Claude\thanks{AI system (Claude Opus 5.6, Anthropic). See ``Use of artificial intelligence'' for the division of work.}}
+\author{Henryk Trappmann}
 \date{Draft, 28 December 2026. Not refereed.}
 \begin{document}
 \maketitle
@@ -363,10 +363,10 @@ that has the demanded form $\alpha=\alpha_p+\theta_p\circ\alpha_p$, $\theta_p(z)
 the uniqueness in \cite[Theorem 3]{Shi} applies. The same is true for \texttt{kneser.gp} if the limit $\sexp_b$ has an inverse function that is holomorphic in a neighborhood of $H$.
 \end{remark}
 
-\section*{Use of artificial intelligence}
-H.~Trappmann proposed the problem and the formalization in Lean. The proofs of Theorems \ref{thm:contr}, \ref{thm:main}, \ref{thm:sexpinit}, \ref{thm:posteriori} and \ref{thm:all}, the interval arithmetic scripts, the Lean code, the Python versions of Levenstein's programs and
-the text were produced by Claude, an AI system by Anthropic. The Lean kernel has checked the parts listed in section \ref{sec:lean}. The proofs for $b\ne e$, the scripts, Theorems \ref{thm:posteriori} and \ref{thm:all} and the
-description of the program in section \ref{sec:algorithm} have so far not been checked independently of Claude.
+\section*{Acknowledgement}
+The proofs of Theorems \ref{thm:contr}, \ref{thm:main}, \ref{thm:sexpinit}, \ref{thm:posteriori} and \ref{thm:all}, the interval arithmetic scripts, the Lean code, the Python versions of Levenstein's programs and
+the text were produced with Claude (Anthropic), an AI system. The author takes full responsibility for the content. The Lean kernel has checked the parts listed in section \ref{sec:lean}. The proofs for $b\ne e$, the scripts, Theorems \ref{thm:posteriori} and \ref{thm:all} and the
+description of the program in section \ref{sec:algorithm} have so far not been checked independently.
 
 \begin{thebibliography}{99}
 \bibitem{Arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} 66 (2017), 1281--1292.
