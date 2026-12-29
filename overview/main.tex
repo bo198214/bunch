@@ -2195,7 +2195,9 @@ $\alpha(z)+\theta(\alpha(z))$ is again an analytic Abel function of $f$ for
 every 1-periodic analytic $\theta$) we consider the {\em intuitive} solution of
 the infinite equation system to be the limit of the solutions of the
 square-truncated linear equation systems. To our knowledge the method was
-first described by Walker \cite{walker:solutions}.
+first described by Walker \cite{walker:solutions}. Robbins \cite{Robbins:solving} found it again, without mentioning Walker's work, for the super-logarithm to every base $b>1$. He
+obtains the same equations from the demand that the function which is given by a powerseries on $[0,1]$ and continued by the Abel equation is infinitely
+differentiable at 0, and proposes the method also for other functions $f$. In the Tetration Forum the method is discussed since 2007 \cite{Trappmann:robbins}.
 
 Writing the Abel equation $\alpha(f(x))=\alpha(x)+1$ as formal powerseries
 with formula \eqref{eq:powerseries:composition} we have:
@@ -2372,8 +2374,19 @@ the Abel equation is satisfied to hundreds of digits near 0, while the
 values agree with the $\theta$-mapping approach to
 about 27 digits only \cite{Fox:revisiting}.
 
-We know of no proof that the accelerated system converges, nor that
-its limit, if existing, is the intuitive Abel function.
+\paragraph{Convergence.} We know of no proof that the square-truncated systems converge, neither for the original method of Walker and Robbins nor for Fox's
+accelerated one. The following is proved in \cite{Trappmann:jaydfox}, a draft whose proofs have not been checked independently. We measure a powerseries
+$q$ by $\sum_{m\ge 1}\abs{q_{:m}}^2\abs{p}^{2m}m^{2\beta}$ with a suitable constant $\beta$.
+\begin{itemize}
+\item For $b>\eta$ the infinite equation system has exactly one solution for which this sum is finite, and this solution is Kneser's super-logarithm (up to the
+  constant $\alpha_{:0}$).
+\item For $b>\eta$ a modified method converges to Kneser's super-logarithm, with and without the acceleration: one takes the first $K$ equations with $M\ge CK$ instead
+  of $K$ unknowns, and among their solutions the one for which the above sum is minimal. The constant $C$ is not known explicitly, and there is no statement about the speed of the convergence.
+\item For $\eta<b<e^{\pi/2}$ the solutions of the square-truncated systems converge to Kneser's super-logarithm, with and without the acceleration, \emph{if} the above sums
+  stay bounded for $N\to\infty$. Numerically they do, but this is not proved.
+\end{itemize}
+The sum is taken for $q=\alpha-s$ with the acceleration, and for $q=\alpha$ without. In the first two items one has to compare the coefficients at a suitable
+other point than 0 if $b\ge e^{\pi/2}$.
 
 \section{The $\mathfrak{C}$auchy Integral Approach}
 \label{sec:Cauchy integral}
@@ -3097,9 +3110,13 @@ greater 1
   fixed point $\rme$ (section \ref{sec:Fatou}).
 \item The change of base gives an infinitely differentiable tetrational (\propref{prop:basechange:smooth}).
 \end{itemize}
+In \cite{Trappmann:jaydfox} it is proved that a modified intuitive method, with more unknowns than equations and the solution of minimal norm, converges to Kneser's super-logarithm for
+all $b>\eta$, see section \ref{sec:Accelerated Abel}. 
+
 We do not know a proof for the following.
 \begin{itemize}
-\item The convergence of the intuitive method, also in its accelerated form, of the matrix power iteration at non-fixed points and of the 
+\item The convergence of the intuitive method with square-truncated systems, also in its accelerated form (for $\eta<b<e^{\pi/2}$ only the boundedness of the solutions is
+  missing, see section \ref{sec:Accelerated Abel}), of the matrix power iteration at non-fixed points and of the 
   first variant of the $\theta$-mapping (\texttt{kneser.gp}). For the Cauchy integral iteration there is only a result for base $\rme$ and four concrete settings: it comes
   close to the shifts of Kneser's superfunction \cite{Trappmann:kouznetsov}, see section \ref{sec:Cauchy integral}. Other bases and settings are open. For the second variant (\texttt{fatou.gp}) the convergence to Kneser's super-logarithm is proved in
   \cite{Trappmann:levenstein} for the bases and settings given in section \ref{sec:Theta mapping}, and open for the others.
