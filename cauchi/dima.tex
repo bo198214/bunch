@@ -83,11 +83,22 @@ of $\sigma$ values. The integration is carried out numerically.
 Without changing the obtained $\sigma(x_0+\I y)$ we can replace $x_0$ by any other
 number, particularly $x_0=0$.
 
-It is however not yet proven (for $f(x)=e^x$ and any other function) that this
-iteration process indeed converges. Not even that if it converges then
-the resulting function is a holomorphic superfunction. On the other
-hand the numerical results support all these 3 claims ((1.)convergence  to
-a (2.)holomorphic (3.)superfunction).
+\paragraph{Order of the updates.} It matters in which order the values on the grid are updated. Kouznetsov
+\cite{kouznetsov:solution} reports that the iteration may diverge if all values are updated at the same time, but converges
+quickly if they are updated one after the other, together with the conjugate value at the mirrored point. He does not say in which order he runs through the
+grid. In our computations for $f=\exp$ the iteration converges for all tested heights $h\le100$ if one goes from $y=0$ outwards. From the ends
+inwards it diverges for $h\ge 15$.
+
+\paragraph{Convergence.} The following is shown in \cite{Trappmann:kouznetsov}, a draft that has not been refereed.
+\begin{itemize}
+\item For $f(x)=b^x$ with $b>\eta$ the simultaneous update of all values is locally unstable if $h$ is large (and the grid fine enough, depending on $h$). Let $\mu$ be the multiplier of $z_1$. If one replaces only the fraction
+  $\omega$ of each value by the new value, this stays true for $\omega>2(1-\Re\mu)/\abs{1-\mu}^2$.
+\item For $f=\exp$ and four concrete choices of $h$, grid and update rule, among them $h=24$ with $480$ points from $y=0$ outwards, the iteration in exact arithmetic,
+  started with Kouznetsov's initial values, comes close to the shifts $\sigma(z+s)$, $s\in\R$, of one function $\sigma$ and stays there for a given number of steps, more than $10^9$ for $h=24$. Up to a real shift, $\sigma$ is Kneser's
+  superfunction, with an error of at most $1.3\cdot10^{-11}$ in the argument for $\abs{\Im(z)}\le5$. The proof uses estimates that are verified with interval arithmetic.
+\end{itemize}
+The number of steps is limited because for finite $h$ the shift $s$ changes by a tiny amount in each step. It is corrected at the end by the condition $\sigma(0)=1$.
+The convergence for other bases, for all large $h$, and the influence of the order are not proved.
 
 
 % However if it converges, the resulting $\sigma$ is holomorphic as well as a superfunction.
