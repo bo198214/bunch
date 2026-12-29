@@ -2100,7 +2100,7 @@ $b=4$ & Abel & $2\cdot 10^{-5}$ & $4\cdot 10^{-8}$ & $4\cdot 10^{-7}$\\
  & Julia & $2\cdot 10^{-10}$ & $2\cdot 10^{-11}$ & $2\cdot 10^{-13}$
 \end{tabular}
 \end{center}
-So the method seems to compute Kneser's super-logarithm, but we know of no proof that it converges. In \cite{Trappmann:julia}, a draft whose proofs have not been checked independently, it is proved for all $b>\eta$ that a modified method with more unknowns than equations and the solution of
+So the method seems to compute Kneser's super-logarithm, but we know of no proof that it converges. In \cite{Trappmann:julia} it is proved, also in Lean,\footnote{Directory \texttt{infinite\_matrices/lean} of \url{https://github.com/bo198214/bunch}. The article itself is a draft that has not been refereed.} for all $b>\eta$ that a modified method with more unknowns than equations and the solution of
 minimal norm converges to Kneser's super-logarithm, and for $\eta<b<e^{\pi/2}$ that the square-truncated systems do so \emph{if} their solutions stay bounded in a suitable norm.
 
 A possible reason for the better convergence is that the logarithmic singularities disappear without any acceleration. If $\alpha$ is Kneser's super-logarithm, then

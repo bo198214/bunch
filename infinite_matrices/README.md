@@ -21,8 +21,8 @@ This directory is about when this converges, and how to cut the system such that
 |---|---|
 | `text/intuitive-method-divergence.pdf` | article on the divergence for log and slog (draft) |
 | `text/minimal-norm-convergence.pdf` | article on the modified method (draft) |
-| `text/minimal-norm-julia.pdf` | supplement: the modified method for the Julia equation (draft, not checked in Lean) |
-| [`lean`](lean/README.md) | Lean 4 proofs of the divergence and of the theorems on the modified method for slog |
+| `text/minimal-norm-julia.pdf` | supplement: the modified method for the Julia equation (draft) |
+| [`lean`](lean/README.md) | Lean 4 proofs of the divergence and of the theorems on the modified method, also for the Julia equation |
 | `code/divergence_log.py` | log: exact checks of the formulas, size of the oscillation |
 | `code/divergence_slog.py` | slog, 1 < b < e^(1/e): truncated systems compared with the formula |
 | `code/divergence_figures.py` | the figures of the article on the divergence |
@@ -150,7 +150,7 @@ Proved in [`text/minimal-norm-julia.pdf`](text/minimal-norm-julia.pdf), for exac
 2. **The modified method converges to Kneser's superlogarithm** for K → ∞, all b > e^(1/e), if M ≥ C·K. C is not known explicitly, and there is no speed of convergence.
 3. **Paulsen's square systems**, e^(1/e) < b < e^(π/2): *if* these sums stay bounded for N → ∞, then the solutions converge to Kneser's superlogarithm. Numerically they do, for b = 2, e, 4 and N up to 160. **Whether they do, and so whether Paulsen's method converges, is open.**
 
-These proofs use the facts on Kneser's function from the article on the modified method. They are **not** formalized in Lean and have not been checked by another person.
+Statements 1 to 3 are [proved in Lean](lean/README.md#the-same-for-the-julia-equation). The numerical observations are not. The article has not been checked by another person.
 
 ```
 $ python3 code/minnorm_julia.py e

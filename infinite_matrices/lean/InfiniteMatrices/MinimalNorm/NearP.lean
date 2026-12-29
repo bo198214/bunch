@@ -6,6 +6,7 @@ import InfiniteMatrices.MinimalNorm.Coeff
 
 * `SS b p`: the function `s` of the article, with the logarithmic singularities at `p` and `p̄`.
 * `qs b p Φ = Φ - s` on the disc (`q*` in the article).
+* `near_form`: the representation of `Φ` near `p`.
 * `near_p`: near `p` the function `q*` is the sum of a function that is holomorphic at `p` and a function
   `O(|z - p|^σ)`, also a little outside of the disc.
 * `coeff_qs`: the coefficients of `q*` are `O(ρ^{-m} m^{-σ-1})`.
@@ -166,30 +167,40 @@ lemma mem_DD_of_lt {z : ℂ} (hz : ‖z‖ < ‖p‖) : z ∈ DD p :=
   ⟨hz.le, fun h => by rw [h] at hz; exact lt_irrefl _ hz,
     fun h => by rw [h, RCLike.norm_conj] at hz; exact lt_irrefl _ hz⟩
 
-/-- **Lemma 2 (2) of the article**: near `p` the function `q*` is a holomorphic function plus
-`u(e^{2πi α_p}) - u(0) = O(|z-p|^σ)`, and the latter is defined also a little outside of the disc. -/
-theorem near_p {Φ : ℂ → ℂ} (K : Kneser b p Φ) : ∃ h g : ℂ → ℂ, ∃ r₀ > 0, ∃ C, AnalyticAt ℂ h p ∧
-    DifferentiableOn ℂ g (NN p r₀) ∧ (∀ w ∈ NN p r₀, ‖g w‖ ≤ C * ‖w - p‖ ^ sig b p) ∧
-    ∀ w, ‖w‖ < ‖p‖ → ‖w - p‖ < r₀ → qs b p Φ w = h w + g w := by
+/-- the numerator of the regular Abel function `α_p = N / log λ` at `p`, continued a little outside of the disc -/
+noncomputable def NF (b : ℝ) (p z : ℂ) : ℂ := logD p z - π * I + GG b p z
+
+/-- `y = e^{2πi α_p}` -/
+noncomputable def YF (b : ℝ) (p z : ℂ) : ℂ := cexp (2 * π * I * (NF b p z / ll b p))
+
+/-- **Lemma 2 (2) of the article**: near `p` we have `Φ = α_p + u(e^{2πi α_p})`, and the right side is defined also a
+little outside of the disc, where `e^{2πi α_p} = O(|z-p|^σ)`. -/
+theorem near_form {Φ : ℂ → ℂ} (K : Kneser b p Φ) : ∃ u : ℂ → ℂ, AnalyticAt ℂ u 0 ∧ ∃ C₀ > 0, ∀ η > 0,
+    ∃ r₀ > 0, (∀ w ∈ NN p r₀, w ∈ HH ∧ DifferentiableAt ℂ (NF b p) w ∧ DifferentiableAt ℂ (YF b p) w ∧
+      DifferentiableAt ℂ u (YF b p w) ∧
+      ‖YF b p w‖ ≤ C₀ * ‖w - p‖ ^ sig b p ∧ ‖YF b p w‖ < η) ∧
+    ∀ w, ‖w‖ < ‖p‖ → ‖w - p‖ < r₀ → PS b p Φ w = NF b p w / ll b p + u (YF b p w) := by
   obtain ⟨u, hu, hue⟩ := K.theta
   have hπ := Real.pi_pos
   have hd := B.im_pos
   have hσ := sig_pos B
   have h0W : WW b p ∈ 𝓝 (0 : ℂ) := K.isOpen_W.mem_nhds (mem_insert _ _)
   have hu0 := hu.differentiableAt h0W
-  obtain ⟨c, hc⟩ := hu0.isBigO_sub.bound
-  obtain ⟨η, hη, hηu⟩ := Metric.eventually_nhds_iff.1 (hc.and h0W)
   have hG : ContinuousAt (GG b p) p :=
     (B.GG_diffOn.differentiableAt (isOpen_HH.mem_nhds B.p_mem)).continuousAt
   obtain ⟨ε, hε, hGε⟩ := Metric.eventually_nhds_iff.1
     ((hG.norm.eventually (gt_mem_nhds (show ‖GG b p p‖ < 1 by simp [B.GG_p]))).and
       (isOpen_HH.mem_nhds B.p_mem))
   -- the continued regular Abel function
-  set N : ℂ → ℂ := fun z => logD p z - π * I + GG b p z with hN
-  set Y : ℂ → ℂ := fun z => cexp (2 * π * I * (N z / ll b p)) with hY
+  set N : ℂ → ℂ := NF b p with hN
+  set Y : ℂ → ℂ := YF b p with hY
   set C₀ := Real.exp (sig b p) * Real.exp (|2 * π * (ll b p).re / normSq (ll b p)| * (3 * π + 1))
     with hC₀
   have hC₀0 : 0 < C₀ := by positivity
+  refine ⟨u, hu.analyticAt h0W, C₀, hC₀0, fun η' hη' => ?_⟩
+  obtain ⟨η'', hη'', hηu'⟩ := Metric.eventually_nhds_iff.1 h0W
+  obtain ⟨η, hη, hηη⟩ : ∃ η > 0, η ≤ η' ∧ η ≤ η'' := ⟨min η' η'', lt_min hη' hη'', min_le_left _ _, min_le_right _ _⟩
+  have hηu : ∀ ⦃y : ℂ⦄, dist y 0 < η → y ∈ WW b p := fun y hy => hηu' (hy.trans_le hηη.2)
   obtain ⟨ε', hε', hε'η⟩ : ∃ ε' > 0, C₀ * ε' ^ sig b p < η := by
     have h1 : Tendsto (fun x : ℝ => C₀ * x ^ sig b p) (𝓝[>] 0) (𝓝 (C₀ * 0 ^ sig b p)) :=
       ((Real.continuousAt_rpow_const 0 _ (Or.inr hσ.le)).tendsto.const_mul C₀).mono_left
@@ -214,11 +225,11 @@ theorem near_p {Φ : ℂ → ℂ} (K : Kneser b p Φ) : ∃ h g : ℂ → ℂ, �
       simp only [norm_exp, Real.log_exp] at h3
       rw [h3, norm_sub_rev]
     have e2 : (N w).re ≤ Real.log ‖w - p‖ + 1 := by
-      have : (N w).re = Real.log ‖w - p‖ + (GG b p w).re := by simp [hN, e1]
+      have : (N w).re = Real.log ‖w - p‖ + (GG b p w).re := by simp [hN, NF, e1]
       rw [this]; linarith [(abs_le.1 (abs_re_le_norm (GG b p w))).2]
     have e3 : |(N w).im| ≤ 3 * π + 1 := by
       have : (N w).im = p.arg + (1 - w / p).arg - π + (GG b p w).im := by
-        simp [hN, logD, log_im]
+        simp [hN, NF, logD, log_im]
       rw [this, abs_le]
       have a1 := arg_bounds B
       have a2 := abs_le.1 (abs_arg_le_pi (1 - w / p))
@@ -238,13 +249,13 @@ theorem near_p {Φ : ℂ → ℂ} (K : Kneser b p Φ) : ∃ h g : ℂ → ℂ, �
     gcongr
     exact hw.1.le.trans (min_le_right _ _))
   have hNd : ∀ w ∈ NN p r₀, DifferentiableAt ℂ N w := fun w hw =>
-    ((logD_an hw.2).differentiableAt.sub_const _).add
+    show DifferentiableAt ℂ (fun z => logD p z - π * I + GG b p z) w from ((logD_an hw.2).differentiableAt.sub_const _).add
       (B.GG_diffOn.differentiableAt (isOpen_HH.mem_nhds (hGr w hw.1).2))
   have hYd : ∀ w ∈ NN p r₀, DifferentiableAt ℂ Y w := fun w hw =>
     (((hNd w hw).div_const _).const_mul _).cexp
   have huY : ∀ w ∈ NN p r₀, DifferentiableAt ℂ (fun w => u (Y w)) w := fun w hw =>
     (hu.differentiableAt (K.isOpen_W.mem_nhds
-      (hηu (by rw [dist_zero_right]; exact hYη w hw)).2)).comp w (hYd w hw)
+      (hηu (by rw [dist_zero_right]; exact hYη w hw)))).comp w (hYd w hw)
   -- the formula for `Φ`
   have hform : ∀ w, ‖w‖ < ‖p‖ → ‖w - p‖ < r₀ → PS b p Φ w = N w / ll b p + u (Y w) := by
     set S : Set ℂ := ball 0 ‖p‖ ∩ ball p r₀ with hS
@@ -276,33 +287,47 @@ theorem near_p {Φ : ℂ → ℂ} (K : Kneser b p Φ) : ∃ h g : ℂ → ℂ, �
       filter_upwards [hSo.mem_nhds hz₁S, (isOpen_Str p).mem_nhds hz₁St] with w h1 h2
       have h3 : ‖w‖ < ‖p‖ := by simpa using h1.1
       have e1 : regularAbel b p w = N w / ll b p := by
-        rw [regularAbel, log_sub_eq B h3.le h2.2]
-      rw [PS_strip B K h3 (by rw [abs_of_pos h2.1]; exact h2.2), hue w h2, e1]
+        rw [regularAbel, log_sub_eq B h3.le h2.2]; rfl
+      rw [PS_strip B K h3 (by rw [abs_of_pos h2.1]; exact h2.2), hue w h2, e1]; rfl
     have hconv : Convex ℝ S := (convex_ball _ _).inter (convex_ball _ _)
     intro w h1 h2
     exact ha1.eqOn_of_preconnected_of_eventuallyEq ha2 hconv.isPreconnected hz₁S hev
       ⟨by simpa using h1, by simpa [dist_eq_norm] using h2⟩
+  exact ⟨r₀, hr₀0, fun w hw => ⟨(hGr w hw.1).2, hNd w hw, hYd w hw, hu.differentiableAt (K.isOpen_W.mem_nhds
+    (hηu (by rw [dist_zero_right]; exact hYη w hw))), hYn w hw, (hYη w hw).trans_le hηη.1⟩, hform⟩
+
+/-- Near `p` the function `q*` is a holomorphic function plus `u(e^{2πi α_p}) - u(0) = O(|z-p|^σ)`, and the latter is
+defined also a little outside of the disc. -/
+theorem near_p {Φ : ℂ → ℂ} (K : Kneser b p Φ) : ∃ h g : ℂ → ℂ, ∃ r₀ > 0, ∃ C, AnalyticAt ℂ h p ∧
+    DifferentiableOn ℂ g (NN p r₀) ∧ (∀ w ∈ NN p r₀, ‖g w‖ ≤ C * ‖w - p‖ ^ sig b p) ∧
+    ∀ w, ‖w‖ < ‖p‖ → ‖w - p‖ < r₀ → qs b p Φ w = h w + g w := by
+  obtain ⟨u, hu, C₀, hC₀, hf⟩ := near_form B K
+  obtain ⟨c, hc⟩ := hu.differentiableAt.isBigO_sub.bound
+  obtain ⟨η, hη, hηu⟩ := Metric.eventually_nhds_iff.1 hc
+  obtain ⟨r₀, hr₀, hN, hform⟩ := hf η hη
+  have hd := B.im_pos
   refine ⟨fun z => (GG b p z - π * I) / ll b p + u 0 - logD (conj p) z / conj (ll b p),
-    fun z => u (Y z) - u 0, r₀, hr₀0, c * C₀, ?_, ?_, ?_, ?_⟩
+    fun z => u (YF b p z) - u 0, r₀, hr₀, c * C₀, ?_, ?_, ?_, ?_⟩
   · have h1 : AnalyticAt ℂ (GG b p) p := B.GG_diffOn.analyticAt (isOpen_HH.mem_nhds B.p_mem)
     have h2 : 0 < (1 - p / conj p).re := re_pos_of_DD (conj_p_ne B) (by simp) fun h => by
       have := congrArg im h; simp at this; linarith
     exact (((h1.sub analyticAt_const).div_const).add analyticAt_const).sub
       ((logD_an (Or.inl h2)).div_const)
-  · exact fun w hw => ((huY w hw).sub_const _).differentiableWithinAt
   · intro w hw
-    have h1 := (hηu (by rw [dist_zero_right]; exact hYη w hw)).1
+    obtain ⟨-, -, h1, h2, -⟩ := hN w hw
+    exact ((h2.comp w h1).sub_const _).differentiableWithinAt
+  · intro w hw
+    obtain ⟨-, -, -, -, h3, h4⟩ := hN w hw
+    have h1 := hηu (by rw [dist_zero_right]; exact h4)
     rw [sub_zero] at h1
     have hc0 : 0 ≤ c := by
-      have h2 : 0 < ‖Y w‖ := norm_pos_iff.2 (exp_ne_zero _)
-      have h3 := (norm_nonneg _).trans h1
-      exact nonneg_of_mul_nonneg_left h3 h2
-    calc _ ≤ c * ‖Y w‖ := h1
-      _ ≤ c * (C₀ * ‖w - p‖ ^ sig b p) := by gcongr; exact hYn w hw
+      have h2 : 0 < ‖YF b p w‖ := norm_pos_iff.2 (exp_ne_zero _)
+      exact nonneg_of_mul_nonneg_left ((norm_nonneg _).trans h1) h2
+    calc _ ≤ c * ‖YF b p w‖ := h1
+      _ ≤ c * (C₀ * ‖w - p‖ ^ sig b p) := by gcongr
       _ = _ := by ring
   · intro w h1 h2
-    rw [qs, hform w h1 h2, SS]
-    simp only [hN]
+    rw [qs, hform w h1 h2, SS, NF]
     ring
 
 omit B in
@@ -315,29 +340,32 @@ lemma iteratedDeriv_conj_conj (f : ℂ → ℂ) (k : ℕ) (z : ℂ) :
     have : iteratedDeriv k (fun w => conj (f (conj w))) = conj ∘ iteratedDeriv k f ∘ conj := funext ih
     rw [this, deriv_conj_conj]; simp
 
-/-- **Lemma 2 (3) of the article.** -/
-theorem coeff_qs {Φ : ℂ → ℂ} (K : Kneser b p Φ) : ∃ C, ∀ m : ℕ, 1 ≤ m →
-    ‖tc (qs b p Φ) 0 m‖ ≤ C * (‖p‖ ^ m)⁻¹ * (m : ℝ) ^ (-sig b p - 1) := by
-  have hσ := sig_pos B
+/-- A function on the closed disc with the symmetry `q(z̄) = conj q(z)` that is near `p` the sum of a function
+holomorphic at `p` and of `O(|z - p|^σ)` has Taylor coefficients `O(ρ^{-m} m^{-σ-1})`. -/
+theorem coeff_of_near {q : ℂ → ℂ} {σ : ℝ} (hσ : 0 < σ) (hqa : AnalyticOnNhd ℂ q (DD p))
+    (hqc : ∀ {z : ℂ}, z ∈ DD p → q (conj z) = conj (q z))
+    (hn : ∃ h g : ℂ → ℂ, ∃ r₀ > 0, ∃ C, AnalyticAt ℂ h p ∧
+      DifferentiableOn ℂ g (NN p r₀) ∧ (∀ w ∈ NN p r₀, ‖g w‖ ≤ C * ‖w - p‖ ^ σ) ∧
+      ∀ w, ‖w‖ < ‖p‖ → ‖w - p‖ < r₀ → q w = h w + g w) : ∃ C, ∀ m : ℕ, 1 ≤ m →
+    ‖tc q 0 m‖ ≤ C * (‖p‖ ^ m)⁻¹ * (m : ℝ) ^ (-σ - 1) := by
   have hρ := rho_pos B
-  set σ := sig b p with hσdef
   obtain ⟨k, hk⟩ := exists_nat_gt (σ + 1)
-  obtain ⟨h, g, r₀, hr₀, C, hh, hg, hgC, hq⟩ := near_p B K
+  obtain ⟨h, g, r₀, hr₀, C, hh, hg, hgC, hq⟩ := hn
   obtain ⟨A, hA0, ε, hε, hA⟩ := deriv_bound hσ hr₀ hh hg hgC hq (k := k) (by linarith)
   set T : Set ℂ := closedBall 0 ‖p‖ \ (ball p ε ∪ ball (conj p) ε) with hT
   have hTc : IsCompact T := (isCompact_closedBall _ _).diff (isOpen_ball.union isOpen_ball)
   have hTD : T ⊆ DD p := fun z hz => ⟨by simpa using hz.1,
     fun h => hz.2 (Or.inl (by rw [h]; exact mem_ball_self hε)),
     fun h => hz.2 (Or.inr (by rw [h]; exact mem_ball_self hε))⟩
-  have hcont : ContinuousOn (iteratedDeriv k (qs b p Φ)) T := fun z hz => by
-    have : AnalyticAt ℂ (iteratedDeriv k (qs b p Φ)) z := by
-      rw [iteratedDeriv_eq_iterate]; exact (qs_an B K z (hTD hz)).iterated_deriv k
+  have hcont : ContinuousOn (iteratedDeriv k (q)) T := fun z hz => by
+    have : AnalyticAt ℂ (iteratedDeriv k (q)) z := by
+      rw [iteratedDeriv_eq_iterate]; exact (hqa z (hTD hz)).iterated_deriv k
     exact this.continuousAt.continuousWithinAt
   obtain ⟨M, hM⟩ := hTc.exists_bound_of_continuousOn hcont
-  have hM' : ∀ z ∈ T, ‖iteratedDeriv k (qs b p Φ) z‖ ≤ |M| := fun z hz =>
+  have hM' : ∀ z ∈ T, ‖iteratedDeriv k (q) z‖ ≤ |M| := fun z hz =>
     (hM z hz).trans (le_abs_self M)
   refine coeff_bound (P₂ := conj p) (A := A + |M| * (2 * ‖p‖) ^ (k - σ)) B.p_ne (by simp) hk
-    (fun z hz => (qs_an B K z (mem_DD_of_lt (by simpa using hz))).differentiableAt.differentiableWithinAt)
+    (fun z hz => (hqa z (mem_DD_of_lt (by simpa using hz))).differentiableAt.differentiableWithinAt)
     (fun z hz => ?_) hσ.le
   have hzD := mem_DD_of_lt hz
   have d1 : 0 < ‖z - p‖ := norm_pos_iff.2 (sub_ne_zero.2 hzD.2.1)
@@ -350,11 +378,11 @@ theorem coeff_qs {Φ : ℂ → ℂ} (K : Kneser b p Φ) : ∃ C, ∀ m : ℕ, 1 
   · have := hA z hz h1
     nlinarith [mul_nonneg f3 f1, mul_nonneg f3 f2, mul_nonneg hA0 f2]
   by_cases h2 : ‖z - conj p‖ < ε
-  · have e1 : iteratedDeriv k (qs b p Φ) z = conj (iteratedDeriv k (qs b p Φ) (conj z)) := by
+  · have e1 : iteratedDeriv k (q) z = conj (iteratedDeriv k (q) (conj z)) := by
       rw [← iteratedDeriv_conj_conj]
       refine Filter.EventuallyEq.iteratedDeriv_eq k ?_
       filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hz] with w hw
-      rw [qs_conj B K (mem_DD_of_lt hw), conj_conj]
+      rw [hqc (mem_DD_of_lt hw), conj_conj]
     have e2 : ‖conj z - p‖ = ‖z - conj p‖ := by
       rw [← RCLike.norm_conj, map_sub, conj_conj]
     have := hA (conj z) (by simpa using hz) (by rw [e2]; exact h2)
@@ -376,6 +404,11 @@ theorem coeff_qs {Φ : ℂ → ℂ} (K : Kneser b p Φ) : ∃ C, ∀ m : ℕ, 1 
         _ ≤ |M| * ((2 * ‖p‖) ^ ((k : ℝ) - σ) * ‖z - p‖ ^ (σ - k)) := by gcongr
         _ = _ := by ring
     nlinarith [mul_nonneg f3 f2, mul_nonneg hA0 f1, mul_nonneg hA0 f2]
+
+/-- **Lemma 2 (3) of the article.** -/
+theorem coeff_qs {Φ : ℂ → ℂ} (K : Kneser b p Φ) : ∃ C, ∀ m : ℕ, 1 ≤ m →
+    ‖tc (qs b p Φ) 0 m‖ ≤ C * (‖p‖ ^ m)⁻¹ * (m : ℝ) ^ (-sig b p - 1) :=
+  coeff_of_near B (sig_pos B) (qs_an B K) (qs_conj B K) (near_p B K)
 
 omit B in
 lemma deriv_logD {P z : ℂ} (hP : P ≠ 0) (h : 1 - z / P ∈ slitPlane) :

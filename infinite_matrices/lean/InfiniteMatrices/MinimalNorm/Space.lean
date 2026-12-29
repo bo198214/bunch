@@ -10,7 +10,8 @@ A power series is given by its coefficients `c : ℕ → ℂ`.
 * `nrm ρ β c`: the norm of this space,
 * `Lam f w₀ c n`: the coefficient of `(z - w₀)^n` in `q(f(z)) - q(z)`, `q = ev c` (`Λ_n(q)` in the article).
 
-`HS = ℓ²(ℕ, ℂ)` is isometric to `H_β` by `toC` and `ofC`; `LamH` is `Λ_n` as a bounded functional on it.
+`HS = ℓ²(ℕ, ℂ)` is isometric to `H_β` by `toC` and `ofC`. `Sys ρ L` collects what the method needs to know about the
+functionals `L · n` of a linear system. `Pt.sys` says that the `Λ_n` satisfy it.
 -/
 
 open Complex Set Metric Filter Topology
@@ -214,6 +215,10 @@ lemma hasSum_ev {ρ β : ℝ} (hρ : 0 < ρ) {c : ℕ → ℂ} (hc : MemH ρ β 
   refine (Summable.of_norm ?_).hasSum
   simpa [norm_mul, norm_pow] using this
 
+lemma ev_add {ρ β : ℝ} (hρ : 0 < ρ) {c d : ℕ → ℂ} (hc : MemH ρ β c) (hd : MemH ρ β d) {z : ℂ}
+    (hz : ‖z‖ < ρ) : ev (c + d) z = ev c z + ev d z :=
+  HasSum.tsum_eq (by simpa [add_mul] using (hasSum_ev hρ hc hz).add (hasSum_ev hρ hd hz))
+
 lemma tc_ev {ρ β : ℝ} (hρ : 0 < ρ) {c : ℕ → ℂ} (hc : MemH ρ β c) (n : ℕ) : tc (ev c) 0 n = c n := by
   refine (tc_of_hasSum ?_).2 n
   filter_upwards [ball_mem_nhds (0 : ℂ) hρ] with z hz
@@ -350,6 +355,30 @@ lemma toC_inj {ρ β : ℝ} (hρ : 0 < ρ) {x y : HS} (h : toC ρ β x = toC ρ 
 noncomputable def Lam (f : ℂ → ℂ) (w₀ : ℂ) (c : ℕ → ℂ) (n : ℕ) : ℂ :=
   tc (fun z => ev c (f z) - ev c z) w₀ n
 
+/-- The functionals `L · n` of a linear system on the spaces `H_β`: they are linear, and `L c n` is bounded by
+`A r'^{-n}` times the maximum of `|q|` in a smaller disc, `q = ev c`. -/
+structure Sys (ρ : ℝ) (L : (ℕ → ℂ) → ℕ → ℂ) : Prop where
+  pos : 0 < ρ
+  add : ∀ (β : ℝ) (c d : ℕ → ℂ), MemH ρ β c → MemH ρ β d → ∀ n, L (c + d) n = L c n + L d n
+  smul : ∀ (a : ℂ) (c : ℕ → ℂ) (n : ℕ), L (a • c) n = a * L c n
+  le : ∃ A, 0 ≤ A ∧ ∃ r' > 0, ∃ r, 0 ≤ r ∧ r < ρ ∧ ∀ (β : ℝ) (c : ℕ → ℂ), MemH ρ β c → ∀ G,
+    (∀ z, ‖z‖ ≤ r → ‖ev c z‖ ≤ G) → ∀ n, ‖L c n‖ ≤ A * G / r' ^ n
+
+/-- The functional `L · n` as a bounded functional on `ℓ²` -/
+lemma Sys.exists_LamH {ρ : ℝ} {L : (ℕ → ℂ) → ℕ → ℂ} (P : Sys ρ L) (β : ℝ) (n : ℕ) :
+    ∃ F : HS →L[ℂ] ℂ, ∀ x, F x = L (toC ρ β x) n := by
+  obtain ⟨A, hA, r', hr', r, hr0, hr, h⟩ := P.le
+  obtain ⟨C, hC, h2⟩ := ev_le_nrm β P.pos hr
+  let F : HS →ₗ[ℂ] ℂ :=
+    { toFun := fun x => L (toC ρ β x) n
+      map_add' := fun x y => by rw [toC_add, P.add β _ _ (toC_mem P.pos x) (toC_mem P.pos y)]
+      map_smul' := fun a x => by rw [toC_smul, P.smul]; rfl }
+  refine ⟨F.mkContinuous (A * C / r' ^ n) fun x => ?_, fun x => rfl⟩
+  have h3 := h β _ (toC_mem P.pos x) (C * ‖x‖) (fun z hz => by
+    have := h2 _ (toC_mem P.pos x) z hz
+    rwa [nrm_toC P.pos] at this) n
+  exact h3.trans (le_of_eq (by ring))
+
 /-- The point `w₀` and the function are suitable for the method in the disc of radius `ρ`. -/
 structure Pt (f : ℂ → ℂ) (ρ : ℝ) (w₀ : ℂ) : Prop where
   pos : 0 < ρ
@@ -379,9 +408,7 @@ lemma Pt.an_comp {c : ℕ → ℂ} (hc : MemH ρ β c) : AnalyticAt ℂ (fun z =
 
 lemma Lam_add {c d : ℕ → ℂ} (hc : MemH ρ β c) (hd : MemH ρ β d) (n : ℕ) :
     Lam f w₀ (c + d) n = Lam f w₀ c n + Lam f w₀ d n := by
-  have hadd : ∀ z, ‖z‖ < ρ → ev (c + d) z = ev c z + ev d z := fun z hz => by
-    have := (hasSum_ev P.pos hc hz).add (hasSum_ev P.pos hd hz)
-    exact HasSum.tsum_eq (by simpa [add_mul] using this)
+  have hadd : ∀ z, ‖z‖ < ρ → ev (c + d) z = ev c z + ev d z := fun z hz => ev_add P.pos hc hd hz
   have h0 := tc_add (f := fun z => ev c (f z) - ev c z) (g := fun z => ev d (f z) - ev d z)
     ((P.an_comp hc).sub (ev_an P.pos hc P.mem)) ((P.an_comp hd).sub (ev_an P.pos hd P.mem)) n
   rw [Lam, Lam, Lam, ← h0]
@@ -413,19 +440,12 @@ lemma Pt.Lam_le : ∃ r' > 0, ∃ r, 0 ≤ r ∧ r < ρ ∧ ∀ (β : ℝ) (c : 
   · obtain ⟨h1, h2, -⟩ := h z hz
     linarith [norm_sub_le (ev c (f z)) (ev c z), hG _ h1, hG _ h2]
 
-/-- `Λ_n` as a bounded functional -/
-lemma Pt.exists_LamH (β : ℝ) (n : ℕ) : ∃ L : HS →L[ℂ] ℂ, ∀ x, L x = Lam f w₀ (toC ρ β x) n := by
-  obtain ⟨r', hr', r, hr0, hr, h⟩ := P.Lam_le
-  obtain ⟨C, hC, h2⟩ := ev_le_nrm β P.pos hr
-  let L : HS →ₗ[ℂ] ℂ :=
-    { toFun := fun x => Lam f w₀ (toC ρ β x) n
-      map_add' := fun x y => by rw [toC_add, Lam_add P (toC_mem P.pos x) (toC_mem P.pos y)]
-      map_smul' := fun a x => by rw [toC_smul, Lam_smul]; rfl }
-  refine ⟨L.mkContinuous (2 * C / r' ^ n) fun x => ?_, fun x => rfl⟩
-  have h3 := h β _ (toC_mem P.pos x) (C * ‖x‖) (fun z hz => by
-    have := h2 _ (toC_mem P.pos x) z hz
-    rwa [nrm_toC P.pos] at this) n
-  exact h3.trans (le_of_eq (by ring))
+/-- The functionals `Λ_n` of Abel's equation -/
+lemma Pt.sys : Sys ρ (Lam f w₀) where
+  pos := P.pos
+  add := fun _ _ _ hc hd n => Lam_add P hc hd n
+  smul := Lam_smul
+  le := ⟨2, zero_le_two, P.Lam_le⟩
 
 end
 end InfMat

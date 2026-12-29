@@ -133,8 +133,8 @@ lemma normalize {ι : Type*} {l : Filter ι} {q : ι → ℕ → ℂ}
 
 theorem conv_core {w₀ : ℂ} (hw : ‖w₀‖ < ‖p‖) (hr : w₀.re < p.re) (hβ : 1 / 2 - sig b p < β) :
     ∃ C : ℕ, ∀ M : ℕ → ℕ, (∀ k, C * k ≤ M k) →
-      (∀ k, ∃! q, IsMin (ex b) ‖p‖ β w₀ (tc (RR b s) w₀) k (M k) q) ∧
-      ∀ Q : ℕ → ℕ → ℂ, (∀ k, IsMin (ex b) ‖p‖ β w₀ (tc (RR b s) w₀) k (M k) (Q k)) →
+      (∀ k, ∃! q, IsMin (Lam (ex b) w₀) ‖p‖ β (tc (RR b s) w₀) k (M k) q) ∧
+      ∀ Q : ℕ → ℕ → ℂ, (∀ k, IsMin (Lam (ex b) w₀) ‖p‖ β (tc (RR b s) w₀) k (M k) (Q k)) →
         Tendsto (fun k => nrm ‖p‖ β (Q k - co fun z => PS b p Φ z - s z)) atTop (𝓝 0) ∧
         TendstoLocallyUniformlyOn (fun k z => s z + ev (Q k) z - (s 0 + 1))
           (fun z => PS b p Φ z - Φ 1) atTop (ball 0 ‖p‖) ∧
@@ -142,7 +142,8 @@ theorem conv_core {w₀ : ℂ} (hw : ‖w₀‖ < ‖p‖) (hr : w₀.re < p.re)
           (fun z => PS b p Φ z - Φ 1) atTop (ball 0 ‖p‖)) := by
   have hR : Lam (ex b) w₀ (co fun z => PS b p Φ z - s z) = tc (RR b s) w₀ :=
     funext (x_solves B K hs hx hw hr)
-  obtain ⟨C, hC⟩ := conv_abstract (pt_of B hw hr) (ne_fix B hw hr) (deriv_ex_ne B w₀)
+  obtain ⟨C, hC⟩ := conv_abstract (pt_of B hw hr).sys
+    (right_inverse (pt_of B hw hr) (ne_fix B hw hr) (deriv_ex_ne B w₀) β)
     (fun c hc h => unique_zero B hw hr hβ hc h) hx
   rw [hR] at hC
   refine ⟨C, fun M hM => ⟨(hC M hM).1, fun Q hQ => ?_⟩⟩
@@ -152,14 +153,14 @@ theorem conv_core {w₀ : ℂ} (hw : ‖w₀‖ < ‖p‖) (hr : w₀.re < p.re)
 
 theorem cond_core {w₀ : ℂ} (hw : ‖w₀‖ < ‖p‖) (hr : w₀.re < p.re) (hβ : 1 / 2 - sig b p < β)
     {S : Set ℕ} {q : ℕ → ℕ → ℂ} {C : ℝ}
-    (hq : ∀ N ∈ S, IsSol (ex b) w₀ (tc (RR b s) w₀) N N (q N) ∧ nrm ‖p‖ β (q N) ≤ C) :
+    (hq : ∀ N ∈ S, IsSol (Lam (ex b) w₀) (tc (RR b s) w₀) N N (q N) ∧ nrm ‖p‖ β (q N) ≤ C) :
     (∀ m, Tendsto (fun N => q N m) (atTop ⊓ 𝓟 S) (𝓝 (co (fun z => PS b p Φ z - s z) m))) ∧
     TendstoLocallyUniformlyOn (fun N z => s z + ev (q N) z - (s 0 + 1))
       (fun z => PS b p Φ z - Φ 1) (atTop ⊓ 𝓟 S) (ball 0 ‖p‖) ∧
     (1 < ‖p‖ → TendstoLocallyUniformlyOn (fun N z => s z + ev (q N) z - (s 1 + ev (q N) 1))
       (fun z => PS b p Φ z - Φ 1) (atTop ⊓ 𝓟 S) (ball 0 ‖p‖)) := by
   have hS : ∀ᶠ N in atTop ⊓ 𝓟 S, N ∈ S := mem_inf_of_right (mem_principal_self S)
-  have h1 := cond_abstract (pt_of B hw hr) (fun c hc h => unique_zero B hw hr hβ hc h) hx
+  have h1 := cond_abstract (pt_of B hw hr).sys (fun c hc h => unique_zero B hw hr hβ hc h) hx
     (l := atTop ⊓ 𝓟 S) (N := id) (tendsto_id.mono_left inf_le_left) (q := q)
     (hS.mono fun N hN => ⟨(hq N hN).1.mem _ _, fun n hn => by
       rw [x_solves B K hs hx hw hr]; exact (hq N hN).1.eqs n hn⟩)
@@ -273,8 +274,8 @@ value `0` at `1`, converges to Kneser's superlogarithm, uniformly on compact sub
 normalization uses the value at `0` and Abel's equation, or, if `1` is in the disc, the value at `1`. -/
 theorem conv_accel (hβ : 1 / 2 - sig b p < β) (hβ' : β < 1 / 2 + sig b p) :
     ∃ C : ℕ, ∀ M : ℕ → ℕ, (∀ k, C * k ≤ M k) →
-      (∀ k, ∃! q, IsMin (ex b) ‖p‖ β w₀ (tc (RR b (SS b p)) w₀) k (M k) q) ∧
-      ∀ Q : ℕ → ℕ → ℂ, (∀ k, IsMin (ex b) ‖p‖ β w₀ (tc (RR b (SS b p)) w₀) k (M k) (Q k)) →
+      (∀ k, ∃! q, IsMin (Lam (ex b) w₀) ‖p‖ β (tc (RR b (SS b p)) w₀) k (M k) q) ∧
+      ∀ Q : ℕ → ℕ → ℂ, (∀ k, IsMin (Lam (ex b) w₀) ‖p‖ β (tc (RR b (SS b p)) w₀) k (M k) (Q k)) →
         Tendsto (fun k => nrm ‖p‖ β (Q k - co fun z => PS b p Φ z - SS b p z)) atTop (𝓝 0) ∧
         TendstoLocallyUniformlyOn (fun k z => SS b p z + ev (Q k) z - (SS b p 0 + 1))
           (fun z => PS b p Φ z - Φ 1) atTop (ball 0 ‖p‖) ∧
@@ -286,8 +287,8 @@ theorem conv_accel (hβ : 1 / 2 - sig b p < β) (hβ' : β < 1 / 2 + sig b p) :
 /-- **Corollary 7**: Theorem 6 without the acceleration, for `1/2 - σ < β < 1/2`. -/
 theorem conv_plain (hβ : 1 / 2 - sig b p < β) (hβ' : β < 1 / 2) :
     ∃ C : ℕ, ∀ M : ℕ → ℕ, (∀ k, C * k ≤ M k) →
-      (∀ k, ∃! q, IsMin (ex b) ‖p‖ β w₀ (tc (fun _ => 1) w₀) k (M k) q) ∧
-      ∀ Q : ℕ → ℕ → ℂ, (∀ k, IsMin (ex b) ‖p‖ β w₀ (tc (fun _ => 1) w₀) k (M k) (Q k)) →
+      (∀ k, ∃! q, IsMin (Lam (ex b) w₀) ‖p‖ β (tc (fun _ => 1) w₀) k (M k) q) ∧
+      ∀ Q : ℕ → ℕ → ℂ, (∀ k, IsMin (Lam (ex b) w₀) ‖p‖ β (tc (fun _ => 1) w₀) k (M k) (Q k)) →
         Tendsto (fun k => nrm ‖p‖ β (Q k - co (PS b p Φ))) atTop (𝓝 0) ∧
         TendstoLocallyUniformlyOn (fun k z => ev (Q k) z - 1)
           (fun z => PS b p Φ z - Φ 1) atTop (ball 0 ‖p‖) ∧
@@ -302,7 +303,7 @@ omit hw hr in
 and `N` unknowns have solutions `q N` for `N ∈ S`, and if these are bounded in `H_β` for some `β > 1/2 - σ`, then they
 converge along `S` to Kneser's superlogarithm, coefficientwise and uniformly on compact subsets of the disc. -/
 theorem cond_accel (h0 : 0 < p.re) (hβ : 1 / 2 - sig b p < β) {S : Set ℕ} {q : ℕ → ℕ → ℂ} {C : ℝ}
-    (hq : ∀ N ∈ S, IsSol (ex b) 0 (tc (RR b (SS b p)) 0) N N (q N)) (hC : ∀ N ∈ S, nrm ‖p‖ β (q N) ≤ C) :
+    (hq : ∀ N ∈ S, IsSol (Lam (ex b) 0) (tc (RR b (SS b p)) 0) N N (q N)) (hC : ∀ N ∈ S, nrm ‖p‖ β (q N) ≤ C) :
     (∀ m, Tendsto (fun N => q N m) (atTop ⊓ 𝓟 S) (𝓝 (co (fun z => PS b p Φ z - SS b p z) m))) ∧
     TendstoLocallyUniformlyOn (fun N z => SS b p z + ev (q N) z - (SS b p 0 + 1))
       (fun z => PS b p Φ z - Φ 1) (atTop ⊓ 𝓟 S) (ball 0 ‖p‖) ∧
@@ -320,7 +321,7 @@ theorem cond_accel (h0 : 0 < p.re) (hβ : 1 / 2 - sig b p < β) {S : Set ℕ} {q
 omit hw hr in
 /-- **Theorem 8 for the plain systems** of Walker and Robbins. -/
 theorem cond_plain (h0 : 0 < p.re) (hβ : 1 / 2 - sig b p < β) {S : Set ℕ} {q : ℕ → ℕ → ℂ} {C : ℝ}
-    (hq : ∀ N ∈ S, IsSol (ex b) 0 (tc (fun _ => 1) 0) N N (q N)) (hC : ∀ N ∈ S, nrm ‖p‖ β (q N) ≤ C) :
+    (hq : ∀ N ∈ S, IsSol (Lam (ex b) 0) (tc (fun _ => 1) 0) N N (q N)) (hC : ∀ N ∈ S, nrm ‖p‖ β (q N) ≤ C) :
     (∀ m, Tendsto (fun N => q N m) (atTop ⊓ 𝓟 S) (𝓝 (co (PS b p Φ) m))) ∧
     TendstoLocallyUniformlyOn (fun N z => ev (q N) z - 1)
       (fun z => PS b p Φ z - Φ 1) (atTop ⊓ 𝓟 S) (ball 0 ‖p‖) ∧
@@ -374,13 +375,13 @@ theorem min_norm_method {b : ℝ} (hb : Real.exp (Real.exp (-1)) < b) :
     ∃ p S, IsSlog b p S ∧ (∃ w₀ : ℝ, -‖p‖ < w₀ ∧ w₀ < p.re) ∧ 0 < sig b p ∧
       ∀ w₀ : ℝ, -‖p‖ < w₀ → w₀ < p.re → ∀ β : ℝ, 1 / 2 - sig b p < β →
         (β < 1 / 2 + sig b p → ∃ C : ℕ, ∀ M : ℕ → ℕ, (∀ k, C * k ≤ M k) →
-          (∀ k, ∃! q, IsMin (ex b) ‖p‖ β w₀ (tc (RR b (SS b p)) w₀) k (M k) q) ∧
-          ∀ Q : ℕ → ℕ → ℂ, (∀ k, IsMin (ex b) ‖p‖ β w₀ (tc (RR b (SS b p)) w₀) k (M k) (Q k)) →
+          (∀ k, ∃! q, IsMin (Lam (ex b) w₀) ‖p‖ β (tc (RR b (SS b p)) w₀) k (M k) q) ∧
+          ∀ Q : ℕ → ℕ → ℂ, (∀ k, IsMin (Lam (ex b) w₀) ‖p‖ β (tc (RR b (SS b p)) w₀) k (M k) (Q k)) →
             TendstoLocallyUniformlyOn (fun k z => SS b p z + ev (Q k) z - (SS b p 0 + 1)) S atTop
               (ball 0 ‖p‖)) ∧
         (β < 1 / 2 → ∃ C : ℕ, ∀ M : ℕ → ℕ, (∀ k, C * k ≤ M k) →
-          (∀ k, ∃! q, IsMin (ex b) ‖p‖ β w₀ (tc (fun _ => 1) w₀) k (M k) q) ∧
-          ∀ Q : ℕ → ℕ → ℂ, (∀ k, IsMin (ex b) ‖p‖ β w₀ (tc (fun _ => 1) w₀) k (M k) (Q k)) →
+          (∀ k, ∃! q, IsMin (Lam (ex b) w₀) ‖p‖ β (tc (fun _ => 1) w₀) k (M k) q) ∧
+          ∀ Q : ℕ → ℕ → ℂ, (∀ k, IsMin (Lam (ex b) w₀) ‖p‖ β (tc (fun _ => 1) w₀) k (M k) (Q k)) →
             TendstoLocallyUniformlyOn (fun k z => ev (Q k) z - 1) S atTop (ball 0 ‖p‖)) := by
   obtain ⟨p, S, hS⟩ := exists_isSlog hb
   have B := hS.base
@@ -406,10 +407,10 @@ theorem min_norm_method {b : ℝ} (hb : Real.exp (Real.exp (-1)) < b) :
 theorem square_systems {b : ℝ} (hb : Real.exp (Real.exp (-1)) < b) (hb' : b < Real.exp (π / 2)) :
     ∃ p S, IsSlog b p S ∧ ∀ β : ℝ, 1 / 2 - sig b p < β → ∀ (T : Set ℕ) (q : ℕ → ℕ → ℂ) (C : ℝ),
       (∀ N ∈ T, nrm ‖p‖ β (q N) ≤ C) →
-        ((∀ N ∈ T, IsSol (ex b) 0 (tc (RR b (SS b p)) 0) N N (q N)) →
+        ((∀ N ∈ T, IsSol (Lam (ex b) 0) (tc (RR b (SS b p)) 0) N N (q N)) →
           TendstoLocallyUniformlyOn (fun N z => SS b p z + ev (q N) z - (SS b p 0 + 1)) S
             (atTop ⊓ 𝓟 T) (ball 0 ‖p‖)) ∧
-        ((∀ N ∈ T, IsSol (ex b) 0 (tc (fun _ => 1) 0) N N (q N)) →
+        ((∀ N ∈ T, IsSol (Lam (ex b) 0) (tc (fun _ => 1) 0) N N (q N)) →
           TendstoLocallyUniformlyOn (fun N z => ev (q N) z - 1) S (atTop ⊓ 𝓟 T) (ball 0 ‖p‖)) := by
   obtain ⟨p, S, hS⟩ := exists_isSlog hb
   have B := hS.base

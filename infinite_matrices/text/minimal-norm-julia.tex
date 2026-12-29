@@ -16,7 +16,7 @@
 \emergencystretch=3em
 \title{The superlogarithm from the truncated Julia equation:\\ convergence of a modified method}
 \author{Henryk Trappmann and Claude\thanks{AI system (Claude Opus 5.6, Anthropic). See ``Use of artificial intelligence'' for the division of work.}}
-\date{Draft, 29 December 2026. Not refereed, not checked independently.}
+\date{Draft, 29 December 2026. Not refereed.}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -25,7 +25,7 @@ We modify the method as in the article \cite{MN} on the intuitive method: we tak
 Kneser's superlogarithm, and that the modified method converges to it. Whether Paulsen's original method converges remains open; we only show that it converges to Kneser's superlogarithm if its solutions are bounded in such a space.
 \end{abstract}
 
-\noindent\emph{Note to the reader.} This is a supplement to \cite{MN} for readers of the repository \url{https://github.com/bo198214/bunch}. Unlike the theorems of \cite{MN}, the theorems here are not formalized in Lean, and nobody has checked the proofs independently.
+\noindent\emph{Note to the reader.} This is a supplement to \cite{MN} for readers of the repository \url{https://github.com/bo198214/bunch}. It has not been refereed. The theorems are formalized in Lean, see section \ref{sec:lean}.
 
 \section{The equations}
 The notation is that of \cite{MN}: $b>e^{1/e}$, $c=\ln b$, $f(z)=b^z$; $p$ is the fixed point of $f$ with $v:=c\Im p\in(0,\pi)$; $\lambda=f'(p)=cp$, so $\abs\lambda>1$ and $\log\lambda=\ln\abs\lambda+\I v$; $\rho=\abs p$, $a=\Re p$ and
@@ -45,9 +45,9 @@ would be very difficult, and does not compare the result with Kneser's function.
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.60\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}\toprule
 Statement&Status\\\midrule
-The infinite system has exactly one solution in $\X\beta$, $\abs{\beta-\frac32}<\sigma$, and it belongs to Kneser's superlogarithm (Theorem \ref{thm:unique})&proved here, all $b>e^{1/e}$\\
-Convergence with $M\ge CK$ unknowns for $K$ equations and minimal norm (Theorem \ref{thm:conv})&proved here, all $b>e^{1/e}$; $C$ not explicit, no rate; exact arithmetic\\
-Convergence of Paulsen's square systems \emph{if} their solutions are bounded (Theorem \ref{thm:cond})&proved here, $e^{1/e}<b<e^{\pi/2}$\\
+The infinite system has exactly one solution in $\X\beta$, $\abs{\beta-\frac32}<\sigma$, and it belongs to Kneser's superlogarithm (Theorem \ref{thm:unique})&proved here and in Lean, all $b>e^{1/e}$\\
+Convergence with $M\ge CK$ unknowns for $K$ equations and minimal norm (Theorem \ref{thm:conv})&proved here and in Lean, all $b>e^{1/e}$; $C$ not explicit, no rate; exact arithmetic\\
+Convergence of Paulsen's square systems \emph{if} their solutions are bounded (Theorem \ref{thm:cond})&proved here and in Lean, $e^{1/e}<b<e^{\pi/2}$\\
 Boundedness of the square systems, accuracy (section \ref{sec:num})&numerical only\\
 Convergence of Paulsen's square systems&open\\\bottomrule
 \end{tabular}\end{center}
@@ -191,8 +191,18 @@ $b=4$&4.023042599&4.023042106&4.023042519&4.023042520&4.023042520\\\bottomrule
 \end{tabular}\end{center}
 So the assumption of Theorem \ref{thm:cond} seems to hold for these bases. The proved variant converges in the examples, but Paulsen's square system with the same number of equations is usually more accurate.
 
+\section{Formalization in Lean}\label{sec:lean}
+Theorems \ref{thm:unique}, \ref{thm:conv} and \ref{thm:cond} and Lemma \ref{lem:rightinverse} are proved in Lean~4 with Mathlib, in the directory \code{infinite_matrices/lean} of the repository (files \code{InfiniteMatrices/Julia}), and so is what these proofs need of Lemma \ref{lem:J}.
+Nothing is assumed there: the facts about Kneser's function are proved in the projects \code{kneser/lean} and \code{shishikura/lean}, and the step from uniqueness to convergence is the same theorem that is used for \cite{MN}. The formal proofs differ from the ones above as follows.
+\begin{itemize}
+\item That $\Phi'$ has no zeros is derived from the injectivity of $\Phi$ on the closed region between $L$ and its image, without the endpoints.
+\item The quotient $e=j/J$ in Theorem \ref{thm:unique} is estimated on the whole disc $D$ by a power of $1/(\rho-\abs z)$, not only on $\Sigma$. If $\sigma>1$, the growth of $j$ is enough for this. If $\sigma\le1$, then $\beta>\frac12$, and $j$ is H\"older continuous on $\conj D$ with an exponent $s>1-\sigma$ and vanishes at $p$ and $\conj p$. The derivative $j'$ is not used.
+\item As in \cite{MN}, the coefficient estimate does not use \cite[Theorem VI.3]{FS}, the weak convergence is obtained without subsequences, and $w_0$ may be any complex point of $D_-$. The integrals in \eqref{eq:slog} are then taken along segments.
+\end{itemize}
+Not formalized are that $J$ is positive on $(-\rho,\rho)$, Remark \ref{rem:beta}, the formula for $q^{(K,M)}$ before Lemma \ref{lem:rightinverse}, the uniform convergence on $\conj D$, and section \ref{sec:num}.
+
 \section*{Use of artificial intelligence}
-H.~Trappmann asked for an attempt at a proof. The theorems, proofs, the program and the text are by Claude (Anthropic). They have not been checked by another person or in Lean.
+H.~Trappmann asked for an attempt at a proof. The theorems, proofs, the program and the text are by Claude (Anthropic). The proofs of the theorems are checked in Lean (section \ref{sec:lean}). The text has not been checked by another person.
 
 \begin{thebibliography}{9}
 \bibitem{FS} P.~Flajolet and R.~Sedgewick, \emph{Analytic Combinatorics}, Cambridge University Press, 2009.

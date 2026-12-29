@@ -64,14 +64,14 @@ theorem isMin_of_gram {f : ℂ → ℂ} {w₀ : ℂ} (hf : AnalyticAt ℂ f w₀
     {K M : ℕ}
     (hμ : ∀ n < K, ∑ n' ∈ Finset.range K,
       (∑ m ∈ Finset.Icc 1 M, om ρ β m * LL f w₀ n m * conj (LL f w₀ n' m)) * μ n' = R n) :
-    IsMin f ρ β w₀ R K M fun m =>
+    IsMin (Lam f w₀) ρ β R K M fun m =>
       if m ∈ Finset.Icc 1 M then om ρ β m * ∑ n ∈ Finset.range K, conj (LL f w₀ n m) * μ n else 0 := by
   set q : ℕ → ℂ := fun m =>
     if m ∈ Finset.Icc 1 M then om ρ β m * ∑ n ∈ Finset.range K, conj (LL f w₀ n m) * μ n else 0 with hq
   have hq0 : q 0 = 0 := by simp [hq]
   have hqd : ∀ m, M < m → q m = 0 := fun m hm => by
     simp only [hq]; rw [if_neg]; simp; omega
-  have hsol : IsSol f w₀ R K M q := by
+  have hsol : IsSol (Lam f w₀) R K M q := by
     refine ⟨hq0, hqd, fun n hn => ?_⟩
     rw [Lam_fin hf hq0 hqd, ← hμ n hn]
     simp_rw [Finset.sum_mul]
