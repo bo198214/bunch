@@ -7,7 +7,7 @@ In 2010 the article "The Intuitive Logarithm" ([arXiv:1008.1409](https://arxiv.o
 |---|---|
 | `text` | `intuitive-logarithm.pdf`: the article (draft, not refereed, not yet on arXiv) |
 | `code/linear.py` | exact checks of the formulas for bx, and the size of the oscillation |
-| `code/exponential.py` | the truncated systems of b^z for 1 < b < e^(1/e), compared with the conjecture |
+| `code/exponential.py` | the truncated systems of b^z for 1 < b < e^(1/e), compared with the formula of the article |
 | `code/figures.py` | the figures of the article |
 
 ## What is proved
@@ -18,12 +18,16 @@ For b > 0, b ≠ 1, and every development point s ≠ 0:
 2. They converge at a point only if the logarithm there is an integer. Every coefficient diverges.
 3. A logarithmic mean of the solutions converges to log_b.
 
+For functions with an attracting real fixed point of positive multiplier, under a condition on the domain, there is the same kind of oscillation around the regular Abel function.
+This includes b^z with 1 < b < e^(1/e), developed at any real point below the smaller fixed point.
+
+The proofs have not been checked by another person, nor in Lean.
+
 For b near 1 the oscillation is hard to see: for b = 1/2 the first coefficient varies only by a factor 1 ± 10⁻⁵.
 
 ## What is not proved
 
-- For b^z with 1 < b < e^(1/e) the article states a conjecture with the same kind of oscillation. It agrees with the numerical results.
-- For b^z with b > e^(1/e), for example e^z, the convergence of the intuitive method remains open. The reason for the divergence, a real fixed point, is missing there. See [`infinite_matrices`](../infinite_matrices/README.md).
+For b^z with b > e^(1/e), for example e^z, the convergence of the intuitive method remains open. The reason for the divergence, a real fixed point, is missing there. See [`infinite_matrices`](../infinite_matrices/README.md).
 
 ## Programs
 

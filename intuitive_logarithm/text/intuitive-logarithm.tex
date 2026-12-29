@@ -8,7 +8,6 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
@@ -28,7 +27,7 @@ The intuitive method of Walker and Robbins computes the power series of an Abel 
 Versions 1 and 2 of this article (titled ``The Intuitive Logarithm'') claimed that for $f(x)=bx$ the solutions converge to the logarithm to base $b$. This is false. We show that for every $b>0$, $b\neq1$, and every development point the solutions, and every single one of their coefficients, oscillate forever, with period $1$ in $\log_b n$.
 The limit points form a closed curve of analytic Abel functions around $\log_b$, which we determine explicitly in terms of the values $\Gamma(2\pi\I k/\ln b)$. The solutions converge at a point $z$ of the domain only if $\log_bz$ is an integer. For $b$ near $1$ the oscillation is so small that numerical
 experiments suggest convergence: for $b=\frac12$ it is of relative size $10^{-5}$ in the first coefficient.
-We explain the error in the previous versions, show that a logarithmic mean of the solutions does converge to $\log_b$, and discuss what this means for the exponentials $b^x$. For $1<b<\e^{1/\e}$ we conjecture the same kind of oscillation, with an explicit formula that agrees with numerical results.
+We explain the error in the previous versions, and show that a logarithmic mean of the solutions does converge to $\log_b$. Then we prove the same kind of oscillation for a class of functions with an attracting real fixed point of positive multiplier. It contains the exponentials $b^x$ with $1<b<\e^{1/\e}$, developed at any point below the fixed point. For $b>\e^{1/\e}$, in particular for $\e^x$, the convergence remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -43,7 +42,7 @@ The \emph{intuitive method} takes the first $n$ equations with the first $n$ unk
 and hopes that the coefficients of $\alpha_n$ converge. To \emph{develop at $s$} means to apply this to $f(x+s)-s$ in place of $f$. For $f(x)=\e^x$ the coefficients seem to converge numerically, but there is no proof.
 
 The simplest test is $f(x)=bx$, where the expected answer is $\log_b$. Here one has to develop at some $s\ne0$, because at the fixed point $0$ the first equation is $0=1$. In versions 1 and 2 of this article I gave an explicit formula for $\alpha_n$, which is correct, and a proof of convergence to $\log_b$, which is not.
-In this version the statement is replaced by its opposite.
+In this version the statement is replaced by its opposite. In Section \ref{sec:general} we extend it to other functions, among them $b^x$ with $1<b<\e^{1/\e}$.
 
 \begin{theorem}\label{thm:main}
 Let $b>0$, $b\neq1$, $s\neq0$, $g(x)=b(x+s)-s$. Write $z=\frac xs+1$ and $\chi_k=\frac{2\pi\I k}{\ln b}$ for $k\in\Z$.
@@ -178,7 +177,7 @@ For $\chi\in\I\R\setminus\{0\}$, comparison of the sum with the integral gives $
 \end{proof}
 So the mean of the intuitive solutions gives the logarithm, up to an additive constant independently of the development point $s$, as the intuitive method itself was supposed to do. The convergence is slow.
 
-\section{What this means for \texorpdfstring{$b^x$}{b\^{}x}}
+\section{What is special about real fixed points}
 \subsection{Boundedness is not enough}
 A natural strategy for a convergence proof is compactness: show that the solutions $\alpha_n$ stay bounded in a suitable space of power series, and that the infinite system has only one solution there. For $f(x)=bx$ the first part is true and the second is not.
 
@@ -196,33 +195,71 @@ On the other hand, all functions $\log_bz+\varepsilon\sin(2\pi\log_bz)$ solve th
 The reason lies at the fixed point on the boundary of the disc of convergence. Let $p$ be a fixed point of $f$ with multiplier $\lambda=f'(p)$, $\abs\lambda\ne0,1$, and let $\chi$ be the Schröder function at $p$, $\chi(f(z))=\lambda\chi(z)$. The regular Abel function is $\log\chi/\log\lambda$, and a $1$-periodic perturbation of it is a combination of the functions
 \[\exp\Bigl(2\pi\I k\,\frac{\log\chi(z)}{\log\lambda}\Bigr),\quad k\in\Z,\qquad\text{of size }\abs{z-p}^{k\sigma},\quad\sigma=\Re\frac{2\pi\I}{\log\lambda}.\]
 \begin{itemize}
-\item If $\lambda$ is real and positive, then $\sigma=0$. All perturbations are bounded near $p$ and nothing singles out one solution. This is the case for $bx$ with $p=0$ and $\lambda=b$.
+\item If $\lambda$ is real and positive, then $\sigma=0$. All perturbations are bounded near $p$ and nothing singles out one solution. This is the case for $bx$ with $p=0$ and $\lambda=b$, and for $b^x$ with $1<b<\e^{1/\e}$. Section \ref{sec:general} shows that the method does oscillate there.
 \item The exponential $b^x$ with $b>\e^{1/\e}$ has no real fixed point. The nearest ones are a conjugate pair $p,\bar p$ with non-real $\lambda$ and $\sigma\ne0$. The terms with $k$ of one sign are unbounded at $p$, those with $k$ of the other sign at $\bar p$. So each non-constant periodic perturbation grows at $p$ or at $\bar p$, and a growth condition can enforce uniqueness.
 \end{itemize}
 In this sense $bx$ is not a simple model for $\e^x$ but the bad case. The result of this article neither proves nor refutes the convergence of the intuitive method for $\e^x$, which remains open. The uniqueness in the second case, in a space of power series with weighted square-summable coefficients, is worked out in the draft \cite{Infinite}, which has not been refereed. There
 it implies the convergence of a modified method, and of the original one under the assumption that the solutions stay bounded in this space. Proposition \ref{prop:bounded} shows that for $bx$ boundedness would not suffice.
 
-\subsection{Exponentials with real fixed points}
-For $1<b<\e^{1/\e}$ the function $f(z)=b^z$ has a real attracting fixed point $p$, with $\lambda=p\ln b\in(0,1)$. We are again in the first case, so one should expect the intuitive method to oscillate here, too.
-If $\alpha_n$ is mainly determined by the behaviour near the point $p$ on the boundary of the disc $\abs{z-x_0}<p-x_0$, where $x_0<p$ is the development point, then \eqref{eq:asym} should hold with $\lambda$ in place of $b$ and with the Schröder function in place of $z$:
+\section{Functions with an attracting fixed point}\label{sec:general}
+The oscillation is not special to $bx$. We develop at $0$; the general case follows by a translation. Let $\bar D_r=\{\abs x\le r\}$.
 
-\begin{conjecture}\label{conj}
-Let $1<b<\e^{1/\e}$, let $p$ be the smaller real fixed point of $b^z$, $x_0<p$, $\lambda=p\ln b$ and $\chi_k=\frac{2\pi\I k}{\ln\lambda}$. Let $X$ be the Schröder function at $p$, normalized by $X(z)\sim\frac{p-z}{p-x_0}$ for $z\to p$. Let $\alpha_n$ be the intuitive solution developed at $x_0$, as a function of $z$ with $\alpha_n(x_0)=0$. Then for $z$ near $x_0$
+\begin{theorem}\label{thm:general}
+Let $0<r<R$, let $f$ be holomorphic in a neighbourhood of $\bar D_R$ with $f(\bar D_R)\subset\bar D_r$, and let $p\in\bar D_r$ be its fixed point, $p\ne0$. Let $\lambda=f'(p)$ and $q=r/R$.
+\begin{enumerate}
+\item For all large $n$ there is exactly one polynomial $\alpha_n$ of degree at most $n$ with \eqref{eq:trunc}, and uniformly on $\bar D_r$
+\begin{equation}\label{eq:genres}1+\alpha_n(x)-\alpha_n(f(x))=\Bigl(\frac xp\Bigr)^n\bigl(1+O(q^n)\bigr).\end{equation}
+\item Let $0<\lambda<1$, $\chi_k=\frac{2\pi\I k}{\ln\lambda}$, and let $\kappa(x)=\lim_{i\to\infty}\lambda^{-i}\bigl(1-f^{[i]}(x)/p\bigr)$ be the Schröder function at $p$ with $\kappa(x)\sim1-x/p$. Let $K\subset\bar D_r$ be a compact set with $0\in K$ such that $\abs{f^{[i]}(x)}<\abs p$ for all $i\ge0$ and $\Re\kappa(x)>0$ for all $x\in K$. Then uniformly on $K$
+\begin{equation}\label{eq:genasym}\alpha_n(x)=\frac{\ln\kappa(x)-\ln\kappa(0)}{\ln\lambda}-\frac1{\ln\lambda}\sum_{k\ne0}\Gamma(\chi_k)\bigl(\kappa(x)^{-\chi_k}-\kappa(0)^{-\chi_k}\bigr)n^{-\chi_k}+O\Bigl(\frac1n\Bigr).\end{equation}
+\end{enumerate}
+\end{theorem}
+The first term in \eqref{eq:genasym} is the regular Abel function at $p$. For $f(x)=b(x+s)-s$ with $0<b<1$ we have $p=-s$, $\lambda=b$, $\kappa(x)=\frac xs+1$, and we get \eqref{eq:asym} back.
+\begin{proof}
+(1) By the lemma of Schwarz and Pick $f$ is a contraction on $\bar D_r$ with respect to the hyperbolic metric of the open disc of radius $R$. So $p$ is the only fixed point, $\abs\lambda<1$ and $f^{[k]}\to p$ uniformly on $\bar D_r$. By the lemma of Schwarz we can fix a $k$ such that
+\begin{equation}\label{eq:half}\sup_{\bar D_r}\abs{Q\circ f^{[k]}}\le\tfrac12\sup_{\bar D_r}\abs Q\qquad\text{for all polynomials $Q$ with $Q(p)=0$.}\end{equation}
+Let $\eta\in\{0,1\}$ and let $P$ be a polynomial of degree at most $n$ with $P(0)=0$ such that $E:=\eta+P-P\circ f$ is $O(x^n)$. We write $E=x^nH$, $H=\sum_{m\ge0}h_mx^m$, $Q=P-P(p)$, $B=\sup_{\bar D_r}\abs Q$, $M=\sup_{\bar D_r}\abs H$. Since $E(p)=\eta$,
+\[Q(x)=Q(f^{[k]}(x))+\sum_{i<k}\bigl[E(f^{[i]}(x))-E(p)\bigr].\]
+So \eqref{eq:half} gives $B\le\frac12B+2kr^nM$, i.e.\ $B\le4kr^nM$. For $m\ge1$ the coefficient of $x^{n+m}$ in $P$ is $0$, so $h_m$ is the coefficient of $x^{n+m}$ in $-Q\circ f$. On $\abs x=R$ we have $\abs{Q\circ f}\le B$, hence $\abs{h_m}\le BR^{-n-m}$ and
+\begin{equation}\label{eq:H}\sup_{\bar D_r}\abs{H-h_0}\le BR^{-n}\sum_{m\ge1}q^m\le C_0q^nM,\qquad C_0=\frac{4kr}{R-r}.\end{equation}
+Let $n$ be so large that $C_0q^n\le\frac14$. Then $M\le\frac43\abs{h_0}$. If $\eta=0$, then $H(p)=0$, so $\abs{h_0}\le\frac14M\leq\frac13\abs{h_0}$. Thus $h_0=0$, $M=0$, $B=0$, and $P=0$. So the homogeneous system, with $n$ equations for $n$ unknowns, has only the zero solution, and \eqref{eq:trunc} is uniquely solvable. For $\eta=1$ we have $p^nH(p)=1$ and therefore
+$E(x)=(x/p)^nH(x)/H(p)$, where $H(x)/H(p)=1+O(q^n)$ by \eqref{eq:H}.
+
+(2) Write \eqref{eq:genres} as $E_n(x)=(x/p)^n(1+\varepsilon_n(x))$. As $\varepsilon_n(p)=0$ and $\varepsilon_n=O(q^n)$ on $\bar D_r$, and as the estimate \eqref{eq:H} holds in the same way on a slightly larger disc with a slightly larger $q<1$, we have $\abs{\varepsilon_n(x)}\le Cq^n\abs{x-p}$ on $\bar D_r$ with such a $q$. Since
+$\alpha_n(f^{[k]}(x))-\alpha_n(f^{[k]}(0))\to0$ for $k\to\infty$,
+\[\alpha_n(x)=\sum_{i\ge0}\bigl[E_n(f^{[i]}(x))-E_n(f^{[i]}(0))\bigr].\]
+Let $w_i=1-f^{[i]}(x)/p$. On $K$ we have $\abs{1-w_i}<1$, and $\sum_i\abs{w_i}$ is bounded. So if we replace $E_n$ by $(x/p)^n$, the error is $O(q^n)$. Now $w_i=\kappa(x)\lambda^i+O(\lambda^{2i})$ uniformly on $K$. As $\Re\kappa$ has a positive minimum on $K$, there is a $\delta>0$ with $\abs{1-w_i}\le\e^{-\delta\lambda^i}$ and $\abs{\e^{-\kappa(x)\lambda^i}}\le\e^{-\delta\lambda^i}$ for all $i\ge0$, $x\in K$: for large $i$ by
+the expansion, and for the finitely many other $i$ by compactness. Moreover $\abs{1-w_i-\e^{-\kappa(x)\lambda^i}}\le C\lambda^{2i}$. As in the proof of Lemma \ref{lem:sum} we get
+\[\alpha_n(x)=\sum_{j\in\Z}\bigl[\e^{-n\kappa(x)\lambda^j}-\e^{-n\kappa(0)\lambda^j}\bigr]+O\Bigl(\frac1n\Bigr).\]
+The sum is $G(n,\kappa(x))-G(n,\kappa(0))$ with $\lambda$ in place of $b$, and Lemma \ref{lem:fourier} gives \eqref{eq:genasym}.
+\end{proof}
+
+\begin{corollary}\label{cor:exp}
+Let $1<b<\e^{1/\e}$, let $p$ be the smaller of the two real fixed points of $b^z$, $\lambda=p\ln b$, and let $x_0<p$ be real. Let $\alpha_n$ be the intuitive solution for $b^z$ developed at $x_0$, as a function of $z$ with $\alpha_n(x_0)=0$, and let $X$ be the Schröder function at $p$ with $X(z)\sim\frac{p-z}{p-x_0}$ for $z\to p$. Then uniformly on compact subsets of the disc $\abs{z-x_0}<p-x_0$
 \[\alpha_n(z)=\frac{\ln X(z)-\ln X(x_0)}{\ln\lambda}-\frac1{\ln\lambda}\sum_{k\ne0}\Gamma(\chi_k)\bigl(X(z)^{-\chi_k}-X(x_0)^{-\chi_k}\bigr)n^{-\chi_k}+O\Bigl(\frac1n\Bigr).\]
-\end{conjecture}
-The first term is the regular Abel function at $p$. The formula has no free parameters, neither in the amplitude nor in the phase.
+At a point $z$ of this disc $\alpha_n(z)$ converges if and only if the first term, the regular Abel function, is an integer there. The coefficient of $z-x_0$ in $\alpha_n$ diverges.
+\end{corollary}
+\begin{proof}
+Let $F(x)=b^{x+x_0}-x_0$. All its Taylor coefficients at $0$ are positive, since $b^{x_0}>x_0$. So $\abs{F(x)}\le F(\abs x)$. Let $R$ be greater than $P:=p-x_0$, but such that $x_0+R$ is less than the other real fixed point. Then $r:=F(R)<R$, and $r>F(P)=P$. So Theorem \ref{thm:general} applies to $F$ with the fixed point $P$, multiplier $F'(P)=p\ln b=\lambda\in(0,1)$ and $\kappa(x)=X(x_0+x)$.
+For $\abs x<P$ we have $\abs{F(x)}\le F(\abs x)<P$, so the orbits stay in the disc. Hence $\Re(1-F^{[i]}(x)/P)>0$, and in the limit $\Re\kappa\ge0$ on the disc. For real $x$ in the disc $\kappa(x)>0$. By the minimum principle for harmonic functions $\Re\kappa>0$ in the whole disc. This proves the formula.
+As in the proof of Theorem \ref{thm:main}, $\alpha_n(z)$ converges if and only if $X(z)^{-\chi_k}=X(x_0)^{-\chi_k}$ for all $k$, which for $k=1$ means that the first term is an integer. For the last statement, the derivative of $X(z)^{-\chi_1}$ at $x_0$ is not $0$, because $X'(x_0)\ne0$, as $b^z$ has no critical points.
+\end{proof}
 
 \begin{figure}[t]
 \centering\includegraphics{exponential.pdf}
-\caption{$f(z)=b^z$, developed at $0$: deviation of $\alpha_n(\frac12)$ from the regular Abel function, and the periodic term of Conjecture \ref{conj}.}\label{fig:exp}
+\caption{$f(z)=b^z$, developed at $0$: deviation of $\alpha_n(\frac12)$ from the regular Abel function, and the periodic term of Corollary \ref{cor:exp}.}\label{fig:exp}
 \end{figure}
 
-This is supported by numerical results only. Figure \ref{fig:exp} shows two examples. For $b=1.05$, $1.1$, $1.2$ and $x_0=0$, and for $b=1.1$ and $x_0=-1$, $\frac12$, the difference of both sides, multiplied by $n$, stayed below $0.2$ in absolute value at the tested points $z$ for $27\le n\le120$. The truncated systems were solved with rigorous error bounds.
-For $b=\sqrt2$, where $\lambda=\ln2$, the predicted amplitude is only about $10^{-11}$, and for $n\leq340$ the other error terms were still larger than that. The formula should not be used without care for other situations: for $b=1.1$ and $x_0=30$, near the repelling fixed point $38.2\ldots$, the analogous formula does not fit the computed values.
+Figure \ref{fig:exp} compares the formula with solutions of the truncated systems, which were computed with rigorous error bounds. For $b=1.05$, $1.1$, $1.2$ and $x_0=0$, and for $b=1.1$ and $x_0=-1$, $\frac12$, the difference, multiplied by $n$, stayed below $0.2$ in absolute value at the tested points for $27\le n\le120$.
+Again the oscillation can be invisible: for $b=\sqrt2$, where $p=2$ and $\lambda=\ln2$, its amplitude is only about $10^{-11}$. In addition the smallest $q$ for $x_0=0$ is the minimum $\e\ln b\approx0.94$ of $b^R/R$, so for $n\le340$ the errors $O(q^n)$ still hide it.
+
+\begin{remark}[Repelling fixed points]
+Let $f$ be invertible near $x_0$ and $g=f^{-1}$ near $f(x_0)$. Composing \eqref{eq:trunc} with $g$ shows that, up to an additive constant, the solution for $f$ developed at $x_0$ is the negative of the solution for $g$ developed at $f(x_0)$. So Theorem \ref{thm:general} covers repelling fixed points if $g$ satisfies its assumptions around $f(x_0)$. For $b=1.1$, where the second
+fixed point is $38.2\ldots$, they seem to be satisfied for $x_0=36$, but not for $x_0=30$: the disc around $f(30)=17.4\ldots$ that reaches the fixed point contains the singularity $0$ of $g=\log_b$.
+\end{remark}
 
 \paragraph{Programs.} The checks and figures were made with the programs in the directory \code{intuitive_logarithm} of \url{https://github.com/bo198214/bunch}. They also compare \eqref{eq:A} with direct solutions of the truncated system.
 
-\paragraph{Use of artificial intelligence.} The error in versions 1 and 2 was found by the AI system Claude (Claude Opus 5.6, Anthropic) in a review of my work on Abel functions. The proofs, the numerical experiments, the conjecture and the text of this version were also produced by Claude at my request. I take full responsibility for the content.
+\paragraph{Use of artificial intelligence.} The error in versions 1 and 2 was found by the AI system Claude (Claude Opus 5.6, Anthropic) in a review of my work on Abel functions. The theorems, the proofs, the numerical experiments and the text of this version were also produced by Claude at my request. I take full responsibility for the content.
 
 \paragraph{Acknowledgement.} I thank the participants of the Tetration Forum \cite{Forum} for the discussions that led to the first version.
 

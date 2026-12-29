@@ -1,4 +1,4 @@
-"""Truncated Abel systems of f(z) = b^z for 1 < b < e^(1/e), developed at x0, and the conjectured periodic term.
+"""Truncated Abel systems of f(z) = b^z for 1 < b < e^(1/e), developed at x0, and the periodic term of the article.
 
     python3 exponential.py            table for some b, x0
 Needs mpmath and python-flint."""
@@ -70,7 +70,7 @@ if __name__ == "__main__":
     Ns = (27, 40, 60, 90, 120)
     for b, x0, z in (("1.05", "0", "0.5"), ("1.1", "0", "0.5"), ("1.2", "0", "0.5"), ("1.1", "-1", "-0.2"), ("1.1", "0.5", "0.8")):
         B, cols = Base(b, x0), columns(b, x0, max(Ns))
-        print(f"b={b} x0={x0} z={z} lambda={nstr(B.lam, 5)}: N, alpha_N - regular, conjecture, N*(difference)")
+        print(f"b={b} x0={x0} z={z} lambda={nstr(B.lam, 5)}: N, alpha_N - regular, formula, N*(difference)")
         for N in Ns:
             d = polyval(solution(cols, N)[::-1] + [0], mpf(z) - B.x0) - B.regular(mpf(z))
             q = mpc(B.periodic(mpf(z), N)).real

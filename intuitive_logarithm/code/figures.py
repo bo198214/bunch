@@ -50,7 +50,7 @@ def exponential(path):
         reg = B.regular(z)
         d = [float(polyval(solution(cols, N)[::-1] + [0], z) - reg) for N in Ns]
         xs = [10 * 18.0 ** (i / 200) for i in range(201)]
-        a.plot(xs, [float(mpc(B.periodic(z, x)).real) for x in xs], color=C[0], lw=1.6, label="conjecture (no fit)")
+        a.plot(xs, [float(mpc(B.periodic(z, x)).real) for x in xs], color=C[0], lw=1.6, label="formula (no fit)")
         a.plot(Ns, d, "o", color=C[1], ms=4, mec="white", mew=.5, label="truncated system")
         a.axhline(0, color="#666666", lw=.8, zorder=1)
         a.set_xscale("log"); a.set_xticks([10, 20, 50, 100, 200], ["10", "20", "50", "100", "200"]); a.minorticks_off()
