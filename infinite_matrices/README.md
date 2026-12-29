@@ -13,6 +13,7 @@ This directory is about when this converges, and how to cut the system such that
 
 - [Divergence for log and slog](#divergence-for-log-and-slog)
 - [A modified method that converges, for b > e^(1/e)](#a-modified-method-that-converges)
+- [The same for the Julia equation, for b > e^(1/e)](#the-same-for-the-julia-equation)
 
 ## Files
 
@@ -20,11 +21,13 @@ This directory is about when this converges, and how to cut the system such that
 |---|---|
 | `text/intuitive-method-divergence.pdf` | article on the divergence for log and slog (draft) |
 | `text/minimal-norm-convergence.pdf` | article on the modified method (draft) |
-| [`lean`](lean/README.md) | Lean 4 proofs of the divergence and of the theorems on the modified method |
+| `text/minimal-norm-julia.pdf` | supplement: the modified method for the Julia equation (draft, not checked in Lean) |
+| [`lean`](lean/README.md) | Lean 4 proofs of the divergence and of the theorems on the modified method for slog |
 | `code/divergence_log.py` | log: exact checks of the formulas, size of the oscillation |
 | `code/divergence_slog.py` | slog, 1 < b < e^(1/e): truncated systems compared with the formula |
 | `code/divergence_figures.py` | the figures of the article on the divergence |
 | `code/minnorm.py` | the modified method, and a comparison with Kneser's function and with the original methods |
+| `code/minnorm_julia.py` | the modified method for the Julia equation, and the same comparison |
 
 ## Divergence for log and slog
 
@@ -86,7 +89,7 @@ Not proved is that the sums stay bounded for the original methods. Numerically t
 
 The additional unknowns are what makes the proof work: with them the first K equations have a solution that is not much larger than Kneser's function itself. With as many unknowns as equations there is no such choice.
 
-Statements 1 to 3 are proved in Lean 4, see [`lean`](lean/README.md). The numerical observations are not. Both articles are drafts and have not been refereed or checked by another person.
+Statements 1 to 3 are proved in Lean 4, see [`lean`](lean/README.md). The numerical observations are not. The articles are drafts and have not been refereed or checked by another person.
 
 ### Program
 
@@ -134,3 +137,29 @@ S = MinNorm(2, K=40)      # also M=..., s=..., w0=..., accelerated=False
 S.sexp(0.5)               # 1.458781816036…
 S.slog(3)                 # 1.627140789128…
 ```
+
+## The same for the Julia equation
+
+If slog(b^z) = slog(z) + 1, then j = 1/slog' satisfies Julia's equation j(b^z) = ln(b)·b^z·j(z). William Paulsen ([2016](https://doi.org/10.11568/kjm.2016.24.1.81), pp. 86–87, for b = e) sets j(0) = 1, solves the first N equations for N Taylor coefficients of j
+and gets slog by integrating 1/j. He observed numerically that this seems to converge.
+
+The modified method works here, too: the first K equations for M ≥ C·K unknowns, and the solution with the smallest sum |j₁|²·|p|²·1^(2β) + |j₂|²·|p|⁴·2^(2β) + …, now with β between 3/2 − σ and 3/2 + σ. β = 3/2 is possible for every base.
+Proved in [`text/minimal-norm-julia.pdf`](text/minimal-norm-julia.pdf), for exact arithmetic:
+
+1. **The infinite system determines Kneser's function**, all b > e^(1/e): only one solution with j(0) = 1 has a finite infinite sum of this form, and it belongs to Kneser's superlogarithm.
+2. **The modified method converges to Kneser's superlogarithm** for K → ∞, all b > e^(1/e), if M ≥ C·K. C is not known explicitly, and there is no speed of convergence.
+3. **Paulsen's square systems**, e^(1/e) < b < e^(π/2): *if* these sums stay bounded for N → ∞, then the solutions converge to Kneser's superlogarithm. Numerically they do, for b = 2, e, 4 and N up to 160. **Whether they do, and so whether Paulsen's method converges, is open.**
+
+These proofs use the facts on Kneser's function from the article on the modified method. They are **not** formalized in Lean and have not been checked by another person.
+
+```
+$ python3 code/minnorm_julia.py e
+largest distance to Kneser's slog on [w0,b^w0], base e, M = 2 K
+K=  5  s=1.5: 1.2e-04 (norm 4.098836)  N=M=K: 5.3e-06 (norm 4.240118)
+K= 10  s=1.5: 3.7e-07 (norm 4.279161)  N=M=K: 1.4e-08 (norm 4.279213)
+K= 20  s=1.5: 5.9e-09 (norm 4.279216)  N=M=K: 4.6e-11 (norm 4.279218)
+K= 40  s=1.5: 2.0e-10 (norm 4.279218)  N=M=K: 5.0e-13 (norm 4.279218)
+sigma = 4.447, w0 = 0.0
+```
+
+The options `-K`, `--ratio`, `-s` and `--w0` are those of `minnorm.py`. In Python: `MinNormJulia(2, K=40).slog(0.5)`.
