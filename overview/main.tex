@@ -1356,6 +1356,8 @@ The series is used for large $\abs{z}$, and the other values are obtained from $
 the polynomials up to $P_9$ the error of $\rsexp_\eta(\frac{1}{2})$ is about $3\cdot 10^{-14}$ for $n=10$ and $2\cdot 10^{-19}$ for $n=100$, and we get the
 four values above.
 
+The first terms are already in Walker's paper \cite[Lemma 4]{walker:solutions}. For the iterates $a_n=1-f^{[n]}(x)/\rme$, $x<\rme$, and $b_n=f^{[-n]}(x)/\rme-1$, $x>\rme$, he expands $2/a_n$
+and $2/b_n$ up to the order $n^{-2}$, which corresponds to $P_1$, $P_2$ and $P_3$, and uses this to compute the Abel functions. They have the same normalization as here, so his tables contain $x_1$ and $x_3$ as the values at 1 and 3.
 For the sequence of the iterates $f^{[n]}(x)$, $n\to\infty$, at an attracting parabolic fixed point such expansions with polynomials in $\ln(n)$, and also the
 recurrence for the polynomials, were already given by Bencherif and Robin \cite[Théorème 2]{Bencherif:sinus}, who generalize a result of de Bruijn for the sine.
 Kouznetsov's expansion is for the superfunctions with complex argument, at both petals, and is used to compute them.
@@ -2195,7 +2197,7 @@ $\alpha(z)+\theta(\alpha(z))$ is again an analytic Abel function of $f$ for
 every 1-periodic analytic $\theta$) we consider the {\em intuitive} solution of
 the infinite equation system to be the limit of the solutions of the
 square-truncated linear equation systems. To our knowledge the method was
-first described by Walker \cite{walker:solutions}. Robbins \cite{Robbins:solving} found it again, without mentioning Walker's work, for the super-logarithm to every base $b>1$. He
+first described by Walker \cite[Section 4]{walker:solutions}, for base $\rme$ and the development point 0. He remarks that no proof of the convergence is known. Robbins \cite{Robbins:solving} found it again, without mentioning Walker's work, for the super-logarithm to every base $b>1$. He
 obtains the same equations from the demand that the function which is given by a powerseries on $[0,1]$ and continued by the Abel equation is infinitely
 differentiable at 0, and proposes the method also for other functions $f$. In the Tetration Forum the method is discussed since 2007 \cite{Trappmann:robbins}.
 
