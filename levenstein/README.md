@@ -190,6 +190,7 @@ slog(3) = 0.5883379729097581999668600501108809
 
 The programs use the default precision, radii, numbers of samples and stopping rules of the originals. The PARI files are linked,
 not included, because they carry no licence.
+For the same reason `fatou.py` and `kneser.py`, which follow them closely, are not covered by the [licenses of this repository](../README.md#licenses).
 
 | PARI/GP | Python |
 |---|---|

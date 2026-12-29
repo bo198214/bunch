@@ -1,4 +1,6 @@
 name = "ContinuumSum"
+license = "Apache-2.0"
+licenseFiles = ["../../LICENSES/Apache-2.0.txt"]
 defaultTargets = ["ContinuumSum"]
 
 [[require]]

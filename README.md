@@ -42,3 +42,19 @@ The linked READMEs say exactly what is proved, what is checked in Lean and what 
 yourself, follow the [instructions in the Kneser README](kneser/lean/README.md#checking-the-proof-yourself); no knowledge
 of Lean is needed. GitHub also checks all Lean proofs whenever one of them changes ([results](https://github.com/bo198214/bunch/actions/workflows/lean.yml)):
 the check fails if a proof does not compile, contains `sorry` or uses an axiom other than the three standard ones.
+
+## Licenses
+
+Copyright Henryk Trappmann. The parts of this repository have different licenses:
+
+| Part | License |
+|---|---|
+| Lean proofs: everything in the `lean` directories and in `.github` | [Apache 2.0](LICENSES/Apache-2.0.txt) (`Apache-2.0`) |
+| Texts: this README, the READMEs of the methods, and the `.tex` and `.pdf` files in the `text` directories | [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt) (`CC-BY-NC-SA-4.0`) |
+| Other code: the programs in the `code` directories, and the scripts and their data in the `text` directories | [GPL 3](LICENSES/GPL-3.0-or-later.txt) or any later version (`GPL-3.0-or-later`) |
+
+Not covered, so no license is granted here for:
+
+* **`overview`**, text and figures. Dmitrii Kouznetsov is a coauthor and has not yet agreed to a license.
+* **`levenstein/code/fatou.py` and `levenstein/code/kneser.py`.** They follow Sheldon Levenstein's PARI/GP programs closely, and those carry no license.
+  Some of the other programs load `fatou.py` or `kneser.py`, most of them only to compare results.
