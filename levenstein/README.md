@@ -183,6 +183,8 @@ slog(3) = 0.5883379729097581999668600501108809
 
 * `check.py` compares both programs with the output of Levenstein's originals, about a minute. The numbers of passes and terms and the
   radii agree, and the values agree to more than 30 digits.
+* `fixed_points.py` computes the real fixed points of sexp_b, three for b < 1.63532… and one for larger b, and the complex pair
+  into which two of them turn; `--plot fig.png` draws them (needs `matplotlib`). They matter for pentation, the iteration of sexp_b.
 * `defect.py` inserts a result of `fatou.py` into the equations and estimates its error from the violation:
   `python3 code/defect.py 2`. For the theorem behind it see item 3 below.
 
