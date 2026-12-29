@@ -29,6 +29,7 @@ Lean 4, and `code` programs.
 | Directory | Content |
 |---|---|
 | [`kneser`](kneser/lean/README.md) | Kneser's construction of a real analytic Abel function, for all bases b > e^(1/e) |
+| [`kouznetsov`](kouznetsov/README.md) | The Cauchy integral method: Python version, and what can be proved about the convergence of its iteration |
 | [`levenstein`](levenstein/README.md) | Sheldon Levenstein's algorithms, which compute Kneser's function: Python versions and a convergence proof for one of them |
 | [`shishikura`](shishikura/lean/README.md) | Shishikura's existence theorem for Abel functions (perturbed Fatou coordinates), and existence and uniqueness between two fixed points |
 
