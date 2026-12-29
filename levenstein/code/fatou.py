@@ -512,7 +512,11 @@ class Fatou:
 
     def sexp(self, z):
         self._ready()
-        return (self.invabel(self.ctx.convert(z) - self.rslog) - self.k + 1) / self.lnb
+        ctx = self.ctx
+        z = ctx.convert(z)
+        if ctx.im(z) == 0 and ctx.re(z) <= -2:
+            raise ValueError("sexp(x) is not defined for real x <= -2")
+        return (self.invabel(z - self.rslog) - self.k + 1) / self.lnb
 
     def _ready(self):
         if self.rslog is None:
@@ -579,6 +583,10 @@ def main():
     p.add_argument("--sexp", action="append", default=[], help="evaluate sexp here")
     p.add_argument("--slog", action="append", default=[], help="evaluate slog here")
     a = p.parse_args()
+    for z in a.sexp:
+        x = mpmath.mpmathify(z)
+        if x.imag == 0 and x.real <= -2:
+            p.error(f"sexp({z}) is not defined: real arguments must be greater than -2")
     F = Fatou(a.base, a.digits, verbose=True)
     solve = {"iterate": F.iterate, "matrix": F.matrix, "matrix-r": F.matrix_without_theta}
     digits = solve[a.solver]()[0]

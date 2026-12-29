@@ -92,7 +92,8 @@ digits, and `float(x)` or `complex(x)` converts to an ordinary number.
 in Python `0.1` is only correct to 17 digits, so `F.sexp(0.1)` is too; `F.sexp("0.1")` is correct to all digits.
 
 **Where the functions are defined.** On the real line sexp_b(x) exists for x > −2 only, because sexp_b(−1) = 0 and
-sexp_b(−2) = log_b(0). At and below −2 the programs return meaningless numbers and no error. slog_b(x) exists for all real x and
+sexp_b(−2) = log_b(0). For real x ≤ −2 the programs raise a
+`ValueError`; complex arguments such as −3 + 0.5i are allowed. slog_b(x) exists for all real x and
 lies above −2. For complex z, slog_b(z) is one of several possible values.
 
 ### Which program should I use?

@@ -132,6 +132,14 @@ class Kneser:
     def sexp(self, z):
         ctx = self.ctx
         z = ctx.convert(z)
+        if ctx.im(z) == 0 and ctx.re(z) <= -2:
+            raise ValueError("sexp(x) is not defined for real x <= -2")
+        return self._sexp(z)
+
+    def _sexp(self, z):
+        """sexp without the check, for the iterations."""
+        ctx = self.ctx
+        z = ctx.convert(z)
         if ctx.im(z) > 0.87:
             return self.thetaaprx(z)
         if ctx.im(z) < -0.87:
@@ -149,7 +157,7 @@ class Kneser:
         ctx = self.ctx
         n = 2 * terms
         xs = [-1 - ctx.mpf(1) / (2 * n) + ctx.mpf(s) / n + self.shift for s in range(1, n + 1)]
-        vals = [self.isuperf(ctx.mpc(self.sexp(x + self.idelta))) - x for x in xs]
+        vals = [self.isuperf(ctx.mpc(self._sexp(x + self.idelta))) - x for x in xs]
         rot = [ctx.expjpi(-2 * x) for x in xs]
         grow = ctx.exp(2 * ctx.pi * self.idelta.imag)
         out = []
@@ -168,7 +176,7 @@ class Kneser:
         ctx = self.ctx
         pts = [ctx.expjpi(ctx.mpf(2 * s - 1) / (2 * n)) for s in range(1, n + 1)]
         vals = [self.thetaaprx(p + self.centre) if p.imag >= self.idelta.imag
-                else self.sexp(p + self.centre) for p in pts]
+                else self._sexp(p + self.centre) for p in pts]
         rot = [ctx.conj(p) for p in pts]
         out = []
         for s in range(n * 3 // 2):
@@ -229,7 +237,7 @@ class Kneser:
         ctx = self.ctx
         zs = [ctx.mpf(-1) / 2 - ctx.mpf(1) / 74 + ctx.mpf(s) / 37 + self.idelta
               for s in range(1, 38)]
-        return float(-ctx.log(sum(abs(self.sexp(z) - self.thetaaprx(z)) for z in zs) / 37, 2))
+        return float(-ctx.log(sum(abs(self._sexp(z) - self.thetaaprx(z)) for z in zs) / 37, 2))
 
     def iterate(self):
         """loop: repeat until the precision goal is reached, then once more.
@@ -265,7 +273,7 @@ class Kneser:
         if self.verbose:
             print(f"{self.passes:3d}: {bits:7.2f} bits, {len(self.series)} sexp terms, "
                   f"{len(self.theta)} theta terms, "
-                  f"sexp(-0.5) = {self.ctx.nstr(self.sexp(-0.5), 34)}")
+                  f"sexp(-0.5) = {self.ctx.nstr(self._sexp(-0.5), 34)}")
 
     def slog(self, z, est=0):
         """Inverse of sexp by the secant method, est an initial estimate."""
@@ -280,16 +288,16 @@ class Kneser:
             if z < 0:
                 z = ctx.exp(z * self.lnb)
                 shift = -1
-        y = self.sexp(est)
+        y = self._sexp(est)
         err, last = abs(y - z), ctx.mpf(100)
         prev = est + err / 20
-        yprev = self.sexp(prev)
+        yprev = self._sexp(prev)
         steps = 1
         while err > self.tol and (err < last or steps < 3):
             slope = (y - yprev) / (est - prev)
             prev, yprev = est, y
             est = est + (z - y) / slope
-            y = self.sexp(est)
+            y = self._sexp(est)
             last, err = err, abs(y - z)
             steps += 1
         if err > 0.1:
@@ -305,6 +313,10 @@ def main():
     p.add_argument("--sexp", action="append", default=[], help="evaluate sexp here")
     p.add_argument("--slog", action="append", default=[], help="evaluate slog here")
     a = p.parse_args()
+    for z in a.sexp:
+        x = mpmath.mpmathify(z)
+        if x.imag == 0 and x.real <= -2:
+            p.error(f"sexp({z}) is not defined: real arguments must be greater than -2")
     K = Kneser(a.base, a.digits, verbose=True)
     _, bits = K.iterate()
     show = max(5, int(bits * math.log10(2)) - 2)
