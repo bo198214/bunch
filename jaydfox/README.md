@@ -8,12 +8,14 @@ This directory computes tetration to real heights for a real base b > e^(1/e) �
 The method solves one system of linear equations for the Taylor coefficients of slog_b. It is due to Jay D. Fox (jaydfox on
 the Tetration Forum), who published it for b = e in [2007](https://tetrationforum.org/showthread.php?tid=63) and returned to it in
 [2019](https://tetrationforum.org/showthread.php?tid=1203). The program here is a new implementation, and the extension to other bases
-is not his. In the [overview paper](../main.pdf) the method is in the section "Acceleration by the logarithmic singularities".
+is not his. In the [overview paper](../overview/main.pdf) the method is in the section "Acceleration by the logarithmic singularities".
 
 | File | Content |
 |---|---|
 | `code/slog.py` | the method, with and without the acceleration, and a comparison with Kneser's function |
-| `code/check.py` | checks, about a minute |
+| `code/minnorm.py` | a variant for which convergence is proved, see [below](#what-is-proved) |
+| `code/check.py` | checks of `slog.py`, about a minute |
+| `text` | `jaydfox-convergence.pdf`: article on the convergence (draft) |
 
 ## Using the program
 
@@ -118,11 +120,32 @@ differs from Kneser's function by up to 2·10⁻¹⁵. The difference is nearly 
 
 ## What is proved
 
-Nothing about convergence. It is open whether the solutions converge for N → ∞, with or without the acceleration, and whether the limit is Kneser's function. The tables above
-support both, but they are no proof. What is easily proved is that Fox's equations and the form with q are equivalent
-where the sums converge (see the overview paper).
+Let σ = Re(2πi/log λ), which is positive for all bases. The article in `text` proves, for exact arithmetic:
 
-One numerical observation that may help. Let σ = Re(2πi/log λ). If slog is Kneser's function, slog − s still has a singularity of type
+1. **The infinite system determines Kneser's function**, all b > e^(1/e). It has many solutions, but only one whose coefficients satisfy Σ |q_m|² |p|^(2m) m^(2β) < ∞, if
+   β is between ½ − σ and ½ + σ. This solution belongs to Kneser's superlogarithm.
+2. **Convergence with more unknowns than equations**, all b > e^(1/e). Take the first K equations for M ≥ C·K unknowns, and among the solutions the one for which the sum in item 1 is smallest.
+   For K → ∞ this converges to Kneser's superlogarithm, with and (for β < ½) without the acceleration. The constant C is not known explicitly, and the proof gives no speed of convergence.
+3. **Fox's square system**, N equations for N unknowns, e^(1/e) < b < e^(π/2): if the sums in item 1 stay bounded for N → ∞, then the solutions converge to Kneser's superlogarithm.
+   The same is true without the acceleration.
+
+**Not proved** is that the solutions of the square systems, that is the results of `slog.py`, stay bounded. So the convergence of Fox's method itself is open. Numerically the sums are not only bounded, but nearly
+constant (b = 2, e, 4 and N up to 160).
+
+`code/minnorm.py` computes the variant of item 2 with M = 2K, which is a guess for C, and compares it with Kneser's function and with Fox's system:
+
+```
+$ python3 code/minnorm.py e -s 0.5
+largest distance to Kneser's slog on [0,1], base e, M = 2 K
+K=  5  s=0.5: 1.4e-05 (norm 0.040244)  Fox, N=K: 9.9e-07
+K= 10  s=0.5: 1.1e-07 (norm 0.040325)  Fox, N=K: 3.4e-09
+K= 20  s=0.5: 2.8e-09 (norm 0.040326)  Fox, N=K: 2.9e-11
+K= 40  s=0.5: 7.6e-11 (norm 0.040326)  Fox, N=K: 3.1e-13
+```
+
+(`-s` is β.) So the variant is useful for the theory; for computing, `slog.py` is better. The article is a draft that has not been refereed.
+
+One more numerical observation. If slog is Kneser's function, slog − s still has a singularity of type
 (z−p)^(2πi/log λ) at p. The error, fitted by a power N^(−r) for N from 32 to 152 and x0 = 0, has
 
 | Base | σ | r plain | σ − 1 | r accelerated | 2σ − 2 |

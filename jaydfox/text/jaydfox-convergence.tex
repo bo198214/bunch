@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Hp}{\mathbb{H}}\newcommand{\I}{\mathrm{i}}\newcommand{\di}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\X}[1]{\mathcal H_{#1}}
+\DeclareMathOperator{\slog}{slog}\DeclareMathOperator{\dist}{dist}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=3em
+\title{On the convergence of Fox's accelerated system\\ for the superlogarithm}
+\author{Henryk Trappmann and Claude\thanks{AI system (Claude Opus 5.6, Anthropic). See ``Use of artificial intelligence'' for the division of work.}}
+\date{Draft, 29 December 2026. Not refereed.}
+\begin{document}
+\maketitle
+\begin{abstract}
+The intuitive method and its acceleration by Jay D.\ Fox compute the Taylor coefficients of a superlogarithm, $\slog(b^z)=\slog(z)+1$, from the first $N$ of infinitely many linear equations with $N$ unknowns.
+We show that the infinite system has exactly one solution in certain spaces of power series, for every $b>e^{1/e}$, and that this solution is Kneser's function. Two things follow. First,
+if one takes $M\ge CK$ unknowns for $K$ equations, with a constant $C$, and among the solutions the one with the smallest norm, then the results converge to Kneser's superlogarithm for $K\to\infty$. Secondly, the square systems $M=K$ of the original methods
+converge to Kneser's superlogarithm if their solutions are bounded in such a space. Numerically they are bounded, but this remains unproved.
+\end{abstract}
+
+\noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. It has not been refereed.
+
+\section{The equations}
+Let $b>e^{1/e}$, $c=\ln b$ and $f(z)=b^z$. Let $p$ be the fixed point of $f$ with $v:=c\Im p\in(0,\pi)$, let $\lambda=f'(p)=cp$, $\rho=\abs p$ and $a=\Re p$. From $p=e^{\lambda}$ we get $\arg p=v$ and
+\begin{equation}\label{eq:lambda}
+\lambda=\frac{v}{\sin v}e^{\I v},\qquad \abs\lambda>1,\qquad \log\lambda=\ln\abs\lambda+\I v,\qquad \sigma:=\Re\frac{2\pi\I}{\log\lambda}=\frac{2\pi v}{\abs{\log\lambda}^2}>0 .
+\end{equation}
+All functions are considered on the disc $D=\{\abs z<\rho\}$. Since $\abs{f(z)}=e^{c\Re z}$ and $\abs{f(p)}=\rho$,
+\begin{equation}\label{eq:left}
+D\cap f^{-1}(D)=D_-:=\{z\in D\colon\Re z<a\}.
+\end{equation}
+Fox \cite{Fox1,Fox2} splits off the logarithmic singularities of the superlogarithm at $p$ and $\conj p$. Let
+\[ s(z)=\frac{\log(p-z)}{\log\lambda}+\frac{\log(\conj p-z)}{\conj{\log\lambda}},\qquad z\in D, \]
+with the branches that are principal for real $z$. A function $\alpha=s+q$ satisfies Abel's equation $\alpha\circ f=\alpha+1$ on $D_-$ if and only if
+\begin{equation}\label{eq:q} q\circ f-q=R:=1+s-s\circ f\quad\text{on }D_-.\end{equation}
+Choose a real point $w_0$ with $-\rho<w_0<a$. This is possible for every $b>e^{1/e}$, since $a>-\rho$, and then $w_0\in D_-$. For a holomorphic function $q$ on $D$ let
+\[ \Lambda_n(q)=\text{coefficient of }(z-w_0)^n\text{ in }q\circ f-q,\qquad n=0,1,2,\dots,\]
+and let $R_n$ be the coefficients of $R$. As $D_-$ is connected, \eqref{eq:q} is equivalent to the infinite linear system
+\begin{equation}\label{eq:sys}\Lambda_n(q)=R_n,\qquad n\ge0,\end{equation}
+for the Taylor coefficients $q_1,q_2,\dots$ of $q$ at $0$. The coefficient $q_0$ does not occur; we set it to $0$.
+
+\paragraph{Fox's method} uses $w_0=0$, takes the equations $n<N$ and looks for a polynomial $q$ of degree at most $N$. This requires $a>0$, i.e.\ $b<e^{\pi/2}$. (The program \code{slog.py} also works for larger bases, but there $f(0)=1$ is outside $D$ and the
+following does not apply.) The \emph{plain} or \emph{intuitive} method does the same with $s=0$ and $R=1$. That the form \eqref{eq:q} without infinite sums is equivalent to Fox's equations is shown in \cite{main}.
+
+\paragraph{Results.}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.60\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}\toprule
+Statement&Status\\\midrule
+The infinite system has exactly one solution in $\X\beta$, and it belongs to Kneser's superlogarithm (Theorem \ref{thm:unique})&proved, all $b>e^{1/e}$\\
+Convergence with $M\ge CK$ unknowns for $K$ equations and minimal norm, with and without Fox's acceleration (Theorem \ref{thm:conv}, Corollary \ref{cor:plain})&proved, all $b>e^{1/e}$; $C$ not explicit, no rate; exact arithmetic\\
+Convergence of the original square systems \emph{if} their solutions are bounded (Theorem \ref{thm:cond})&proved, $e^{1/e}<b<e^{\pi/2}$\\
+Boundedness of the square systems, their solvability, the observed orders of convergence (section \ref{sec:num})&numerical only\\
+Convergence of the original square systems&open\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Kneser's function on the disc}
+Let $L=\{a+\I y\colon\abs y\le\Im p\}$ be the segment from $\conj p$ to $p$. Then $f(L)$ is the arc $\{\rho e^{\I t}\colon\abs t\le v\}$ of $\partial D$. Let
+$H=\{\Re z\ge a,\abs z\le\rho\}\setminus\{p,\conj p\}$ be the region between them. We use the following facts, proved in \cite[section on Kneser's super-logarithm]{main}. (They are Kneser's construction \cite{Kneser} in another form, and are also formalized in Lean there.)
+\begin{enumerate}
+\item[(K1)] Kneser's Abel function $\Phi$ is holomorphic in a neighborhood of $H$, injective on $H$ with $\Phi'\ne0$, real on the real axis, $\Phi(f(z))=\Phi(z)+1$ for $z$ near $L\setminus\{p,\conj p\}$, and $\bigcup_{k\in\Z}(\Phi(H)+k)=\C$. If $\Phi(z)-\Phi(z')\in\Z$ for $z\ne z'$ in $H$, then one of these points is the image of the other under $f$.
+\item[(K2)] Near $p$ we have $\Phi=\alpha_p+u(e^{2\pi\I\alpha_p})$ on $H$, where $u$ is holomorphic near $0$, $\alpha_p=\log\chi/\log\lambda$, and $\chi$ is the Schr\"oder function, $\chi\circ f=\lambda\chi$, $\chi(z)=(z-p)(1+O(z-p))$. For $z\to p$ in $H$, $\Im\alpha_p\to+\infty$.
+\end{enumerate}
+Moreover $\slog_b=\Phi-\Phi(1)$ is Kneser's superlogarithm. For $\arg\chi$ in a bounded interval,
+\begin{equation}\label{eq:size} \abs{e^{2\pi\I\alpha_p(z)}}=\abs\chi^{\sigma}\exp\Bigl(-\frac{2\pi\ln\abs\lambda}{\abs{\log\lambda}^2}\arg\chi\Bigr)\asymp\abs{z-p}^\sigma,\qquad z\to p. \end{equation}
+
+\begin{lemma}\label{lem:orbit}
+For every $z\in\conj D\setminus\{p,\conj p\}$ there is a $k\ge0$ with $f^{[k]}(z)\in H$ and $f^{[j]}(z)\in\conj D$, $\Re f^{[j]}(z)<a$ for $j<k$.
+\end{lemma}
+\begin{proof}
+If $z\in\conj D$, $\Re z<a$, then $\abs{f(z)}<\rho$. So we have to exclude that $z_k=f^{[k]}(z)$ satisfies $\Re z_k<a$ for all $k$. Let first $\Im z>0$. For $\zeta\in\conj D$ with $\Re\zeta\le a$ we have $c\abs{\Im\zeta}<\pi$: if $a\le0$ then $\abs{\Im\zeta}\le\Im p$, and if $a>0$ then $v<\pi/2$ and
+$c\rho=v/\sin v<\pi/2$. So all $z_k$ are in the upper half plane $\Hp$, and $z_k=\ell(z_{k+1})$ for the principal branch $\ell$ of $\log_b$, which maps $\Hp$ onto the strip $0<\Im\zeta<\pi/c$ and fixes $p$. Let $d$ be the hyperbolic distance of $\Hp$. As $\ell$ is not surjective on $\Hp$, the lemma of
+Schwarz and Pick gives
+\begin{equation}\label{eq:SP} d(\zeta,p)=d(\ell(f(\zeta)),\ell(p))<d(f(\zeta),p)\qquad\text{for }\zeta\in\Hp\cap\conj D,\ \Re\zeta\le a,\ \zeta\ne p. \end{equation}
+So $d(z_k,p)$ is increasing. If it were bounded, the sequence would have a limit point $\zeta\in\Hp$ with $d(\zeta,p)=\lim d(z_k,p)>0$; $f(\zeta)$ would be a limit point, too, with the same distance, in contradiction to \eqref{eq:SP}. So $d(z_k,p)\to\infty$, and as the sequence is bounded in $\C$, $\Im z_k\to0$. On the interval
+$[-\rho,a]$ we have $b^x-x\ge\delta$ with some $\delta>0$. By continuity $\Re f(\zeta)-\Re\zeta\ge\delta/2$ if $\zeta\in\conj D$, $\Re\zeta\le a$ and $\abs{\Im\zeta}$ is small enough. Hence $\Re z_k\to\infty$, a contradiction. For real $z$ the last argument applies directly, and for $\Im z<0$ we conjugate.
+\end{proof}
+
+\begin{lemma}\label{lem:kneser}
+\begin{enumerate}
+\item $\Phi$ continues to a holomorphic function in a neighborhood of $\conj D\setminus\{p,\conj p\}$, and $\Phi\circ f=\Phi+1$ on $D_-$.
+\item (K2) holds on $\{z\colon 0<\abs{z-p}<r, \arg(z-p)\in J\}$ for every bounded interval $J\supseteq\{\arg (z-p)\colon z\in D\}$ and small enough $r$, in the sense that the right side continues $\Phi$ to this sector.
+\item The coefficients of $q^*:=\Phi-s$ at $0$ satisfy $\abs{q^*_m}\le C\rho^{-m}m^{-\sigma-1}$ for $m\ge1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Set $\Phi(z)=\Phi(f^{[k]}(z))-k$ with $k$ from Lemma \ref{lem:orbit}. If $f^{[k]}(z)$ is an interior point of $H$ or lies on $f(L)$, then the same $k$ can be used in a neighborhood of $z$, because $\Phi$ is holomorphic near $H$. If it lies on $L$, then $k$ and $k+1$ give the same value nearby, since Abel's equation holds near $L$. Points with $\Re z<a$, $\abs z=\rho$ are mapped into $D$, so the continuation extends beyond the left arc.
+
+(2) At $p$ the domain $D$ looks like a half plane, and $H$ like a sector with opening angle $v$ which has one side in common with it (the tangent of $f(L)$). Near $p$ the map $f$ is conjugate by $\chi$ to the multiplication by $\lambda$, which rotates by $v$. So near $p$ the numbers $k$ are bounded, and the orbits stay near $p$ until they reach $H$. As both sides of the formula in (K2) satisfy Abel's equation, it holds
+on $D$ near $p$. By \eqref{eq:size} its right side is defined and holomorphic for $\arg\chi$ in any bounded interval if $\abs{z-p}$ is small enough.
+
+(3) In the sector of (2) we have
+\[ q^*(z)=\frac{\log\chi(z)-\log(p-z)}{\log\lambda}+u(0)-\frac{\log(\conj p-z)}{\conj{\log\lambda}}+\bigl(u(e^{2\pi\I\alpha_p(z)})-u(0)\bigr). \]
+The first three terms together are holomorphic at $p$, and the last one is $O(\abs{z-p}^\sigma)$ by \eqref{eq:size}. The same holds at $\conj p$. So $q^*$ is holomorphic in a disc $\abs z<\rho+\varepsilon$ without two small wedges at $p$ and $\conj p$ that point outwards, and Cauchy's formula on the boundary of this region gives the estimate, see
+\cite[Theorem VI.3]{FS}.
+\end{proof}
+
+\section{Uniqueness}
+For $\beta\in\R$ let $\X\beta$ be the Hilbert space of the power series $e(z)=\sum_{m\ge1}e_mz^m$ with
+\[ \norm e_\beta^2=\sum_{m\ge1}\abs{e_m}^2\rho^{2m}m^{2\beta}<\infty. \]
+They converge in $D$. Point evaluations at points of $D$, and hence the $\Lambda_n$, are bounded linear functionals on $\X\beta$.
+
+\begin{theorem}\label{thm:unique}
+Let $b>e^{1/e}$ and $\frac12-\sigma<\beta<\frac12+\sigma$. Then $q^*-q^*(0)$ is the only solution of the infinite system \eqref{eq:sys} in $\X\beta$.
+\end{theorem}
+\begin{proof}
+By Lemma \ref{lem:kneser} (3), $q^*-q^*(0)\in\X\beta$, because $2\beta-2\sigma-2<-1$, and it solves \eqref{eq:q}. Let $e\in\X\beta$ be the difference of two solutions. Then $e\circ f=e$ near $w_0$, and hence on $D_-$.
+
+\emph{$e$ is a function of $\Phi$.} For $z\in H\cap D$ and $k\in\Z$ set $E(\Phi(z)+k)=e(z)$. By (K1) and as $f(L)$ is identified with $L$, this defines $E$ on all of $\C$ without contradiction. $E$ is holomorphic: this is clear at $\Phi(z)+k$ for interior points $z$ of $H$. Near a point of $L\setminus\{p,\conj p\}$ the points $z$ on the left side of $L$ satisfy
+$f(z)\in H\cap D$ and $e(z)=e(f(z))$, $\Phi(z)=\Phi(f(z))-1$, so $E(\Phi(z))=e(z)$ on both sides of $L$. By definition $E(t+1)=E(t)$, thus $E(t)=G(e^{2\pi\I t})$ with $G$ holomorphic on $\C\setminus\{0\}$. By the identity theorem $e=E\circ\Phi$ on $D$.
+
+\emph{Growth.} By the Cauchy--Schwarz inequality
+\begin{equation}\label{eq:growth} \abs{e(z)}^2\le\norm e_\beta^2\sum_{m\ge1}m^{-2\beta}\Bigl(\frac{\abs z}\rho\Bigr)^{2m}=O\bigl((\rho-\abs z)^{-2\tau}\bigr)\end{equation}
+for $\tau=\frac12-\beta$ if $\beta<\frac12$, and for each $\tau>0$ if $\beta\ge\frac12$. So we can choose $0<\tau<\sigma$. As the opening angle of $D$ at $p$ is $\pi>v$, there is a closed interval $I$ of length greater than $v$ such that the sector $\Sigma=\{0<\abs{z-p}<r,\arg(z-p)\in I\}$ is in $D$ and $\rho-\abs z\ge\kappa\abs{z-p}$ on $\Sigma$ with some $\kappa>0$.
+Each $t\in\C$ with sufficiently big imaginary part has the form $t=\Phi(z)+k$ with $z\in\Sigma$, $k\in\Z$. Indeed, by (K2) $\Phi$ is $\alpha_p$ up to a small and invertible change of the coordinate $e^{2\pi\I\alpha_p}$, and adding an integer to $\alpha_p$ changes $\arg\chi$ by a multiple of $v$, so $\arg\chi$ can be brought into the
+interior of $I$; then $\abs\chi$ is small, since $\Im\alpha_p=(\ln\abs\lambda\arg\chi-v\ln\abs\chi)/\abs{\log\lambda}^2$. For $y=e^{2\pi\I t}$ we have $\abs y\asymp\abs{z-p}^\sigma$ by \eqref{eq:size}. Hence
+\[ \abs{G(y)}=\abs{e(z)}=O(\abs{z-p}^{-\tau})=O(\abs y^{-\tau/\sigma}),\qquad y\to0.\]
+As $\tau/\sigma<1$ the singularity of $G$ at $0$ is removable. In the same way, at $\conj p$, $G$ is bounded near $\infty$. So $G$ is constant, $e$ is constant, and $e=0$ because $e(0)=0$.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+The lower bound for $\beta$ is sharp. $\Phi+\epsilon\sin(2\pi\Phi)$ is an Abel function, too, and $\sin(2\pi\Phi)$ has a singularity of type $(z-p)^{-2\pi\I/\log\lambda}$ at $p$. Its coefficients have the size $\rho^{-m}m^{\sigma-1}$, so it is in $\X\beta$ for $\beta<\frac12-\sigma$. For the choice $\beta=\frac12$ the assumption is satisfied for all bases.
+\end{remark}
+
+\section{Convergence with more unknowns than equations}
+For $K\ge1$ and $M\ge K$ let $q^{(K,M)}$ be the polynomial $q$ of degree at most $M$ with $q(0)=0$ which has the smallest norm $\norm q_\beta$ among the solutions of the first $K$ equations
+\begin{equation}\label{eq:K} \Lambda_n(q)=R_n,\qquad 0\le n<K.\end{equation}
+If \eqref{eq:K} is solvable it is unique, and it is computed from a linear system with $K$ unknowns: with $\Lambda_{nm}=\Lambda_n(z^m)$ and weights $\omega_m=\rho^{-2m}m^{-2\beta}$,
+\begin{equation}\label{eq:gram} q^{(K,M)}_m=\omega_m\sum_{n<K}\Lambda_{nm}\mu_n,\qquad \sum_{n'<K}\Bigl(\sum_{m=1}^M\omega_m\Lambda_{nm}\Lambda_{n'm}\Bigr)\mu_{n'}=R_n. \end{equation}
+
+\begin{lemma}\label{lem:rightinverse}
+There is a constant $C_1$, depending on $b$, $\beta$ and $w_0$, such that for all $K\ge 1$ and $g_0,\dots,g_{K-1}\in\C$ there is a polynomial $P$ of degree at most $2K-1$ with $P(0)=0$, $\Lambda_n(P)=g_n$ for $n<K$ and $\norm P_\beta\le C_1^K\max_n\abs{g_n}$.
+\end{lemma}
+\begin{proof}
+Let $w_1=f(w_0)$. As $f$ has no real fixed point, $w_1\ne w_0$. Let $\ell$ be the inverse of $f$ near $w_1$ with $\ell(w_1)=w_0$, $G(z)=\sum_{n<K}g_n(z-w_0)^n$, and let $T$ be the Taylor polynomial of degree $K-1$ at $w_1$ of the function $G(\ell(z))(z-w_0)^{-K}$. Set $P_0(z)=(z-w_0)^KT(z)$. Then $P_0=O((z-w_0)^K)$ at $w_0$ and $P_0-G\circ\ell=O((z-w_1)^K)$ at $w_1$. Hence
+$P_0\circ f-P_0=G+O((z-w_0)^K)$, i.e.\ $\Lambda_n(P_0)=g_n$ for $n<K$. On a fixed circle $\abs{z-w_1}=r$ with $r<\min(w_1,w_1-w_0)$ the function $G(\ell(z))(z-w_0)^{-K}$ is bounded by $C^K\max\abs{g_n}$. By Cauchy's estimate the coefficients of $T$, and hence those of $P_0$ at $0$, have a bound of the same form. The norm of a polynomial of degree $2K-1$
+is at most $C^K$ times its largest coefficient. Finally $P=P_0-P_0(0)$.
+\end{proof}
+
+\begin{theorem}\label{thm:conv}
+Let $b>e^{1/e}$, $-\rho<w_0<a$ and $\frac12-\sigma<\beta<\frac12+\sigma$. There is a constant $C$ such that for each choice of $M(K)\ge CK$ the polynomials $q^{(K,M(K))}$ exist and
+\[ \bigl\lVert q^{(K,M(K))}-(q^*-q^*(0))\bigr\rVert_\beta\to0\qquad(K\to\infty). \]
+In particular $s+q^{(K,M(K))}$, normalized by the value $0$ at $1$ (via Abel's equation if $1\notin D$), converges to Kneser's superlogarithm, uniformly on compact subsets of $D$.
+\end{theorem}
+\begin{proof}
+We write $x=q^*-q^*(0)$ and $x=x_M+t_M$, where $x_M$ is the part of degree at most $M$. Choose $r'>0$ such that the disc $\abs{z-w_0}\le r'$ and its image under $f$ lie in $\abs z\le r$ with $r<\rho$. For $r/\rho<\theta<1$ we have $\abs{t_M(z)}\le C_2\theta^M$ for $\abs z\le r$, so
+$g_n:=\Lambda_n(t_M)$ satisfies $\abs{g_n}\le 2C_2\theta^M r'^{-n}$. Let $P$ be the polynomial of Lemma \ref{lem:rightinverse} for these $g_n$. If $M\ge2K-1$, then $x_M+P$ has degree at most $M$ and
+$\Lambda_n(x_M+P)=\Lambda_n(x)=R_n$ for $n<K$. So $q^{(K,M)}$ exists, and as its norm is minimal,
+\begin{equation}\label{eq:bound} \norm{q^{(K,M)}}_\beta\le\norm{x_M+P}_\beta\le\norm x_\beta+2C_2\,C_1^K\max(1,1/r')^K\theta^M. \end{equation}
+We choose $C\ge2$ such that $C_1\max(1,1/r')\theta^C<1$. Then for $M(K)\ge CK$ the last term tends to $0$.
+
+So the sequence $x^{(K)}=q^{(K,M(K))}$ is bounded in $\X\beta$. Let $\tilde x$ be the weak limit of a subsequence. As $\Lambda_n$ is a bounded functional and $\Lambda_n(x^{(K)})=R_n$ for $K>n$, we have $\Lambda_n(\tilde x)=R_n$ for all $n$. By Theorem \ref{thm:unique} $\tilde x=x$. Hence the whole sequence converges weakly to $x$. By \eqref{eq:bound}
+$\limsup\norm{x^{(K)}}_\beta\le\norm x_\beta$, and thus
+\[\norm{x^{(K)}-x}_\beta^2=\norm{x^{(K)}}_\beta^2-2\Re\langle x^{(K)},x\rangle_\beta+\norm x_\beta^2\]
+tends to $0$. Convergence in $\X\beta$ implies uniform convergence on compact subsets of $D$.
+\end{proof}
+
+\begin{corollary}\label{cor:plain}
+Theorem \ref{thm:conv} also holds without the acceleration, i.e.\ with $s(z)$ replaced by $0$, $R$ by $1$ and $q^*$ by $\Phi$, for $\frac12-\sigma<\beta<\frac12$.
+\end{corollary}
+\begin{proof}
+The coefficients of the function $s(z)$ have the size $O(\rho^{-m}m^{-1})$. So $\Phi-\Phi(0)\in\X\beta$ for $\beta<\frac12$. Everything else is unchanged.
+\end{proof}
+So the intuitive idea, to solve the first equations of the infinite system, does give Kneser's function, if the freedom that is left is used to keep the solution small.
+
+\section{The original square systems}
+\begin{theorem}\label{thm:cond}
+Let $e^{1/e}<b<e^{\pi/2}$ and $w_0=0$. Let $q^{(N)}$ be solutions of Fox's square systems, i.e.\ polynomials of degree at most $N$ with $q^{(N)}(0)=0$ and $\Lambda_n(q^{(N)})=R_n$ for $n<N$, for infinitely many $N$. Suppose that for some $\beta>\frac12-\sigma$
+\begin{equation}\label{eq:stab} \sup_N\norm{q^{(N)}}_\beta<\infty. \end{equation}
+Then $s+q^{(N)}$ converges along these $N$, up to additive constants, to Kneser's superlogarithm, coefficientwise and uniformly on compact subsets of $D$. The same is true for the plain systems.
+\end{theorem}
+\begin{proof}
+We can make $\beta$ smaller, so that $\frac12-\sigma<\beta<\frac12$. As in the previous proof each weak limit of a subsequence is a solution of all equations, and by Theorem \ref{thm:unique} it is $q^*-q^*(0)$. So the sequence converges weakly, hence coefficientwise. As a bounded set in $\X\beta$ is uniformly bounded on compact subsets of $D$, the convergence is
+locally uniform by Montel's theorem. For the plain systems one uses Corollary \ref{cor:plain}.
+\end{proof}
+The condition \eqref{eq:stab} is satisfied, for instance, if $\abs{q^{(N)}_m}\le C\rho^{-m}m^{\kappa}$ for all $N$ and $m$ with a fixed $\kappa<\sigma-1$. Coefficients that grow slowly, relative to $\rho^{-m}$, are allowed.
+
+So for the original methods consistency and the identification of the limit are settled, and only the stability \eqref{eq:stab} is missing. Where the proof of Theorem \ref{thm:conv} fails for them is visible in \eqref{eq:bound}: with $M=K$ there is no freedom left to correct the error $g$ of the truncated solution by a \emph{small} polynomial. The difficulty is near $p$ and $\conj p$. If $\abs q\le1$ on $D$
+for a polynomial of degree $N$, then the only general bound for $q\circ f$ outside $\Re z\le a$ is $(\abs{f(z)}/\rho)^N$, and at the distance $1/N$ from the fixed points the omitted equations have an influence that does not become small with $N$.
+
+\section{Numerical results}\label{sec:num}
+These are not proofs. The reference is Kneser's superlogarithm computed by the program \code{fatou.py} in \code{levenstein/code} \cite{Lev}; the table shows the largest difference on 16 points of $[0,1)$, which is one period. The rectangular systems, computed by the program
+\code{minnorm.py} in \code{jaydfox/code} (option \code{-s} for $\beta$), have $M=2K$. This is a guess, as $C$ is not known explicitly.
+\begin{center}\small
+\begin{tabular}{@{}llrlll@{}}\toprule
+$b$&$w_0$&$K$&$\beta=0$&$\beta=\frac12$&Fox, $N=K$\\\midrule
+$1.5$ & $0$ & 10 & $7.3\cdot10^{-13}$ & $1.3\cdot10^{-12}$ & $2.9\cdot10^{-13}$\\
+ &  & 20 & $6.2\cdot10^{-18}$ & $1.6\cdot10^{-17}$ & $7.0\cdot10^{-18}$\\
+ &  & 40 & $4.5\cdot10^{-23}$ & $1.6\cdot10^{-23}$ & $4.8\cdot10^{-24}$\\
+$2$ & $0$ & 10 & $6.7\cdot10^{-9}$ & $1.8\cdot10^{-9}$ & $1.7\cdot10^{-10}$\\
+ &  & 20 & $5.5\cdot10^{-11}$ & $1.5\cdot10^{-11}$ & $3.9\cdot10^{-13}$\\
+ &  & 40 & $6.5\cdot10^{-13}$ & $9.8\cdot10^{-14}$ & $8.6\cdot10^{-16}$\\
+$e$ & $0$ & 10 & $2.4\cdot10^{-7}$ & $1.1\cdot10^{-7}$ & $3.4\cdot10^{-9}$\\
+ &  & 20 & $1.9\cdot10^{-8}$ & $2.8\cdot10^{-9}$ & $2.9\cdot10^{-11}$\\
+ &  & 40 & $7.0\cdot10^{-10}$ & $7.6\cdot10^{-11}$ & $3.1\cdot10^{-13}$\\
+$10$ & $-0.440$ & 10 & $2.8\cdot10^{-5}$ & $1.0\cdot10^{-5}$ & $8.7\cdot10^{-7}$\\
+ &  & 20 & $7.1\cdot10^{-6}$ & $1.4\cdot10^{-6}$ & $1.6\cdot10^{-8}$\\
+ &  & 40 & $1.2\cdot10^{-6}$ & $1.5\cdot10^{-7}$ & $6.9\cdot10^{-10}$\\
+$100$ & $-0.313$ & 10 & $2.0\cdot10^{-4}$ & $6.2\cdot10^{-5}$ & $4.0\cdot10^{-6}$\\
+ &  & 20 & $6.3\cdot10^{-5}$ & $1.5\cdot10^{-5}$ & $6.1\cdot10^{-7}$\\
+ &  & 40 & $1.9\cdot10^{-5}$ & $3.4\cdot10^{-6}$ & $3.3\cdot10^{-8}$\\
+\bottomrule\end{tabular}\end{center}
+The proved variant converges in the examples, but Fox's system with the same number of equations is more accurate, except for bases near $e^{1/e}$, where the difference is small.
+
+The norms of the solutions of the square systems, for $\beta=0$, i.e.\ in the Hardy space of $D$, are
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+&$N=10$&$N=20$&$N=60$&$N=100$&$N=160$\\\midrule
+$b=2$, accelerated&0.03647093&0.03647093&0.03647093&0.03647093&0.03647093\\
+$b=e$, accelerated&0.04020153&0.04020153&0.04020153&0.04020153&0.04020153\\
+$b=4$, accelerated&0.04358555&0.04358573&0.04358573&0.04358573&0.04358573\\
+$b=e$, plain&1.46305&1.46413&1.47619&1.47981&1.48211\\\bottomrule
+\end{tabular}\end{center}
+So \eqref{eq:stab} seems to hold, and it is the only thing missing for these bases.
+
+A fit of the error of the square systems by a power $N^{-r}$, for $32\le N\le152$ and six bases from $1.8$ to $30$, gives $r\approx\sigma-1$ for the plain and $r\approx2\sigma-2$ for the accelerated method, up to $0.4$ (see the README in \code{jaydfox}). We have no proof for this either.
+
+\section*{Use of artificial intelligence}
+H.~Trappmann asked for an attempt at a proof. The theorems, proofs, programs and the text are by Claude (Anthropic). The proofs have not been checked by another person, nor in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{Fox1} J.~D.~Fox, \emph{Improving convergence of Andrew's slog}, Tetration Forum, 2007, \url{https://tetrationforum.org/showthread.php?tid=63}.
+\bibitem{Fox2} J.~D.~Fox and S.~Levenstein, \emph{Revisiting my accelerated slog solution using Abel matrix inversion}, Tetration Forum, 2019, \url{https://tetrationforum.org/showthread.php?tid=1203}.
+\bibitem{FS} P.~Flajolet and R.~Sedgewick, \emph{Analytic Combinatorics}, Cambridge University Press, 2009.
+\bibitem{Kneser} H.~Kneser, \emph{Reelle analytische L\"osungen der Gleichung $\varphi(\varphi(x))=e^x$ und verwandter Funktionalgleichungen}, J.\ reine angew.\ Math.\ \textbf{187} (1950), 56--67.
+\bibitem{Lev} S.~Levenstein, \emph{fatou.gp}, Tetration Forum, 2015, \url{https://tetrationforum.org/showthread.php?tid=1017}; Python version in the repository.
+\bibitem{main} H.~Trappmann and D.~Kouznetsov, \emph{A bunch of methods for real analytic tetration}, draft, \code{overview/main.pdf} in the repository.
+\end{thebibliography}
+\end{document}
