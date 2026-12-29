@@ -72,9 +72,12 @@ theorem existsUnique_isMin {R : ℕ → ℂ} {K M : ℕ} (h : ∃ q, IsSol f w�
     ∃! q, IsMin f ρ β w₀ R K M q := by
   have hρ := P.pos
   choose L hL using P.exists_LamH β
-  have hcoord : ∀ m : ℕ, Continuous fun x : HS => x m := fun m =>
-    (LinearMap.mkContinuous ⟨⟨fun x : HS => x m, fun _ _ => rfl⟩, fun _ _ => rfl⟩ 1 fun x => by
-      simpa using lp.norm_apply_le_norm two_ne_zero x m : HS →L[ℂ] ℂ).continuous
+  have hcoord : ∀ m : ℕ, Continuous fun x : HS => x m := fun m => by
+    have : LipschitzWith 1 fun x : HS => x m := ?_
+    · exact this.continuous
+    refine LipschitzWith.of_dist_le_mul fun x y => ?_
+    rw [dist_eq_norm, dist_eq_norm, NNReal.coe_one, one_mul]
+    exact lp.norm_apply_le_norm two_ne_zero (x - y) m
   have hcont : ∀ m : ℕ, Continuous fun x : HS => toC ρ β x m := fun m => by
     cases m with
     | zero => exact continuous_const
@@ -85,7 +88,7 @@ theorem existsUnique_isMin {R : ℕ → ℂ} {K M : ℕ} (h : ∃ q, IsSol f w�
     · exact fun h => ⟨h.deg, fun n hn => by rw [hL]; exact h.eqs n hn⟩
     · exact fun h => ⟨rfl, h.1, fun n hn => by rw [← hL]; exact h.2 n hn⟩
   have hclosed : IsClosed S := by
-    rw [hSe]
+    rw [hSe, setOf_and]
     refine IsClosed.inter ?_ ?_
     · simp only [setOf_forall]
       exact isClosed_iInter fun m => isClosed_iInter fun _ => isClosed_eq (hcont m) continuous_const
@@ -186,7 +189,7 @@ theorem approx (hne : f w₀ ≠ w₀) (hd : deriv f w₀ ≠ 0) {x : ℕ → �
     gcongr
     calc (r' ^ n)⁻¹ = (1 / r') ^ n := by rw [one_div, inv_pow]
       _ ≤ B ^ n := by gcongr; exact le_max_right _ _
-      _ ≤ B ^ K := by gcongr; exact hB1
+      _ ≤ B ^ K := by gcongr
   obtain ⟨c, hc, hcdeg, hceq, hcn⟩ := hinv K (Lam f w₀ t) _ (by positivity) hg
   obtain ⟨h1, h2⟩ := hum.add hρ hc
   refine ⟨u + c, ⟨h1.1, fun m hm => ?_, fun n hn => ?_⟩, h2.trans (add_le_add hunrm (hcn.trans ?_))⟩
@@ -197,7 +200,7 @@ theorem approx (hne : f w₀ ≠ w₀) (hd : deriv f w₀ ≠ 0) {x : ℕ → �
       rw [← pow_mul]; exact pow_le_pow_of_le_one hθ0 hθ1.le hM
     calc C₁ ^ K * (2 * (S * θ ^ M) * B ^ K) ≤ C₁ ^ K * (2 * (S * (θ ^ C) ^ K) * B ^ K) := by gcongr
       _ = 2 * S * (C₁ * B * θ ^ C) ^ K := by rw [mul_pow, mul_pow]; ring
-      _ ≤ _ := by gcongr
+      _ ≤ 2 * S * (1 / 2) ^ K := by gcongr
 
 /-- **Convergence, general form.** -/
 theorem conv_abstract (hne : f w₀ ≠ w₀) (hd : deriv f w₀ ≠ 0)
@@ -319,6 +322,7 @@ theorem locUnif_of_coeff {ρ β C : ℝ} (hρ : 0 < ρ) {ι : Type*} {l : Filter
     obtain ⟨d1, d2⟩ := hb _ c1 r₂ hr₂.le h2
     have d3 := (d1.le_tsum m fun j _ => by positivity).trans d2
     have d4 : ‖q i m - x m‖ * r₂ ^ m ≤ D := by
+      rw [Pi.sub_apply] at d3
       refine d3.trans ?_
       rw [hD]; gcongr
     rw [Real.norm_of_nonneg (by positivity)]
@@ -334,13 +338,13 @@ theorem locUnif_of_coeff {ρ β C : ℝ} (hρ : 0 < ρ) {ι : Type*} {l : Filter
   rw [tsum_zero] at hlim
   rw [Metric.tendstoUniformlyOn_iff]
   intro ε hε
-  filter_upwards [hlim.eventually (gt_mem_nhds hε), hq] with i hi ⟨a1, -⟩ z hz
+  filter_upwards [hlim.eventually (gt_mem_nhds hε), hq] with i hi ⟨a1, _⟩ z hz
   have hz : ‖z‖ ≤ r := by simpa using hz
   have c1 := (a1.sub hρ hx).1
   rw [dist_comm, dist_eq_norm, ← ev_sub hρ a1 hx (hz.trans_lt hr)]
   refine ((norm_ev_le (c1.summable hρ (norm_nonneg z) (hz.trans_lt hr))).trans ?_).trans_lt hi
   refine (c1.summable hρ (norm_nonneg z) (hz.trans_lt hr)).tsum_le_tsum (fun m => ?_)
     (c1.summable hρ hr0 hr)
-  gcongr
+  rw [Pi.sub_apply]; gcongr
 
 end InfMat
