@@ -22,13 +22,13 @@ Needs Python 3 and `numpy`; `--compare` and `--table` also need `mpmath`. It wor
 
 ```
 $ python3 code/continuum_sum.py 2 --sexp 0.5 --compare
-T = 64, N = 321, 14 steps, no damping needed
-|F(1/2) - b^F(-1/2)| = 8.6e-09
+T = 64, N = 321, 23 steps, no damping needed
+|F(1/2) - b^F(-1/2)| = 8.5e-09
 sexp(0.5) = 1.45878182
-largest distance to Kneser's sexp on [-1/2,1/2]: 4.0e-09
+largest distance to Kneser's sexp on [-1/2,1/2]: 3.9e-09
 ```
 
-The second line of the output is an indication of the error, not a bound. The number of steps can differ a little from run to run, because the iteration ends when only rounding errors are left. In Python: `from continuum_sum import ContinuumSum`, then `ContinuumSum(2).sexp(0.5)`.
+The second line of the output is an indication of the error, not a bound. The number of steps and the last digits of the errors can differ between computers, because the iteration ends when only rounding errors are left. In Python: `from continuum_sum import ContinuumSum`, then `ContinuumSum(2).sexp(0.5)`.
 
 | Option | Meaning |
 |---|---|
