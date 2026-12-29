@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=5em
+\title{Fox's accelerated system for the superlogarithm}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+This text contains the proofs for two statements about Jay D.~Fox's acceleration \cite{Fox1,Fox2} of the intuitive method: which polynomial it computes, and which singularity remains. The method itself and numerical results
+are described in the README of the directory \code{jaydfox} and in the section ``Acceleration by the logarithmic singularities'' of the overview paper \cite{main}. The convergence of the method is open. What can be proved about it is in \cite{MN}.
+
+\section*{The equations}
+The coefficient of $x^n$ of a power series $g$ is denoted by $g_{:n}$. Let $f$ be holomorphic at $0$, let $p$ be a non-real fixed point of $f$ with the multiplier $\lambda=f'(p)$, and
+\begin{equation}\label{eq:logs}
+  s(z)=\frac{\log(1-z/p)}{\log\lambda}+\frac{\log(1-z/\bar p)}{\log\bar\lambda},\qquad
+  s_{:m}=-2\Re\Bigl(\frac1{m\,p^m\log\lambda}\Bigr),\quad m\ge1.
+\end{equation}
+Inserting a power series $\alpha$ into Abel's equation $\alpha(f(x))=\alpha(x)+1$ gives the equations $\sum_{m\ge1}(f^m{}_{:n}-\delta_{mn})\alpha_{:m}=\delta_{0n}$, $n\ge0$. Fox sets $\alpha^{(N)}_{:m}=s_{:m}$ for $m>N$ and solves the remaining $N\times N$ system
+\begin{equation}\label{eq:system}
+  \sum_{m=1}^N(f^m{}_{:n}-\delta_{mn})\,\alpha^{(N)}_{:m}=\delta_{0n}-\sum_{m=N+1}^\infty(f^m{}_{:n}-\delta_{mn})\,s_{:m},\qquad0\le n\le N-1.
+\end{equation}
+
+\begin{proposition}\label{prop:residue}
+  Let $|f(0)|<|p|$. Then $\alpha^{(N)}$ is a solution of \eqref{eq:system} if and only if $\alpha^{(N)}_{:m}=s_{:m}+q_{:m}$,
+  $1\le m\le N$, for a polynomial $q$ of degree at most $N$ with
+  \begin{equation}\label{eq:residue}
+    (q\circ f-q)_{:n}=(1+s-s\circ f)_{:n},\qquad0\le n\le N-1.
+  \end{equation}
+\end{proposition}
+\begin{proof}
+  The power series of $s$ converges for $|z|<|p|$. As $|f(0)|<|p|$ the composition $s\circ f$ is holomorphic at $0$ and
+  $\sum_{m\ge1}(f^m{}_{:n}-\delta_{mn})s_{:m}=(s\circ f-s)_{:n}$. Subtracting this from \eqref{eq:system} leaves
+  $\sum_{m=1}^N(f^m{}_{:n}-\delta_{mn})q_{:m}=\delta_{0n}-(s\circ f-s)_{:n}$, which is \eqref{eq:residue}.
+\end{proof}
+So one can solve for the coefficients of $q=\alpha-s$ directly, without an infinite sum. The right side of \eqref{eq:residue} has, for the
+appropriate branches of the logarithm, no singularity at $p$: we have $(f(z)-p)/(z-p)\to\lambda$ for $z\to p$, thus the logarithmic
+singularities of $s$ and $s\circ f$ cancel, and the value at $p$ is $1-1=0$. The same is true at $\bar p$.
+
+For $f(x)=b^x$, $b>e^{1/e}$, and its primary fixed point $p$ we have $f(0)=1$, and the condition $|p|>1$ is satisfied for $b<e^{\pi/2}$ only, since
+$p=i$ for $b=e^{\pi/2}\approx4.81$. For bigger bases one has to choose a different development point, or to use \eqref{eq:residue}
+with a suitable branch of $s\circ f$ as definition.
+
+\section*{The remaining singularity}
+\begin{proposition}\label{prop:remaining}
+  Let $f(x)=b^x$, $b>e^{1/e}$, let $\Phi$ be Kneser's super-logarithm and $q=\Phi-s$. Near $p$, on the side of the disk $|z|<|p|$, $q$ is the sum of a function that is holomorphic at $p$ and of a power series without
+  constant term in $e^{2\pi i\alpha_p}=\chi^{2\pi i/\log\lambda}$, where $\chi$ is the Schr\"oder function at $p$ and $\alpha_p=\log\chi/\log\lambda$. So $q$ has at $p$ only algebraic singularities, of type $(z-p)^{2\pi ik/\log\lambda}$, $k\ge1$.
+\end{proposition}
+\begin{proof}
+  By \cite[Theorem 4]{kneser} $\Phi=\alpha_p+u(e^{2\pi i\alpha_p})$ up to a constant near $p$, with a power series $u$; for the whole disk see \cite[Lemma 2]{MN}. As $\chi$ has a simple zero at $p$, $\alpha_p-\log(1-z/p)/\log\lambda$ is holomorphic at $p$,
+  and so is the second term of $s$.
+\end{proof}
+For $b=e$ the exponent for $k=1$ is $2\pi i/p\approx4.447+1.058i$. That some algebraic singularity remains was observed by Fox \cite{Fox2}. So the acceleration does not increase the
+radius of convergence, the coefficients of $q$ only decrease by a power of $m$ faster than those of $\Phi$: they are $O(|p|^{-m}m^{-\sigma-1})$ with $\sigma=\Re(2\pi i/\log\lambda)$ \cite[Lemma 2]{MN}, those of $\Phi$ are only $O(|p|^{-m}m^{-1})$.
+
+\begin{thebibliography}{9}
+\bibitem{Fox1} J.~D.~Fox, \emph{Improving convergence of Andrew's slog}, Tetration Forum, 2007, \url{https://tetrationforum.org/showthread.php?tid=63}.
+\bibitem{Fox2} J.~D.~Fox and S.~Levenstein, \emph{Revisiting my accelerated slog solution using Abel matrix inversion}, Tetration Forum, 2019, \url{https://tetrationforum.org/showthread.php?tid=1203}.
+\bibitem{kneser} \emph{Kneser's real analytic Abel function: proof and formalization}, \code{kneser/text/kneser.pdf} in \url{https://github.com/bo198214/bunch}.
+\bibitem{MN} H.~Trappmann and Claude, \emph{Convergence of a modified intuitive method for the superlogarithm}, draft, \code{infinite_matrices/text/minimal-norm-convergence.pdf} in the same repository.
+\bibitem{main} H.~Trappmann and D.~Kouznetsov, \emph{A bunch of methods for real analytic tetration}, draft, \code{overview/main.pdf} in the same repository.
+\end{thebibliography}
+\end{document}

@@ -18,8 +18,9 @@ We feature different (mostly underexplored) methods for non-integer
 iteration that accumulated over the past decades and
 centuries. We show their relation if known and test them by
 application to exponentials. 
-We prove that the matrix power iteration, when applied to a fixed point, is the
-(classic) regular iteration at that fixed point.
+The matrix power iteration, when applied to a fixed point, is the
+(classic) regular iteration at that fixed point. Proofs that belong to one of the methods that are treated in
+a separate text are given there and only cited here.
 \end{abstract}
 
 \section{Introduction}
@@ -1431,20 +1432,7 @@ associated matrices, the so called Carleman matrices:
   For formal powerseries $f$ and $g$ with $g_0=0$ we have 
   $\carl{f\circ g}=\carl{f}\carl{g}$
 \end{wellknown}
-\begin{proof}
-  Look at formula for powerseries composition
-  \eqref{eq:powerseries:composition} and apply the formula for
-  powerseries powers \eqref{eq:powerseries:power} while noticing that
-  ${g^k}_i=0$ for $i<k$ because $g_0=0$: 
-  \begin{align*}
-    {(f\circ g)^m}_{:n} &= \sum_{n_1+\dots+n_m=n} \left(\sum_{k=0}^{n_1}
-      {f}_{:k} {g^k}_{:n_1} \right)\dotsm \left(\sum_{k=0}^{n_m} {f}_{:k}
-      {g^k}_{:n_m}\right)\\
-      &= \sum_{k=0}^n \left(\sum_{k_1+\dots+k_m=k} f_{:k_1}\dotsm
-        f_{:k_m}\right) {g^k}_{:n} = \sum_{k=0}^n {f^m}_{:k} {g^k}_{:n}
-%\left(\sum_{n_1+\dots+n_k=n} g_{n_1}\dotsm g_{n_k}\right)
-  \end{align*}
-\end{proof}
+The proofs for this section are in \cite{Trappmann:matrix}.
 
 \subsection{Holomorphic Functions on Matrices}
 The most obvious way to apply a holomorphic function $f(z)=f_{:0} +
@@ -1534,14 +1522,6 @@ powers of a a square matrix.
 \begin{proposition}\label{prop:matrixpower:exponents}
   $A^{1;k}=A$ and $A^{v+w;k} = A^{v;k} A^{w;k}$ for all complex $v,w$ and integer $k$.
 \end{proposition}
-\begin{proof}
-  Let $f_{w;k}(z)=z^{w;k}=\exp(({\log}(z)+2\pi i k)w)$ then
-  $f_{v+w;k}(z)=z^{v+w;k}=\exp((\log(z)+2\pi i k)(v+w))=z^{v;k}
-  z^{w;k}=f_{v;k}(z)f_{w;k}(z)$ and
-  further
-  $A^{v+w;k}=f_{v+w;k}(A)=(f_{v;k}f_{w;k})(A)=f_{v;k}(A)f_{w;k}(A)=A^{v;k}A^{w;k}$
-  by \eqref{eq:matrix:function:multiplication}.
-\end{proof}
 \subsection{Matrix Power Iteration as Extension of Regular Iteration}
 
 \newcommand{\matit}[3]{{#1}^{\mathfrak{M}#2:#3}}
@@ -1574,62 +1554,20 @@ powers of a a square matrix.
   of the power is chosen that has the value $(\lambda^{w;k})^i$, $i\ge 0$. In both cases the
   matrix power is the Carleman matrix of the regular iterate.
 \end{proposition}
-\begin{proof}
-  The Carleman matrix $A=\carl{f}$ is upper triangular with the diagonal
-  $1,\lambda,\lambda^2,\dots$. For upper
-  triangular matrices $S$ and $T$ we have $(TS)|_N=(T|_N)(S|_N)$,
-  that's why we can calculate with the infinite upper triangular
-  matrices as with finite matrices. Let $A^w$ be the matrix power with the described
-  branches. For $\lambda>0$ and $k=0$ this is $A^{w;0}$, because then
-  $(\lambda^i)^w=(\lambda^w)^i$. As in \propref{prop:matrixpower:exponents} we have
-  $A^1=A$ and $A^{v+w}=A^vA^w$. Let $\beta^w$ be the powerseries with the coefficients in row 1 of $A^w$.
+The proof is in \cite[Proposition 3]{Trappmann:matrix}. It uses that the entries of the matrix power are polynomials in $\lambda^{w;k}$, or in $w$ if $\lambda=1$, so
+that it is sufficient to consider natural $w$.
 
-  {\em $A^w$ is the Carleman matrix of $\beta^w$.} By \eqref{eq:powerseries:power} we have to
-  show for all $m,n\ge 0$ that
-  \begin{align}\label{eq:matit:carleman}
-    (A^w)_{m,n} = \sum_{n_1+\dots+n_m=n} (A^w)_{1,n_1}\dotsm (A^w)_{1,n_m}.
-  \end{align}
-  For $w\in\N_0$ this is true because $A^w=\carl{f^{[w]}}$. Consider the case $\lambda\neq 1$. The
-  numbers $\lambda^i$, $i\ge 0$, are pairwise different, since
-  $\lambda^i=\lambda^j$ with $i<j$ would imply $\lambda^{j-i+1}=\lambda$. So $A|_N$ is diagonalizable, and the entries of
-  $A^w$ are polynomials in $s=\lambda^{w;k}$ whose coefficients do not depend on $w$. Hence for given $m,n$ both sides
-  of \eqref{eq:matit:carleman} are polynomials in $s$. They are equal for
-  $s=\lambda^w$, $w\in\N_0$, i.e.\ for infinitely many values, so they are equal for all $s$. In the case
-  $\lambda=1$ the matrix $A|_N-I$ is nilpotent and
-  \begin{align*}
-    (A|_N)^w = \sum_{n=0}^{N-1} \binom{w}{n} (A|_N-I)^n.
-  \end{align*}
-  So both sides of \eqref{eq:matit:carleman} are polynomials in $w$, which are equal
-  for all $w\in\N_0$ and hence for all $w$.
-
-  {\em $\beta$ is the regular iteration.} We have $\beta^1=f$, and
-  $\carl{\beta^{v+w}}=A^{v+w}=A^vA^w=\carl{\beta^v}\carl{\beta^w}=\carl{\beta^v\circ\beta^w}$ gives
-  $\beta^{v+w}=\beta^v\circ\beta^w$. So $\beta$ is a $\C$-iteration of $f$. In the case
-  $\lambda\neq 1$ the first coefficient of $\beta^w$ is $\lambda^{w;k}$, and $\beta$ is the regular
-  iteration by \propref{wk:iteration:powerseries:non-parabolic:complex}. In the
-  case $\lambda=1$ the first coefficient is 1 and the coefficients are
-  polynomials in $w$, and $\beta$ is the regular iteration by
-  knowledge \ref{wk:iteration:powerseries:parabolic}.
-\end{proof}
 The choice of the branches matters. If we would take the same branch $z^{w;k}$ with $k\neq 0$ for all
 eigenvalues, then the entry $(0,0)$ of the matrix power would be $1^{w;k}=e^{2\pi\I kw}$, which is not 1 unless $kw\in\Z$. 
 So the matrix power would not be a Carleman matrix. 
 
-\paragraph{Matrix logarithm.} In the situation of \propref{prop:matit} the matrix
-$L=\left.\frac{\partial A^w}{\partial w}\right|_{w=0}$ is a logarithm of $A$ and $A^w=\exp(wL)$. Row 1 of $L$ consists
-of the coefficients of
-$j=\left.\frac{\partial\beta^w}{\partial w}\right|_{w=0}$. This is the iterative logarithm of $f$ up to a constant
-factor:
+\paragraph{Matrix logarithm.} In the situation of \propref{prop:matit} the matrix power is $\exp(wL)$ with a logarithm $L$ of $\carl{f}$. Row 1 of $L$ consists
+of the coefficients of the iterative logarithm of $f$ up to a constant factor:
 \begin{align*}
-  j=c\cdot\logit[f],\quad c=\begin{cases}\log(\lambda)+2\pi\I k&\lambda\neq 1\\ f_N &\lambda=1.\end{cases}
+  L_{m,n} = m\, j_{n-m+1},\quad
+  j=c\cdot\logit[f],\quad c=\begin{cases}\log(\lambda)+2\pi\I k&\lambda\neq 1\\ f_N &\lambda=1,\end{cases}
 \end{align*}
-For differentiating $\beta^w\circ f=f\circ\beta^w$ by $w$ at $w=0$ gives the Julia
-equation $j\circ f=f'\cdot j$, and $c$ is the first non-zero coefficient of $j$. The other rows of $L$ are
-obtained by differentiating $(\beta^w)^m$, which gives $m x^{m-1}j(x)$, i.e.
-\begin{align*}
-  L_{m,n} = m\, j_{n-m+1},
-\end{align*}
-where $j_i=0$ for $i\le 0$. So the matrix logarithm of the Carleman matrix corresponds to the iterative logarithm.
+where $j_i=0$ for $i\le 0$, and $f_N$ is the first non-zero coefficient of $f(x)-x$. So the matrix logarithm of the Carleman matrix corresponds to the iterative logarithm \cite{Trappmann:matrix}.
 
 \paragraph{Dependence on the development point.} If $f$ is not developed at a fixed point, i.e.\ if one considers $x\mapsto f(x+x_0)-x_0$ with
 $f(x_0)\neq x_0$, then the Carleman matrix is not triangular and nothing of the above applies. Suppose that $f$ has
@@ -1886,97 +1824,30 @@ shifts \cite[§5]{Kneser:Reelle}. We follow a variant that uses the whole strip
 \begin{align*}
   \Sigma=\{z\in\C\colon 0<\Im(z)<\Im(p)\}.
 \end{align*}
-Its proof is completely formalized in Lean for all bases $b>\eta$.\footnote{Directory \texttt{kneser/lean} of
-\url{https://github.com/bo198214/bunch}, with a description of the differences to Kneser's
-article in \texttt{kneser/text}.}
+The complete proof for all bases $b>\eta$ is in \cite{Trappmann:kneser}, with a description of the differences to Kneser's
+article. It is also formalized in Lean.\footnote{Directory \texttt{kneser/lean} of
+\url{https://github.com/bo198214/bunch}.} Here we only describe the steps.
 
 \paragraph{Regular Abel function.} Let $\mathbb{H}$ be the upper halfplane. The principal
-branch $\log_b$ maps $\mathbb{H}$ injectively into the strip $0<\Im(z)<\pi/\ln(b)$, which contains $p$. So by the Schwarz lemma
-$\log_b^{[n]}\to p$ locally uniformly on $\mathbb{H}$ and $\abs{\lambda}>1$. The
+branch $\log_b$ maps $\mathbb{H}$ injectively into itself, and $\log_b^{[n]}\to p$ locally uniformly on $\mathbb{H}$. We have $\abs{\lambda}>1$, and the
 Schröder function
 \begin{align*}
   \chi(z)=\lim_{n\to\infty}\lambda^n(\log_b^{[n]}(z)-p)
 \end{align*}
-is holomorphic and, as a non-constant limit of injective functions, injective on $\mathbb{H}$, and
-$\chi(\log_b(z))=\lambda^{-1}\chi(z)$. To choose a branch of its logarithm consider
+is holomorphic and injective on $\mathbb{H}$ with $\chi(\log_b(z))=\lambda^{-1}\chi(z)$. On $\Sigma$ one can choose a branch of $\log(\chi)$ such that
 \begin{align*}
-  g(z)=\frac{\log_b(z)-p}{z-p}=\frac{1}{\ln(b)}\int_0^1\frac{dt}{p+t(z-p)},\quad g(p)=\frac{1}{\lambda}.
+  \alpha(z)=\frac{\log\chi(z)}{\log(\lambda)}
 \end{align*}
-As $\Im(1/\zeta)<0$ for $\zeta\in\mathbb{H}$ we have $\Im(g(z))<0$ on $\mathbb{H}$, thus with the principal
-logarithm $-\pi<\Im(\log(g(z)))<0$. By $\chi(z)=(z-p)\prod_{j=0}^\infty\lambda\, g(\log_b^{[j]}(z))$ we can set
-\begin{align*}
-  \log\chi(z)=\log(z-p)+r(z),\quad r(z)=\sum_{j=0}^\infty\left(\log(g(\log_b^{[j]}(z)))+\log(\lambda)\right),\quad
-  \alpha(z)=\frac{\log\chi(z)}{\log(\lambda)}.
-\end{align*}
-Here $r$ is holomorphic on $\mathbb{H}$ with $r(p)=0$, and $\alpha$ is holomorphic and injective on $\Sigma$, where
-$-\pi<\Im(\log(z-p))<0$.
-
-\begin{lemma}\label{lem:kneser:orbit}
-  Let $z,w\in\Sigma$ and $n\in\N_0$. Then $\alpha(w)=\alpha(z)+n$ if and only if $w=\exp_b^{[n]}(z)$ and
-  $\exp_b^{[j]}(z)\in\Sigma$ for $0\le j\le n$.
-\end{lemma}
-\begin{proof}
-  Let $w_j=\log_b^{[j]}(w)$ and $s_j=\log(w-p)+\sum_{i=0}^{j-1}\log(g(w_i))$. Then $e^{s_j}=w_j-p$, the sequence
-  $\Im(s_j)$ is strictly decreasing with steps smaller than $\pi$, and
-  \begin{align}\label{eq:kneser:lift}
-    s_j+r(w_j)=\log\chi(w)-j\log(\lambda).
-  \end{align}
-  Let $\alpha(w)=\alpha(z)+n$. By \eqref{eq:kneser:lift} $s_n+r(w_n)=\log\chi(z)$. Hence $\chi(w_n)=\chi(z)$ and $w_n=z$. It follows that
-  $s_n=\log(z-p)$, so $\Im(s_n)>-\pi$. As $\Im(s_0)<0$, we have $-\pi<\Im(s_j)<0$, which means $w_j\in\Sigma$, for $0\le j\le
-  n$. Further $w_j=\exp_b^{[n-j]}(z)$.
-
-  For the other direction it is sufficient to consider $n=1$. As $\Im(z)<\pi/\ln(b)$ we have $w_1=\log_b(w)=z$. The number $e^{s_1}=z-p$
-  has negative imaginary part and $-2\pi<\Im(s_1)<0$, hence $\Im(s_1)>-\pi$ and $s_1=\log(z-p)$. So
-  \eqref{eq:kneser:lift} gives $\alpha(z)=\alpha(w)-1$.
-\end{proof}
+is injective, and $\alpha(w)=\alpha(z)+n$ with $n\ge 0$ if and only if $w=\exp_b^{[n]}(z)$ and the orbit from $z$ to $w$ stays in $\Sigma$.
 
 \paragraph{The region.} Let $q(z)=e^{2\pi\I\alpha(z)}$ and
 \begin{align*}
   W=q(\Sigma)\cup\{0\},\qquad P=\{\zeta\in\C\colon e^{2\pi\I\zeta}\in W\}=\bigcup_{k\in\Z}(\alpha(\Sigma)+k).
 \end{align*}
-The point $0\in W$ corresponds to the fixed point $p$.
+The point $0\in W$ corresponds to the fixed point $p$. The set $W$ is open and connected, each holomorphic function without zeros on $W$ has a holomorphic logarithm, and if
+$z\in\Sigma$ tends to a real point then $q(z)$ leaves each compact subset of $W$.
 
-\begin{lemma}\label{lem:kneser:region}
-  \begin{enumerate}
-  \item $W$ is open and connected, and $q(z)\to 0$ for $z\to p$ in $\Sigma$.
-  \item Each holomorphic function without zeros on $W$ has a holomorphic logarithm.
-  \item If $z\in\Sigma$ tends to a real point then $q(z)$ leaves each compact subset of $W$. In particular $W\neq\C$.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  1. We have $\Im(\alpha(z))=(x\Im(\log\chi(z))-y\Re(\log\chi(z)))/\abs{\log(\lambda)}^2\to\infty$ for $z\to p$ in $\Sigma$. As $r(p)=0$, the image of $\Sigma$ under $\log\chi$
-  contains for each $\eps>0$ a half-strip $\Re(\zeta)<R$, $-\pi+\eps<\Im(\zeta)<-\eps$. Since $0<y<\pi$ we can choose
-  $\eps$ such that the height of the half-strip is bigger than $y$. Then each $\zeta$ with $\Im(\zeta/\log(\lambda))$ big enough can be moved into it by an integer multiple of
-  $\log(\lambda)$. So $W$ contains a neighborhood of 0. Finally $q$ is an open map and $\Sigma$ is connected. 
-
-  2. Let $F$ be holomorphic without zeros on $W$. As $\Sigma$ is convex, there is a holomorphic $f$ on $\Sigma$ with $e^f=F\circ q$. The set
-  \begin{align*}
-    \{w\in\Sigma\colon\log_b(w)\in\Sigma\}=\{w\in\Sigma\colon\arg(w)<y\}
-  \end{align*}
-  is convex and has $p$ as a boundary point. On this set $f(\log_b(w))-f(w)$ has values in $2\pi\I\Z$, so it is constant. For $w\to p$ both terms have the
-  same limit, because $F(0)\neq 0$, so the constant is 0. By lemma
-  \ref{lem:kneser:orbit} $f(z)$ depends only on $q(z)$, i.e.\ $f=\tilde{f}\circ q$. The function $\tilde{f}$ is
-  holomorphic on $W\setminus\{0\}$, bounded near 0, and hence holomorphic on $W$ with $e^{\tilde{f}}=F$.
-
-  3. First we show that for each $w\in\Sigma$ there is an $n$ with $\Im(\exp_b^{[n]}(w))>\Im(p)$. Assume that $w_n=\exp_b^{[n]}(w)$ satisfies
-  $\Im(w_n)\le\Im(p)$ for all $n$. Then $\Im(w_n)>0$ for all $n$, and 
-  \begin{align*}
-    \Im(w_{n+1})=b^{\Re(w_n)}\sin(\Im(w_n)\ln(b))\ge b^{\Re(w_n)}\ln(b)\,\frac{\sin(y)}{y}\Im(w_n).
-  \end{align*}
-  So there is an $M$ such that $\Re(w_n)\ge M$ implies $\Im(w_{n+1})\ge 2\Im(w_n)$ and, because $\sin(\Im(w_n)\ln(b))$ and then also
-  $\Im(w_n)$ is small, $\Re(w_{n+1})\ge\Re(w_n)+1$. Then $\Im(w_n)$ would be unbounded, hence $\Re(w_n)<M$ for all $n$. Thus $\abs{w_{n+1}}<b^M$, and
-  there is a limit point $x_0$. If $x_0\in\mathbb{H}$ then $w=\log_b^{[n]}(w_n)$ would imply
-  $w=p$. If $x_0\in\R$ then $\exp_b^{[j]}(x_0)$ is a limit point for each $j$, but it is bigger than $M$ for big $j$, because $\exp_b$ has no real fixed point. Both is impossible.
-
-  Now assume that $z_k\in\Sigma$ tends to $x_0\in\R$ while $q(z_k)$ tends to a point of $W$. This point is $q(w)$ with $w\in\Sigma$, or 0, then let $w=p$. By
-  the first part there are $w_k\in\Sigma$ with $w_k\to w$ and $q(w_k)=q(z_k)$. By lemma \ref{lem:kneser:orbit} we have, after choosing a subsequence, one of two cases.
-  If $z_k=\log_b^{[n_k]}(w_k)$, then the limit points of $z_k$ are $p$ or 
-  $\log_b^{[n]}(w)$ for some $n$, which are not real. If $z_k=\exp_b^{[n_k]}(w_k)$ with the orbit inside $\Sigma$, then $n_k$ is
-  bounded: for $w\in\Sigma$ by the above, and for $w=p$ because each step near $p$ increases $\arg(w_k-p)$ by about $y$, so that the orbit leaves $\Sigma$ near $p$ after a bounded number of steps. So the limit points of $z_k$
-  are of the form $\exp_b^{[n]}(w)$ with $\exp_b^{[j]}(w)$ in the closure of $\Sigma$ for $j\le n$. These have positive imaginary part, too.
-\end{proof}
-
-\paragraph{The Riemann mapping.} By the lemma and the Riemann mapping theorem there is a biholomorphic map $R_W$ from $W$ to the unit disk
+\paragraph{The Riemann mapping.} By these properties and the Riemann mapping theorem there is a biholomorphic map $R_W$ from $W$ to the unit disk
 with $R_W(0)=0$. The function $R_W(v)/v$ has no zeros on $W$, so there is a holomorphic $u$ on $W$ with
 \begin{align}\label{eq:kneser:riemann}
   R_W(v)=v\,e^{2\pi\I u(v)}.
@@ -1997,19 +1868,8 @@ real translations.
   $\slog_b=\Phi-\Phi(1)$ is a real analytic bijection from $\R$ to $(-2,\infty)$. So its inverse $\sexp_b$ is a real analytic
   tetrational on $(-2,\infty)$.
 \end{proposition}
-\begin{proof}
-  On $\Sigma$ the function $\Phi$ is injective with $\Im(\Phi)>0$, because $\alpha$ and $h$ are injective. We have $\Im(\Phi(z))=-\frac{1}{2\pi}\ln\abs{R_W(q(z))}$. If $z$ tends to a real point
-  then $q(z)$ leaves each compact subset of $W$, so $\abs{R_W(q(z))}\to 1$ and $\Im(\Phi(z))\to 0$. By the Schwarz
-  reflection principle $\Phi$ can be continued to $\abs{\Im(z)}<\Im(p)$ and is real on $\R$. If $\Phi'$ had a zero
-  $x_0\in\R$, then $\Phi$ could not map the points above $x_0$ into the upper halfplane. For the same reason $\Phi'>0$. 
-
-  Let $D$ be the set of all $z$ with $\abs{\Im(z)}<\Im(p)$ and $\abs{\Im(b^z)}<\Im(p)$. Let $z\in D$. For $\Im(z)>0$
-  we have $z,b^z\in\Sigma$, and the Abel equation is valid by lemma \ref{lem:kneser:orbit}. By continuity it is valid for real $z$, 
-  and by reflection for $\Im(z)<0$. 
-
-  For $x\to-\infty$ we have $\Phi(x)=\Phi(b^x)-1\to\Phi(0)-1=\Phi(1)-2$, and by the Abel equation
-  $\Phi(\exp_b^{[n]}(0))=\Phi(0)+n\to\infty$.
-\end{proof}
+The proof \cite[Theorem 4]{Trappmann:kneser} continues $\Phi$ across the real axis by the Schwarz reflection principle. This is possible because $\Im(\Phi(z))=-\frac{1}{2\pi}\ln\abs{R_W(q(z))}$ tends to 0
+if $z$ tends to a real point.
 
 In terms of the regular superfunction $\sigma=\alpha^{-1}$, which is entire, the tetrational is $\sexp_b(z)=\sigma(h^{-1}(z+\Phi(1)))$
 on $\mathbb{H}$. The half-iterate $\exp_b^{[1/2]}(x)=\Phi^{-1}(\Phi(x)+\frac{1}{2})$ of $\exp_b$ is real analytic on $\R$, which was Kneser's aim. 
@@ -2019,20 +1879,6 @@ on $\mathbb{H}$. The half-iterate $\exp_b^{[1/2]}(x)=\Phi^{-1}(\Phi(x)+\frac{1}{
   Let $p$ be a non-real fixed point of $\exp_b$, $b>1$, and let $\chi$ be the 
   Schröder function at $p$. Then $\chi^{-1}$ is entire and takes the value $p$ infinitely often.
 \end{proposition}
-\begin{proof}
-  Let $\lambda={\exp_b}'(p)$, we have $\abs{\lambda}>1$. By \propref{schroeder_radius}, applied to the local
-  inverse of $\exp_b$ at $p$,
-  the inverse Schröder function has non-zero convergence radius $r$
-  at $0$, where $\chi^{-1}(0)=p$, and satisfies 
-  $\chi^{-1}(\lambda z)=\exp_b(\chi^{-1}(z))$ for $\abs{\lambda z}<r$. It can be
-  analytically continued to the whole complex plane by the derived
-  equation $\chi^{-1}(\lambda^nz)=\exp_b^{[n]}(\chi^{-1}(z))$.
-
-  By Picard's theorem the non-constant entire function $\chi^{-1}$ omits at most one
-  value. So for all integers $k\neq 0$, with at most one exception, there is a $z_k$ with
-  $\chi^{-1}(z_k)=p+2\pi\I k/\ln(b)$. Then $\chi^{-1}(\lambda z_k)=\exp_b(p+2\pi\I
-  k/\ln(b))=p$, and the numbers $\lambda z_k$ are different for different $k$.
-\end{proof}
 
 The construction above can not be carried out at the secondary fixed points.
 \begin{proposition}
@@ -2040,11 +1886,7 @@ The construction above can not be carried out at the secondary fixed points.
   holomorphic on a neighborhood of $\{z\colon 0\le\Im(z)<\Im(p)\}$, real on $\R$, satisfies $\Phi(b^z)=\Phi(z)+1$ whenever $z$ and
   $b^z$ are in this set, and has $\Im(\Phi(z))>0$ for $0<\Im(z)<\Im(p)$.
 \end{proposition}
-\begin{proof}
-  Let $y=\Im(p)\ln(b)$. From $p=b^p$ we get $\Im(p)=b^{\Re(p)}\sin(y)$, so $\sin(y)>0$. As $0<y<\pi$ is only true for the primary fixed point, 
-  we have $y>2\pi$. So for real $x$ the point $z=x+2\pi\I/\ln(b)$ satisfies $0<\Im(z)<\Im(p)$. But $b^z=b^x$, hence
-  $\Phi(z)=\Phi(b^x)-1=\Phi(x)$ is real.
-\end{proof}
+Both propositions are proved in \cite[Propositions 6 and 7]{Trappmann:kneser}.
 This does not exclude other real analytic Abel functions that are related to a secondary fixed point on a smaller region.
 
 \section{The $\mathfrak{I}$ntuitive Abel Function}\label{sec:Intuitive Abel}
@@ -2176,22 +2018,8 @@ $N\times N$ equation system
     \quad 0\le n\le N-1.
   \end{align}
 \end{proposition}
-\begin{proof}
-  The powerseries of $s$ converges for $\abs{z}<\abs{p}$. As
-  $\abs{f(0)}<\abs{p}$ the composition $s\circ f$ is holomorphic at 0 and
-  $\sum_{m=1}^\infty\left({f^m}_{:n}-\delta^m_n\right)s_{:m}
-  =(s\circ f-s)_{:n}$. Subtracting this from
-  \eqref{eq:fox:system} leaves
-  $\sum_{m=1}^N\left({f^m}_{:n}-\delta^m_n\right)q_{:m}
-  =\delta^0_n-(s\circ f-s)_{:n}$, 
-  which is \eqref{eq:fox:residue}.
-\end{proof}
 So one can solve for the coefficients of $q=\alpha-s$ directly, without
-an infinite sum. The right side of \eqref{eq:fox:residue} has, for the
-appropriate branches of the logarithm, no singularity at $p$: we have
-$(f(z)-p)/(z-p)\to\lambda$ for $z\to p$, thus the logarithmic
-singularities of $s$ and $s\circ f$ cancel, and the value at $p$ is
-$1-1=0$. The same is true at $\overline{p}$.
+an infinite sum. For the appropriate branches of the logarithm the right side of \eqref{eq:fox:residue} has no singularity at $p$ and $\overline{p}$. The proofs are in \cite{Trappmann:fox}.
 
 For $f(x)=b^x$ we have $f(0)=1$, and the condition $\abs{p}>1$ of
 \propref{prop:fox:residue} is satisfied for $\eta<b<e^{\pi/2}$ only, since
@@ -2200,12 +2028,8 @@ different development point, or to use \eqref{eq:fox:residue}
 with a suitable branch of $s\circ f$ as definition.
 
 \paragraph{The remaining singularity.} 
-Suppose that the Abel function is Kneser's (section
-\ref{sec:Kneser}). Then by \propref{prop:theta:kneser} below its
-difference to the regular Abel function
-$\alpha_p=\log_\lambda\circ\chi$ at $p$ is a powerseries in 
-$e^{2\pi\I\alpha_p}=\chi^{2\pi\I/\log(\lambda)}$. Hence $q$ still has an
-algebraic singularity of type
+If the Abel function is Kneser's (section
+\ref{sec:Kneser}) then $q$ still has an algebraic singularity of type
 \begin{align*}
   (z-p)^{2\pi\I/\log(\lambda)}
 \end{align*}
@@ -2213,7 +2037,7 @@ at $p$; for $b=e$ the exponent is $2\pi\I/p\approx 4.447+1.058\I$. That
 some algebraic singularity remains was observed by Fox
 \cite{Fox:revisiting}. So the acceleration does not increase the 
 radius of convergence, the coefficients of $q$ only decrease by a power of
-$m$ faster than those of $\alpha$.
+$m$ faster than those of $\alpha$ \cite[Proposition 2]{Trappmann:fox}.
 
 \paragraph{Numerical observations.}
 The following table shows the error of the computed value of
@@ -2276,11 +2100,11 @@ $b=4$ & Abel & $2\cdot 10^{-5}$ & $4\cdot 10^{-8}$ & $4\cdot 10^{-7}$\\
  & Julia & $2\cdot 10^{-10}$ & $2\cdot 10^{-11}$ & $2\cdot 10^{-13}$
 \end{tabular}
 \end{center}
-So the method seems to compute Kneser's super-logarithm, but we know of no proof that it converges.
+So the method seems to compute Kneser's super-logarithm, but we know of no proof that it converges. In \cite{Trappmann:julia}, a draft whose proofs have not been checked independently, it is proved for all $b>\eta$ that a modified method with more unknowns than equations and the solution of
+minimal norm converges to Kneser's super-logarithm, and for $\eta<b<e^{\pi/2}$ that the square-truncated systems do so \emph{if} their solutions stay bounded in a suitable norm.
 
-A possible reason for the better convergence is that the logarithmic singularities disappear without any acceleration. If $\alpha$ is Kneser's super-logarithm, then by
-\propref{prop:theta:kneser} below $\alpha=\alpha_p+\theta(\alpha_p)$ near $p$ with a powerseries $\theta$ in $e^{2\pi\I\alpha_p}$. As $1/\alpha_p'$ is holomorphic at $p$ and has a simple zero there, 
-only a singularity of type $(z-p)^{1+2\pi\I/\log(p)}$ remains in $1/\alpha'$, 
+A possible reason for the better convergence is that the logarithmic singularities disappear without any acceleration. If $\alpha$ is Kneser's super-logarithm, then
+only a singularity of type $(z-p)^{1+2\pi\I/\log(\lambda)}$, $\lambda={\exp_b}'(p)$, remains in $1/\alpha'$ \cite[Lemma 1]{Trappmann:julia},
 one power weaker than the one that remains with Fox's acceleration.
 
 \section{The $\mathfrak{C}$auchy Integral Approach}
@@ -2327,26 +2151,10 @@ $\theta$ is singular.
   \eqref{eq:theta:super}. In the same way $h-\id$ is a powerseries in
   $e^{2\pi\I z}$ for $\Im(z)$ big enough.
 \end{proposition}
-\begin{proof}
-  As $h^{-1}(z+1)=h^{-1}(z)+1$, there is a function $R$ with
-  $R(e^{2\pi\I z})=e^{2\pi\I h^{-1}(z)}$. It maps the
-  punctured unit disk biholomorphically to $e^{2\pi\I P}$. For
-  $0\le\Re(z)\le 1$ and $\Im(z)\to\infty$ we have $\sigma_p(z)\to p$, so $P$, being
-  invariant under integer shifts, contains a halfplane $\Im(z)>M$ and
-  $e^{2\pi\I P}\cup\{0\}$ is a neighborhood of 0. This is the region
-  $W$ of section \ref{sec:Kneser}, to which the Riemann mapping theorem is applied
-  with 0 mapped to 0 to obtain $h$. So $R$ extends to a
-  biholomorphic map on the unit disk with $R(0)=0$. Hence $R(y)/y$ is
-  holomorphic and has no zeros on the unit disk, and there is a
-  holomorphic function $u(y)=\sum_{n=0}^\infty a_n y^n$ with
-  \begin{align}\label{eq:theta:riemann}
-    R(y)=y e^{2\pi\I u(y)}.
-  \end{align}
-  Then $h^{-1}(z)-z-u(e^{2\pi\I z})$ is a continuous function with integer
-  values, i.e.\ constant, and the constant can be included in $a_0$. The
-  last assertion follows by the same argument for
-  $R^{-1}$ on a disk around 0 contained in $e^{2\pi\I P}\cup\{0\}$.
-\end{proof}
+This is proved in \cite[Proposition 5]{Trappmann:kneser}. With $u(y)=\sum_{n=0}^\infty a_n y^n$ the inverse function $R$ of the Riemann mapping of section \ref{sec:Kneser} is
+\begin{align}\label{eq:theta:riemann}
+  R(y)=y e^{2\pi\I u(y)}.
+\end{align}
 Equation \eqref{eq:theta:riemann}, which converts $\theta$ into
 the Riemann mapping and vice versa, was given by Levenstein
 \cite{Levenstein:riemann}.
@@ -2440,10 +2248,8 @@ contracting \cite{Levenstein:kneser}.
 \paragraph{Uniqueness.} If the second variant converges to an Abel function
 $\alpha$ that is holomorphic on the region $H$ in \propref{prop:sickle:exp} below, and
 that has the demanded form $\alpha=\alpha_p+\theta_p\circ\alpha_p$ near $p$, then $\alpha$ is Kneser's
-super-logarithm up to a constant. For $\theta_p\circ\alpha_p$ is bounded near $p$, 
-because $\Im(\alpha_p(z))\to\infty$ for $z\to p$ in $H$, and by complex conjugation
-the same is true at $\overline{p}$. So \propref{prop:sickle}
-(\ref{item:sickle:uniqueness}) applies. The same is true for the first variant if the
+super-logarithm up to a constant. This follows from \propref{prop:sickle}
+(\ref{item:sickle:uniqueness}), see \cite[Remark 11]{Trappmann:levenstein}. The same is true for the first variant if the
 limit $\sexp_b$ has an inverse function that is holomorphic on $H$. Compare
 also the criterion in \cite{Trappmann:uniqueness} and Paulsen and Cowgill
 \cite{Paulsen:solving} for conditions under which Kneser's solution is
@@ -2497,18 +2303,7 @@ Every superfunction with $\sigma'\neq 0$ satisfies \eqref{eq:csum:ansus} for a s
   with the branch that is real on the real axis, is holomorphic and satisfies \eqref{eq:csum:difference}. On each strip $x_1\le\Re(z)\le x_2$ with $x_1>-2$ we have $S(z)=O(\abs{z})$ for $\Im(z)\to\pm\infty$,
   and $S$ is the only holomorphic solution of \eqref{eq:csum:difference} on $\Re(z)>-2$ with $S(z)=o(e^{2\pi\abs{\Im(z)}})$ on these strips.
 \end{proposition}
-\begin{proof}
-  On the real axis $\sigma'>0$. In the upper halfplane we have, up to a real shift of the argument, $\sigma=\sigma_p\circ h^{-1}$ by \propref{prop:theta:kneser}, with $h^{-1}(z)=z+u(e^{2\pi\I z})$ and
-  $\sigma_p(w)=\chi^{[-1]}(\lambda^w)$, where $\lambda=\log(p)$, $\abs{\lambda}>1$ and $\arg(\lambda)=\Im(p)\ln(b)>0$. Let $\Im(z)>0$. For $n\to\infty$ we have $\lambda^{h^{-1}(z-n)}=\lambda^{-n}\lambda^{h^{-1}(z)}\to 0$. As
-  $\chi^{[-1]}$ is injective near 0 and $h^{-1}$ is injective, $\sigma'(z-n)\neq 0$ for big $n$. Further $\sigma(z-k)=b^{\sigma(z-k-1)}\neq 0$ for all $k$. So by 
-  \eqref{eq:csum:derivative} $\sigma'(z)\neq 0$. The lower halfplane follows by complex conjugation. Hence $S$ is holomorphic on the simply connected region $\Re(z)>-2$, and $S(0)=0$. By \eqref{eq:csum:derivative}
-  $S(z+1)-S(z)-\sigma(z)$ is a constant multiple of $\frac{2\pi\I}{\ln(b)}$, and it is 0 because it is real for real $z$.
-
-  For $\Im(z)\to\infty$ in the strip we have $h^{-1}(z)=z+u(0)+o(1)$, $(h^{-1})'(z)\to 1$ and $\lambda^{h^{-1}(z)}\to 0$. Thus $\sigma'(z)=C\lambda^z(1+o(1))$ with a constant $C\neq 0$, and $S(z)=O(\abs{z})$.
-  If $\tilde{S}$ is another solution of this kind, then $S-\tilde{S}$ can be continued to an entire 1-periodic function $\sum_{n\in\Z}d_ne^{2\pi\I nz}$. It is $o(e^{2\pi\abs{\Im(z)}})$, 
-  so $d_n=0$ for $n\neq 0$, and it is 0 at $z=0$.
-\end{proof}
-The proposition is completely formalized in Lean, together with \eqref{eq:csum:fixpoint}.\footnote{Directory \texttt{ansus/lean} of
+This is proved in \cite{Trappmann:csum}, and completely formalized in Lean together with \eqref{eq:csum:fixpoint}.\footnote{Directory \texttt{ansus/lean} of
 \url{https://github.com/bo198214/bunch}, theorem \texttt{kneser\_continuum\_sum}. For the uniqueness the bound is only needed on the strip $0\le\Re(z)\le 1$.}
 
 So Kneser's super-exponential is a solution of \eqref{eq:csum:fixpoint} if one takes the continuum sum with the least growth. This does not say that it is the only solution, nor that an iteration converges to it.
@@ -2559,8 +2354,8 @@ Shishikura \cite{Shishikura:bifurcation} shows existence and uniqueness of
 Fatou coordinates between two fixed points, not
 for a single function but for all functions in a neighborhood of a function with
 a parabolic fixed point. We first describe his result, then apply it to $b^x$ 
-for $b$ slightly above $\eta$, and then show that the central idea works
-for every base $b>\eta$.
+for $b$ slightly above $\eta$, and then describe how the central idea works
+for every base $b>\eta$. The proofs of our own statements in this section are in \cite{Trappmann:shishikura}.
 
 \subsection{Shishikura's theorem}
 Let $f_0(z)=z+z^2+\dots$ be holomorphic at its parabolic fixed point 0. A
@@ -2660,8 +2455,8 @@ the first one fails for bigger bases, e.g.\ for $b=1.6$ and for $b=\rme$.
 
 \subsection{All bases $b>\eta$}
 The identification of a curve with its image does not need that $F$ is
-close to a translation. The following proposition and its proof are
-ours. The proof replaces the quasiconformal maps by the uniformization theorem.
+close to a translation. The following proposition is
+ours. One of its two proofs in \cite[Theorem 4]{Trappmann:shishikura} replaces the quasiconformal maps by the uniformization theorem.
 
 Let $F$ have the two different fixed points $p$ and $q$, with multipliers
 $\lambda_p=F'(p)$ and $\lambda_q=F'(q)$. We call $\gamma$ an {\em admissible curve} if it is an
@@ -2676,8 +2471,8 @@ An Abel function on $H$ is a function $\alpha$, holomorphic in a neighborhood
 of $H$, with $\alpha(F(z))=\alpha(z)+1$ for $z$ near $\gamma$. 
 Let $\alpha_p=\log(\chi_p)/\log(\lambda_p)$ and
 $\alpha_q=\log(\chi_q)/\log(\lambda_q)$ be the regular Abel functions
-at $p$ and $q$ on the part of $H$ near $p$ and $q$, respectively. The
-branches are given in the proof.
+at $p$ and $q$ on the part of $H$ near $p$ and $q$, respectively, with
+$0<\Im(\log(\lambda_p))<2\pi$ and $-2\pi<\Im(\log(\lambda_q))<0$.
 
 \begin{proposition}\label{prop:sickle}
   Let $\gamma$ be admissible, let $\abs{\lambda_p},\abs{\lambda_q}\neq 1$ and
@@ -2691,56 +2486,13 @@ branches are given in the proof.
     is bounded near $q$, then $\alpha-\Phi$ is constant.
   \end{enumerate}
 \end{proposition}
-\begin{proof}
-  We identify each $z\in\gamma\setminus\{p,q\}$ with $F(z)$. As $F$ is conformal it maps
-  the right side of $\gamma$ to the right side of $F(\gamma)$, i.e.\ to the outside of $H$. So
-  $H$ becomes a Riemann surface $C$, with $F$ as change of the chart at the
-  glued curve, and $C$ is homeomorphic to a cylinder.
+The idea of the proof: If we identify each $z\in\gamma$ with $F(z)$, then $H$ becomes a Riemann surface that is homeomorphic to a cylinder. The points $p$ and $q$ can be added
+to it, with the local coordinates $e^{2\pi\I\alpha_p}$ and $e^{-2\pi\I\alpha_q}$, and by the uniformization theorem the result is the sphere. So near $p$ we have
+\begin{align}\label{eq:sickle:theta}
+  \Phi=\alpha_p+\theta_p(e^{2\pi\I\alpha_p})
+\end{align}
+with a function $\theta_p$ that is holomorphic at 0.
 
-  {\em The ends of $C$.} At $p$ the tangent of $F(\gamma)$
-  is the tangent of $\gamma$ rotated by $\arg(\lambda_p)$, which is not 0. So near $p$ the region
-  $H$ looks like a sector with an opening angle $\theta\in(0,2\pi)$. As $H$ is on
-  the right side of $\gamma$, we have $\lambda_p=\abs{\lambda_p}e^{\I\theta}$. We choose
-  $\log(\lambda_p)=\ln\abs{\lambda_p}+\I\theta$ and a continuous branch of
-  $\log(\chi_p)$ on $H$ near $p$. Then
-  $\alpha_p(F(z))=\alpha_p(z)+1$ on $\gamma$ near $p$, and
-  \begin{align*}
-    \Im(\alpha_p)=\frac{-\theta\ln\abs{\chi_p}+\ln\abs{\lambda_p}\arg(\chi_p)}
-    {\abs{\log(\lambda_p)}^2}\to +\infty\quad\text{for}\; z\to p\;\text{in}\; H,
-  \end{align*}
-  because $\arg(\chi_p)$ is bounded there. So $y=e^{2\pi\I\alpha_p}$ is
-  well-defined and injective on the end of $C$ at $p$, and tends to 0. By invariance
-  of domain its values together with 0 contain a neighborhood of
-  0. Hence we can add the point $p$ to $C$, with the
-  local coordinate $y$. At $q$ the sector is passed in the other direction,
-  $\lambda_q=\abs{\lambda_q}e^{-\I\theta'}$ with $\theta'\in(0,2\pi)$, and we
-  choose $\log(\lambda_q)=\ln\abs{\lambda_q}-\I\theta'$. Then
-  $\Im(\alpha_q)\to-\infty$ and we can add the point $q$ with the
-  local coordinate $e^{-2\pi\I\alpha_q}$.
-
-  {\em Existence.} With these two points added, $C$ is a simply connected compact Riemann
-  surface, i.e.\ conformally equivalent to the sphere. Hence there is a
-  biholomorphic map $Y\colon C\to\C\setminus\{0\}$ which tends to 0 at $p$ and to $\infty$ at $q$.
-  Since $H$ is simply connected there is a holomorphic
-  $\Phi$ on $H$ with $Y=e^{2\pi\I\Phi}$. On $\gamma$ the
-  difference $\Phi(F(z))-\Phi(z)$ is an integer, hence constant. Near
-  $p$ we have $Y=y\,g(y)$ with $g$ holomorphic and $g(0)\neq 0$, thus
-  \begin{align}\label{eq:sickle:theta}
-    \Phi=\alpha_p+\frac{\log(g(e^{2\pi\I\alpha_p}))}{2\pi\I}
-  \end{align}
-  and the constant is 1. Since $Y$ is bijective on $C$, two points of $H$ with the same
-  value of $\Phi$ are equal or are identified by $F$, but in the last case the values
-  differ by 1. So $\Phi$ is injective. The
-  union of all $\Phi(H)+k$ is $\C$ because $Y$ is surjective.
-  This shows (\ref{item:sickle:existence}). Equation \eqref{eq:sickle:theta} and
-  the same consideration at $q$ show (\ref{item:sickle:bounded}).
-
-  {\em Uniqueness.} The function $\alpha-\Phi$ has the same
-  value at $z\in\gamma$ and $F(z)$. So it is a holomorphic function on $C$. By 
-  assumption and (\ref{item:sickle:bounded}) it is bounded at both ends, so
-  the singularities at $p$ and $q$ are removable. A holomorphic function on a compact
-  Riemann surface is constant.
-\end{proof}
 So existence and uniqueness are properties of a whole class of functions, those with an
 admissible curve between two fixed points. The class is not restricted to functions close to a
 parabolic one. Note that (\ref{item:sickle:uniqueness}) does not demand that
@@ -2758,38 +2510,13 @@ $\alpha$ is injective, in contrast to the criterion in
   can be continued to a strictly increasing real analytic
   Abel function on $\R$, and $\slog_b=\Phi-\Phi(1)$ is Kneser's super-logarithm.
 \end{proposition}
-\begin{proof}
-  Let $\lambda=\log(p)=x+\I y$, $0<y<\pi$. As $\ln(b)=\lambda e^{-\lambda}$ is real we have
-  $x\sin(y)=y\cos(y)$, thus $\abs{\lambda}=y/\sin(y)>1$. The multipliers are
-  $\lambda$ and $\overline{\lambda}$, both not real. On $\gamma$ we have
-  $\abs{\Im(z)\ln(b)}\le \Im(p)\ln(b)=y<\pi$, so $\exp_b$ is injective near
-  $\gamma$. The image of $\gamma$ is the arc $\abs{p}e^{\I s}$, $\abs{s}\le y$, on which
-  $\Re(z)>\Re(p)$ except at the end points. So $\gamma$ is admissible and $H$ is on the right side.
-
-  The function $\overline{\Phi(\overline{z})}$ is an Abel function on
-  $H$ that also satisfies the condition in
-  (\ref{item:sickle:uniqueness}). So it differs from $\Phi$ by a constant,
-  which is 0 by the normalization. Then $\Phi$ is real and injective on 
-  $[\Re(p),\abs{p}]$, and $\Phi(\abs{p})=\Phi(\Re(p))+1$, so it is
-  increasing. As $b^x>x$ for all real $x$, each real number is mapped into 
-  this interval by some iterate of $\exp_b$ or $\log_b$, and the Abel
-  equation continues $\Phi$ to $\R$.
-
-  Kneser's Abel function is holomorphic on the strip $\abs{\Im(z)}<\Im(p)$ by \propref{prop:kneser}. For $\Re(p)\ge 0$, i.e.\ $b\le e^{\pi/2}$, the strip contains $H$.
-  For $\Re(p)<0$ the points $z\in H$ with $\abs{\Im(z)}\ge\Im(p)$ satisfy $\abs{\arg(z)}<\arg(p)=y$, thus $\log_b(z)$ is in the strip, and we
-  continue the function by its value at $\log_b(z)$ plus 1. Where both definitions apply they agree by the Abel equation.
-  So Kneser's Abel function is holomorphic on $H$, and it is $h\circ\alpha_p$ near $p$, where
-  $h-\id$ is bounded for big imaginary parts by \propref{prop:theta:kneser}. 
-  Since it is real analytic, the same is true at $\overline{p}$. By
-  (\ref{item:sickle:uniqueness}) it is $\Phi$ up to a constant.
-\end{proof}
 This is also an existence proof for a real analytic tetrational for every $b>\eta$ that
 does not need the region $P$ of Kneser's construction.
 
 For $\exp_b$ with $b>\eta$ the existence, the uniqueness and the equality with Kneser's Abel function are formalized in Lean (see
-footnote \ref{fn:shishikura}). There the existence is derived from Kneser's construction.
+footnote \ref{fn:shishikura}, theorem \texttt{exists\_unique\_abel}). There the existence is derived from Kneser's construction.
 Also \propref{prop:sickle} itself is formalized in Lean for every admissible curve, existence and uniqueness (theorem \texttt{prop14}). The formal proof
-does not use the uniformization theorem, but a projection in $L^2$ and Weyl's lemma. It is described in \texttt{shishikura/text}.
+does not use the uniformization theorem, but a projection in $L^2$ and Weyl's lemma.
 
 Equation \eqref{eq:sickle:theta} is the $\theta$-mapping of section
 \ref{sec:Theta mapping} for the Abel function.
@@ -2800,33 +2527,6 @@ Equation \eqref{eq:sickle:theta} is the $\theta$-mapping of section
   functions $\Phi_-$ and $\Phi_+$ for $\exp_b$ are both Kneser's
   super-logarithm up to additive constants.
 \end{corollary}
-\begin{proof}
-  In the coordinate \eqref{eq:fatou:tau} the functions $\Phi_-$ and
-  $\Phi_+$ are defined on $\Omega_-=Q(\xi,\frac{1}{\nu}-\xi)$ and on
-  $\Omega_- -\frac{1}{\nu}$, with $\xi>0$ independent of $b$
-  \cite[3.4.1]{Shishikura:bifurcation}. As $\tau$ and $F$ are
-  compatible with the period $\frac{1}{\nu}$, $\Phi_+(w-\frac{1}{\nu})$ is also an injective Abel function on
-  $\Omega_-$. So it differs from $\Phi_-$ only by a constant, and it is
-  sufficient to consider $\Phi_-$.
-
-  The line $L=\{w\colon\Re(\nu w)=\frac{1}{2}\}$ is mapped by $\tau$ to the straight line
-  between the fixed points, since $1-e^{-2\pi\I\nu w}=1+e^{2\pi t}$ for
-  $\nu w=\frac{1}{2}+\I t$. For $b$ close to $\eta$, $\arg(\nu)$ is small and
-  $\Re(\frac{1}{\nu})$ is big. So $L$, $F(L)$ and the region between them are contained in $\Omega_-$, and
-  $\tau$ maps this region injectively to $H$. Thus $\alpha=\Phi_-\circ\tau^{-1}$ is an Abel
-  function on $H$. By \propref{prop:sickle:exp} and \propref{prop:sickle}
-  (\ref{item:sickle:uniqueness}) it remains to show that $\alpha-\alpha_p$ and
-  $\alpha-\alpha_{\overline{p}}$ are bounded near the fixed points.
-
-  The derivative of $\Phi_-$ with respect to $w$ is bounded on the region between $L$ and $F(L)$
-  \cite[Proposition 2.6.2]{Shishikura:bifurcation}, so $\Phi_-(w)=O(\abs{w})$. By
-  \eqref{eq:fatou:tau} we also have $\alpha_p\circ\tau(w)=w+O(1)$ for
-  $\Im(w)\to\infty$. Now
-  $\alpha-\alpha_p$ has the same value at $z\in\gamma$ and $F(z)$, so it is
-  a holomorphic function of $y=e^{2\pi\I\alpha_p}$ in a punctured disk around 0, and it is
-  $O(\abs{w})=O(\log\frac{1}{\abs{y}})$. Hence its singularity at $y=0$ is
-  removable and it is bounded. The same argument applies at $\overline{p}$.
-\end{proof}
 
 \begin{corollary}
   Let $x,x_0$ be real. For $b\downarrow\eta$ 
@@ -2838,12 +2538,8 @@ Equation \eqref{eq:sickle:theta} is the $\theta$-mapping of section
   $\ruslog_\eta$ are the regular super-logarithms on the attracting
   ($x<\rme$) and on the repelling side ($x>\rme$) of the parabolic fixed point $\rme$.
 \end{corollary}
-\begin{proof}
-  Some iterate of $\exp_\eta$, or of $\log_\eta$ in the second case, maps $x$ and $x_0$ into the
-  attracting, or repelling, petal. The corresponding iterate for base $b$ converges to it for
-  $b\to\eta$. There the assertion is the last item of knowledge \ref{wk:shishikura} together with
-  corollary \ref{cor:fatou:kneser}.
-\end{proof}
+Both corollaries are proved in \cite[Corollaries 5 and 6]{Trappmann:shishikura}.
+
 So Kneser's super-logarithm joins the two different regular
 super-logarithms at $\eta$: for $b>\eta$ they are parts of one function.
 
@@ -3128,7 +2824,7 @@ greater 1
 %}
 %\end{table}
 
-\paragraph{Relations between the methods.} The following is proved in the previous sections.
+\paragraph{Relations between the methods.} The following is proved in the previous sections or in the texts cited there.
 \begin{itemize}
 \item At a fixed point the matrix power iteration is the regular iteration (\propref{prop:matit}).
 \item The Newton and Lagrange formulae give the regular tetrational at the lower fixed point for $1<b\le\eta$ and

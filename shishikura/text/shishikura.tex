@@ -4,22 +4,27 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
 \renewcommand{\theenumi}{\roman{enumi}}
 \renewcommand{\labelenumi}{(\theenumi)}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
 \renewcommand{\Re}{\operatorname{Re}}
 \renewcommand{\Im}{\operatorname{Im}}
 \newcommand{\dbar}{\bar\partial}
 \newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
 \emergencystretch=5em
-\title{Shishikura's existence theorem:\\ the proof formalized in Lean}
+\title{Shishikura's existence theorem and\\ Abel functions between two fixed points}
 \author{}
 \date{}
 \begin{document}
 \maketitle
 
-This note describes the proofs in \lean{shishikura/lean}. For $b_1,b_2\in\C$ let
+This note describes the proofs in \lean{shishikura/lean}. The last three sections contain further proofs that are not formalized: a shorter proof of Theorem \ref{general} with the uniformization theorem,
+and the relation between Kneser's super-logarithm and Shishikura's functions for bases slightly above $e^{1/e}$. The overview paper \cite{main} explains how these results are related to methods for computing tetration.
+
+For $b_1,b_2\in\C$ let
 \[
   Q(b_1,b_2)=\{w\in\C:\ \Re(w-b_1)>-|\Im(w-b_1)|,\ \Re(w-b_2)<|\Im(w-b_2)|\}.
 \]
@@ -158,7 +163,7 @@ The set $\bigcup_k(\Phi(H)+k)$ is open by the open mapping theorem and closed be
 $\Im\Phi\to\pm\infty$ at the ends.
 
 \paragraph{Existence.}
-Kneser's function $\Phi_0$ from \lean{kneser/lean} is holomorphic for $|\Im z|<\Im p$. If $\Re p<0$ then $H$
+Kneser's function $\Phi_0$ from \lean{kneser/lean} (proof in \lean{kneser/text}) is holomorphic for $|\Im z|<\Im p$. If $\Re p<0$ then $H$
 is not contained in this strip. For the remaining $z\in H$ the value $\log_b z$ is in the
 strip and $\Phi(z)=\Phi_0(\log_bz)+1$. The function is injective because $e^{2\pi i\Phi_0}$ determines the
 orbit.
@@ -191,6 +196,8 @@ $\log\chi_p$ on $H$ near $p$ and $0<\Im\log\lambda_p<2\pi$. At $q$ we take the s
     functions, then $\alpha-\Phi$ is constant.
   \end{enumerate}
 \end{theorem}
+The proofs also show: if $\Phi(z)-\Phi(z')\in\Z$ for $z\ne z'$ in $H$, then one of these points is on $\gamma$ and the other one is its image under $F$. Moreover $\Phi'\ne0$ on $H$.
+
 In Lean: \lean{prop14}. The definitions used in the statement are \lean{AdmissibleCurve}, \lean{RightRegion},
 \lean{IsSchroeder}, \lean{IsRegularAt}, \lean{logUp} and \lean{logDown}. No further regularity of $\gamma$ is assumed.
 
@@ -249,9 +256,128 @@ its derivative with respect to $\alpha_p$ converge there. The complement of $T$ 
 If the region has a smooth quasiconformal parametrization $h$ with $h(w+1)=F(h(w))$, then the existence of an
 injective Abel function also follows from Theorem \ref{beltrami} (\lean{Param.exists_abel}). This was not used here.
 
+\section*{A shorter proof of Theorem \ref{general} with the uniformization theorem}
+
+The proof above avoids the uniformization theorem, because it is not available in Mathlib. With it there is a shorter proof. We identify each $z\in\gamma\setminus\{p,q\}$ with $F(z)$. As $F$ is conformal it maps
+the right side of $\gamma$ to the right side of $F(\gamma)$, i.e.\ to the outside of $H$. So
+$H$ becomes a Riemann surface $C$, with $F$ as change of the chart at the
+glued curve, and $C$ is homeomorphic to a cylinder.
+
+\paragraph{The ends of $C$.} At $p$ the tangent of $F(\gamma)$
+is the tangent of $\gamma$ rotated by $\arg\lambda_p$, which is not $0$. So near $p$ the region
+$H$ looks like a sector with an opening angle $\theta\in(0,2\pi)$. As $H$ is on
+the right side of $\gamma$, we have $\lambda_p=|\lambda_p|e^{i\theta}$ and $\log\lambda_p=\ln|\lambda_p|+i\theta$. With a continuous branch of
+$\log\chi_p$ on $H$ near $p$ we have $\alpha_p(F(z))=\alpha_p(z)+1$ on $\gamma$ near $p$, and
+\[ \Im\alpha_p=\frac{-\theta\ln|\chi_p|+\ln|\lambda_p|\arg\chi_p}{|\log\lambda_p|^2}\to+\infty\quad\text{for }z\to p\text{ in }H, \]
+because $\arg\chi_p$ is bounded there. So $y=e^{2\pi i\alpha_p}$ is
+well-defined and injective on the end of $C$ at $p$, and tends to $0$. By invariance
+of domain its values together with $0$ contain a neighborhood of
+$0$. Hence we can add the point $p$ to $C$, with the
+local coordinate $y$. At $q$ the sector is passed in the other direction,
+$\lambda_q=|\lambda_q|e^{-i\theta'}$ with $\theta'\in(0,2\pi)$, and $\log\lambda_q=\ln|\lambda_q|-i\theta'$. Then
+$\Im\alpha_q\to-\infty$ and we can add the point $q$ with the
+local coordinate $e^{-2\pi i\alpha_q}$.
+
+\paragraph{Existence.} With these two points added, $C$ is a simply connected compact Riemann
+surface, i.e.\ conformally equivalent to the sphere. Hence there is a
+biholomorphic map $Y\colon C\to\C\setminus\{0\}$ which tends to $0$ at $p$ and to $\infty$ at $q$.
+Since $H$ is simply connected there is a holomorphic
+$\Phi$ on $H$ with $Y=e^{2\pi i\Phi}$. On $\gamma$ the
+difference $\Phi(F(z))-\Phi(z)$ is an integer, hence constant. Near
+$p$ we have $Y=y\,g(y)$ with $g$ holomorphic and $g(0)\neq0$, thus
+\begin{equation}\label{eq:theta}
+  \Phi=\alpha_p+\frac{\log g(e^{2\pi i\alpha_p})}{2\pi i}
+\end{equation}
+and the constant is $1$. Since $Y$ is bijective on $C$, two points of $H$ with the same
+value of $\Phi$ are equal or are identified by $F$, but in the last case the values
+differ by $1$. So $\Phi$ is injective. The
+union of all $\Phi(H)+k$ is $\C$ because $Y$ is surjective.
+This shows (i). Equation \eqref{eq:theta} and the same consideration at $q$ show (ii).
+
+\paragraph{Uniqueness.} The function $\alpha-\Phi$ has the same
+value at $z\in\gamma$ and $F(z)$. So it is a holomorphic function on $C$. By
+assumption and (ii) it is bounded at both ends, so
+the singularities at $p$ and $q$ are removable. A holomorphic function on a compact
+Riemann surface is constant.\qed
+
+\section*{Existence for $b^z$ without Kneser's construction}
+
+Let $b>e^{1/e}$ and let $\gamma$, $H$, $p$ and $\lambda$ be as in Theorem \ref{exp}. We show that Theorem \ref{general} applies. So Theorem \ref{general} gives another existence proof for a real analytic super-logarithm for every $b>e^{1/e}$, which
+does not need Kneser's region.
+
+Let $\lambda=x+iy$, $0<y<\pi$. As $\ln b=\lambda e^{-\lambda}$ is real we have
+$x\sin y=y\cos y$, thus $|\lambda|=y/\sin y>1$. The multipliers at $p$ and $\bar p$ are
+$\lambda$ and $\bar\lambda$, both not real. On $\gamma$ we have
+$|\Im z\ln b|\le\Im p\ln b=y<\pi$, so $z\mapsto b^z$ is injective near
+$\gamma$. The image of $\gamma$ is the arc $|p|e^{is}$, $|s|\le y$, on which
+$\Re z>\Re p$ except at the end points. So $\gamma$ is admissible and $H$ is on the right side.
+
+Let $\Phi$ be the function of Theorem \ref{general}, normalized by a real value at a real point of $H$. The function $\overline{\Phi(\bar z)}$ is an Abel function on
+$H$ that also satisfies the condition in (iii). So it differs from $\Phi$ by a constant,
+which is $0$ by the normalization. Then $\Phi$ is real and injective on
+$[\Re p,|p|]$, and $\Phi(|p|)=\Phi(\Re p)+1$, so it is
+increasing. As $b^x>x$ for all real $x$, each real number is mapped into
+this interval by some iterate of $b^x$ or $\log_b$, and the Abel
+equation continues $\Phi$ to a strictly increasing real analytic Abel function on $\R$. By Theorem \ref{exp} $\Phi-\Phi(1)$ is Kneser's super-logarithm.
+
+\section*{Bases slightly above $e^{1/e}$}
+
+Let $\eta=e^{1/e}$, $b>\eta$ and $\lambda=p\ln b$ as before, and $\nu=\frac{\log\lambda}{2\pi i}$. From $\ln b=\lambda e^{-\lambda}$ it follows that for $b\downarrow\eta$ we have $\lambda=1+iv+O(v^2)$ with $v\downarrow0$, so $\nu\to0$ and $\arg\nu\to0$.
+The map
+\begin{equation}\label{eq:tau}
+  \tau(w)=\frac{q}{1-e^{-2\pi i\nu w}}
+\end{equation}
+is a universal covering of the sphere without $0$ and $q$, with period $\frac1\nu$. Here $p$ is moved to $0$ by a translation, and $q=\bar p-p$ is the other fixed point after it. In the coordinate $w$ the map $b^z$ becomes a function $F$ close to
+$w\mapsto w+1$. Shishikura \cite[Proposition 3.2.2]{shishikura} shows that there is a $b_0>\eta$ such that for $\eta<b<b_0$ there are injective Abel functions $\Phi_-$ and $\Phi_+$ of $b^z$ near two closed Jordan domains between $p$ and $\bar p$, and
+that for $b\to\eta$ they converge to the regular Abel functions of $\eta^z$ on the attracting and on the repelling petal of the fixed point $e$, respectively.
+
+\begin{corollary}\label{near}
+  For $\eta<b<b_0$, with a possibly smaller $b_0>\eta$, Shishikura's
+  functions $\Phi_-$ and $\Phi_+$ for $b^z$ are both Kneser's
+  super-logarithm up to additive constants.
+\end{corollary}
+\begin{proof}
+  In the coordinate \eqref{eq:tau} the functions $\Phi_-$ and
+  $\Phi_+$ are defined on $\Omega_-=Q(\xi,\frac1\nu-\xi)$ and on
+  $\Omega_--\frac1\nu$, with $\xi>0$ independent of $b$
+  \cite[3.4.1]{shishikura}. As $\tau$ and $F$ are
+  compatible with the period $\frac1\nu$, $\Phi_+(w-\frac1\nu)$ is also an injective Abel function on
+  $\Omega_-$. So it differs from $\Phi_-$ only by a constant, and it is
+  sufficient to consider $\Phi_-$.
+
+  The line $L=\{w\colon\Re(\nu w)=\frac12\}$ is mapped by $\tau$ to the straight line
+  between the fixed points, since $1-e^{-2\pi i\nu w}=1+e^{2\pi t}$ for
+  $\nu w=\frac12+it$. For $b$ close to $\eta$, $\arg\nu$ is small and
+  $\Re\frac1\nu$ is big. So $L$, $F(L)$ and the region between them are contained in $\Omega_-$, and
+  $\tau$ maps this region injectively to $H$. Thus $\alpha=\Phi_-\circ\tau^{-1}$ is an Abel
+  function on $H$. By Theorem \ref{exp} it remains to show that $\alpha-\alpha_p$ and
+  $\alpha-\alpha_{\bar p}$ are bounded near the fixed points.
+
+  The derivative of $\Phi_-$ with respect to $w$ is bounded on the region between $L$ and $F(L)$
+  \cite[Proposition 2.6.2]{shishikura}, so $\Phi_-(w)=O(|w|)$. By
+  \eqref{eq:tau} we also have $\alpha_p\circ\tau(w)=w+O(1)$ for
+  $\Im w\to\infty$. Now
+  $\alpha-\alpha_p$ has the same value at $z\in\gamma$ and $b^z$, so it is
+  a holomorphic function of $y=e^{2\pi i\alpha_p}$ in a punctured disk around $0$, and it is
+  $O(|w|)=O(\log\frac1{|y|})$. Hence its singularity at $y=0$ is
+  removable and it is bounded. The same argument applies at $\bar p$.
+\end{proof}
+
+\begin{corollary}\label{limit}
+  Let $x,x_0$ be real, both smaller than $e$ or both greater than $e$. For $b\downarrow\eta$ the difference $\operatorname{slog}_b(x)-\operatorname{slog}_b(x_0)$ of the values of Kneser's super-logarithm converges to $\alpha(x)-\alpha(x_0)$, where $\alpha$ is
+  the regular Abel function of $\eta^x$ on the attracting side ($x,x_0<e$) or on the repelling side ($x,x_0>e$) of the parabolic fixed point $e$.
+\end{corollary}
+\begin{proof}
+  Some iterate of $\eta^x$, or of $\log_\eta$ in the second case, maps $x$ and $x_0$ into the
+  attracting, or repelling, petal. The corresponding iterate for base $b$ converges to it for
+  $b\to\eta$. There the assertion is the convergence of $\Phi_-$ and $\Phi_+$ together with Corollary \ref{near}.
+\end{proof}
+
 \begin{thebibliography}{9}
 \bibitem{shishikura} M.~Shishikura, \emph{Bifurcation of parabolic fixed points}, in: The Mandelbrot
   Set, Theme and Variations, London Math. Soc. Lecture Note Ser. \textbf{274}, Cambridge University
   Press (2000), 325--363.
+\bibitem{main} H.~Trappmann and D.~Kouznetsov, \emph{A bunch of methods for real analytic tetration}, draft, \lean{overview/main.pdf} in
+  \url{https://github.com/bo198214/bunch}.
 \end{thebibliography}
 \end{document}

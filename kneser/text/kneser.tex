@@ -5,70 +5,217 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\D}{\mathbb{D}}
+\newcommand{\Hp}{\mathbb{H}}
+\DeclareMathOperator{\slog}{slog}\DeclareMathOperator{\sexp}{sexp}
+\renewcommand{\Re}{\operatorname{Re}}
 \renewcommand{\Im}{\operatorname{Im}}
 \newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
 \emergencystretch=5em
-\title{Kneser's real analytic Abel function:\\ the proof formalized in Lean}
+\title{Kneser's real analytic Abel function:\\ proof and formalization}
 \author{}
 \date{}
 \begin{document}
 \maketitle
 
-This note describes the proof in \lean{kneser/lean} and compares it with Kneser's paper \cite{kneser}.
+Let $b>e^{1/e}$, $\exp_b(z)=b^z$ and $\log_b(z)=\ln(z)/\ln b$ with the principal logarithm. This text contains the complete proof of the
+following theorem and some facts about the function that is constructed. The proof of the theorem is formalized in Lean in the
+directory \lean{kneser/lean}, see section \ref{sec:lean}. The construction is Kneser's \cite{kneser}, with the changes listed in section
+\ref{sec:differences}. The overview paper \lean{overview/main.pdf} explains how it is related to other methods.
 
-\begin{theorem}
-  Let $b>e^{1/e}$. There is a real analytic $A\colon\R\to\R$ with $A'>0$, $A(\R)=(0,\infty)$ and
+\begin{theorem}\label{thm:real}
+  There is a real analytic $A\colon\R\to\R$ with $A'>0$, $A(\R)=(0,\infty)$ and
   $A(b^x)=A(x)+1$. Consequently $\varphi(x)=A^{-1}(A(x)+\tfrac12)$ is real analytic with $\varphi'>0$
   and $\varphi(\varphi(x))=b^x$.
 \end{theorem}
-In Lean: \lean{exists_real_abel_range}, \lean{exists_half_iterate} and, for $b=e$,
-\lean{kneser_half_iterate_exp}.
 
-\section*{The proof}
+\section{The regular Abel function}
+Let $p$ be the primary fixed point of $\exp_b$ in the upper half-plane $\Hp$, and $\lambda=\exp_b'(p)=p\ln b=x+iy$ its multiplier. It is given by
+$0<y<\pi$ and $x=y\cot y$; indeed $b^p=p$ means $\ln b=\lambda e^{-\lambda}$, and $\ln b=\frac{y}{\sin y}e^{-y\cot y}$ takes each value above $\frac1e$ for some
+$y\in(0,\pi)$. We write $\log\lambda=\ln|\lambda|+iy$. Let
+\[ \Sigma=\{z\colon 0<\Im z<\Im p\}. \]
 
-\paragraph{Fixed point and regular Abel function.}
-For $b>e^{1/e}$ the map $z\mapsto b^z$ has a fixed point $p$ with $0<\Im p<\pi/\ln b$. The iterates of
-the principal $\log_b$ converge to $p$ on the upper half-plane. This gives the regular Abel function
-$\alpha=\ln\chi/\ln\lambda$ at $p$, where $\chi$ is the Schr\"oder function and $\lambda=p\ln b$ the
-multiplier, with $\alpha(b^z)=\alpha(z)+1$ on the strip $\Sigma=\{0<\Im z<\Im p\}$ whenever
-$b^z\in\Sigma$.
+The function $\log_b$ maps $\Hp$ injectively into the strip $0<\Im z<\pi/\ln b$, which contains $p$. So by the Schwarz lemma
+$\log_b^{[n]}\to p$ locally uniformly on $\Hp$, and $|\lambda|>1$. The Schr\"oder function
+\[ \chi(z)=\lim_{n\to\infty}\lambda^n\bigl(\log_b^{[n]}(z)-p\bigr) \]
+is holomorphic and, as a non-constant limit of injective functions, injective on $\Hp$. We have $\chi(p)=0$, $\chi'(p)=1$ and
+$\chi(\log_b(z))=\lambda^{-1}\chi(z)$. To choose a branch of its logarithm consider
+\[ g(z)=\frac{\log_b(z)-p}{z-p}=\frac1{\ln b}\int_0^1\frac{dt}{p+t(z-p)},\qquad g(p)=\frac1\lambda. \]
+As $\Im(1/\zeta)<0$ for $\zeta\in\Hp$ we have $\Im g(z)<0$ on $\Hp$, thus $-\pi<\Im\log g(z)<0$ with the principal
+logarithm. By $\chi(z)=(z-p)\prod_{j=0}^\infty\lambda\,g(\log_b^{[j]}(z))$ we can set
+\[ \log\chi(z)=\log(z-p)+r(z),\quad r(z)=\sum_{j=0}^\infty\Bigl(\log g(\log_b^{[j]}(z))+\log\lambda\Bigr) \]
+and
+\[ \alpha(z)=\frac{\log\chi(z)}{\log\lambda}. \]
+Here $r$ is holomorphic on $\Hp$ with $r(p)=0$, and $\alpha$ is holomorphic and injective on $\Sigma$, where
+$-\pi<\Im\log(z-p)<0$.
 
-\paragraph{Orbits.}
-Put $q(z)=e^{2\pi i\alpha(z)}$. If $q(z)=q(w)$ for $z,w\in\Sigma$, then $z$ and $w$ lie on one orbit of
-$z\mapsto b^z$ which stays in $\Sigma$ between them. This follows because the imaginary part of the
-suitably lifted $\log_b$-orbit is strictly decreasing.
+\begin{lemma}\label{lem:orbit}
+  Let $z,w\in\Sigma$ and $n\ge0$. Then $\alpha(w)=\alpha(z)+n$ if and only if $w=\exp_b^{[n]}(z)$ and
+  $\exp_b^{[j]}(z)\in\Sigma$ for $0\le j\le n$.
+\end{lemma}
+\begin{proof}
+  Let $w_j=\log_b^{[j]}(w)$ and $s_j=\log(w-p)+\sum_{i=0}^{j-1}\log g(w_i)$. Then $e^{s_j}=w_j-p$, the sequence
+  $\Im s_j$ is strictly decreasing with steps smaller than $\pi$, and
+  \begin{equation}\label{eq:lift}
+    s_j+r(w_j)=\log\chi(w)-j\log\lambda.
+  \end{equation}
+  Let $\alpha(w)=\alpha(z)+n$. By \eqref{eq:lift} $s_n+r(w_n)=\log\chi(z)$. Hence $\chi(w_n)=\chi(z)$ and $w_n=z$. It follows that
+  $s_n=\log(z-p)$, so $\Im s_n>-\pi$. As $\Im s_0<0$, we have $-\pi<\Im s_j<0$, which means $w_j\in\Sigma$, for $0\le j\le n$.
+  Further $w_j=\exp_b^{[n-j]}(z)$.
 
-\paragraph{The domain.}
-Let $W=q(\Sigma)\cup\{0\}$, where $0$ corresponds to $p$. Then $W$ is open and connected, and every
-holomorphic function without zeros on $W$ has a holomorphic logarithm. An orbit cannot stay in the
-closed strip forever. Therefore $q(z)$ leaves every compact subset of $W$ when $z\in\Sigma$ tends to
-a real point. In particular $W\ne\C$.
+  For the other direction it is sufficient to consider $n=1$. As $\Im z<\pi/\ln b$ we have $w_1=\log_b(w)=z$. The number $e^{s_1}=z-p$
+  has negative imaginary part and $-2\pi<\Im s_1<0$, hence $\Im s_1>-\pi$ and $s_1=\log(z-p)$. So
+  \eqref{eq:lift} gives $\alpha(z)=\alpha(w)-1$.
+\end{proof}
 
-\paragraph{Conformal map.}
-By the Riemann mapping theorem there is a conformal map $g\colon W\to\D$ with $g(0)=0$. The function
-$g(v)/v$ has no zeros on $W$, so it is $e^{2\pi i u(v)}$ with $u$ holomorphic. Put
-\[
-  \Phi(z)=\alpha(z)+u(q(z)),\qquad\text{so that}\qquad e^{2\pi i\Phi(z)}=g(q(z)).
-\]
-Then $\Phi(b^z)=\Phi(z)+1$ and $\Im\Phi(z)=-\frac1{2\pi}\ln|g(q(z))|>0$. Moreover $\Im\Phi(z)\to0$
-when $z$ tends to a real point, because $q(z)$ leaves every compact subset of $W$.
+\section{The region}
+Let $q(z)=e^{2\pi i\alpha(z)}$ and
+\[ W=q(\Sigma)\cup\{0\},\qquad P=\{\zeta\in\C\colon e^{2\pi i\zeta}\in W\setminus\{0\}\}=\bigcup_{k\in\Z}(\alpha(\Sigma)+k). \]
+The point $0\in W$ corresponds to the fixed point $p$.
 
-\paragraph{Reflection.}
-Hence $\Phi$ continues holomorphically to $|\Im z|<\Im p$ with $\Phi(\bar z)=\overline{\Phi(z)}$. Since
-$\Phi$ is real on $\R$ and maps the upper side to the upper half-plane, $\Phi'>0$ on $\R$. Letting
-$x\to-\infty$ in Abel's equation gives $\Phi(x)\to\Phi(0)-1$, and $A=\Phi-\Phi(0)+1$ has the claimed
-range.
+\begin{lemma}\label{lem:region}
+  \begin{enumerate}
+  \item $W$ is open and connected, and $q(z)\to0$ for $z\to p$ in $\Sigma$.
+  \item Each holomorphic function without zeros on $W$ has a holomorphic logarithm.
+  \item If $z\in\Sigma$ tends to a real point then $q(z)$ leaves each compact subset of $W$. In particular $W\neq\C$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  1. We have $\Im\alpha(z)=(\ln|\lambda|\,\Im\log\chi(z)-y\Re\log\chi(z))/|\log\lambda|^2\to\infty$ for $z\to p$ in $\Sigma$. As $r(p)=0$, the image of $\Sigma$ under $\log\chi$
+  contains for each $\varepsilon>0$ a half-strip $\Re\zeta<R$, $-\pi+\varepsilon<\Im\zeta<-\varepsilon$. Since $0<y<\pi$ we can choose
+  $\varepsilon$ such that the height of the half-strip is bigger than $y$. Then each $\zeta$ with $\Im(\zeta/\log\lambda)$ big enough can be moved into it by an integer multiple of
+  $\log\lambda$. So $W$ contains a neighborhood of $0$. Finally $q$ is an open map and $\Sigma$ is connected.
 
-\paragraph{Riemann mapping theorem.}
-It is proved in \lean{RiemannMapping.lean} for open connected $W\ne\C$ with $0\in W$ on which every
+  2. Let $F$ be holomorphic without zeros on $W$. As $\Sigma$ is convex, there is a holomorphic $f$ on $\Sigma$ with $e^f=F\circ q$. The set
+  \[ \{w\in\Sigma\colon\log_b(w)\in\Sigma\}=\{w\in\Sigma\colon\arg w<y\} \]
+  is convex and has $p$ as a boundary point. On this set $f(\log_b(w))-f(w)$ has values in $2\pi i\Z$, so it is constant. For $w\to p$ both terms have the
+  same limit, because $F(0)\neq0$, so the constant is $0$. By Lemma
+  \ref{lem:orbit} $f(z)$ depends only on $q(z)$, i.e.\ $f=\tilde f\circ q$. The function $\tilde f$ is
+  holomorphic on $W\setminus\{0\}$, bounded near $0$, and hence holomorphic on $W$ with $e^{\tilde f}=F$.
+
+  3. First we show that for each $w\in\Sigma$ there is an $n$ with $\Im\exp_b^{[n]}(w)>\Im p$. Assume that $w_n=\exp_b^{[n]}(w)$ satisfies
+  $\Im w_n\le\Im p$ for all $n$. Then $\Im w_n>0$ for all $n$, and
+  \[ \Im w_{n+1}=b^{\Re w_n}\sin(\Im w_n\ln b)\ge b^{\Re w_n}\ln b\,\frac{\sin y}y\Im w_n. \]
+  So there is an $M$ such that $\Re w_n\ge M$ implies $\Im w_{n+1}\ge2\Im w_n$ and, because $\sin(\Im w_n\ln b)$ and then also
+  $\Im w_n$ is small, $\Re w_{n+1}\ge\Re w_n+1$. Then $\Im w_n$ would be unbounded, hence $\Re w_n<M$ for all $n$. Thus $|w_{n+1}|<b^M$, and
+  there is a limit point $x_0$. If $x_0\in\Hp$ then $w=\log_b^{[n]}(w_n)$ would imply
+  $w=p$. If $x_0\in\R$ then $\exp_b^{[j]}(x_0)$ is a limit point for each $j$, but it is bigger than $M$ for big $j$, because $\exp_b$ has no real fixed point. Both is impossible.
+
+  Now assume that $z_k\in\Sigma$ tends to $x_0\in\R$ while $q(z_k)$ tends to a point of $W$. This point is $q(w)$ with $w\in\Sigma$, or $0$, then let $w=p$. By
+  the first part there are $w_k\in\Sigma$ with $w_k\to w$ and $q(w_k)=q(z_k)$. By Lemma \ref{lem:orbit} we have, after choosing a subsequence, one of two cases.
+  If $z_k=\log_b^{[n_k]}(w_k)$, then the limit points of $z_k$ are $p$ or
+  $\log_b^{[n]}(w)$ for some $n$, which are not real. If $z_k=\exp_b^{[n_k]}(w_k)$ with the orbit inside $\Sigma$, then $n_k$ is
+  bounded: for $w\in\Sigma$ by the above, and for $w=p$ because each step near $p$ increases $\arg(w_k-p)$ by about $y$, so that the orbit leaves $\Sigma$ near $p$ after a bounded number of steps. So the limit points of $z_k$
+  are of the form $\exp_b^{[n]}(w)$ with $\exp_b^{[j]}(w)$ in the closure of $\Sigma$ for $j\le n$. These have positive imaginary part, too.
+\end{proof}
+
+\section{The Riemann mapping}
+By the lemma and the Riemann mapping theorem there is a biholomorphic map $R_W$ from $W$ to the unit disk $\D$
+with $R_W(0)=0$. The function $R_W(v)/v$ has no zeros on $W$, so there is a holomorphic $u$ on $W$ with
+\begin{equation}\label{eq:riemann}
+  R_W(v)=v\,e^{2\pi iu(v)}.
+\end{equation}
+We define
+\[ h(\zeta)=\zeta+u(e^{2\pi i\zeta}),\quad\zeta\in P,\qquad\text{such that}\quad e^{2\pi ih(\zeta)}=R_W(e^{2\pi i\zeta}). \]
+Then $h(\zeta+1)=h(\zeta)+1$, and $h$ maps $P$ biholomorphically to $\Hp$.
+It is unique up to a real additive constant, because the only automorphisms of $\Hp$ that commute with $z\mapsto z+1$ are the
+real translations.
+
+\begin{theorem}[Kneser]\label{thm:kneser}
+  The function $\Phi=h\circ\alpha=\alpha+u(e^{2\pi i\alpha})$ can be continued holomorphically from $\Sigma$ to
+  $|\Im z|<\Im p$. There it satisfies $\Phi(\bar z)=\overline{\Phi(z)}$, and $\Phi(b^z)=\Phi(z)+1$ if
+  also $|\Im b^z|<\Im p$. It is injective on $\Sigma$ with $\Im\Phi(z)>0$. On the real axis $\Phi$ is real with $\Phi'>0$.
+
+  $\slog_b=\Phi-\Phi(1)$ is a real analytic bijection from $\R$ to $(-2,\infty)$. So its inverse $\sexp_b$ is real analytic on $(-2,\infty)$, with
+  $\sexp_b(0)=1$ and $\sexp_b(x+1)=b^{\sexp_b(x)}$.
+\end{theorem}
+\begin{proof}
+  On $\Sigma$ the function $\Phi$ is injective with $\Im\Phi>0$, because $\alpha$ and $h$ are injective. We have $\Im\Phi(z)=-\frac1{2\pi}\ln|R_W(q(z))|$. If $z$ tends to a real point
+  then $q(z)$ leaves each compact subset of $W$, so $|R_W(q(z))|\to1$ and $\Im\Phi(z)\to0$. By the Schwarz
+  reflection principle $\Phi$ can be continued to $|\Im z|<\Im p$ and is real on $\R$. If $\Phi'$ had a zero
+  $x_0\in\R$, then $\Phi$ could not map the points above $x_0$ into the upper half-plane. For the same reason $\Phi'>0$.
+
+  Let $D$ be the set of all $z$ with $|\Im z|<\Im p$ and $|\Im b^z|<\Im p$. Let $z\in D$. For $\Im z>0$
+  we have $z,b^z\in\Sigma$, and the Abel equation is valid by Lemma \ref{lem:orbit}. By continuity it is valid for real $z$,
+  and by reflection for $\Im z<0$.
+
+  For $x\to-\infty$ we have $\Phi(x)=\Phi(b^x)-1\to\Phi(0)-1=\Phi(1)-2$, and by the Abel equation
+  $\Phi(\exp_b^{[n]}(0))=\Phi(0)+n\to\infty$.
+\end{proof}
+Theorem \ref{thm:real} follows with $A=\Phi-\Phi(0)+1$, which has the range $(0,\infty)$.
+
+\section{The superfunction}
+The inverse function of $\chi$ near $p$ continues by $E(\lambda Y)=b^{E(Y)}$ to an entire function $E$, because $|\lambda|>1$. By the identity theorem $E(\chi(z))=z$ on
+$\Hp$. So $\sigma_p(a)=E(e^{a\log\lambda})$ is an entire function with $\sigma_p(a+1)=b^{\sigma_p(a)}$ and $\sigma_p(\alpha(z))=z$ on $\Sigma$, the regular superfunction at $p$.
+
+\begin{proposition}\label{prop:super}
+  \begin{enumerate}
+  \item There is a holomorphic function $v$ on the unit disk, $v(Y)=\sum_{n\ge0}a_nY^n$, with $R_W^{-1}(Y)=Y\,e^{2\pi iv(Y)}$ and
+    \[ h^{-1}(z)=z+v(e^{2\pi iz})=z+\sum_{n=0}^\infty a_ne^{2\pi inz},\qquad\Im z>0. \]
+    In the same way $h(\zeta)-\zeta=u(e^{2\pi i\zeta})$ is a power series in $e^{2\pi i\zeta}$ if $\Im\zeta$ is big enough.
+  \item $\sexp_b$ continues to a holomorphic function on $\C\setminus(-\infty,-2]$ with $\sexp_b(\bar z)=\overline{\sexp_b(z)}$, $\sexp_b(z+1)=b^{\sexp_b(z)}$ and
+    $\sexp_b'\ne0$. For $\Im z>0$ it is $\sexp_b(z)=\sigma_p\bigl(h^{-1}(z+\Phi(1))\bigr)$.
+  \item For $\Im z\to+\infty$ we have $\sexp_b(z)\to p$ and $\sexp_b'(z)=C\lambda^z(1+o(1))$ with a constant $C\ne0$ and $\lambda^z=e^{z\log\lambda}$, uniformly for $\Re z$ in a bounded interval.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  1. $R_W^{-1}(Y)/Y$ is holomorphic and has no zeros on $\D$, so $v$ exists. Let $k(z)=z+v(e^{2\pi iz})$ for $\Im z>0$. Then $e^{2\pi ik(z)}=R_W^{-1}(e^{2\pi iz})$, so
+  $k(z)\in P$ and $e^{2\pi ih(k(z))}=e^{2\pi iz}$. Hence $h(k(z))-z$ is a continuous function with integer values, i.e.\ constant. We include the constant in $a_0$. Then $h\circ k=\mathrm{id}$, and $k=h^{-1}$. The second statement is the definition of $h$, since $W$ contains a neighborhood of $0$.
+
+  2. Let $F=\sigma_p\circ h^{-1}$ on $\Hp$. As $h^{-1}(a+1)=h^{-1}(a)+1$, we have $F(a+1)=b^{F(a)}$. By definition $F(\Phi(z))=\sigma_p(\alpha(z))=z$ on $\Sigma$. The derivative of $h^{-1}$ has no zeros, and neither has $E'$: we have
+  $E'(0)=1$, and differentiating $E(\lambda^nY)=\exp_b^{[n]}(E(Y))$ for small $Y$ gives $E'(\lambda^nY)\neq0$. So $F'\ne0$. At each point of $\R$ the function $\Phi$ has a holomorphic local inverse. It is real on $\R$, its derivative has no zeros, and it is equal to $F$ on the upper side. So $F$ continues across $\Phi(\R)=(\Phi(1)-2,\infty)$ and by reflection to the
+  lower half-plane, and $\sexp_b(z)=F(z+\Phi(1))$. The functional equation remains valid by the identity theorem.
+
+  3. For $\Re z$ in a bounded interval $h^{-1}(z)=z+v(0)+o(1)$, $(h^{-1})'(z)\to1$ and $|e^{h^{-1}(z)\log\lambda}|\to0$, because $\Im\log\lambda=y>0$. As $E(0)=p$ and $E'(0)=1$, both statements follow from (ii).
+\end{proof}
+Levenstein's algorithms compute the coefficients $a_n$ or those of $u$, see \lean{levenstein/text}. Equation \eqref{eq:riemann}, which converts them into the Riemann mapping, was given by Levenstein \cite{levenstein}.
+
+\section{Other fixed points}
+\begin{proposition}\label{prop:infinitely}
+  Let $b>1$, let $p$ be any non-real fixed point of $\exp_b$ and $\chi$ the
+  Schr\"oder function at $p$. Then $\chi^{-1}$ is entire and takes the value $p$ infinitely often.
+\end{proposition}
+\begin{proof}
+  Let $\lambda=\exp_b'(p)=p\ln b=x+iy$, $y\ne0$. As $\ln b=\lambda e^{-\lambda}$ is real, we have $x\sin y=y\cos y$, so $\sin y\ne0$ and
+  $|\lambda|=|y/\sin y|>1$. So by K{\oe}nigs' theorem, applied to the local
+  inverse of $\exp_b$ at $p$, the function $\chi^{-1}$ is holomorphic near $0$, $\chi^{-1}(0)=p$, and
+  $\chi^{-1}(\lambda z)=\exp_b(\chi^{-1}(z))$. It continues to the whole plane by $\chi^{-1}(\lambda^nz)=\exp_b^{[n]}(\chi^{-1}(z))$.
+
+  By Picard's theorem the non-constant entire function $\chi^{-1}$ omits at most one
+  value. So for all integers $k\neq0$, with at most one exception, there is a $z_k$ with
+  $\chi^{-1}(z_k)=p+2\pi ik/\ln b$. Then $\chi^{-1}(\lambda z_k)=\exp_b(p+2\pi ik/\ln b)=p$, and the numbers $\lambda z_k$ are different for different $k$.
+\end{proof}
+
+The construction above can not be carried out at the secondary fixed points.
+\begin{proposition}\label{prop:secondary}
+  Let $b>e^{1/e}$ and let $p$ be a fixed point of $\exp_b$ in the upper half-plane that is not the primary one. Then there is no function $\Phi$ that is
+  holomorphic on a neighborhood of $\{z\colon0\le\Im z<\Im p\}$, real on $\R$, satisfies $\Phi(b^z)=\Phi(z)+1$ whenever $z$ and
+  $b^z$ are in this set, and has $\Im\Phi(z)>0$ for $0<\Im z<\Im p$.
+\end{proposition}
+\begin{proof}
+  Let $y=\Im p\ln b$. From $p=b^p$ we get $\Im p=b^{\Re p}\sin y$, so $\sin y>0$. As $0<y<\pi$ is only true for the primary fixed point,
+  we have $y>2\pi$. So for real $x$ the point $z=x+2\pi i/\ln b$ satisfies $0<\Im z<\Im p$. But $b^z=b^x$, hence
+  $\Phi(z)=\Phi(b^x)-1=\Phi(x)$ is real.
+\end{proof}
+This does not exclude other real analytic Abel functions that are related to a secondary fixed point on a smaller region.
+
+\section{The formalization in Lean}\label{sec:lean}
+Theorem \ref{thm:real} is \lean{exists_real_abel_range}, \lean{exists_half_iterate} and, for $b=e$,
+\lean{kneser_half_iterate_exp}. The function $\Phi$ of Theorem \ref{thm:kneser} is \lean{Base.exists_kneser}. The formal proof follows the one above.
+
+The Riemann mapping theorem is proved in \lean{RiemannMapping.lean} for open connected $W\ne\C$ with $0\in W$ on which every
 holomorphic function without zeros has a holomorphic square root. The construction is also stated
 with the mapping theorem as an explicit hypothesis (\lean{exists_kneser_of_riemann}).
 
-\section*{Differences from Kneser's paper}
+The injectivity of $\Phi$ is formalized in \lean{shishikura/lean}, and the behavior of the superfunction for $\Im z\to\infty$ and $\sexp_b'\ne0$ in \lean{ansus/lean}. Propositions \ref{prop:infinitely} and \ref{prop:secondary} are not formalized.
+
+\section{Differences from Kneser's paper}\label{sec:differences}
 
 The skeleton is Kneser's: the Schr\"oder function at $p$, its logarithm, a domain invariant under the
 translation, a conformal map, reflection at the real axis, and $\varphi=\Psi^{-1}(\Psi+\frac12)$.
@@ -87,12 +234,14 @@ The following steps differ.
   $\alpha$ is singular, and the reflection is done once.
 \end{itemize}
 
-Not formalized are Kneser's Theorems 1--3 in their generality (only the case needed), the list of all
+From Kneser's paper the following is not formalized in \lean{kneser/lean}: Theorems 1--3 in their generality (only the case needed), the list of all
 fixed points (Satz~5), the uniqueness in Satz~6, the entire inverse of $\chi$ (p.~62), and the series
 of $\Psi$ at the fixed point, which Kneser states without proof (p.~67).
 
-\begin{thebibliography}{1}
+\begin{thebibliography}{9}
 \bibitem{kneser} H.~Kneser, \emph{Reelle analytische L\"osungen der Gleichung $\varphi(\varphi(x))=e^x$
   und verwandter Funktionalgleichungen}, J. reine angew. Math. \textbf{187} (1950), 56--67.
+\bibitem{levenstein} S.~Levenstein, \emph{Theta and the Riemann mapping}, Tetration Forum, 2011,
+  \url{https://tetrationforum.org/showthread.php?tid=700}.
 \end{thebibliography}
 \end{document}

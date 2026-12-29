@@ -6,8 +6,7 @@ import ContinuumSum.Periodic
 
 Ansus' formula `σ'(z) = σ'(0) ln(b)^z b^{S(z)}`, where `S` is a continuum sum of `σ`: `S(z+1) - S(z) = σ(z)`,
 `S(0) = 0`. For Kneser's super-exponential the formula holds with the continuum sum of least growth, and this
-continuum sum is unique. This is the proposition on Kneser's super-exponential in the section
-"The Continuum Sum Approach" of the overview paper.
+continuum sum is unique. This is Proposition 1 of `ansus/text/continuum-sum.tex`.
 -/
 
 open Complex Set Metric Filter Topology Levenstein

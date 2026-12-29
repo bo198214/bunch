@@ -2,7 +2,7 @@ import ShishikuraLean.CurveConj
 import ShishikuraLean.SurfInj
 
 /-!
-# Proposition 14: the Abel function between two fixed points
+# The Abel function between two fixed points (Theorem 4 of `shishikura/text/shishikura.tex`)
 
 `F` has two different fixed points `p` and `q`, joined by an admissible curve `γ` from `q` to `p`.
 The curve and its image bound a region on the right side of `γ`. There is an Abel function on the
@@ -273,7 +273,7 @@ theorem Adm.exists_cyl (A : Adm F p q γ γ' O) (R : Rgn F γ D) (hr : ∃ t ∈
 
 /-! ### The theorem -/
 
-/-- **Proposition 14.** Existence, behavior at the fixed points, and uniqueness.
+/-- **Theorem 4 of `shishikura/text/shishikura.tex`.** Existence, behavior at the fixed points, and uniqueness.
 
 `F` has the fixed points `p ≠ q`, joined by an admissible curve `γ` from `q` to `p`. `D` is the
 region bounded by `γ` and its image on the right side of `γ`, and `H` is its closure without `p` and

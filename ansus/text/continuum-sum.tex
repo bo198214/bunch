@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=5em
+\DeclareMathOperator{\sexp}{sexp}
+\title{The continuum sum of Kneser's super-exponential}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+This text contains the proof that Kneser's super-exponential satisfies Ansus' formula with the continuum sum of least growth. How the formula is used to compute tetration, its origin and
+numerical results are described in the section ``The Continuum Sum Approach'' of the overview paper \cite{main}.
+
+Let $b>e^{1/e}$. A \emph{continuum sum} of a function $\sigma$ is a function $S$ with
+\begin{equation}\label{eq:difference}
+  S(z+1)-S(z)=\sigma(z),\qquad S(0)=0.
+\end{equation}
+Differentiating $\sigma(z+1)=b^{\sigma(z)}$ we get
+\begin{equation}\label{eq:derivative}
+  \sigma'(z+1)=\ln(b)\,b^{\sigma(z)}\,\sigma'(z).
+\end{equation}
+\emph{Ansus' formula} is
+\begin{equation}\label{eq:ansus}
+  \sigma'(z)=\sigma'(0)\,\ln(b)^z\,b^{S(z)}.
+\end{equation}
+For $z\in\N$ it follows from \eqref{eq:derivative} by induction. By \eqref{eq:difference} $S$ is determined only up to a function with period $1$, and every superfunction with
+$\sigma'\ne0$ satisfies \eqref{eq:ansus} for a suitable continuum sum. For Kneser's this is the one that grows least:
+
+\begin{proposition}\label{prop:main}
+  Let $\sigma=\sexp_b$ be Kneser's super-exponential. Then
+  \[ S(z)=\log_b\Bigl(\frac{\sigma'(z)}{\sigma'(0)}\Bigr)-z\log_b(\ln b),\qquad\Re z>-2, \]
+  with the branch that is real on the real axis, is holomorphic and satisfies \eqref{eq:difference} and \eqref{eq:ansus}. On each strip $x_1\le\Re z\le x_2$ with $x_1>-2$ we have $S(z)=O(|z|)$ for $\Im z\to\pm\infty$,
+  and $S$ is the only holomorphic solution of \eqref{eq:difference} on $\Re z>-2$ with $S(z)=o(e^{2\pi|\Im z|})$ on the strip $0\le\Re z\le1$. Moreover
+  \begin{equation}\label{eq:fixpoint}
+    \sigma(z)=\frac{G(z)}{G(0)},\qquad G(z)=\int_{-1}^z\ln(b)^w\,b^{S(w)}\,dw.
+  \end{equation}
+\end{proposition}
+\begin{proof}
+  By \cite[Proposition 5]{kneser} $\sigma$ is holomorphic on $\C\setminus(-\infty,-2]$, $\sigma'$ has no zeros there, and $\sigma'(z)=C\lambda^z(1+o(1))$ for $\Im z\to+\infty$ on each strip, with a constant $C\ne0$.
+  On the real axis $\sigma'>0$. Hence $S$ is holomorphic on the simply connected region $\Re z>-2$, $S(0)=0$, and \eqref{eq:ansus} is the definition of $S$. By \eqref{eq:derivative}
+  $S(z+1)-S(z)-\sigma(z)$ is a constant multiple of $\frac{2\pi i}{\ln b}$, and it is $0$ because it is real for real $z$. The asymptotic formula for $\sigma'$ and $\sigma(\bar z)=\overline{\sigma(z)}$ give $S(z)=O(|z|)$.
+
+  If $\tilde S$ is another solution with the given bound, then $S-\tilde S$ has period $1$ and can be continued to an entire function $\sum_{n\in\Z}d_ne^{2\pi inz}$. It is $o(e^{2\pi|\Im z|})$,
+  so $d_n=0$ for $n\ne0$, and it is $0$ at $z=0$.
+
+  Integrating \eqref{eq:ansus} from $-1$ to $z$ we get $\sigma(z)=\sigma'(0)G(z)$, because $\sigma(-1)=0$. With $\sigma(0)=1$ this is \eqref{eq:fixpoint}.
+\end{proof}
+
+So Kneser's super-exponential is a solution of the equation \eqref{eq:fixpoint} if one takes the continuum sum with the least growth. This does not say that it is the only solution, nor that an iteration
+of \eqref{eq:fixpoint} converges to it. Both are open.
+
+\paragraph{Formalization.} The proposition is completely formalized in Lean, theorem \code{kneser_continuum_sum} in the directory \code{ansus/lean}, including the facts cited from \cite{kneser}.
+
+\begin{thebibliography}{9}
+\bibitem{kneser} \emph{Kneser's real analytic Abel function: proof and formalization}, \code{kneser/text/kneser.pdf} in \url{https://github.com/bo198214/bunch}.
+\bibitem{main} H.~Trappmann and D.~Kouznetsov, \emph{A bunch of methods for real analytic tetration}, draft, \code{overview/main.pdf} in the same repository.
+\end{thebibliography}
+\end{document}

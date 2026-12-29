@@ -14,6 +14,7 @@ is not his. In the [overview paper](../overview/main.pdf) the method is in the s
 |---|---|
 | `code/slog.py` | the method, with and without the acceleration, and a comparison with Kneser's function |
 | `code/check.py` | checks of `slog.py`, about a minute |
+| `text/fox-system.pdf` | proofs: which polynomial the system determines, and which singularity remains |
 
 ## Using the program
 
@@ -80,7 +81,7 @@ say that
 > q(b^z) − q(z) = 1 + s(z) − s(b^z)
 
 holds for the coefficients of (z−x0)^0, …, (z−x0)^(N−1). The matrix is that of the plain system. For x0 = 0 Fox's sums converge for b < e^(π/2) ≈ 4.81 only, and there both forms have
-the same solution (`check.py` compares them). The form with q also makes sense for larger bases.
+the same solution (Proposition 1 in [`text/fox-system.pdf`](text/fox-system.pdf); `check.py` compares them). The form with q also makes sense for larger bases.
 
 **Evaluation.** To compute slog(z), the program applies b^z or log_b to z until the point is as near to x0 as possible, evaluates s + q there and
 corrects by the number of steps. sexp is computed from slog by Newton's method.
@@ -120,7 +121,7 @@ differs from Kneser's function by up to 2·10⁻¹⁵. The difference is nearly 
 
 ## What is proved
 
-Nothing about the convergence of this method. It is **open** whether the solutions converge for N → ∞, with or without the acceleration. The tables above suggest that they converge to Kneser's function.
+Nothing about the convergence of this method. (The [text](text/fox-system.pdf) only proves the form of the equations above and the type of the remaining singularity.) It is **open** whether the solutions converge for N → ∞, with or without the acceleration. The tables above suggest that they converge to Kneser's function.
 
 Two related results are in the directory [`infinite_matrices`](../infinite_matrices/README.md):
 
@@ -128,7 +129,7 @@ Two related results are in the directory [`infinite_matrices`](../infinite_matri
 * For e^(1/e) < b < e^(π/2) the original method converges to Kneser's superlogarithm *if* its solutions stay bounded in a certain norm. Numerically they do for b = 2, e, 4 and N up to 160, but this is not proved.
 
 One more numerical observation. Let σ = Re(2πi/log λ). If slog is Kneser's function, slog − s still has a singularity of type
-(z−p)^(2πi/log λ) at p. The error, fitted by a power N^(−r) for N from 32 to 152 and x0 = 0, has
+(z−p)^(2πi/log λ) at p (Proposition 2 in the text). The error, fitted by a power N^(−r) for N from 32 to 152 and x0 = 0, has
 
 | Base | σ | r plain | σ − 1 | r accelerated | 2σ − 2 |
 |---|---|---|---|---|---|

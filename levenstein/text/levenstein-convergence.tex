@@ -99,7 +99,7 @@ $\Phi$ on $\{\abs{\Im z}<d\}$ with
 \end{align}
 $\Phi(\conj z)=\conj{\Phi(z)}$, and $\Phi'>0$ on $\R$. The function $\Phi-\Phi(1)$ is Kneser's super-logarithm.
 \end{theorem}
-Kneser's Riemann mapping is a biholomorphic map $\mathcal R\colon W\to\{\abs Y<1\}$ with $\mathcal R(0)=0$. As $\mathcal R(Y)/Y$ has no zeros on $W$, there is a holomorphic $u$ with $\mathcal R(Y)=Y\,e^{2\pi\I u(Y)}$. See \cite{Kneser} for $b=e$. The theorem in this form, for all $b>\eta$, is
+Kneser's Riemann mapping is a biholomorphic map $\mathcal R\colon W\to\{\abs Y<1\}$ with $\mathcal R(0)=0$. As $\mathcal R(Y)/Y$ has no zeros on $W$, there is a holomorphic $u$ with $\mathcal R(Y)=Y\,e^{2\pi\I u(Y)}$. See \cite{Kneser} for $b=e$ and \cite{KneserText} for a proof for all $b>\eta$. The theorem in this form is
 formalized in Lean, with ``simply connected'' replaced by the property that zero-free holomorphic functions on $W$ have holomorphic logarithms (\code{Base.exists_kneser} and \code{regularAbel_ex} in the directory \texttt{kneser/lean} of the same repository).
 
 \section{The algorithm}\label{sec:algorithm}
@@ -276,13 +276,9 @@ For every $b>\eta$ there are a polynomial $\psi$ and data as above such that $\n
 locally uniformly on $\abs x<1$, to a function $q^\ast$ with $q^\ast(0)=0$ which is, up to a real constant, the continuation of Kneser's $\Phi\circ\psi$.
 \end{theorem}
 \begin{proof}
-\emph{1. Kneser's superfunction.} Let $\mathcal R\colon W\to\{\abs Y<1\}$ be Kneser's Riemann mapping. As $\mathcal R^{-1}(Y)/Y$ has no zeros, there is a holomorphic $v$ on the unit disk with $\mathcal R^{-1}(Y)=Ye^{2\pi\I v(Y)}$. Put
-\[h(a)=a+v(e^{2\pi\I a}),\qquad \mathcal F(a)=\sigma_p(h(a))\qquad(\Im a>0).\]
-Then $h(a+1)=h(a)+1$, and $h$ is injective, because $e^{2\pi\I h(a)}=\mathcal R^{-1}(e^{2\pi\I a})$. So $\mathcal F(a+1)=b^{\mathcal F(a)}$. Moreover $\mathcal F'\neq0$: we have $E'(0)=1$, and $E(\lambda^nY)=\exp_b^{[n]}(E(Y))$ shows $E'\ne0$ everywhere. For $z\in\Sigma$ the numbers $h(\Phi(z))$ and $\alpha_p(z)$ differ by an integer, which
-is constant and is made $0$ by the choice of $v$. Hence $\mathcal F(\Phi(z))=z$ on $\Sigma$.
-
-At each point of $\R$ the function $\Phi$ has a holomorphic local inverse which is real on $\R$ and has no zeros of the derivative. So $\mathcal F$ continues across $\Phi(\R)$, and by reflection to $\{\Im a<0\}$. Since $\Phi(\exp_b^{[n]}(0))=\Phi(0)+n$, the interval $\Phi(\R)$ contains $[A_0,\infty)$ with $A_0=\Phi(0)$. Thus $\mathcal F$ is holomorphic
-on $\C\setminus(-\infty,A_0]$, real on $(A_0,\infty)$, $\mathcal F'\ne0$, and $\mathcal F(a+1)=b^{\mathcal F(a)}$.
+\emph{1. Kneser's superfunction.} Let $\mathcal R\colon W\to\{\abs Y<1\}$ be Kneser's Riemann mapping. By \cite[Proposition 5]{KneserText} there is a holomorphic $v$ on the unit disk with $\mathcal R^{-1}(Y)=Ye^{2\pi\I v(Y)}$ such that for
+\[h(a)=a+v(e^{2\pi\I a}),\qquad \mathcal F(a)=\sigma_p(h(a))\qquad(\Im a>0)\]
+we have $\mathcal F(\Phi(z))=z$ on $\Sigma$. With $A_0=\Phi(0)$, $\mathcal F$ continues to a holomorphic function on $\C\setminus(-\infty,A_0]$, which is real on $(A_0,\infty)$, with $\mathcal F'\ne0$ and $\mathcal F(a+1)=b^{\mathcal F(a)}$. (This is $\sexp_b(a-\Phi(1))$.)
 
 \emph{2. An ideal coordinate.} Choose a number $\mu\ge1$ with $\abs{v(e^{2\pi\I a})-v(0)}\le0.01$ for $\Im a\ge\mu-\frac12$. Let
 \[S=2(\mu+2),\qquad A>A_0+S+1,\qquad \psi_0(x)=\mathcal F(A+Sx).\]
@@ -360,6 +356,12 @@ For $b\ne e$ the proofs in sections \ref{sec:contr} to \ref{sec:all} and the two
 \item \emph{The default of} \code{matrix_ir}. Without radii in the call it uses $R=0.5833$, $\varrho=0.96$ for $b=e$. There $\norm{T}\approx0.77$ numerically, but Theorem \ref{thm:contr} gives nothing.
 \item \emph{The program} \texttt{kneser.gp}. Its iteration is not linear, and our argument does not apply to it.
 \end{enumerate}
+For the cases that are not covered here, the following says what a limit must be.
+\begin{remark}\label{rem:limit}
+Let $H$ be the region between the straight line from $\conj p$ to $p$ and its image under $\exp_b$, without $p$ and $\conj p$. Suppose that the method, with whatever settings, converges to an Abel function $\alpha$ that is holomorphic in a neighborhood of $H$, real on the real axis, and
+that has the demanded form $\alpha=\alpha_p+\theta_p\circ\alpha_p$, $\theta_p(z)=\sum_{k\ge0}c_ke^{2\pi\I kz}$, near $p$. Then $\alpha$ is Kneser's super-logarithm up to a constant. For $\theta_p\circ\alpha_p$ is bounded near $p$, because $\Im\alpha_p(z)\to\infty$ for $z\to p$ in $H$, and by complex conjugation the same is true at $\conj p$. So
+the uniqueness in \cite[Theorem 3]{Shi} applies. The same is true for \texttt{kneser.gp} if the limit $\sexp_b$ has an inverse function that is holomorphic in a neighborhood of $H$.
+\end{remark}
 
 \section*{Use of artificial intelligence}
 H.~Trappmann proposed the problem and the formalization in Lean. The proofs of Theorems \ref{thm:contr}, \ref{thm:main}, \ref{thm:sexpinit}, \ref{thm:posteriori} and \ref{thm:all}, the interval arithmetic scripts, the Lean code, the Python versions of Levenstein's programs and
@@ -370,11 +372,13 @@ description of the program in section \ref{sec:algorithm} have so far not been c
 \bibitem{Arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} 66 (2017), 1281--1292.
 \bibitem{deBranges} L. de Branges, A proof of the Bieberbach conjecture, \emph{Acta Math.} 154 (1985), 137--152.
 \bibitem{Kneser} H. Kneser, Reelle analytische L\"osungen der Gleichung $\varphi(\varphi(x))=e^x$ und verwandter Funktionalgleichungen, \emph{J. Reine Angew. Math.} 187 (1950), 56--67.
+\bibitem{KneserText} \emph{Kneser's real analytic Abel function: proof and formalization}, \texttt{kneser/text} in \url{https://github.com/bo198214/bunch}.
 \bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in: \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer, 2021, 625--635.
 \bibitem{Lkneser} S. Levenstein, Fast accurate Kneser sexp algorithm, Tetration Forum, 2010, \url{https://tetrationforum.org/showthread.php?tid=486}.
 \bibitem{Lfatou} S. Levenstein, New fatou.gp program, Tetration Forum, 2015, \url{https://tetrationforum.org/showthread.php?tid=1017}.
 \bibitem{Lannounce} S. Levenstein, post of 9 February 2021, Tetration Forum, \url{https://tetrationforum.org/showthread.php?tid=1292}.
 \bibitem{Mathlib} The mathlib community, The Lean mathematical library, in: \emph{Proc. 9th ACM SIGPLAN Int. Conf. Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{Shi} \emph{Shishikura's existence theorem and Abel functions between two fixed points}, \texttt{shishikura/text} in \url{https://github.com/bo198214/bunch}.
 \bibitem{PaulsenCowgill} W. Paulsen and S. Cowgill, Solving $F(z+1)=b^{F(z)}$ in the complex plane, \emph{Adv. Comput. Math.} 43 (2017), 1261--1282.
 \end{thebibliography}
 \end{document}

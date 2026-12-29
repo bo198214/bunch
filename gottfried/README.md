@@ -15,6 +15,7 @@ interpolation or the polynomial method. His program is written in PARI/GP; the o
 |---|---|
 | `code/matrixpower.py` | the method, and a comparison with known tetrations |
 | `code/check.py` | checks, about two minutes |
+| `text/matrix-power.pdf` | proofs: the eigenvalues are positive; at a fixed point the method is exactly regular iteration |
 
 ## Using the program
 
@@ -72,12 +73,10 @@ For f(x) = b^x the powers are f(x)^c = b^(cx), and the entries are
 **Fractional powers.** Cut B to its first N rows and columns, and diagonalize the result: B = M·D·M⁻¹, where D contains the eigenvalues d_j. Then B^t = M·D^t·M⁻¹ makes sense for every real t:
 one only has to replace each d_j by d_j^t. Column 1 of B^t contains the coefficients of a polynomial of degree N − 1 in x, which is taken as the approximation of f^t(x).
 
-**The result is real.** For b > 1 all eigenvalues are positive, so there is no choice of branch in d_j^t. The reason: column 0 of B is (1, 0, 0, …), which gives the eigenvalue 1. The remaining
-rows and columns form a matrix with entries (c·ln b)^r / r!, r, c ≥ 1, all of whose minors are positive (generalized Vandermonde determinants). By a theorem of Gantmacher and Krein
-the eigenvalues of such a matrix are positive and distinct.
+**The result is real.** For b > 1 all eigenvalues are positive, so there is no choice of branch in d_j^t (Proposition 4 in [`text/matrix-power.pdf`](text/matrix-power.pdf)).
 
 **Development at 0, not at a fixed point.** If one first moves a fixed point of f to 0, the matrix becomes triangular, its fractional powers are
-exact at every size, and the result is regular iteration at that fixed point. Helms used this variant too. For b > e^(1/e) all fixed points are complex, and regular iteration gives
+exact at every size, and the result is regular iteration at that fixed point (Proposition 3 in the same text). Helms used this variant too. For b > e^(1/e) all fixed points are complex, and regular iteration gives
 complex values on the real axis. Without the shift the matrix is real and full, and the values are real. The price is that every entry of B^t depends on the size N.
 This directory contains only the variant without the shift.
 

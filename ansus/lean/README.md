@@ -6,7 +6,8 @@ Ansus' formula writes a superfunction σ of b^z with a *continuum sum* S, that i
 
 The difference equation determines S only up to a function with period 1. Here it is proved that for Kneser's
 super-exponential the formula holds with the continuum sum of least growth, and that this continuum sum is unique.
-This is the proposition in the section "The Continuum Sum Approach" of the [overview paper](../../overview/main.pdf).
+The written proof is in [`../text/continuum-sum.tex`](../text/continuum-sum.tex) ([PDF](../text/continuum-sum.pdf)); the method is described in the
+section "The Continuum Sum Approach" of the [overview paper](../../overview/main.pdf).
 
 Lean and Mathlib v4.37.1. In this directory: `lake exe cache get && lake build`.
 The projects `kneser/lean` and `shishikura/lean` are used through their relative paths.

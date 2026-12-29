@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=5em
+\title{Matrix power iteration}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Matrix power iteration computes the iterates $f^{[w]}$ of a function to a fractional height $w$ as powers of its Carleman matrix. For $f(x)=b^x$ developed at $0$ it is Gottfried Helms' method, see the README of the directory \code{gottfried}.
+This text contains the proofs: at a fixed point the method gives exactly regular iteration (Proposition \ref{prop:matit}), and for $b^x$ developed at $0$ the truncated matrices have positive eigenvalues, so that their powers are real
+(Proposition \ref{prop:positive}). The convergence at a point that is not a fixed point is open. The definitions and open questions are discussed in the section ``Matrix power iteration'' of the overview paper \cite{main}.
+
+\section{Carleman matrices}
+The coefficient of $x^n$ of a formal power series $f$ is denoted by $f_n$, and that of its $m$-th power by $f^m{}_n$. So
+\begin{equation}\label{eq:power}
+  f^m{}_n=\sum_{n_1+\dots+n_m=n}f_{n_1}\dotsm f_{n_m}.
+\end{equation}
+The \emph{Carleman matrix} $C[f]$ has the entries $C[f]_{m,n}=f^m{}_n$, $m,n\ge0$. (Helms uses the transposed matrix.) $A|_N$ denotes the matrix of the first $N$ rows and columns of $A$.
+
+\begin{lemma}\label{lem:carleman}
+  For formal power series $f$ and $g$ with $g_0=0$ we have $C[f\circ g]=C[f]\,C[g]$.
+\end{lemma}
+\begin{proof}
+  As $g_0=0$ we have $g^k{}_i=0$ for $i<k$ and $(f\circ g)_n=\sum_{k=0}^nf_k\,g^k{}_n$. With \eqref{eq:power}
+  \begin{align*}
+    (f\circ g)^m{}_n&=\sum_{n_1+\dots+n_m=n}\Bigl(\sum_{k=0}^{n_1}f_k\,g^k{}_{n_1}\Bigr)\dotsm\Bigl(\sum_{k=0}^{n_m}f_k\,g^k{}_{n_m}\Bigr)\\
+    &=\sum_{k=0}^n\Bigl(\sum_{k_1+\dots+k_m=k}f_{k_1}\dotsm f_{k_m}\Bigr)g^k{}_n=\sum_{k=0}^nf^m{}_k\,g^k{}_n.\qedhere
+  \end{align*}
+\end{proof}
+
+\section{Matrix powers}
+A holomorphic function $\varphi$ is applied to a square matrix $A$ whose eigenvalues are in its domain in the usual way: on a Jordan block with the eigenvalue $\lambda$ by the Taylor series of $\varphi$ at $\lambda$. Then
+$(\varphi\psi)(A)=\varphi(A)\psi(A)$, see e.g.\ \cite{horn}. If all eigenvalues are different from $0$, the \emph{matrix power} is $A^{w;k}=\varphi(A)$ for $\varphi(z)=z^{w;k}=\exp((\log z+2\pi ik)w)$, $k\in\Z$.
+
+\begin{lemma}\label{lem:exponents}
+  $A^{1;k}=A$ and $A^{v+w;k}=A^{v;k}A^{w;k}$ for all complex $v,w$ and integer $k$.
+\end{lemma}
+\begin{proof}
+  This follows from $z^{1;k}=z$, $z^{v+w;k}=z^{v;k}z^{w;k}$ and $(\varphi\psi)(A)=\varphi(A)\psi(A)$.
+\end{proof}
+
+\section{At a fixed point}
+Let $f$ be a formal power series with $f_0=0$ and $\lambda=f_1$. The \emph{regular iteration} of $f$ is the family of power series $f^{[w]}$, $w\in\C$, with $f^{[1]}=f$ and $f^{[v+w]}=f^{[v]}\circ f^{[w]}$, whose first coefficient is
+$\lambda^{w;k}$ (for $\lambda\ne1$, $\lambda^n\ne\lambda$ for $n\ge2$), or whose first coefficient is $1$ and whose coefficients depend continuously on $w$ (for $\lambda=1$). It exists and is unique, see the section ``Regular Iteration'' of \cite{main}.
+
+\begin{proposition}\label{prop:matit}
+  If $\lambda>0$ then the regular iterate $f^{[w]}$ with $k=0$ has the coefficients of row $1$ of $\lim_{N\to\infty}(C[f]|_N)^{w;0}$.
+
+  More generally let $\lambda=1$, or $\lambda\ne0$ and $\lambda^n\neq\lambda$ for all integers $n\ge2$, and let $k\in\Z$ ($k=0$ for $\lambda=1$). Then the regular iterate
+  with the first coefficient $\lambda^{w;k}$ is row $1$ of the matrix power of $C[f]$, if for the eigenvalue $\lambda^i$ of $C[f]$ that branch
+  of the power is chosen that has the value $(\lambda^{w;k})^i$, $i\ge0$. In both cases the matrix power is the Carleman matrix of the regular iterate.
+\end{proposition}
+\begin{proof}
+  The Carleman matrix $A=C[f]$ is upper triangular with the diagonal $1,\lambda,\lambda^2,\dots$. For upper
+  triangular matrices $S$ and $T$ we have $(TS)|_N=(T|_N)(S|_N)$,
+  that is why we can calculate with the infinite upper triangular matrices as with finite matrices. Let $A^w$ be the matrix power with the described
+  branches. For $\lambda>0$ and $k=0$ this is $A^{w;0}$, because then
+  $(\lambda^i)^w=(\lambda^w)^i$. As in Lemma \ref{lem:exponents} we have
+  $A^1=A$ and $A^{v+w}=A^vA^w$. Let $\beta^w$ be the power series with the coefficients in row $1$ of $A^w$.
+
+  \emph{$A^w$ is the Carleman matrix of $\beta^w$.} By \eqref{eq:power} we have to show for all $m,n\ge0$ that
+  \begin{equation}\label{eq:carleman}
+    (A^w)_{m,n}=\sum_{n_1+\dots+n_m=n}(A^w)_{1,n_1}\dotsm(A^w)_{1,n_m}.
+  \end{equation}
+  For $w\in\{0,1,2,\dots\}$ this is true because $A^w=C[f^{[w]}]$. Consider the case $\lambda\neq1$. The
+  numbers $\lambda^i$, $i\ge0$, are pairwise different, since
+  $\lambda^i=\lambda^j$ with $i<j$ would imply $\lambda^{j-i+1}=\lambda$. So $A|_N$ is diagonalizable, and the entries of
+  $A^w$ are polynomials in $s=\lambda^{w;k}$ whose coefficients do not depend on $w$. Hence for given $m,n$ both sides
+  of \eqref{eq:carleman} are polynomials in $s$. They are equal for
+  $s=\lambda^w$, $w=0,1,2,\dots$, i.e.\ for infinitely many values, so they are equal for all $s$. In the case
+  $\lambda=1$ the matrix $A|_N-I$ is nilpotent and
+  \[ (A|_N)^w=\sum_{n=0}^{N-1}\binom wn(A|_N-I)^n. \]
+  So both sides of \eqref{eq:carleman} are polynomials in $w$, which are equal
+  for $w=0,1,2,\dots$ and hence for all $w$.
+
+  \emph{$\beta$ is the regular iteration.} We have $\beta^1=f$, and
+  $C[\beta^{v+w}]=A^{v+w}=A^vA^w=C[\beta^v]\,C[\beta^w]=C[\beta^v\circ\beta^w]$ gives
+  $\beta^{v+w}=\beta^v\circ\beta^w$. In the case
+  $\lambda\neq1$ the first coefficient of $\beta^w$ is $\lambda^{w;k}$. In the
+  case $\lambda=1$ the first coefficient is $1$ and the coefficients are
+  polynomials in $w$. So in both cases $\beta$ is the regular iteration by its uniqueness.
+\end{proof}
+The choice of the branches matters. If we would take the same branch $z^{w;k}$ with $k\neq0$ for all
+eigenvalues, then the entry $(0,0)$ of the matrix power would be $1^{w;k}=e^{2\pi ikw}$, which is not $1$ unless $kw\in\Z$.
+So the matrix power would not be a Carleman matrix.
+
+\paragraph{Matrix logarithm.} In the situation of Proposition \ref{prop:matit} the matrix
+$L=\frac{\partial A^w}{\partial w}\big|_{w=0}$ is a logarithm of $A$ and $A^w=\exp(wL)$. Row $1$ of $L$ consists
+of the coefficients of
+$j=\frac{\partial\beta^w}{\partial w}\big|_{w=0}$. Differentiating $\beta^w\circ f=f\circ\beta^w$ by $w$ at $w=0$ gives the Julia
+equation $j\circ f=f'\cdot j$. So $j$ is the iterative logarithm of $f$, the solution of this equation with the first non-zero coefficient $1$, multiplied by the first non-zero coefficient of $j$. This is
+$\log\lambda+2\pi ik$ for $\lambda\neq1$, and $f_M$ for $\lambda=1$ and $f(x)=x+f_Mx^M+\dots$, $f_M\ne0$. The other rows of $L$ are
+obtained by differentiating $(\beta^w)^m$, which gives $mx^{m-1}j(x)$, i.e.
+\[ L_{m,n}=m\,j_{n-m+1}, \]
+where $j_i=0$ for $i\le0$. So the matrix logarithm of the Carleman matrix corresponds to the iterative logarithm.
+
+\section{The exponential, developed at 0}
+For $f(x)=b^x$ we have $f^m(x)=b^{mx}$, and $C[f]_{m,n}=(m\ln b)^n/n!$.
+\begin{proposition}\label{prop:positive}
+  Let $b>1$ and $f(x)=b^x$. For every $N\ge1$ the matrix $C[f]|_N$ has the eigenvalue $1$ and $N-1$ further eigenvalues, which are positive and distinct. In particular $(C[f]|_N)^{w;0}$ is defined and real for all real $w$.
+\end{proposition}
+\begin{proof}
+  Row $0$ of $C[f]$ is $(1,0,0,\dots)$, which gives the eigenvalue $1$. The remaining rows and columns form the matrix with the entries $(m\ln b)^n/n!$, $1\le m,n\le N-1$. All its minors are positive, because up to the positive factors $1/n!$ they are
+  generalized Vandermonde determinants $\det(x_i^{n_j})$ with $0<x_1<x_2<\dotsb$ and $n_1<n_2<\dotsb$. By a theorem of Gantmacher and Krein \cite{gantmacher} the eigenvalues of such a matrix are positive and distinct.
+
+  So all eigenvalues of $C[f]|_N$ are positive. The function $z^{w;0}$ is real on the positive real axis, so its value at a real matrix with positive eigenvalues is real.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{gantmacher} F.~R.~Gantmacher and M.~G.~Krein, \emph{Oscillation Matrices and Kernels and Small Vibrations of Mechanical Systems}, AMS Chelsea Publishing, 2002.
+\bibitem{horn} R.~A.~Horn and C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge University Press, 1991.
+\bibitem{main} H.~Trappmann and D.~Kouznetsov, \emph{A bunch of methods for real analytic tetration}, draft, \code{overview/main.pdf} in \url{https://github.com/bo198214/bunch}.
+\end{thebibliography}
+\end{document}

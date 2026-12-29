@@ -2,7 +2,7 @@
 
 Lean and Mathlib v4.37.1. Build in this directory with `lake exe cache get && lake build`; step-by-step
 instructions are under [Checking the proof yourself](#checking-the-proof-yourself).
-The proof and its differences from Kneser's paper are described in [`../text/kneser.tex`](../text/kneser.tex).
+The proof and its differences from Kneser's paper are in [`../text/kneser.tex`](../text/kneser.tex) ([PDF](../text/kneser.pdf)).
 
 | Theorem (`KneserLean/Main.lean`) | Content |
 |---|---|
