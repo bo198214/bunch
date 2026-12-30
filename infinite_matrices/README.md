@@ -43,7 +43,7 @@ Let p be the attracting fixed point and λ its multiplier: p = 0, λ = b for bz 
 
 The divergence, including point 4, is [proved in Lean](lean/README.md#divergence-of-the-intuitive-method). Not checked in Lean are the formulas for the oscillation, the divergence of the single coefficients and the logarithmic mean.
 
-Versions 1 and 2 of arXiv:1008.1409, "The Intuitive Logarithm", claimed convergence for bz. This is wrong; the article explains the error.
+The case of the logarithm is also published as [The Intuitive Logarithm Does Not Converge](https://arxiv.org/abs/1008.1409v3) (arXiv:1008.1409, version 3). Versions 1 and 2, "The Intuitive Logarithm", claimed convergence for bz. This is wrong; both articles explain the error.
 
 For b > e^(1/e) this reason for divergence is missing, since b^z has no real fixed point.
 

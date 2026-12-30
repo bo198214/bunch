@@ -1937,23 +1937,53 @@ $m\ge 1$ and $\alpha_{:0} = -1$ (to assure that $\alpha(1)=0$).
 Several questions are open about this approach:
 \begin{enumerate}
 \item For which coefficients $f_n$ does $\alpha^{(N)}_m$ converge
-  (does it for $f(x)=b^x$, $b>1$)?
+  (does it for $f(x)=b^x$, $b\ge\eta$)?
 \item In which case does $\alpha$ have non-zero convergence radius
-  (does it for $f(x)=b^x$, $b>1$)?
+  (does it for $f(x)=b^x$, $b\ge\eta$)?
 \item \label{item:intuitive_devpoint_indep} Is the obtained Abel function $\alpha[f]$ independent on the
   development point of $f$? More precisely: is
   $\alpha[\tau_s^{-1}\circ f\circ\tau_s]=\alpha[f]\circ \tau_s$ for
   $\tau_s(x)=x+s$ (at least for the shift $s$ being inside the convergence
   disk of $\alpha$)? 
-\item For the linear function $f(x)=bx$ one would expect the Abel
+\item \label{item:intuitive_linear} For the linear function $f(x)=bx$ one would expect the Abel
   funcion to be $\log_b$ (see examples on page
   \pageref{example:log}). However the described procedure is not
   applicable for $f_0=0$. Instead one would consider its shift
   conjugate $f_s(x)=b(x+s)-s$, can we indeed confirm that
-  $\alpha[f_s](x)=\log_c(x+s)$ for every $s$ (or at least
+  $\alpha[f_s](x)=\log_b(x+s)$ up to a constant for every $s$ (or at least
   for $s=1$)?
 \end{enumerate}
-Numerically however this approach looks quite promising.
+The answer to question \ref{item:intuitive_linear} is \emph{no}, for every $s\neq0$ and every base, and for $b^x$ with $1<b<\eta$ the method does not converge either. This is the subject of
+section \ref{sec:Intuitive divergence}. For $b\ge\eta$ the questions are open, but numerically the approach looks quite promising for $b>\eta$.
+
+\subsection{Divergence for the logarithm and for bases below $\eta$}\label{sec:Intuitive divergence}
+\begin{theorem}[{\cite[Theorem 1]{Trappmann:intuitive}}]\label{thm:intuitive:log}
+  Let $b>0$, $b\neq1$, $s\ne0$ and $f_s(x)=b(x+s)-s$. The solution of the square-truncated equation system with $\alpha^{(N)}_{:0}=0$ is
+  \begin{align*}
+    \alpha^{(N)}(x)=\sum_{k=1}^N\binom{N}{k}(-1)^{k+1}\frac{1-z^k}{1-b^k},\quad z=\frac{x}{s}+1.
+  \end{align*}
+  For $N\to\infty$ each coefficient $\alpha^{(N)}_{:m}$, $m\ge1$, diverges. With $\chi_k=2\pi\I k/\ln(b)$ we have
+  \begin{align}\label{eq:intuitive:osc}
+    \alpha^{(N)}(x)=\log_b(z)-\frac{1}{\ln(b)}\sum_{k\in\Z\setminus\{0\}}\Gamma(\chi_k)\left(z^{-\chi_k}-1\right)N^{-\chi_k}+O\left(\frac{1}{N}\right)
+  \end{align}
+  uniformly on compact subsets of $\abs{z-1}<1$ if $b<1$, and of $\abs{z-b}<b$ if $b>1$.
+\end{theorem}
+The sum in \eqref{eq:intuitive:osc} has period 1 in $\log_b(N)$. So the solutions oscillate forever around $\log_b(z)=\log_b(x+s)-\log_b(s)$. They converge only at the points where $\log_b(z)$ is an integer. The oscillation is easily overlooked: for
+$b=\frac{1}{2}$ it changes the coefficient $\alpha_{:1}$ only by a factor $1\pm10^{-5}$. Versions 1 and 2 of \cite{Trappmann:intuitive} claimed the convergence to $\log_b$; version 3 corrects this.
+
+The reason is the real fixed point. A 1-periodic perturbation $\theta(\alpha(z))$ of the regular Abel function stays bounded near a fixed point with real positive multiplier, so nothing distinguishes the regular Abel function from the perturbed ones. The same happens for the exponentials that have real fixed points:
+\begin{theorem}[{\cite[Theorem 3]{Trappmann:divergence}}]\label{thm:intuitive:slog}
+  Let $1<b<\eta$, let $p$ be the lower fixed point of $b^x$, $\lambda=\ln(p)$, and let the development point $x_0<p$ be real. Then the solutions $\alpha^{(N)}$ of the square-truncated equation systems for $b^x$ do not converge for $N\to\infty$. They oscillate around the regular Abel function at $p$, with
+  period 1 in $\log_\lambda(N)$ up to an error $O(1/N)$, and the coefficient of $x-x_0$ diverges.
+\end{theorem}
+For $b=\sqrt{2}$ and $x_0=0$ the amplitude is only about $10^{-11}$. In both theorems the logarithmic mean of the solutions, i.e.\ the mean of $\alpha^{(1)},\dots,\alpha^{(N)}$ with the weights $\frac{1}{n}$, does converge to the regular Abel function
+\cite[Corollary 10]{Trappmann:divergence}.
+
+More generally the method diverges for each non-constant $f$ that maps a closed disc around the development point holomorphically into its interior, if the fixed point there is not the development point, whatever the multiplier is \cite[Theorem 8]{Trappmann:divergence}. This also covers repelling fixed points, if the inverse function has this
+property. The divergence in this generality, for $f_s$ and for $b^x$, $1<b<\eta$, is proved in Lean, but not formula \eqref{eq:intuitive:osc} and the divergence of the single coefficients.\footnote{Directory \texttt{infinite\_matrices/lean} of
+\url{https://github.com/bo198214/bunch}.}
+
+For $b>\eta$ there is no real fixed point, and each non-constant 1-periodic perturbation is unbounded at one of the two primary fixed points $b[\pm1]$. So this reason for the divergence is missing there. See section \ref{sec:Accelerated Abel} for what is known.
 \subsection{Application to the exponential}
 
 If we assume that point \ref{item:intuitive_devpoint_indep} is true and if
@@ -2046,7 +2076,7 @@ the Abel equation is satisfied to hundreds of digits near 0, while the
 values agree with the $\theta$-mapping approach to
 about 27 digits only \cite{Fox:revisiting}.
 
-\paragraph{Convergence.} We know of no proof that the square-truncated systems converge, neither for the original method of Walker and Robbins nor for Fox's
+\paragraph{Convergence.} For $1<b<\eta$ the square-truncated systems do not converge (section \ref{sec:Intuitive divergence}). For $b>\eta$ we know of no proof that they converge, neither for the original method of Walker and Robbins nor for Fox's
 accelerated one. The following is proved in \cite{Trappmann:infinite}, a draft whose proofs have not been checked independently. We measure a powerseries
 $q$ by $\sum_{m\ge 1}\abs{q_{:m}}^2\abs{p}^{2m}m^{2\beta}$ with a suitable constant $\beta$.
 \begin{itemize}
@@ -2796,7 +2826,7 @@ Regular ($f_1=1$, limit) &\ref{sec:Parabolic limit}& $=\eta$ & - & Abel\\ \hline
 Matrix Power &\ref{sec:Matrix power}& - & everywhere & iterate\\ \hline
 Newton/Lagrange &\ref{sec:NewtonLagrange}& $\le \eta$ & - & iterate\\ \hline
 Kneser's &\ref{sec:Kneser}& $>\eta$ & - & Abel \\ \hline
-Intuitive Abel &\ref{sec:Intuitive Abel}& - & at non-FP & Abel \\ \hline
+Intuitive Abel &\ref{sec:Intuitive Abel}& $>\eta$ & at non-FP & Abel \\ \hline
 Accelerated intuitive Abel &\ref{sec:Accelerated Abel}& $>\eta$ & at non-FP & Abel \\ \hline
 Truncated Julia equation &\ref{sec:Truncated Julia}& $>\eta$ & at non-FP & Abel \\ \hline
 Cauchy integral &\ref{sec:Cauchy integral}& $>\eta$ & - & super\\ \hline
@@ -2824,13 +2854,15 @@ greater 1
 \item For $b\downarrow\eta$ Kneser's super-logarithm tends to the two regular super-logarithms at base $\eta$, on both sides of the
   fixed point $\rme$ (section \ref{sec:Fatou}).
 \item The change of base gives an infinitely differentiable tetrational (\propref{prop:basechange:smooth}).
+\item The intuitive method does not converge for $1<b<\eta$, nor for $f(x)=bx$, where the expected result is the logarithm. Its solutions oscillate around the regular Abel function (theorems \ref{thm:intuitive:log} and
+  \ref{thm:intuitive:slog}).
 \end{itemize}
 In \cite{Trappmann:infinite} it is proved that a modified intuitive method, with more unknowns than equations and the solution of minimal norm, converges to Kneser's super-logarithm for
 all $b>\eta$, see section \ref{sec:Accelerated Abel}. 
 
 We do not know a proof for the following.
 \begin{itemize}
-\item The convergence of the intuitive method with square-truncated systems, also in its accelerated form (for $\eta<b<e^{\pi/2}$ only the boundedness of the solutions is
+\item For $b>\eta$ the convergence of the intuitive method with square-truncated systems, also in its accelerated form (for $\eta<b<e^{\pi/2}$ only the boundedness of the solutions is
   missing, see section \ref{sec:Accelerated Abel}), of the truncated Julia equation, of the continuum sum iteration, of the matrix power iteration at non-fixed points and of the 
   first variant of the $\theta$-mapping (\texttt{kneser.gp}). For the Cauchy integral iteration there is only a result for base $\rme$ and four concrete settings: it comes
   close to the shifts of Kneser's superfunction \cite{Trappmann:kouznetsov}, see section \ref{sec:Cauchy integral}. Other bases and settings are open. For the second variant (\texttt{fatou.gp}) the convergence to Kneser's super-logarithm is proved in
