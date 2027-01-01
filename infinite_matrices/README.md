@@ -58,12 +58,12 @@ The programs need `mpmath`, for slog also `python-flint`, and for the figures `m
 For b = e and development point 0 the following is proved in [`text/intuitive-method-convergence.pdf`](text/intuitive-method-convergence.pdf):
 
 1. For large N the N equations have exactly one solution. For N → ∞ the solutions converge to Kneser's superlogarithm, uniformly in a neighborhood of [0, 1], with and without Fox's acceleration.
-2. Without acceleration they do not converge on the whole disc |z| < |p|, p the fixed point of e^z. Their maximum on |z| = |p| grows exponentially. In computations with N up to 320 this is not yet visible.
+2. With and without the acceleration they do not converge on the whole disc |z| < |p|, p the fixed point of e^z. Their maximum on |z| = |p| grows exponentially. In computations this is not yet visible: with acceleration and N up to 1280 the error still decreases on the whole closed disc.
 
 The method of proof is due to [Enes Unal](https://doi.org/10.5281/zenodo.25332789), who proved the same in December 2026 for Paulsen's truncated Julia equation, with a [Lean formalization](https://github.com/enesunal/finite-julia-tetration). The two systems are of the same kind: with g(z) = ∑ g_j z^j
 the coefficients of e^(kz) g(e^z) − g(z) are ∑_j ((j+k)^i/i! − δ_ij) g_j, with k = 0 for the intuitive method and k = −1 for the Julia equation. The proof for k = 0 uses his construction of two conformal charts, which exists only for base e. So for other bases the convergence is open.
 
-Without acceleration both statements are also proved in Lean 4, see [`lean-base-e`](lean-base-e/README.md). That project uses Enes Unal's Lean project as a dependency. The statement with Fox's acceleration is proved only in the article, which is a draft that nobody has checked independently.
+Without acceleration both statements are also proved in Lean 4, see [`lean-base-e`](lean-base-e/README.md). That project uses Enes Unal's Lean project as a dependency. The statements with Fox's acceleration are proved only in the article, which is a draft that nobody has checked independently.
 
 ## A modified method that converges
 
@@ -102,7 +102,7 @@ For exact arithmetic:
    The proof gives no speed of convergence.
 3. **Original methods**, e^(1/e) < b < e^(π/2): *if* the above sums stay bounded for N → ∞, then the solutions converge to Kneser's superlogarithm.
 
-Numerically the sums stay bounded for b = 2, e, 4 and N up to 160. But for b = e without acceleration they do not stay bounded for N → ∞ (see [above](#convergence-for-base-e)), so statement 3 says nothing there. For the other cases it is open.
+Numerically the sums stay bounded for b = 2, e, 4 and N up to 160. But for b = e they do not stay bounded, with or without acceleration, for N → ∞ (see [above](#convergence-for-base-e)), so statement 3 says nothing there. For the other cases it is open.
 
 The additional unknowns are what makes the proof work: with them the first K equations have a solution that is not much larger than Kneser's function itself. With as many unknowns as equations there is no such choice.
 

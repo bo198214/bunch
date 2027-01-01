@@ -2078,7 +2078,7 @@ about 27 digits only, near the real axis \cite{Fox:revisiting}. There Levenstein
 very nearly a 1-periodic function of the super-logarithm, except near the fixed points, and Fox estimated from $N\le 1024$ that the error of the first coefficient decreases like $N^{-7}$.
 
 \paragraph{Convergence.} For $1<b<\eta$ the square-truncated systems do not converge (section \ref{sec:Intuitive divergence}). For $b=\rme$ and the development point 0 they converge to Kneser's super-logarithm in a neighborhood of $[0,1]$, both for the original method of Walker and Robbins and for Fox's
-accelerated one. For the original method they do not converge on the whole disk $\abs{z}<\abs{p}$; their maximum on $\abs{z}=\abs{p}$ grows exponentially with $N$. This is proved in \cite{Trappmann:intuitiveconv}, a draft that has not been refereed. For the original method the proof is also formalized in Lean,\footnote{Directory \texttt{infinite\_matrices/lean-base-e} of \url{https://github.com/bo198214/bunch}. It uses Unal's Lean project.} for the accelerated one it is not. It transfers the proof
+accelerated one. Both do not converge on the whole disk $\abs{z}<\abs{p}$; the maximum of the solutions on $\abs{z}=\abs{p}$ grows exponentially with $N$. This is proved in \cite{Trappmann:intuitiveconv}, a draft that has not been refereed. In computations the growth is not yet visible: for the accelerated method and $N\le 1280$ the error decreases on the whole closed disk. For the original method the proof is also formalized in Lean,\footnote{Directory \texttt{infinite\_matrices/lean-base-e} of \url{https://github.com/bo198214/bunch}. It uses Unal's Lean project.} for the accelerated one it is not. It transfers the proof
 of Unal \cite{Unal:julia} for the truncated Julia equation (section \ref{sec:Truncated Julia}) and uses his construction of conformal maps, which is for base $\rme$ only. For other bases $b>\eta$ we know of no proof.
 
 The following is proved in \cite{Trappmann:infinite}, a draft whose proofs have not been checked independently. We measure a powerseries
@@ -2089,7 +2089,7 @@ $q$ by $\sum_{m\ge 1}\abs{q_{:m}}^2\abs{p}^{2m}m^{2\beta}$ with a suitable const
 \item For $b>\eta$ a modified method converges to Kneser's super-logarithm, with and without the acceleration: one takes the first $K$ equations with $M\ge CK$ instead
   of $K$ unknowns, and among their solutions the one for which the above sum is minimal. The constant $C$ is not known explicitly, and there is no statement about the speed of the convergence.
 \item For $\eta<b<e^{\pi/2}$ the solutions of the square-truncated systems converge to Kneser's super-logarithm, with and without the acceleration, \emph{if} the above sums
-  stay bounded for $N\to\infty$. Numerically they seem to. But for $b=\rme$ without the acceleration they do not, by the exponential growth mentioned above, which is not yet visible for $N\le 320$. For the other cases we do not know it.
+  stay bounded for $N\to\infty$. Numerically they seem to. But for $b=\rme$ they do not, by the exponential growth mentioned above. For the other cases we do not know it.
 \end{itemize}
 The sum is taken for $q=\alpha-s$ with the acceleration, and for $q=\alpha$ without. In the first two items one has to compare the coefficients at a suitable
 other point than 0 if $b\ge e^{\pi/2}$.

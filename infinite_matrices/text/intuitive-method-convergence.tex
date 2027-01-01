@@ -22,7 +22,7 @@
 \maketitle
 \begin{abstract}
 The intuitive method of Walker and Robbins solves the first $N$ of the linear equations that $q(\e^z)=q(z)+1$ gives for the Taylor coefficients of $q$ at $0$, with $N$ unknowns. We prove for base $\e$ that the systems are uniquely solvable for large $N$, and that for $N\to\infty$ their solutions converge to Kneser's superlogarithm (plus $1$), uniformly in a neighborhood of $[0,1]$,
-with and without Fox's acceleration. On the whole disc $\abs z<\abs L$, where $L$ is the fixed point of $\exp$, the solutions without acceleration do not converge. The proof transfers the method of Enes Unal, who proved the corresponding statements for the truncated Julia equation, and it uses his construction of two conformal charts. The statements without acceleration are also proved in Lean.
+with and without Fox's acceleration. On the whole disc $\abs z<\abs L$, where $L$ is the fixed point of $\exp$, the solutions do not converge, with or without the acceleration. The proof transfers the method of Enes Unal, who proved the corresponding statements for the truncated Julia equation, and it uses his construction of two conformal charts. The statements without acceleration are also proved in Lean.
 \end{abstract}
 
 \noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. The idea of the proof and its geometric part (Proposition \ref{prop:geo}) are due to Unal \cite{Unal}. He has formalized his results in Lean. We have read his text, except for the details of the construction of the charts, and we have compiled his Lean proof. The transfer to Abel's equation is also proved in Lean for $R=1$, see section \ref{sec:lean}. The statements with Fox's acceleration are proved only on paper.
@@ -42,9 +42,9 @@ There is an $N_0$ such that \eqref{eq:sys} has exactly one solution $q_N$ for ea
 In particular the convergence is uniform on $[0,1]$, and each Taylor coefficient at $0$ converges.
 \end{theorem}
 \begin{theorem}\label{thm:div}
-Let $R=1$. There are $c>1$ and $N_1$ such that $\max_{\abs z=\rho}\abs{q_N(z)}>c^N$ for all $N\ge N_1$. So no subsequence of $(q_N)$ converges locally uniformly on $D$.
+In both cases there are $c>1$ and $N_1$ such that $\max_{\abs z=\rho}\abs{q_N(z)}>c^N$ for all $N\ge N_1$. So no subsequence of $(q_N)$ converges locally uniformly on $D$.
 \end{theorem}
-Theorem \ref{thm:div} concerns the statement in \cite[Theorem 8]{MN} that the solutions converge on $D$ \emph{if} they are bounded in one of the spaces $\mathcal H_\beta$ of power series there. For base $\e$ and without acceleration this condition is never satisfied: $\max_{\abs z=\rho}\abs{q_N}\le\norm{q_N}_\beta\,(\sum_{m\le N}m^{-2\beta})^{1/2}$, so the norms grow exponentially for every $\beta$. Nevertheless the method converges near $[0,1]$.
+Theorem \ref{thm:div} concerns the statement in \cite[Theorem 8]{MN} that the solutions converge on $D$ \emph{if} they are bounded in one of the spaces $\mathcal H_\beta$ of power series there. For base $\e$ this condition is never satisfied, with or without acceleration: $\max_{\abs z=\rho}\abs{q_N}\le\norm{q_N}_\beta\,(\sum_{m\le N}m^{-2\beta})^{1/2}$, so the norms grow exponentially for every $\beta$. Nevertheless the method converges near $[0,1]$.
 
 \paragraph{Comparison with the Julia equation.} For $k\in\Z$ consider polynomials $g$ of degree at most $N$ with
 \[ \e^{kz}g(\e^z)-g(z)=\text{given function}+O(z^N). \]
@@ -176,18 +176,45 @@ With acceleration let $q^0$ be the limit in the case $R=1$. On $V$ take $g=q_V+s
 In both cases the limit near $0$ does not depend on the subsequence. So the whole sequence converges locally uniformly on $\co$. Let $U$ be the component of $\co\cap D$ that contains $[0,1]$. On it the limit is as claimed, by the identity theorem. Convergence of the coefficients follows by Cauchy's formula.
 \end{proof}
 
+For Theorem \ref{thm:div} with acceleration we need two facts. Let $\chi(z)=\lim_{n\to\infty}L^n(\Log^n z-L)$ for $z\in\Hp$. Here $\Log$ maps $\Hp$ injectively into $\{0<\Im z<\pi\}\subset\Hp$, and $L$ is its attracting fixed point. So $\chi$ is holomorphic and injective on $\Hp$, $\chi(L)=0$, $\chi'(L)=1$ and $\chi(\e^z)=L\chi(z)$ for $0<\Im z<\pi$.
+
+\begin{lemma}\label{lem:R}
+Let $R=1+s-s\circ E$. Then $R$ continues holomorphically to a connected neighborhood $U_1$ of the segment $[0,L]$, and $R(L)=0$. There is a holomorphic function $G$ on $\Hp$ with $G\circ E-G=R$ near $L$ and $G'+s'=\chi'/(L\chi)$ on $\Hp\cap D$.
+\end{lemma}
+\begin{proof}
+If $\abs z<\rho$ and $\Re z<a$, then $\e^z\in D$, so $R$ is holomorphic there. Near $L$ the function $(L-\e^z)/(L-z)$ is holomorphic without zeros, so $R$ is holomorphic there, too. Let $z=tL$, $0\le t<1$, $t\to1$. Then $L-z=(1-t)L$, and $(L-\e^{tL})/(1-t)\to L^2$. All logarithms are principal values, as $D$ does not meet $L+[0,\infty)$, and $2v<\pi$. So
+$\Log(L-z)-\Log(L-\e^z)\to\Log L-\Log L^2=-\Log L=-L$. The logarithms with $\conj L$ cancel in the limit. Hence $R(L)=1-L/L=0$.
+
+The function $\chi(z)/(z-L)$ has no zeros on $\Hp$ and the value $1$ at $L$; let $\ell$ be its logarithm with $\ell(L)=0$. Put $G(z)=\ell(z)/L-\Log(\conj L-z)/\conj L$. Then $G'+s'=\chi'/(L\chi)$. By $\chi\circ E=L\chi$ this function $A'$ satisfies $(A'\circ E)E'=A'$ near $L$. So $G\circ E-G$ and $s-s\circ E$ have the same derivative near $L$. At $L$ we have $G\circ E-G=0=R$.
+\end{proof}
+
+\begin{lemma}\label{lem:notkneser}
+$\Phi'$ and $\chi'/(L\chi)$ do not coincide on $\Hp\cap D$.
+\end{lemma}
+\begin{proof}
+Let $P=\chi'/(L\chi)$. It is meromorphic on $\Hp$ with $L$ as its only pole, and $P(z)=\e^zP(\e^z)$ for $0<\Im z<\pi$. Suppose $P=\Phi'$ on $\Hp\cap D$. We show that $P$ continues to all real points with real values.
+
+On $(-\rho,\rho)$ this holds because $\Phi$ is holomorphic on $D$ and real there. From $P(w)=P(\Log w)/w$ it follows on $(0,\infty)$, by repeated application of $E$ to $(-\rho,\rho)$. For real $t<\log\rho$ we have $P(t+\I\pi)=-\e^tP(-\e^t)$, which is real. Since $P$ is holomorphic on the whole line $\R+\I\pi\subset\Hp$, it is real on this line. So for $w<0$ also $P(w)=P(\log\abs w+\I\pi)/w$ continues holomorphically and is real.
+
+By reflection $P$ is meromorphic on $\C$ with $L$ and $\conj L$ as its only poles, and $P(z)=\e^zP(\e^z)$ holds on $\C$. Hence $P(z+2\pi\I)=P(z)$, and $L+2\pi\I$ is another pole, a contradiction.
+\end{proof}
+
 \begin{proof}[Proof of Theorem \ref{thm:div}]
 We call a subsequence \emph{slow} on a set if for each $\epsilon>0$ it is $O(\e^{\epsilon N})$ there, uniformly. If the theorem is false, there is a subsequence that is slow on $\conj D$.
 
 Then it is slow in a neighborhood of $L$: there are arbitrarily small closed curves around $L$ whose part outside $D$ is a compact subset of $\co$ \cite[proof of Theorem 12, ``A neighborhood of $L$'']{Unal}. This is because $Z_*(\zeta)\in\co$ for $0<y<\tau-\pi$ and very negative $x$, while a half-plane at $L$ needs only an interval of $y$ of length $\tau/2<\tau-\pi$. On this part $q_N$ is bounded by Proposition \ref{prop:bound}, and we use the maximum principle inside the curve. So the subsequence is slow on $D\cup\{\abs{z-L}<r\}$ for some $r>0$.
 
-Put $r_N(z)=q_N(\e^z)-q_N(z)-1$. It is slow on a connected neighborhood of the segment $[0,L]$, since $\abs{\e^{tL}}=\e^{ta}<\e^a=\rho$ for $0\le t<1$. It has a zero of order $N$ at $0$, so by Schwarz's lemma it is $O(\e^{-\gamma N})$, $\gamma>0$, on a small disc around $0$. By Hadamard's three circles theorem, applied to a chain of discs along $[0,L]$, it tends to $0$ at $L$. But $\e^L=L$, and so $r_N(L)=-1$ for every $N$, a contradiction.
+\emph{The case $R=1$.} Put $r_N(z)=q_N(\e^z)-q_N(z)-1$. It is slow on a connected neighborhood of the segment $[0,L]$, since $\abs{\e^{tL}}=\e^{ta}<\e^a=\rho$ for $0\le t<1$. It has a zero of order $N$ at $0$, so by Schwarz's lemma it is $O(\e^{-\gamma N})$, $\gamma>0$, on a small disc around $0$. By Hadamard's three circles theorem, applied to a chain of discs along $[0,L]$, it tends to $0$ at $L$. But $\e^L=L$, and so $r_N(L)=-1$ for every $N$, a contradiction.
 
-If a subsequence converged locally uniformly on $D$, it would be bounded on $\abs z=r$ for each $r<\rho$. But $\max_{\abs z=\rho}\abs{q_N}\le(\rho/r)^N\max_{\abs z=r}\abs{q_N}$ because $\deg q_N\le N$, and for $r>\rho/c$ this is a contradiction.
+\emph{With acceleration.} Put $r_N=q_N\circ E-q_N-R$ on $U_1$ from Lemma \ref{lem:R}. As before $r_N=O(\e^{-\gamma N})$, $\gamma>0$, now uniformly on a disc $B$ around $L$. But $r_N(L)=0$, so this is not yet a contradiction. Put $g_N=q_N-q_N(L)-G+G(L)$. Near $L$ we have $g_N\circ E-g_N=r_N$ and $g_N(L)=0$. The inverse branch $T$ of $E$ with $T(L)=L$ is contracting near $L$, since $\abs L>1$. So on a smaller disc
+\[ g_N=\sum_{k\ge1}r_N\circ T^k,\qquad \abs{r_N(T^k(z))}\le C\e^{-\gamma N}\abs{T^k(z)-L}, \]
+and $g_N=O(\e^{-\gamma N})$ there. On compact subsets of the connected open set $\Hp\cap D$ the $g_N$ are slow, because $q_N$ is slow on $\conj D$. With Hadamard's theorem, as above, $g_N\to0$ locally uniformly on $\Hp\cap D$, i.e.\ $q_N'\to G'$. On the other hand $q_N'\to\Phi'-s'$ near $0$ by Theorem \ref{thm:main}. So $\Phi'=G'+s'=\chi'/(L\chi)$ on a nonempty open subset of $\Hp\cap D$, hence on $\Hp\cap D$, in contradiction to Lemma \ref{lem:notkneser}.
+
+\emph{No convergence on $D$.} If a subsequence converged locally uniformly on $D$, it would be bounded on $\abs z=r$ for each $r<\rho$. But $\max_{\abs z=\rho}\abs{q_N}\le(\rho/r)^N\max_{\abs z=r}\abs{q_N}$ because $\deg q_N\le N$, and for $r>\rho/c$ this is a contradiction.
 \end{proof}
 
 \section{Formalization in Lean}\label{sec:lean}
-For $R=1$ the Theorems \ref{thm:main} and \ref{thm:div} are proved in Lean~4 with Mathlib, in the directory \code{infinite_matrices/lean-base-e} of the repository. Nothing is assumed there. Proposition \ref{prop:geo} and the properties of Kneser's superlogarithm come from Unal's Lean project, on which ours depends. The accelerated systems, $R\ne1$, are not formalized.
+For $R=1$ the statements of Theorems \ref{thm:main} and \ref{thm:div} are proved in Lean~4 with Mathlib, in the directory \code{infinite_matrices/lean-base-e} of the repository. Nothing is assumed there. Proposition \ref{prop:geo} and the properties of Kneser's superlogarithm come from Unal's Lean project, on which ours depends. The accelerated systems, $R\ne1$, are not formalized.
 The formal proof follows the one above, with these differences.
 \begin{itemize}
 \item \emph{Lemma \ref{lem:rigid}} is reduced to Unal's uniqueness theorem for the Julia equation. Let $f$ be the limit of the truncated Julia systems, $f(\e^z)=\e^zf(z)$, $f\ne0$ near $0$. If $q(\e^z)=q(z)+c$, then $h=fq'$ satisfies $h(\e^z)=h(z)$, so $f\cdot(1+h-h(0))$ is a solution of the Julia equation, too. It satisfies the bound that is needed for the uniqueness, because $f(L)=0$ and $q'$ can be estimated by Cauchy's formula. So $h$ is constant, and $q'$ is a multiple of $1/f$, hence of $\Phi'$. From $q(1)-q(0)=c$ we get $q=c\,(\Phi+1)+q(0)$. This proves both parts of the lemma at the same time.
@@ -206,6 +233,13 @@ and the quotient of the differences is $10.5\approx2^{3.40}$. This is not a proo
 For the accelerated method Fox computed the solution for $N=4096$ with 7168 bits \cite{Fox}. Levenstein compared it there with Kneser's superlogarithm: near the real axis they agree to about 27 decimal digits, and the difference is, to more than 76 digits in most of the disc $\abs z\le1.1$, a 1-periodic function of the superlogarithm; only near $L$ and $\conj L$ this fails. From the systems with $N\le1024$ Fox estimated that the error of the first coefficient decreases like $N^{-7}$. This is close to $N^{-2\nu}$, $2\nu\approx6.89$.
 \end{remark}
 \begin{remark}[The growth is not visible for small $N$] For $N\le320$ the coefficients satisfy $\abs{q_{N,m}}\rho^m<1.3$ for all $m$ in this computation. The constants $c$, $N_1$ in Theorem \ref{thm:div} are not known. So numerical observations that the solutions seem to be bounded on $D$, as in \cite{MN}, do not show the behavior for large $N$.
+
+With acceleration we computed the systems up to $N=1280$. The largest difference to the solution for $N=1280$ on $\abs z=\rho$ is
+\begin{center}\begin{tabular}{r|ccccc}
+$N$&40&80&160&320&640\\\hline
+difference&$1.7\cdot10^{-7}$&$1.5\cdot10^{-8}$&$1.3\cdot10^{-9}$&$1.1\cdot10^{-10}$&$8.6\cdot10^{-12}$
+\end{tabular}\end{center}
+It is attained at a distance of about $5/N$ from $L$ and $\conj L$. So up to this size the error still decreases on the whole closed disc, like $N^{-3.5}$, and the growth in Theorem \ref{thm:div} is not visible at all. From which $N$ on it can be seen we do not know.
 \end{remark}
 
 \section*{Acknowledgement}

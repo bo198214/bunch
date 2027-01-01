@@ -23,7 +23,7 @@
 The intuitive method of Peter Walker and Andrew Robbins and its acceleration by Jay D.\ Fox compute the Taylor coefficients of a superlogarithm, $\slog(b^z)=\slog(z)+1$, from the first $N$ of infinitely many linear equations with $N$ unknowns.
 We show that the infinite system has exactly one solution in certain spaces of power series, for every $b>e^{1/e}$, and that this solution is Kneser's function. We introduce a modified method: we take $M\ge CK$ unknowns for $K$ equations, with a constant $C$, and among the solutions the one with the smallest norm.
 We prove that its results converge to Kneser's superlogarithm for $K\to\infty$, with and without Fox's acceleration. For the original methods, with $N$ equations for $N$ unknowns, we only show that they
-converge to Kneser's superlogarithm on a whole disc if their solutions are bounded in such a space. A later article \cite{IC} shows for $b=e$ that they converge near $[0,1]$, and that without acceleration they are not bounded.
+converge to Kneser's superlogarithm on a whole disc if their solutions are bounded in such a space. A later article \cite{IC} shows for $b=e$ that they converge near $[0,1]$, and that they are not bounded.
 \end{abstract}
 
 \noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. It has not been refereed. The theorems are formalized in Lean, see section \ref{sec:lean}.
@@ -58,7 +58,7 @@ The infinite system has exactly one solution in $\X\beta$, and it belongs to Kne
 Convergence with $M\ge CK$ unknowns for $K$ equations and minimal norm, with and without Fox's acceleration (Theorem \ref{thm:conv}, Corollary \ref{cor:plain})&proved, all $b>e^{1/e}$; $C$ not explicit, no rate; exact arithmetic\\
 Convergence of the original square systems \emph{if} their solutions are bounded (Theorem \ref{thm:cond})&proved, $e^{1/e}<b<e^{\pi/2}$\\
 Convergence of the original square systems near $[0,1]$, $b=e$&proved in \cite{IC}, also in Lean\\
-Boundedness of the square systems (false for $b=e$ without acceleration \cite{IC}), their solvability, the observed orders of convergence (section \ref{sec:num})&numerical only\\
+Boundedness of the square systems (false for $b=e$ \cite{IC}), their solvability, the observed orders of convergence (section \ref{sec:num})&numerical only\\
 Convergence of the original square systems, $b\ne e$&open\\\bottomrule
 \end{tabular}\end{center}
 
@@ -185,7 +185,7 @@ locally uniform by Montel's theorem. For the plain systems one uses Corollary \r
 \end{proof}
 The condition \eqref{eq:stab} is satisfied, for instance, if $\abs{q^{(N)}_m}\le C\rho^{-m}m^{\kappa}$ for all $N$ and $m$ with a fixed $\kappa<\sigma-1$. Coefficients that grow slowly, relative to $\rho^{-m}$, are allowed.
 
-So for the original methods consistency and the identification of the limit are settled, and only the stability \eqref{eq:stab} is missing. For $b=e$ without acceleration \eqref{eq:stab} is false for every $\beta$, although the method converges near $[0,1]$ \cite{IC}; the values in section \ref{sec:num} are for $N$ too small to show this. Where the proof of Theorem \ref{thm:conv} fails for them is visible in \eqref{eq:bound}: with $M=K$ there is no freedom left to correct the error $g$ of the truncated solution by a \emph{small} polynomial. The difficulty is near $p$ and $\conj p$. If $\abs q\le1$ on $D$
+So for the original methods consistency and the identification of the limit are settled, and only the stability \eqref{eq:stab} is missing. For $b=e$ \eqref{eq:stab} is false for every $\beta$, although the method converges near $[0,1]$ \cite{IC}; the values in section \ref{sec:num} are for $N$ too small to show this. Where the proof of Theorem \ref{thm:conv} fails for them is visible in \eqref{eq:bound}: with $M=K$ there is no freedom left to correct the error $g$ of the truncated solution by a \emph{small} polynomial. The difficulty is near $p$ and $\conj p$. If $\abs q\le1$ on $D$
 for a polynomial of degree $N$, then the only general bound for $q\circ f$ outside $\Re z\le a$ is $(\abs{f(z)}/\rho)^N$, and at the distance $1/N$ from the fixed points the omitted equations have an influence that does not become small with $N$.
 
 \section{Numerical results}\label{sec:num}

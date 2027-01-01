@@ -125,9 +125,9 @@ Nothing about the convergence of this method. (The [text](text/fox-system.pdf) o
 
 Related results are in the directory [`infinite_matrices`](../infinite_matrices/README.md):
 
-* For b = e the method converges to Kneser's superlogarithm near [0, 1], with and without the acceleration ([article](../infinite_matrices/text/intuitive-method-convergence.pdf), a draft that has not been checked independently; without the acceleration also [in Lean](../infinite_matrices/lean-base-e/README.md); the method of proof is due to Enes Unal).
+* For b = e the method converges to Kneser's superlogarithm near [0, 1], but not on the whole disc |z| < |p|, both with and without the acceleration ([article](../infinite_matrices/text/intuitive-method-convergence.pdf), a draft that has not been checked independently; without the acceleration also [in Lean](../infinite_matrices/lean-base-e/README.md); the method of proof is due to Enes Unal).
 * A modified method, with more unknowns than equations, does converge to Kneser's superlogarithm for all b > e^(1/e).
-* For e^(1/e) < b < e^(π/2) the original method converges to Kneser's superlogarithm *if* its solutions stay bounded in a certain norm. Numerically they do for b = 2, e, 4 and N up to 160, but this is not proved.
+* For e^(1/e) < b < e^(π/2) the original method converges to Kneser's superlogarithm *if* its solutions stay bounded in a certain norm. Numerically they do for b = 2, e, 4 and N up to 160. But for b = e they do not for N → ∞ (see the first point), and for the other bases it is not known.
 
 One more numerical observation. Let σ = Re(2πi/log λ). If slog is Kneser's function, slog − s still has a singularity of type
 (z−p)^(2πi/log λ) at p (Proposition 2 in the text). The error, fitted by a power N^(−r) for N from 32 to 152 and x0 = 0, has
