@@ -192,6 +192,8 @@ If a subsequence converged locally uniformly on $D$, it would be bounded on $\ab
 \begin{remark}[Order of convergence] The proof gives no speed. Heuristically, an error of fixed size at the distance $1/N$ from $u$ is seen from inside only through the function $\e^{J_0\zeta/\Delta}$, $\zeta=\log(w-u)$, in the proof of Lemma \ref{lem:rigid}, i.e.\ with the size $N^{-\nu}$, $\nu=2\pi v/\rho^2-1\approx3.447$. This is the order $\sigma-1$ that had been found numerically \cite[section 7]{MN}. It also fits our computation for $N=80,160,320$: the first coefficient is
 \[0.915945846989,\quad 0.915946037608,\quad 0.915946055721,\]
 and the quotient of the differences is $10.5\approx2^{3.40}$. This is not a proof.
+
+For the accelerated method Fox computed the solution for $N=4096$ with 7168 bits \cite{Fox}. Levenstein compared it there with Kneser's superlogarithm: near the real axis they agree to about 27 decimal digits, and the difference is, to more than 76 digits in most of the disc $\abs z\le1.1$, a 1-periodic function of the superlogarithm; only near $L$ and $\conj L$ this fails. From the systems with $N\le1024$ Fox estimated that the error of the first coefficient decreases like $N^{-7}$. This is close to $N^{-2\nu}$, $2\nu\approx6.89$.
 \end{remark}
 \begin{remark}[The growth is not visible for small $N$] For $N\le320$ the coefficients satisfy $\abs{q_{N,m}}\rho^m<1.3$ for all $m$ in this computation. The constants $c$, $N_1$ in Theorem \ref{thm:div} are not known. So numerical observations that the solutions seem to be bounded on $D$, as in \cite{MN}, do not show the behavior for large $N$.
 \end{remark}
@@ -200,6 +202,7 @@ and the quotient of the differences is $10.5\approx2^{3.40}$. This is not a proo
 The theorems, the proofs, the computations and the text were produced with Claude (Anthropic), an AI system, following the method of Enes Unal \cite{Unal}. The author takes full responsibility for the content. The text has not been checked by another person, and it is not formalized in Lean.
 
 \begin{thebibliography}{9}
+\bibitem{Fox} J.~D.~Fox and S.~Levenstein, \emph{Revisting my accelerated slog solution using Abel matrix inversion}, Tetration Forum, 2019, posts 1, 7, 9 and 10, \url{https://tetrationforum.org/showthread.php?tid=1203}.
 \bibitem{Paulsen} W.~Paulsen, \emph{Finding the natural solution to $f(f(x))=\exp(x)$}, Korean J.\ Math.\ \textbf{24} (2016), no.~1, 81--106, \url{https://doi.org/10.11568/kjm.2016.24.1.81}.
 \bibitem{MN} H.~Trappmann, \emph{Convergence of a modified intuitive method for the superlogarithm}, draft, 2026, \code{minimal-norm-convergence.pdf} in the same directory.
 \bibitem{Unal} E.~Unal, \emph{Kneser's Tetration from Finite Julia Systems}, version 1.0.0, Zenodo, 17 December 2026, \url{https://doi.org/10.5281/zenodo.25332789}; text and Lean formalization: \url{https://github.com/enesunal/finite-julia-tetration}.
