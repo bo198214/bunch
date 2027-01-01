@@ -2078,7 +2078,7 @@ about 27 digits only, near the real axis \cite{Fox:revisiting}. There Levenstein
 very nearly a 1-periodic function of the super-logarithm, except near the fixed points, and Fox estimated from $N\le 1024$ that the error of the first coefficient decreases like $N^{-7}$.
 
 \paragraph{Convergence.} For $1<b<\eta$ the square-truncated systems do not converge (section \ref{sec:Intuitive divergence}). For $b=\rme$ and the development point 0 they converge to Kneser's super-logarithm in a neighborhood of $[0,1]$, both for the original method of Walker and Robbins and for Fox's
-accelerated one. For the original method they do not converge on the whole disk $\abs{z}<\abs{p}$; their maximum on $\abs{z}=\abs{p}$ grows exponentially with $N$. This is proved in \cite{Trappmann:intuitiveconv}, a draft that has not been checked independently and is not formalized. It transfers the proof
+accelerated one. For the original method they do not converge on the whole disk $\abs{z}<\abs{p}$; their maximum on $\abs{z}=\abs{p}$ grows exponentially with $N$. This is proved in \cite{Trappmann:intuitiveconv}, a draft that has not been refereed. For the original method the proof is also formalized in Lean,\footnote{Directory \texttt{infinite\_matrices/lean-base-e} of \url{https://github.com/bo198214/bunch}. It uses Unal's Lean project.} for the accelerated one it is not. It transfers the proof
 of Unal \cite{Unal:julia} for the truncated Julia equation (section \ref{sec:Truncated Julia}) and uses his construction of conformal maps, which is for base $\rme$ only. For other bases $b>\eta$ we know of no proof.
 
 The following is proved in \cite{Trappmann:infinite}, a draft whose proofs have not been checked independently. We measure a powerseries
@@ -2129,7 +2129,7 @@ $b=4$ & Abel & $2\cdot 10^{-5}$ & $4\cdot 10^{-8}$ & $4\cdot 10^{-7}$\\
 \item On the whole disk $\abs{z}<\abs{p}$, where $p$ is the fixed point, no subsequence of $\lambda_N$ converges pointwise. The maximum of $\abs{\lambda_N}$ on $\abs{z}=\abs{p}$ grows exponentially with $N$.
 \end{itemize}
 The idea is to divide the residue of the equation by $w^N$ inside the unit disk, and $\lambda_N$ by $w^N$ outside, in two conformal coordinates that fit together along the unit circle. The residue has a zero of order $N$ and $\lambda_N$ has degree $N$, so both quotients are holomorphic, and this excludes that the $\lambda_N$ become large in the domain of the coordinates.
-Unal's text is a preprint with a complete Lean formalization. We have read the text, except for the details of the construction of the coordinates, but we have not rebuilt the Lean proof. The system is closely related to the one of the intuitive method, and the proof can be transferred to it, see section \ref{sec:Accelerated Abel}.
+Unal's text is a preprint with a complete Lean formalization. We have read the text, except for the details of the construction of the coordinates, and we have compiled the Lean proof. The system is closely related to the one of the intuitive method, and the proof can be transferred to it, also in Lean, see section \ref{sec:Accelerated Abel}.
 
 For other bases we know of no proof that the method converges. In \cite{Trappmann:julia} it is proved, also in Lean,\footnote{Directory \texttt{infinite\_matrices/lean} of \url{https://github.com/bo198214/bunch}. The article itself is a draft that has not been refereed.} for all $b>\eta$ that a modified method with more unknowns than equations and the solution of
 minimal norm converges to Kneser's super-logarithm, and for $\eta<b<e^{\pi/2}$ that the square-truncated systems do so \emph{if} their solutions stay bounded in a suitable norm. By Unal's result this condition is not satisfied for $b=\rme$.
@@ -2838,7 +2838,7 @@ For $b=\rme$ and $a=\eta$ the change of base gives the Abel function $\ruslog_\e
 \end{conjecture}
 We computed this difference at 20 equidistant points on the period $[0,1)$, with the development point 0 for the intuitive Abel function. It varies by about $7.9\cdot 10^{-4}$. The error is much
 smaller: the values of the truncated systems with $N=80$ and $N=120$ differ by less than $10^{-7}$, and the Abel function by change of base satisfies the
-Abel equation up to $10^{-20}$. That $\islog_\rme$ exists in a neighborhood of $[0,1]$ and is Kneser's super-logarithm up to a constant is proved in the draft \cite{Trappmann:intuitiveconv}. Then the difference is not constant, because $\ruslog_\eta\circ\mu_{\eta,\rme}$ is analytic at no point (\propref{prop:nonanalytic}).
+Abel equation up to $10^{-20}$. That $\islog_\rme$ exists in a neighborhood of $[0,1]$ and is Kneser's super-logarithm up to a constant is proved, also in Lean, in \cite{Trappmann:intuitiveconv}. Then the difference is not constant, because $\ruslog_\eta\circ\mu_{\eta,\rme}$ is analytic at no point (\propref{prop:nonanalytic}).
 
 \subsubsection{Incompatibility with Cauchy iteration}
 The same can be said for the Cauchy integral approach.
@@ -2891,7 +2891,7 @@ greater 1
   fixed point $\rme$ (section \ref{sec:Fatou}).
 \item The change of base gives an infinitely differentiable tetrational (\propref{prop:basechange:smooth}), and so does the $2\sinh$ method, but both are real analytic at no point (\propref{prop:nonanalytic}). So they
   differ from Kneser's tetrational for $b>\eta$ (corollary \ref{cor:nonanalytic:kneser}), and the change of base is not compatible with the regular iteration at the upper fixed point.
-\item For $b=\rme$ and the development point 0 the truncated Julia equation converges to Kneser's super-logarithm in a neighborhood of $[0,1]$ \cite{Unal:julia}, and so does the intuitive method, also in its accelerated form \cite{Trappmann:intuitiveconv} (a draft that has not been checked independently), see sections \ref{sec:Accelerated Abel} and \ref{sec:Truncated Julia}.
+\item For $b=\rme$ and the development point 0 the truncated Julia equation converges to Kneser's super-logarithm in a neighborhood of $[0,1]$ \cite{Unal:julia}, and so does the intuitive method, also in its accelerated form \cite{Trappmann:intuitiveconv}; except for the accelerated form this is also proved in Lean, see sections \ref{sec:Accelerated Abel} and \ref{sec:Truncated Julia}.
 \item The intuitive method does not converge for $1<b<\eta$, nor for $f(x)=bx$, where the expected result is the logarithm. Its solutions oscillate around the regular Abel function (theorems \ref{thm:intuitive:log} and
   \ref{thm:intuitive:slog}).
 \end{itemize}

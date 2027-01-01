@@ -170,7 +170,7 @@ Enes Unal \cite{Unal} proved for $b=e$, $w_0=0$ the following about Paulsen's sq
 So Paulsen's method converges for $b=e$. But the assumption of Theorem \ref{thm:cond} is never satisfied for $b=e$: since $\max_{\abs z=\rho}\abs{q^{(N)}}\le\norm{q^{(N)}}_\beta\,(\sum_{m\le N}m^{-2\beta})^{1/2}$, the norms grow exponentially for each $\beta$. The theorem is correct, but for this base it says nothing.
 The growth is not visible in our computations, see section \ref{sec:num}; $s$ and the $N$ from which it holds are not known. Theorem \ref{thm:conv} is not affected.
 
-Unal's text is a preprint with a Lean formalization. We have read the text, except for the details of his construction of two conformal charts, and found no gap in what we read. We have not rebuilt the Lean proof. For other bases the question is open. The method can be transferred to Abel's equation, see \cite{IC}.
+Unal's text is a preprint with a Lean formalization. We have read the text, except for the details of his construction of two conformal charts, and found no gap in what we read. We have compiled the Lean proof. For other bases the question is open. The method can be transferred to Abel's equation, see \cite{IC}, also in Lean.
 
 \section{Numerical results}\label{sec:num}
 These are not proofs. The table shows the largest difference to Kneser's superlogarithm, computed by \code{levenstein/code/fatou.py}, on 16 points of $[w_0,w_1)$, one period. The values are computed by \code{minnorm_julia.py} in \code{infinite_matrices/code}. The rectangular systems have $M=2K$, which is a guess, as $C$ is not known.

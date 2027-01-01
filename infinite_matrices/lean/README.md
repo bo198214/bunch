@@ -21,7 +21,7 @@ Notation: `f(z) = b^z`, `p` its fixed point in the upper half plane, `ρ = |p|`,
 degree at most `M(K)` with minimal norm, and these solutions converge for `K → ∞` to Kneser's superlogarithm, uniformly on compact subsets of `D`.
 
 **Theorem** (`square_systems`). Let `e^(1/e) < b < e^(π/2)` and `w₀ = 0`. If the solutions of the original systems with `N` equations and `N` unknowns
-are bounded in `H_β` for some `β > 1/2 - σ`, they converge to Kneser's superlogarithm in the same sense. *Whether they are bounded is open for b ≠ e. For b = e without acceleration they are not ([draft](../text/intuitive-method-convergence.pdf), not in Lean), so there the theorem says nothing.*
+are bounded in `H_β` for some `β > 1/2 - σ`, they converge to Kneser's superlogarithm in the same sense. *Whether they are bounded is open for b ≠ e. For b = e without acceleration they are not (proved [in Lean](../lean-base-e/README.md)), so there the theorem says nothing.*
 
 | Article | Lean |
 |---|---|

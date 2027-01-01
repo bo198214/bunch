@@ -17,15 +17,15 @@
 \emergencystretch=3em
 \title{The intuitive method converges for base $\e$}
 \author{Henryk Trappmann}
-\date{Draft, 1 January 2027. Not refereed, not checked independently.}
+\date{Draft, 1 January 2027. Not refereed.}
 \begin{document}
 \maketitle
 \begin{abstract}
 The intuitive method of Walker and Robbins solves the first $N$ of the linear equations that $q(\e^z)=q(z)+1$ gives for the Taylor coefficients of $q$ at $0$, with $N$ unknowns. We prove for base $\e$ that the systems are uniquely solvable for large $N$, and that for $N\to\infty$ their solutions converge to Kneser's superlogarithm (plus $1$), uniformly in a neighborhood of $[0,1]$,
-with and without Fox's acceleration. On the whole disc $\abs z<\abs L$, where $L$ is the fixed point of $\exp$, the solutions without acceleration do not converge. The proof transfers the method of Enes Unal, who proved the corresponding statements for the truncated Julia equation, and it uses his construction of two conformal charts.
+with and without Fox's acceleration. On the whole disc $\abs z<\abs L$, where $L$ is the fixed point of $\exp$, the solutions without acceleration do not converge. The proof transfers the method of Enes Unal, who proved the corresponding statements for the truncated Julia equation, and it uses his construction of two conformal charts. The statements without acceleration are also proved in Lean.
 \end{abstract}
 
-\noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. The idea of the proof and its geometric part (Proposition \ref{prop:geo}) are due to Unal \cite{Unal}. He has formalized his results in Lean. We have read his text, except for the details of the construction of the charts, but we have not rebuilt his Lean proof. What is new here, the transfer to Abel's equation, is not formalized.
+\noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. The idea of the proof and its geometric part (Proposition \ref{prop:geo}) are due to Unal \cite{Unal}. He has formalized his results in Lean. We have read his text, except for the details of the construction of the charts, and we have compiled his Lean proof. The transfer to Abel's equation is also proved in Lean for $R=1$, see section \ref{sec:lean}. The statements with Fox's acceleration are proved only on paper.
 
 \section{Result}
 Let $E(z)=\e^z$, let $L=a+\I v$, $0<v<\pi/2$, be its fixed point, $L=0.3181\ldots+1.3372\ldots\I$, $\rho=\abs L$ and $D=\{\abs z<\rho\}$. Let $\Phi$ be Kneser's Abel function with $\Phi(1)=0$, i.e.\ Kneser's superlogarithm, $\Phi(0)=-1$. It is holomorphic on $D$.
@@ -186,6 +186,16 @@ Put $r_N(z)=q_N(\e^z)-q_N(z)-1$. It is slow on a connected neighborhood of the s
 If a subsequence converged locally uniformly on $D$, it would be bounded on $\abs z=r$ for each $r<\rho$. But $\max_{\abs z=\rho}\abs{q_N}\le(\rho/r)^N\max_{\abs z=r}\abs{q_N}$ because $\deg q_N\le N$, and for $r>\rho/c$ this is a contradiction.
 \end{proof}
 
+\section{Formalization in Lean}\label{sec:lean}
+For $R=1$ the Theorems \ref{thm:main} and \ref{thm:div} are proved in Lean~4 with Mathlib, in the directory \code{infinite_matrices/lean-base-e} of the repository. Nothing is assumed there. Proposition \ref{prop:geo} and the properties of Kneser's superlogarithm come from Unal's Lean project, on which ours depends. The accelerated systems, $R\ne1$, are not formalized.
+The formal proof follows the one above, with these differences.
+\begin{itemize}
+\item \emph{Lemma \ref{lem:rigid}} is reduced to Unal's uniqueness theorem for the Julia equation. Let $f$ be the limit of the truncated Julia systems, $f(\e^z)=\e^zf(z)$, $f\ne0$ near $0$. If $q(\e^z)=q(z)+c$, then $h=fq'$ satisfies $h(\e^z)=h(z)$, so $f\cdot(1+h-h(0))$ is a solution of the Julia equation, too. It satisfies the bound that is needed for the uniqueness, because $f(L)=0$ and $q'$ can be estimated by Cauchy's formula. So $h$ is constant, and $q'$ is a multiple of $1/f$, hence of $\Phi'$. From $q(1)-q(0)=c$ we get $q=c\,(\Phi+1)+q(0)$. This proves both parts of the lemma at the same time.
+\item \emph{Case 1 in the proof of Proposition \ref{prop:bound}.} There the function $\e^{\zeta/8}Q(\zeta)$ is used instead of $Q$. It decreases exponentially at both ends of the strip, so no limit $\eta\to0$ is needed. The quadratic form then has another symbol, and that this is positive is shown with numerical bounds for $K$.
+\item \emph{Compactness.} Instead of passing repeatedly to subsequences, one limit along an ultrafilter is used.
+\item \emph{Theorem \ref{thm:div}.} The sphere around $L$ is the one from Unal's construction of the charts. Its points near $D$ are treated with the inequality $\abs{q_N(z)}\le(\abs z/\rho)^N\max_{\abs\zeta=\rho}\abs{q_N(\zeta)}$, the other ones with Proposition \ref{prop:bound}.
+\end{itemize}
+
 \section{Remarks}
 \begin{remark}[Other bases] In \eqref{eq:sys} one can take $b^z$ instead of $\e^z$ if $e^{1/e}<b<e^{\pi/2}$. The analytic part of the proof uses only Proposition \ref{prop:geo}, $2\pi<\tau<3\pi$ and $\nu>0$. But Unal constructs the charts for base $\e$ only, with numerical estimates for this base. So for $b\ne\e$ the convergence is not proved.
 \end{remark}
@@ -199,7 +209,7 @@ For the accelerated method Fox computed the solution for $N=4096$ with 7168 bits
 \end{remark}
 
 \section*{Acknowledgement}
-The theorems, the proofs, the computations and the text were produced with Claude (Anthropic), an AI system, following the method of Enes Unal \cite{Unal}. The author takes full responsibility for the content. The text has not been checked by another person, and it is not formalized in Lean.
+The theorems, the proofs, the computations and the text were produced with Claude (Anthropic), an AI system, following the method of Enes Unal \cite{Unal}. The author takes full responsibility for the content. For $R=1$ the theorems are checked in Lean (section \ref{sec:lean}). The text has not been checked by another person.
 
 \begin{thebibliography}{9}
 \bibitem{Fox} J.~D.~Fox and S.~Levenstein, \emph{Revisting my accelerated slog solution using Abel matrix inversion}, Tetration Forum, 2019, posts 1, 7, 9 and 10, \url{https://tetrationforum.org/showthread.php?tid=1203}.

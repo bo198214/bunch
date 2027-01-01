@@ -9,7 +9,7 @@ This directory is about when this converges, and how to cut the system such that
 |---|---|
 | **log**: f(z) = bz, b > 0, b ≠ 1 | **diverges**, for every development point ≠ 0 |
 | **slog**: f(z) = b^z, 1 < b < e^(1/e) ≈ 1.4447 | **diverges**, for every real development point below the lower fixed point |
-| **slog**: f(z) = e^z, development point 0 | **converges** to Kneser's superlogarithm near [0, 1], but not on the whole disc up to the fixed points (draft, not checked independently) |
+| **slog**: f(z) = e^z, development point 0 | **converges** to Kneser's superlogarithm near [0, 1], but not on the whole disc up to the fixed points (proved, also in Lean) |
 | **slog**: f(z) = b^z, other b > e^(1/e) | **open**; a modified method converges to Kneser's superlogarithm |
 
 - [Divergence for log and slog](#divergence-for-log-and-slog)
@@ -22,10 +22,11 @@ This directory is about when this converges, and how to cut the system such that
 | Path | Content |
 |---|---|
 | `text/intuitive-method-divergence.pdf` | article on the divergence for log and slog (draft) |
-| `text/intuitive-method-convergence.pdf` | article on the convergence of the intuitive method for base e (draft, not in Lean) |
+| `text/intuitive-method-convergence.pdf` | article on the convergence of the intuitive method for base e (draft; also in Lean, except for Fox's acceleration) |
 | `text/minimal-norm-convergence.pdf` | article on the modified method (draft) |
 | `text/minimal-norm-julia.pdf` | supplement: the modified method for the Julia equation (draft) |
 | [`lean`](lean/README.md) | Lean 4 proofs of the divergence and of the theorems on the modified method, also for the Julia equation |
+| [`lean-base-e`](lean-base-e/README.md) | Lean 4 proof that the intuitive method for base e converges near [0, 1], but not on the disc |
 | `code/divergence_log.py` | log: exact checks of the formulas, size of the oscillation |
 | `code/divergence_slog.py` | slog, 1 < b < e^(1/e): truncated systems compared with the formula |
 | `code/divergence_figures.py` | the figures of the article on the divergence |
@@ -62,7 +63,7 @@ For b = e and development point 0 the following is proved in [`text/intuitive-me
 The method of proof is due to [Enes Unal](https://doi.org/10.5281/zenodo.25332789), who proved the same in December 2026 for Paulsen's truncated Julia equation, with a [Lean formalization](https://github.com/enesunal/finite-julia-tetration). The two systems are of the same kind: with g(z) = ∑ g_j z^j
 the coefficients of e^(kz) g(e^z) − g(z) are ∑_j ((j+k)^i/i! − δ_ij) g_j, with k = 0 for the intuitive method and k = −1 for the Julia equation. The proof for k = 0 uses his construction of two conformal charts, which exists only for base e. So for other bases the convergence is open.
 
-This is a draft. Nobody has checked it independently, and the part on the intuitive method is not formalized in Lean.
+Without acceleration both statements are also proved in Lean 4, see [`lean-base-e`](lean-base-e/README.md). That project uses Enes Unal's Lean project as a dependency. The statement with Fox's acceleration is proved only in the article, which is a draft that nobody has checked independently.
 
 ## A modified method that converges
 

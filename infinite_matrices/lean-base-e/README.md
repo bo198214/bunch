@@ -26,8 +26,8 @@ disk.
 - Nothing is said about how large `N` has to be, or how fast the convergence is.
 - The domain of convergence is not given explicitly.
 - Only base `e` and the expansion point `0` are treated.
-- Convergence on the whole real axis is not stated. The polynomials do not converge there; one has to
-  continue them from `[0,1]` with Abel's equation.
+- Nothing is stated about the real axis outside `[0,1]`. There one continues the limit, or the
+  approximations, from `[0,1]` with Abel's equation.
 - The accelerated systems of Jay D. Fox, which use the known singularities at `L` and its conjugate,
   are not treated.
 
