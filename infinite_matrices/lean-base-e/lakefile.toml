@@ -1,0 +1,15 @@
+name = "IntuitiveBaseE"
+license = "Apache-2.0"
+licenseFiles = ["../../LICENSES/Apache-2.0.txt"]
+defaultTargets = ["IntuitiveBaseE"]
+
+# The two conformal charts, Kneser's superlogarithm and the limit of the Julia systems.
+# This code is only used, not copied: its repository has no licence file.
+[[require]]
+name = "finite_julia_tetration"
+git = "https://github.com/enesunal/finite-julia-tetration"
+rev = "cb14abe0b41b1e7cfc0a9acbed90203185b2d4e2"
+
+[[lean_lib]]
+name = "IntuitiveBaseE"
+globs = ["IntuitiveBaseE.+"]
