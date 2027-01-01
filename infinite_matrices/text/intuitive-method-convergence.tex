@@ -22,7 +22,7 @@
 \maketitle
 \begin{abstract}
 The intuitive method of Walker and Robbins solves the first $N$ of the linear equations that $q(\e^z)=q(z)+1$ gives for the Taylor coefficients of $q$ at $0$, with $N$ unknowns. We prove for base $\e$ that the systems are uniquely solvable for large $N$, and that for $N\to\infty$ their solutions converge to Kneser's superlogarithm (plus $1$), uniformly in a neighborhood of $[0,1]$,
-with and without Fox's acceleration. On the whole disc $\abs z<\abs L$, where $L$ is the fixed point of $\exp$, the solutions do not converge, with or without the acceleration. The proof transfers the method of Enes Unal, who proved the corresponding statements for the truncated Julia equation, and it uses his construction of two conformal charts. The statements without acceleration are also proved in Lean.
+with and without Fox's acceleration. Continued with Abel's equation they converge uniformly on the real axis, and the inverse functions converge to Kneser's tetration on $(-2,\infty)$. On the whole disc $\abs z<\abs L$, where $L$ is the fixed point of $\exp$, the solutions do not converge, with or without the acceleration. The proof transfers the method of Enes Unal, who proved the corresponding statements for the truncated Julia equation, and it uses his construction of two conformal charts. The statements without acceleration are also proved in Lean.
 \end{abstract}
 
 \noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. The idea of the proof and its geometric part (Proposition \ref{prop:geo}) are due to Unal \cite{Unal}. He has formalized his results in Lean. We have read his text, except for the details of the construction of the charts, and we have compiled his Lean proof. The transfer to Abel's equation is also proved in Lean for $R=1$, see section \ref{sec:lean}. The statements with Fox's acceleration are proved only on paper.
@@ -41,6 +41,13 @@ There is an $N_0$ such that \eqref{eq:sys} has exactly one solution $q_N$ for ea
 \[ q_N\to\Phi+1\quad(\text{for }R=1),\qquad q_N\to\Phi+1-(s-s(0))\quad(\text{with acceleration}). \]
 In particular the convergence is uniform on $[0,1]$, and each Taylor coefficient at $0$ converges.
 \end{theorem}
+From $[0,1]$ one gets the whole real axis. Let $A_N=q_N$ for $R=1$ and $A_N=q_N+s-s(0)$ with acceleration. By \eqref{eq:sys} at $z=0$ we have $A_N(0)=0$ and $A_N(1)=1$. Let $S_N\colon\R\to\R$ be the function with
+\begin{equation}\label{eq:SN} S_N=A_N\ \text{ on }[0,1],\qquad S_N(\e^x)=S_N(x)+1\quad(x\in\R), \end{equation}
+i.e.\ $S_N(x)=A_N(\e^x)-1$ for $x<0$ and $S_N(x)=A_N(\log^{k}x)+k$ for $x>1$, where $k$ is the smallest number with $\log^kx\le1$. In the same way let $S$ be the continuation of $\Phi+1$. So $S-1$ is Kneser's superlogarithm on the real axis, with the value $0$ at $1$. Kneser's tetration on $(-2,\infty)$ is the inverse function: $\operatorname{tet}(y)=x$ for $S(x)=y+1$.
+\begin{corollary}\label{cor:real}
+In both cases $S_N\to S$ uniformly on $\R$. For large $N$ the function $S_N$ is a strictly increasing bijection of $\R$ onto $(-1,\infty)$, and the functions $\operatorname{tet}_N(y)=S_N^{-1}(y+1)$ converge to Kneser's tetration, uniformly on each compact subset of $(-2,\infty)$.
+\end{corollary}
+So for the computation of Kneser's tetration at real heights the convergence on $[0,1]$ is sufficient. The following theorem concerns only the polynomials themselves, if they are evaluated far from $[0,1]$ without Abel's equation.
 \begin{theorem}\label{thm:div}
 In both cases there are $c>1$ and $N_1$ such that $\max_{\abs z=\rho}\abs{q_N(z)}>c^N$ for all $N\ge N_1$. So no subsequence of $(q_N)$ converges locally uniformly on $D$.
 \end{theorem}
@@ -176,6 +183,14 @@ With acceleration let $q^0$ be the limit in the case $R=1$. On $V$ take $g=q_V+s
 In both cases the limit near $0$ does not depend on the subsequence. So the whole sequence converges locally uniformly on $\co$. Let $U$ be the component of $\co\cap D$ that contains $[0,1]$. On it the limit is as claimed, by the identity theorem. Convergence of the coefficients follows by Cauchy's formula.
 \end{proof}
 
+\begin{proof}[Proof of Corollary \ref{cor:real}]
+The values of $S_N$ and $S$ at $x$ are obtained from those of $A_N$ and $\Phi+1$ at the same point of $[0,1]$ by adding the same integer. So
+\[ \sup_{\R}\abs{S_N-S}=\max_{[0,1]}\abs{A_N-(\Phi+1)}\to0. \]
+By Theorem \ref{thm:main} also $A_N'\to\Phi'$ uniformly on $[0,1]$. There $\Phi'>0$. So for large $N$ we have $A_N'>0$ on $[0,1]$, and $A_N$ is a strictly increasing bijection of $[0,1]$ onto itself. By \eqref{eq:SN} $S_N$ is continuous and strictly increasing on $\R$, tends to $-1$ for $x\to-\infty$, and is not bounded from above.
+
+Let $T_N=\operatorname{tet}_N$, $T=\operatorname{tet}$. On $[-1,0]$ these are the inverse functions of $A_N$ and $\Phi+1$, shifted by $1$. They converge uniformly there, because the limit is strictly increasing and continuous. From $T_N(y+1)=\e^{T_N(y)}$ we get uniform convergence on $[-1,k]$ for each $k\in\mathbb N$ by induction, because $\exp$ is uniformly continuous on bounded sets. For $0<d<1$ and $-2+d\le y\le-1$ we have $T_N(y)=\log T_N(y+1)$, and $T(y+1)\ge T(-1+d)>0$. So the convergence is uniform on $[-2+d,-1]$, too.
+\end{proof}
+
 For Theorem \ref{thm:div} with acceleration we need two facts. Let $\chi(z)=\lim_{n\to\infty}L^n(\Log^n z-L)$ for $z\in\Hp$. Here $\Log$ maps $\Hp$ injectively into $\{0<\Im z<\pi\}\subset\Hp$, and $L$ is its attracting fixed point. So $\chi$ is holomorphic and injective on $\Hp$, $\chi(L)=0$, $\chi'(L)=1$ and $\chi(\e^z)=L\chi(z)$ for $0<\Im z<\pi$.
 
 \begin{lemma}\label{lem:R}
@@ -214,7 +229,7 @@ and $g_N=O(\e^{-\gamma N})$ there. On compact subsets of the connected open set 
 \end{proof}
 
 \section{Formalization in Lean}\label{sec:lean}
-For $R=1$ the statements of Theorems \ref{thm:main} and \ref{thm:div} are proved in Lean~4 with Mathlib, in the directory \code{infinite_matrices/lean-base-e} of the repository. Nothing is assumed there. Proposition \ref{prop:geo} and the properties of Kneser's superlogarithm come from Unal's Lean project, on which ours depends. The accelerated systems, $R\ne1$, are not formalized.
+For $R=1$ the statements of Theorems \ref{thm:main} and \ref{thm:div} and of Corollary \ref{cor:real} are proved in Lean~4 with Mathlib, in the directory \code{infinite_matrices/lean-base-e} of the repository. Nothing is assumed there. Proposition \ref{prop:geo} and the properties of Kneser's superlogarithm come from Unal's Lean project, on which ours depends. The accelerated systems, $R\ne1$, are not formalized.
 The formal proof follows the one above, with these differences.
 \begin{itemize}
 \item \emph{Lemma \ref{lem:rigid}} is reduced to Unal's uniqueness theorem for the Julia equation. Let $f$ be the limit of the truncated Julia systems, $f(\e^z)=\e^zf(z)$, $f\ne0$ near $0$. If $q(\e^z)=q(z)+c$, then $h=fq'$ satisfies $h(\e^z)=h(z)$, so $f\cdot(1+h-h(0))$ is a solution of the Julia equation, too. It satisfies the bound that is needed for the uniqueness, because $f(L)=0$ and $q'$ can be estimated by Cauchy's formula. So $h$ is constant, and $q'$ is a multiple of $1/f$, hence of $\Phi'$. From $q(1)-q(0)=c$ we get $q=c\,(\Phi+1)+q(0)$. This proves both parts of the lemma at the same time.

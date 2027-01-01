@@ -9,7 +9,7 @@ This directory is about when this converges, and how to cut the system such that
 |---|---|
 | **log**: f(z) = bz, b > 0, b ≠ 1 | **diverges**, for every development point ≠ 0 |
 | **slog**: f(z) = b^z, 1 < b < e^(1/e) ≈ 1.4447 | **diverges**, for every real development point below the lower fixed point |
-| **slog**: f(z) = e^z, development point 0 | **converges** to Kneser's superlogarithm near [0, 1], but not on the whole disc up to the fixed points (proved, also in Lean) |
+| **slog**: f(z) = e^z, development point 0 | **converges** to Kneser's superlogarithm near [0, 1], and gives Kneser's tetration on (−2, ∞); the polynomials do not converge on the whole disc up to the fixed points (proved, also in Lean) |
 | **slog**: f(z) = b^z, other b > e^(1/e) | **open**; a modified method converges to Kneser's superlogarithm |
 
 - [Divergence for log and slog](#divergence-for-log-and-slog)
@@ -58,12 +58,13 @@ The programs need `mpmath`, for slog also `python-flint`, and for the figures `m
 For b = e and development point 0 the following is proved in [`text/intuitive-method-convergence.pdf`](text/intuitive-method-convergence.pdf):
 
 1. For large N the N equations have exactly one solution. For N → ∞ the solutions converge to Kneser's superlogarithm, uniformly in a neighborhood of [0, 1], with and without Fox's acceleration.
-2. With and without the acceleration they do not converge on the whole disc |z| < |p|, p the fixed point of e^z. Their maximum on |z| = |p| grows exponentially. In computations this is not yet visible: with acceleration and N up to 1280 the error still decreases on the whole closed disc.
+2. So the method gives Kneser's tetration at all real heights > −2: continued from [0, 1] with slog(e^x) = slog(x) + 1, the solutions converge uniformly on the whole real axis to Kneser's superlogarithm, and the inverse functions converge to Kneser's tetration, uniformly on each compact subset of (−2, ∞).
+3. With and without the acceleration the polynomials themselves do not converge on the whole disc |z| < |p|, p the fixed point of e^z. Their maximum on |z| = |p| grows exponentially. In computations this is not yet visible: with acceleration and N up to 1280 the error still decreases on the whole closed disc.
 
 The method of proof is due to [Enes Unal](https://doi.org/10.5281/zenodo.25332789), who proved the same in December 2026 for Paulsen's truncated Julia equation, with a [Lean formalization](https://github.com/enesunal/finite-julia-tetration). The two systems are of the same kind: with g(z) = ∑ g_j z^j
 the coefficients of e^(kz) g(e^z) − g(z) are ∑_j ((j+k)^i/i! − δ_ij) g_j, with k = 0 for the intuitive method and k = −1 for the Julia equation. The proof for k = 0 uses his construction of two conformal charts, which exists only for base e. So for other bases the convergence is open.
 
-Without acceleration both statements are also proved in Lean 4, see [`lean-base-e`](lean-base-e/README.md). That project uses Enes Unal's Lean project as a dependency. The statements with Fox's acceleration are proved only in the article, which is a draft that nobody has checked independently.
+Without acceleration all three statements are also proved in Lean 4, see [`lean-base-e`](lean-base-e/README.md). That project uses Enes Unal's Lean project as a dependency. The statements with Fox's acceleration are proved only in the article, which is a draft that nobody has checked independently.
 
 ## A modified method that converges
 
