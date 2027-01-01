@@ -115,6 +115,9 @@ theorem polyOf_coeff (v : Fin N → ℝ) (j : Fin N) : (polyOf v).coeff ((j : �
     exact fun h => hi (Fin.ext (by omega))
   · simp
 
+theorem polyOf_deg (v : Fin N → ℝ) : (polyOf v).natDegree ≤ N :=
+  natDegree_sum_le_of_forall_le _ _ fun i _ => (natDegree_C_mul_X_pow_le _ _).trans i.2
+
 theorem polyOf_real (v : Fin N → ℝ) (z : ℂ) :
     (polyOf v).eval (conj z) = conj ((polyOf v).eval z) := by
   simp [polyOf_eval, map_sum]
@@ -122,7 +125,7 @@ theorem polyOf_real (v : Fin N → ℝ) (z : ℂ) :
 /-- Solutions of the linear system are solutions of the truncated equation. -/
 theorem approx_of_matrix (hN : 0 < N) {v : Fin N → ℝ} {η : ℝ}
     (h : intMatrix N *ᵥ v = fun i : Fin N => if (i : ℕ) = 0 then η else 0) : Approx N η (polyOf v) where
-  deg := natDegree_sum_le_of_forall_le _ _ fun i _ => (natDegree_C_mul_X_pow_le _ _).trans i.2
+  deg := polyOf_deg v
   zero := by simp [polyOf_eval]
   abel := by
     let T (x : ℂ) : ℂ := ∑ i ∈ Finset.range N, x ^ i / (i ! : ℂ)

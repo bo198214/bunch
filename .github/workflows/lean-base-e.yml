@@ -1,0 +1,81 @@
+# Checks the Lean proofs for the intuitive method for base e: everything compiles, no `sorry`,
+# no additional axioms.
+#
+# This project has its own workflow, because it uses the older versions of Lean and Mathlib of
+# https://github.com/enesunal/finite-julia-tetration, on which it depends. That project is
+# downloaded at a fixed commit and compiled here once; after that its compiled files are kept.
+name: Lean base e
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'infinite_matrices/lean-base-e/**'
+      - '!**.md'
+      - '.github/workflows/lean-base-e.yml'
+      - '.github/lean/**'
+  workflow_dispatch:
+
+concurrency:
+  group: lean-base-e-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: infinite_matrices/lean-base-e
+
+jobs:
+  check:
+    name: Check the proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Restore Lean, Mathlib and the dependency
+        id: deps
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.elan
+            ~/.cache/mathlib
+            infinite_matrices/lean-base-e/.lake/packages/finite_julia_tetration
+          key: base-e-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('infinite_matrices/lean-base-e/lean-toolchain', 'infinite_matrices/lean-base-e/lake-manifest.json') }}
+
+      - name: Install Lean and Mathlib
+        run: |
+          if [ ! -x ~/.elan/bin/lake ]; then
+            curl --retry 3 -sSfL https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+            sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get
+
+      - name: Compile the dependency
+        run: lake build --log-level=error FiniteJulia
+
+      - name: Save Lean, Mathlib and the dependency
+        if: steps.deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.elan
+            ~/.cache/mathlib
+            infinite_matrices/lean-base-e/.lake/packages/finite_julia_tetration
+          key: ${{ steps.deps.outputs.cache-primary-key }}
+
+      # without warnings: the last step finds `sorry`
+      - name: Compile the proofs
+        run: lake build --log-level=error
+
+      - name: No sorry, no additional axioms
+        run: |
+          # all source files, so that a file that was not compiled is noticed
+          modules=$(git ls-files '*.lean' | sed 's/\.lean$//; s|/|.|g')
+          lake env lean --run ../../.github/lean/Audit.lean $modules
