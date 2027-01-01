@@ -2648,9 +2648,8 @@ We call it base change because it obviously satisfies
   \label{eq:changeofbase:relation}
   \mu_{a,b}\circ \exp_b &= \exp_a \circ\mu_{a,b}.
 \end{align}
-It is however not yet known whether this function is analytic. And
-despite the author's conjecture that it is nearly nowhere analytic, we
-mention this method here as we consider it an important idea.
+This function is infinitely differentiable, but real analytic at no point, see section \ref{sec:nonanalytic}. We
+mention this method here nevertheless, as we consider it an important idea.
 
 If we got an Abel function $\slog_a$ of $a^x$ (for example by regular
 iteration at the lower fixed point in the case $a\le\eta$) then we have
@@ -2716,7 +2715,7 @@ This representation also shows the differentiability.
   As the $\delta_j$ are bounded and $\sum_j\frac{1}{X_j(x)}$ converges, this has a positive lower bound independent of $n$.
 \end{proof}
 So the inverse function $\mu_{b,a}$ is infinitely differentiable, too. The disks in the proof shrink to a point, so it
-gives no analyticity. For the differentiability of similar limits see also Viana \cite{Viana:hairs}.
+gives no analyticity; indeed $\mu_{a,b}$ is analytic at no point (\propref{prop:nonanalytic}). For the differentiability of similar limits see also Viana \cite{Viana:hairs}.
 
 \subsection{Other auxiliary functions}\label{sec:auxiliary}
 The same principle works with other functions that are close to $b^x$ for big $x$. We mention two proposals briefly.
@@ -2736,7 +2735,7 @@ $\eps(x)=-e^{-x}$ because $2\sinh$ is easy to invert. For all bases $b>\eta$ he 
 which is $2\sinh$ for $b=\rme$. Its fixed point is the point $-\frac{\ln(\ln(b))}{\ln(b)}$ where $b^x-x$ is minimal. He proves that for $b\downarrow\eta$ the resulting super-logarithm, normalized to 0 at 1, 
 tends to the regular one at base $\eta$ for $x<\rme$ \cite[Corollary 1]{Paulsen:natural}. The simpler choice $f(x)=b^x-b^{-x}$ has the repelling fixed point 0 for $b>\sqrt{\rme}$ only.
 
-Numerically the result is not Kneser's super-logarithm: for $b=\rme$ the difference varies by about $2.1\cdot 10^{-4}$ on a period for $2\sinh$, and by $5.3\cdot 10^{-5}$ for $e^x-e^{-2x}$. 
+The result is infinitely differentiable, but real analytic at no point (\propref{prop:nonanalytic}). So it is not Kneser's super-logarithm. Numerically, for $b=\rme$ the difference varies by about $2.1\cdot 10^{-4}$ on a period for $2\sinh$, and by $5.3\cdot 10^{-5}$ for $e^x-e^{-2x}$. 
 
 \paragraph{Nixon's $\beta$ method.} Nixon \cite{Nixon:limits,Nixon:asymptotic} does not change the function but the equation of the superfunction. For $\Re(\lambda)>0$ he constructs by infinite composition a holomorphic function $\beta_\lambda$ with
 \begin{align*}
@@ -2750,6 +2749,30 @@ is a superfunction of $b^x$. For $b>\eta$ and fixed real $\lambda>0$ he states t
 super-exponential if $\lambda$ tends to 0 suitably with $n$. For $b=\rme$ he gives a variant, where $\lambda$ depends on $s$, that he states to be holomorphic on $\C\setminus(-\infty,-2]$ \cite{Nixon:limits}, and which
 he expects to be different from Kneser's. We did not check the proofs of these statements. Numerically, $\slog_\rme(\sigma_\lambda(s))-s$ with Kneser's super-logarithm varies by about 
 $8.4\cdot 10^{-6}$ on a period for $b=\rme$ and $\lambda=1$. So the result is close to Kneser's super-exponential, but different.
+
+\subsection{Nonanalyticity}\label{sec:nonanalytic}
+\begin{proposition}[{\cite{Trappmann:nonanalytic}}]\label{prop:nonanalytic}
+  The following functions are infinitely differentiable, but real analytic at no point of their domain, and the same holds for their inverse functions:
+  \begin{enumerate}
+  \item\label{item:nonanalytic:mu} the change of base $\mu_{a,b}$ for $1<a<b$, on $\R$ if $b>\eta$ and on $(b^+,\infty)$ if $b\le\eta$;
+  \item\label{item:nonanalytic:slog} the super-logarithm $\slog_a\circ\mu_{a,b}$ by change of base, for each real analytic super-logarithm $\slog_a$ with $\slog_a'>0$ on an interval that contains the values of $\mu_{a,b}$;
+  \item\label{item:nonanalytic:sinh} the super-logarithms of the $2\sinh$ method with $f(x)=e^x-e^{-qx}$, $q>0$, for base $\rme$, and with Paulsen's function $f$ for all bases $b>\eta$.
+  \end{enumerate}
+\end{proposition}
+The proof is in \cite{Trappmann:nonanalytic}. Except for the infinite differentiability it is also formalized in Lean 4 there (directory \texttt{non\_analytic/lean}). The idea: in all cases one has to consider a
+function $h$ with $h(b^x)=f(h(x))$, for which $h(x)-x$ is positive and decreases exponentially. If $h$ were analytic at one point, the iteration of this equation would continue $h(x)-x$ holomorphically to
+disks that are arbitrarily large in the scale of $\log x$, with a moderate bound. By Hadamard's three-lines theorem such a function can not decrease that fast on the real axis.
+
+So the constructions of Lévy and Walker ($a=\eta$) give nowhere analytic super-logarithms, and the change of base never leads from an analytic super-logarithm to an analytic one. 
+\begin{corollary}\label{cor:nonanalytic:kneser}
+  For $b>\eta$ the super-logarithms in \propref{prop:nonanalytic} (\ref{item:nonanalytic:slog}) and (\ref{item:nonanalytic:sinh}) differ from Kneser's super-logarithm, and from every other one that is analytic at some point, by more than a constant.
+\end{corollary}
+\begin{proof}
+  Otherwise they would be analytic at this point, too.
+\end{proof}
+That the change of base is nowhere analytic was conjectured by Trappmann and Levenstein. Levenstein mentions in the Tetration Forum \cite{Levenstein:walkerslog} a paper with a proof for Walker's function, and doubts
+that the proof is complete; we did not find this paper. On the other hand, Paulsen \cite[p.\ 89]{Paulsen:natural} writes about the super-logarithm of Lévy and Walker, without proof, that it is real analytic for real $x$. 
+This contradicts \propref{prop:nonanalytic}.
 
 \subsection{Numerics}
 Repeated exponentiation quickly exhaust the range of floating point
@@ -2785,8 +2808,8 @@ not the case for the regular superlogarithm at the {\em lower} fixed point,
 however it is the case for the regular superlogarithm $\ruslog_a$ at
 the {\em upper} fixed point $a^+$! So we concretize our question to:
 Is \begin{align*}\ruslog_a(\mu_{a,b}(x)) - \ruslog_b(x)\end{align*} a constant function for all $a,b\in
-(1,\eta]$? And the answer is ``no'', as the graph of this
-quantity shows in figure \ref{fig:muregdiff}. The deviation from a
+(1,\eta]$? And the answer is ``no'' for all $a<b$: by \propref{prop:nonanalytic} the first function is
+analytic at no point, while $\ruslog_b$ is analytic. Figure \ref{fig:muregdiff} shows the graph of this quantity. The deviation from a
 constant is small, however the picture show the typical extending
 oscillation one would expect for different Abel functions. If we have
 two Abel functions $\alpha_1$ and $\alpha_2$ then
@@ -2814,7 +2837,7 @@ For $b=\rme$ and $a=\eta$ the change of base gives the Abel function $\ruslog_\e
 \end{conjecture}
 We computed this difference at 20 equidistant points on the period $[0,1)$, with the development point 0 for the intuitive Abel function. It varies by about $7.9\cdot 10^{-4}$. The error is much
 smaller: the values of the truncated systems with $N=80$ and $N=120$ differ by less than $10^{-7}$, and the Abel function by change of base satisfies the
-Abel equation up to $10^{-20}$. That $\islog_\rme$ exists in a neighborhood of $[0,1]$ and is Kneser's super-logarithm up to a constant is proved in the draft \cite{Trappmann:intuitiveconv}. Then the difference is not constant, because $\ruslog_\eta\circ\mu_{\eta,\rme}$ is analytic at no point.\footnote{Draft \texttt{non\_analytic/text} in \url{https://github.com/bo198214/bunch}, main part also in Lean.}
+Abel equation up to $10^{-20}$. That $\islog_\rme$ exists in a neighborhood of $[0,1]$ and is Kneser's super-logarithm up to a constant is proved in the draft \cite{Trappmann:intuitiveconv}. Then the difference is not constant, because $\ruslog_\eta\circ\mu_{\eta,\rme}$ is analytic at no point (\propref{prop:nonanalytic}).
 
 \subsubsection{Incompatibility with Cauchy iteration}
 The same can be said for the Cauchy integral approach.
@@ -2824,6 +2847,7 @@ The same can be said for the Cauchy integral approach.
 We computed $\ruslog_\eta(\mu_{\eta,\rme}(\ksexp_\rme(x)))-x$ at 20 equidistant points on a period. This would be constant if both superfunctions were equal up to a
 shift, but it varies by about $7.9\cdot 10^{-4}$. Here $\ksexp_\rme$ satisfies $\sigma(x+1)=e^{\sigma(x)}$ up to an error of about $10^{-7}$.
 In contrast, on the same points the intuitive and the Cauchy result agree with values of Kneser's super-logarithm, computed by the $\theta$-mapping approach, up to a constant and an error of less than $10^{-7}$. 
+Only the first half of the conjecture is open: if the iteration converges to a superfunction that is analytic at some real point, then it is different from the functions $\mu_{\rme,\eta}(\rusexp_\eta(z+c))$, as these are analytic at no point (\propref{prop:nonanalytic}).
 
 \section{Summary}
 %\begin{table}
@@ -2864,7 +2888,8 @@ greater 1
   coincides with the perturbed Fatou coordinates (corollary \ref{cor:fatou:kneser}).
 \item For $b\downarrow\eta$ Kneser's super-logarithm tends to the two regular super-logarithms at base $\eta$, on both sides of the
   fixed point $\rme$ (section \ref{sec:Fatou}).
-\item The change of base gives an infinitely differentiable tetrational (\propref{prop:basechange:smooth}).
+\item The change of base gives an infinitely differentiable tetrational (\propref{prop:basechange:smooth}), and so does the $2\sinh$ method, but both are real analytic at no point (\propref{prop:nonanalytic}). So they
+  differ from Kneser's tetrational for $b>\eta$ (corollary \ref{cor:nonanalytic:kneser}), and the change of base is not compatible with the regular iteration at the upper fixed point.
 \item For $b=\rme$ and the development point 0 the truncated Julia equation converges to Kneser's super-logarithm in a neighborhood of $[0,1]$ \cite{Unal:julia}, and so does the intuitive method, also in its accelerated form \cite{Trappmann:intuitiveconv} (a draft that has not been checked independently), see sections \ref{sec:Accelerated Abel} and \ref{sec:Truncated Julia}.
 \item The intuitive method does not converge for $1<b<\eta$, nor for $f(x)=bx$, where the expected result is the logarithm. Its solutions oscillate around the regular Abel function (theorems \ref{thm:intuitive:log} and
   \ref{thm:intuitive:slog}).
@@ -2880,9 +2905,6 @@ We do not know a proof for the following.
   \cite{Trappmann:levenstein} for the bases and settings given in section \ref{sec:Theta mapping}, and open for the others.
 \item Whether the limits of the methods without a convergence proof are Kneser's super-logarithm for $b>\eta$. For a limit that is an Abel function on the above region the uniqueness 
   criterion in \propref{prop:sickle} can be applied.
-\item Whether the change of base is analytic. It is not compatible with the regular iteration at the upper fixed point, as figure
-  \ref{fig:muregdiff} shows numerically, and for base $\rme$ our numerical values differ from the intuitive and the Cauchy method (section
-  \ref{sec:incompatible}).
 \end{itemize}
 
 \section*{Acknowledgement}
