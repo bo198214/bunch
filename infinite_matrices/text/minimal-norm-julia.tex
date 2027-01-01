@@ -16,13 +16,13 @@
 \emergencystretch=3em
 \title{The superlogarithm from the truncated Julia equation:\\ convergence of a modified method}
 \author{Henryk Trappmann}
-\date{Draft, 29 December 2026. Not refereed.}
+\date{Draft, 29 December 2026, section 6 added 1 January 2027. Not refereed.}
 \begin{document}
 \maketitle
 \begin{abstract}
 If $\slog(b^z)=\slog(z)+1$, then $j=1/\slog'$ satisfies Julia's equation $j(b^z)=\ln(b)\,b^z j(z)$. William Paulsen solved the first $N$ of the resulting linear equations for $N$ Taylor coefficients of $j$, for $b=e$, and observed numerically that the solutions seem to converge.
 We modify the method as in the article \cite{MN} on the intuitive method: we take $M\ge CK$ unknowns for $K$ equations, and among the solutions the one with the smallest norm. We prove for every $b>e^{1/e}$ that the infinite system has, up to a factor, exactly one solution in certain spaces of power series, that this solution belongs to
-Kneser's superlogarithm, and that the modified method converges to it. Whether Paulsen's original method converges remains open; we only show that it converges to Kneser's superlogarithm if its solutions are bounded in such a space.
+Kneser's superlogarithm, and that the modified method converges to it. We show that Paulsen's original method converges to Kneser's superlogarithm on the whole disc if its solutions are bounded in such a space. By a later result of Enes Unal this condition is not satisfied for $b=e$, but the original method converges there near $[0,1]$.
 \end{abstract}
 
 \noindent\emph{Note to the reader.} This is a supplement to \cite{MN} for readers of the repository \url{https://github.com/bo198214/bunch}. It has not been refereed. The theorems are formalized in Lean, see section \ref{sec:lean}.
@@ -48,8 +48,9 @@ Statement&Status\\\midrule
 The infinite system has exactly one solution in $\X\beta$, $\abs{\beta-\frac32}<\sigma$, and it belongs to Kneser's superlogarithm (Theorem \ref{thm:unique})&proved here and in Lean, all $b>e^{1/e}$\\
 Convergence with $M\ge CK$ unknowns for $K$ equations and minimal norm (Theorem \ref{thm:conv})&proved here and in Lean, all $b>e^{1/e}$; $C$ not explicit, no rate; exact arithmetic\\
 Convergence of Paulsen's square systems \emph{if} their solutions are bounded (Theorem \ref{thm:cond})&proved here and in Lean, $e^{1/e}<b<e^{\pi/2}$\\
-Boundedness of the square systems, accuracy (section \ref{sec:num})&numerical only\\
-Convergence of Paulsen's square systems&open\\\bottomrule
+Paulsen's square systems for $b=e$: convergence near $[0,1]$, no convergence on $D$ (section \ref{sec:unal})&proved by Unal \cite{Unal}, also in Lean\\
+Convergence of Paulsen's square systems for $b\ne e$&open\\
+Accuracy (section \ref{sec:num})&numerical only\\\bottomrule
 \end{tabular}\end{center}
 
 \section{Facts from the article on the intuitive method}
@@ -158,7 +159,18 @@ Let $e^{1/e}<b<e^{\pi/2}$ and $w_0=0$. For infinitely many $N$ let $q^{(N)}$ be 
 \begin{proof}
 We can make $\beta$ smaller, so that $\beta<\frac32+\sigma$. As in the previous proof $q^*$ is the only possible weak limit of a subsequence, so the sequence converges weakly, hence coefficientwise. A bounded set in $\X\beta$ is uniformly bounded on compact subsets of $D$, so the convergence is locally uniform by Montel's theorem. The rest is as before.
 \end{proof}
-That the solutions are bounded is not proved. The proof of Theorem \ref{thm:conv} does not give it, for the same reason as in \cite{MN}: with as many unknowns as equations there is no freedom left to correct the error of the truncated solution by a small polynomial.
+That the solutions are bounded is not proved here, and for $b=e$ it is false, see the next section. The proof of Theorem \ref{thm:conv} does not give it, for the same reason as in \cite{MN}: with as many unknowns as equations there is no freedom left to correct the error of the truncated solution by a small polynomial.
+
+\section{The result of Unal for base $e$}\label{sec:unal}
+Enes Unal \cite{Unal} proved for $b=e$, $w_0=0$ the following about Paulsen's square systems. Let $p_N=1+q^{(N)}$ be the solution with $N$ equations and $N$ unknowns; it exists and is unique for every $N$.
+\begin{itemize}
+\item There is a connected open set $U$ with $[0,1]\subset U\subset D$ such that $p_N\to J/J(0)$ locally uniformly on $U$. In particular each coefficient converges, and the superlogarithm and the tetrational computed from $p_N$ converge to Kneser's.
+\item There is an $s>1$ with $\max_{\abs z=\rho}\abs{p_N(z)}>s^N$ for all large $N$, and no subsequence of $(p_N)$ converges at every point of $D$.
+\end{itemize}
+So Paulsen's method converges for $b=e$. But the assumption of Theorem \ref{thm:cond} is never satisfied for $b=e$: since $\max_{\abs z=\rho}\abs{q^{(N)}}\le\norm{q^{(N)}}_\beta\,(\sum_{m\le N}m^{-2\beta})^{1/2}$, the norms grow exponentially for each $\beta$. The theorem is correct, but for this base it says nothing.
+The growth is not visible in our computations, see section \ref{sec:num}; $s$ and the $N$ from which it holds are not known. Theorem \ref{thm:conv} is not affected.
+
+Unal's text is a preprint with a Lean formalization. We have read the text, except for the details of his construction of two conformal charts, and found no gap in what we read. We have not rebuilt the Lean proof. For other bases the question is open. The method can be transferred to Abel's equation, see \cite{IC}.
 
 \section{Numerical results}\label{sec:num}
 These are not proofs. The table shows the largest difference to Kneser's superlogarithm, computed by \code{levenstein/code/fatou.py}, on 16 points of $[w_0,w_1)$, one period. The values are computed by \code{minnorm_julia.py} in \code{infinite_matrices/code}. The rectangular systems have $M=2K$, which is a guess, as $C$ is not known.
@@ -189,7 +201,7 @@ $b=2$&4.632238634&4.632238312&4.632238312&4.632238312&4.632238312\\
 $b=e$&4.279212555&4.279217571&4.279217578&4.279217578&4.279217578\\
 $b=4$&4.023042599&4.023042106&4.023042519&4.023042520&4.023042520\\\bottomrule
 \end{tabular}\end{center}
-So the assumption of Theorem \ref{thm:cond} seems to hold for these bases. The proved variant converges in the examples, but Paulsen's square system with the same number of equations is usually more accurate.
+For $b=e$ the norm is still $4.279217578$ for $N=320$. From such values one would expect that the assumption of Theorem \ref{thm:cond} holds, but for $b=e$ it does not (section \ref{sec:unal}): these $N$ are too small to show it. The proved variant converges in the examples, but Paulsen's square system with the same number of equations is usually more accurate.
 
 \section{Formalization in Lean}\label{sec:lean}
 Theorems \ref{thm:unique}, \ref{thm:conv} and \ref{thm:cond} and Lemma \ref{lem:rightinverse} are proved in Lean~4 with Mathlib, in the directory \code{infinite_matrices/lean} of the repository (files \code{InfiniteMatrices/Julia}), and so is what these proofs need of Lemma \ref{lem:J}.
@@ -207,6 +219,8 @@ The theorems, the proofs, the Lean formalization, the program and the text were 
 \begin{thebibliography}{9}
 \bibitem{FS} P.~Flajolet and R.~Sedgewick, \emph{Analytic Combinatorics}, Cambridge University Press, 2009.
 \bibitem{Paulsen} W.~Paulsen, \emph{Finding the natural solution to $f(f(x))=\exp(x)$}, Korean J.\ Math.\ \textbf{24} (2016), no.~1, 81--106, \url{https://doi.org/10.11568/kjm.2016.24.1.81}.
+\bibitem{IC} H.~Trappmann, \emph{The intuitive method converges for base $e$}, draft, 2027, \code{intuitive-method-convergence.pdf} in the same directory.
 \bibitem{MN} H.~Trappmann, \emph{Convergence of a modified intuitive method for the superlogarithm}, draft, 2026, \code{minimal-norm-convergence.pdf} in the same directory.
+\bibitem{Unal} E.~Unal, \emph{Kneser's Tetration from Finite Julia Systems}, version 1.0.0, Zenodo, 17 December 2026, \url{https://doi.org/10.5281/zenodo.25332789}; Lean formalization: \url{https://github.com/enesunal/finite-julia-tetration}.
 \end{thebibliography}
 \end{document}

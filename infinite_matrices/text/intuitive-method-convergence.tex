@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\I}{\mathrm{i}}\newcommand{\e}{\mathrm{e}}\newcommand{\di}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\U}{\mathbb{U}}\newcommand{\Hp}{\mathbb{H}}\newcommand{\co}{\Omega}
+\newcommand{\dt}{\vartheta}
+\DeclareMathOperator{\slog}{slog}\DeclareMathOperator{\Log}{Log}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=3em
+\title{The intuitive method converges for base $\e$}
+\author{Henryk Trappmann}
+\date{Draft, 1 January 2027. Not refereed, not checked independently.}
+\begin{document}
+\maketitle
+\begin{abstract}
+The intuitive method of Walker and Robbins solves the first $N$ of the linear equations that $q(\e^z)=q(z)+1$ gives for the Taylor coefficients of $q$ at $0$, with $N$ unknowns. We prove for base $\e$ that the systems are uniquely solvable for large $N$, and that for $N\to\infty$ their solutions converge to Kneser's superlogarithm (plus $1$), uniformly in a neighborhood of $[0,1]$,
+with and without Fox's acceleration. On the whole disc $\abs z<\abs L$, where $L$ is the fixed point of $\exp$, the solutions without acceleration do not converge. The proof transfers the method of Enes Unal, who proved the corresponding statements for the truncated Julia equation, and it uses his construction of two conformal charts.
+\end{abstract}
+
+\noindent\emph{Note to the reader.} This is a draft for readers of the repository \url{https://github.com/bo198214/bunch}. The idea of the proof and its geometric part (Proposition \ref{prop:geo}) are due to Unal \cite{Unal}. He has formalized his results in Lean. We have read his text, except for the details of the construction of the charts, but we have not rebuilt his Lean proof. What is new here, the transfer to Abel's equation, is not formalized.
+
+\section{Result}
+Let $E(z)=\e^z$, let $L=a+\I v$, $0<v<\pi/2$, be its fixed point, $L=0.3181\ldots+1.3372\ldots\I$, $\rho=\abs L$ and $D=\{\abs z<\rho\}$. Let $\Phi$ be Kneser's Abel function with $\Phi(1)=0$, i.e.\ Kneser's superlogarithm, $\Phi(0)=-1$. It is holomorphic on $D$.
+
+\paragraph{Intuitive method.} For $N\ge1$ we look for a polynomial $q_N$ with
+\begin{equation}\label{eq:sys} \deg q_N\le N,\qquad q_N(0)=0,\qquad q_N(\e^z)-q_N(z)=R(z)+O(z^N)\quad(z\to0), \end{equation}
+where $R=1$. These are $N$ linear equations for $N$ coefficients.
+
+\paragraph{Fox's acceleration.} Let $s(z)=\Log(L-z)/L+\Log(\conj L-z)/\conj L$ near $0$, and take \eqref{eq:sys} with $R=1+s-s\circ E$. Then $q_N+s$ is the approximation of the Abel function. (Here $\log E'(L)=\log L=L$.)
+
+\begin{theorem}\label{thm:main}
+There is an $N_0$ such that \eqref{eq:sys} has exactly one solution $q_N$ for each $N\ge N_0$, in both cases. There is a connected open set $U$ with $[0,1]\subset U\subset D$ such that for $N\to\infty$, locally uniformly on $U$,
+\[ q_N\to\Phi+1\quad(\text{for }R=1),\qquad q_N\to\Phi+1-(s-s(0))\quad(\text{with acceleration}). \]
+In particular the convergence is uniform on $[0,1]$, and each Taylor coefficient at $0$ converges.
+\end{theorem}
+\begin{theorem}\label{thm:div}
+Let $R=1$. There are $c>1$ and $N_1$ such that $\max_{\abs z=\rho}\abs{q_N(z)}>c^N$ for all $N\ge N_1$. So no subsequence of $(q_N)$ converges locally uniformly on $D$.
+\end{theorem}
+Theorem \ref{thm:div} concerns the statement in \cite[Theorem 8]{MN} that the solutions converge on $D$ \emph{if} they are bounded in one of the spaces $\mathcal H_\beta$ of power series there. For base $\e$ and without acceleration this condition is never satisfied: $\max_{\abs z=\rho}\abs{q_N}\le\norm{q_N}_\beta\,(\sum_{m\le N}m^{-2\beta})^{1/2}$, so the norms grow exponentially for every $\beta$. Nevertheless the method converges near $[0,1]$.
+
+\paragraph{Comparison with the Julia equation.} For $k\in\Z$ consider polynomials $g$ of degree at most $N$ with
+\[ \e^{kz}g(\e^z)-g(z)=\text{given function}+O(z^N). \]
+The coefficient of $z^i$ of the left side is $\sum_j\bigl((j+k)^i/i!-\delta_{ij}\bigr)g_j$. For $k=0$ this is the intuitive method. For $k=-1$, $g(0)=1$ and the right side $0$ it is the truncated Julia equation for $g=1/\Phi'$ \cite{Paulsen,Unal}, and for $k=1$ it is the intuitive method for the derivative $g=q_N'$, with $N-1$ instead of $N$ and the normalization $\int_0^1g=1$.
+So the systems are of the same kind; one is for functions, the other for vector fields. The one for functions is the simpler one in this proof.
+
+\section{The two charts}
+Put $\U=\{\abs w<1\}$, $\Hp=\{\Im z>0\}$, $J_0=2\pi\I$ and
+\[ \lambda=1-\frac L{J_0},\qquad K=\frac{J_0}\lambda,\qquad \Delta=K-J_0,\qquad \tau=\Im K,\qquad \alpha=\Re\lambda=1-\frac v{2\pi}\in(0,1). \]
+Then $\lambda K=J_0$, $\lambda\Delta=L$ and $\Delta=J_0L/(J_0-L)$. We need $2\pi<\tau<3\pi$ (in fact $\tau\approx7.95$) and
+\begin{equation}\label{eq:nu} \nu:=\Re\frac{J_0}\Delta=\Re\frac{J_0}L-1=\frac{2\pi v}{\rho^2}-1\approx3.447. \end{equation}
+
+\begin{proposition}[Unal {\cite[Lemma 5, Proposition 6 and proof of Proposition 7]{Unal}}]\label{prop:geo}
+There are $u$ with $\abs u=1$, $\Im u>0$, and functions $X$ on $\abs w\le1$ and $Y$ on $\abs w\ge1$ with the following properties. Let $\co=X(\U)\cup E(X(\U))$ and $V=\{\abs w\le1,\Im w>0,w\ne u\}$.
+\begin{enumerate}
+\item[(a)] $X$ and $Y$ are continuous, commute with conjugation, $X(u)=Y(u)=L$. They are holomorphic inside and outside, respectively, and continue holomorphically through the unit circle except at $u,\conj u$. $Y$ has a simple pole at $\infty$. $X'\ne0$ on $\U$.
+\item[(b)] $X(0)=0$; $X$ is increasing on $[-1,1]$, $X(1)<\rho$. $\co$ is open and connected, $[0,1]\subset\co$. On $V$ we have $0<\Im X<\pi$ and $X\ne L$.
+\item[(c)] On the open arc of $\abs w=1$ from $\conj u$ to $u$ through $-1$ we have $Y=X$ and $E(X(w))\in\co$; on the one through $1$ we have $Y=E\circ X$ and $X(w)\in\co$.
+\item[(d)] For every $w\in V$ with $\abs w=1$ there is a $w'\in\U\cap\Hp$ with $X(w')=E(X(w))$ or $X(w)=E(X(w'))$. We call $(w,w')$ a \emph{return}. There is a branch $r$ of $\log(X-L)$ on $V$ that is compatible with returns: if $X(w_1)=E(X(w_0))$ is a return, then $r(w_1)$ is the value at $w_0$ of the branch of $\log(E\circ X-L)$ on $V$ that near $w=0$ is obtained from $r$ by the principal branch, as in the definition of $s\circ E$.
+\item[(e)] There is a holomorphic $\Lambda\colon V\to\U\setminus\{0\}$ with equal values at the two points of a return, $\abs\Lambda\to1$ at the real diameter, $\Lambda=\e^{2\pi\I\,\Phi\circ X}$ near $0$, and $\log\Lambda=\frac{J_0}{\Delta}\log(w-u)+O(1)$ as $w\to u$.
+\item[(f)] Put $W(w)=(\conj uw-1)/(w-\conj u)$, an involution with $W(u)=0$. In the variable $x+\I y=\log W(w)$, $X$ and $Y$ on $\Im w\ge0$ are the restrictions of one function $Z$ to $0\le y\le\pi$ and $-\pi\le y\le0$. For $x$ sufficiently negative $Z(\zeta)=\psi(\e^{\lambda\zeta}g(\e^\zeta))$ with $\psi,g$ holomorphic near $0$, $\psi(0)=L$, $\psi'(0)g(0)\ne0$, $E(\psi(\xi))=\psi(L\xi)$.
+\end{enumerate}
+\end{proposition}
+By (f) $Z(\zeta-J_0)=E(Z(\zeta))$. Moreover $Z(\zeta)=Z_*(\zeta+o(1))$ with the function $Z_*(\zeta)=\psi(g(0)\e^{\lambda\zeta})$, where $o(1)$ is a holomorphic function of $\e^\zeta$ that vanishes at $0$, and
+\begin{equation}\label{eq:shift} Z_*(\zeta+K)=Z_*(\zeta),\qquad Z_*(\zeta+\Delta)=E(Z_*(\zeta)). \end{equation}
+The involution satisfies, with $d(w)=\abs{(w-u)(w-\conj u)}$,
+\begin{equation}\label{eq:W} d(W(t))=\abs t\,\abs{W(t)-\conj u}^2,\qquad W(t)\,\conj{W(\conj t)}=1,\qquad \abs{W(t)}\lessgtr1\ \text{ for }\ \Im t\gtrless0. \end{equation}
+
+\emph{Right side.} $R\circ X$ is defined near $w=0$ and continues to the closed unit disc without $u,\conj u$, by (b), since $E(X)\ne L$ on $V$; also across the circle. At $u$ it is $O(1+\abs{\log\abs{w-u}})$. (For $R=1$ this is trivial.)
+
+We fix $\kappa=\frac14$. Needed are only $0<\kappa<\frac12$, $\kappa<\nu$.
+
+\section{Two lemmas}
+For a holomorphic function $f$ on $\co$ let $f_V$ be the function on $V$ with
+$f_V(w)=f(X(w))$ where $X(w)\in\co$. Where only $E(X(w))\in\co$ we use the functional equation: if $f\circ E=f+T$ on $X(\U)$, put $f_V=f\circ E\circ X-T\circ X$.
+
+\begin{lemma}[Rigidity]\label{lem:rigid}
+Let $f$ be holomorphic on $\co$, real on $\co\cap\R$, $f(E(z))=f(z)$ for $z\in X(\U)$ and $\abs{f(X(w))}\le Cd(w)^{-\kappa}$ on $\U$. Then $f$ is constant.
+
+Let $q$ be holomorphic on $\co$, real on $\co\cap\R$, $q(E(z))=q(z)+1$ for $z\in X(\U)$ and $\abs{q(X(w))}\le Cd(w)^{-\kappa}$ on $\U$. Then $q=\Phi+\mathrm{const}$ near $[0,1]$.
+\end{lemma}
+\begin{proof}
+We prove the second statement; the first one is the same with $0$ instead of $1$ and without the function $\mathcal A$ below. The function $q_V$ is holomorphic on $V$ and real on the real diameter, and by the functional equation its values at the points of a return differ by $0$ or $\pm1$.
+
+\emph{At $u$.} Let $\epsilon>0$ be small. For $x$ negative enough and $\epsilon<y<\pi-\epsilon$ we have $Z_*(x+\I y)\in X(\U)$. Put $H=q\circ Z_*$ there. By \eqref{eq:shift} $H(\zeta+\Delta)=H(\zeta)+1$ as long as both points are in the strip, whose height is greater than $\Im\Delta=\tau-2\pi\in(0,\pi)$ for small $\epsilon$. So $H(\zeta)-\zeta/\Delta$ has period $\Delta$ and is a holomorphic function of
+$\eta=\e^{J_0\zeta/\Delta}$ for small $\eta\ne0$. By \eqref{eq:W} it is $O(\e^{-\kappa x}+\abs x)$, and $\abs\eta$ is of the size $\e^{\nu x}$. As $\kappa<\nu$ the singularity at $\eta=0$ is removable. Hence $H(\zeta)=\zeta/\Delta+O(1)$ for $x\to-\infty$. Near $y=0$ and $y=\pi$ we get the same for $q_V$ by using $\zeta+\Delta$ and $\zeta-\Delta$. Therefore
+$q_V(w)=\frac1\Delta\log(w-u)+O(1)$ on $V$ for $w\to u$.
+
+\emph{Comparison with $\Lambda$.} $V$ is simply connected and $\Lambda\ne0$, so there is a holomorphic $\mathcal A$ with $\Lambda=\e^{2\pi\I\mathcal A}$ and $\mathcal A=\Phi\circ X$ near $0$. Put $h=q_V-\mathcal A$. It is bounded at $u$ by (e). By (e) and the functional equation $h$ changes by an integer between the two points of a return, so $\Im h$ has the same value at both. Also $\Im h\to0$ at the real diameter.
+For $\varepsilon>0$ and both signs the function $\abs{\Lambda^\varepsilon\e^{\pm\I h}}=\abs\Lambda^{\varepsilon}\e^{\mp\Im h}$ tends to $0$ at $u$ and to $1$ at the diameter. If its supremum were greater than $1$, it would be attained at a point of $V$, and because of the returns also at an interior point. Then the function would be constant, a contradiction. With $\varepsilon\to0$ we get $\Im h=0$, so $h$ is constant. Near $0$ this is $q=\Phi+\mathrm{const}$, as $X'(0)\ne0$.
+\end{proof}
+
+\begin{lemma}\label{lem:twist}
+Let $\omega\in\C$, $\Im\omega>0$, $m\in\C$, $\abs m=1$, and let $F$ be holomorphic on a horizontal strip of finite height greater than $\Im\omega$, with $\abs{F(\zeta)}\le C\e^{-\kappa\Re\zeta}$ and $F(\zeta+\omega)=mF(\zeta)$ where both are defined. If $m\,\e^{\I\kappa\abs\omega^2/\Im\omega}\ne1$, then $F=0$.
+\end{lemma}
+\begin{proof}
+Put $h=\kappa+\I\kappa\Re\omega/\Im\omega$. Then $h\omega=\I\kappa\abs\omega^2/\Im\omega$, and $G(\zeta)=\e^{h\zeta}F(\zeta)$ is bounded with $G(\zeta+\omega)=m\e^{h\omega}G(\zeta)$, a factor of modulus $1$. So $G$ extends to a bounded entire function, i.e.\ a constant, which is $0$ as the factor is not $1$.
+\end{proof}
+
+\section{The main estimate}
+\begin{proposition}\label{prop:bound}
+For large $N$ \eqref{eq:sys} has exactly one solution, and for these solutions
+\[ B_N=\max_{\abs w\le1}d(w)^\kappa\max\{\abs{q_N(X(w))},\abs{q_N(E(X(w)))}\}\quad\text{is bounded.} \]
+\end{proposition}
+\begin{proof}
+If one of the two claims is false, there are infinitely many $N$ and polynomials $f_N$ with real coefficients, $\deg f_N\le N$, $f_N(0)=0$ and numbers $\varepsilon_N\ge0$, $\varepsilon_N\to0$, such that
+\begin{equation}\label{eq:f} f_N\circ E-f_N=\varepsilon_NR+O(z^N),\qquad \max_{\abs w\le1}d(w)^\kappa\max\{\abs{f_N(X(w))},\abs{f_N(E(X(w)))}\}=1. \end{equation}
+For if the system is not uniquely solvable, the homogeneous system has a nonzero solution, whose real or imaginary part we normalize, with $\varepsilon_N=0$; otherwise take $f_N=q_N/B_N$, $\varepsilon_N=1/B_N$ for a subsequence with $B_N\to\infty$. The $q_N$ are real because they are unique. We derive a contradiction by passing repeatedly to subsequences.
+
+Put
+\begin{gather*} c_N(w)=\frac{f_N(X(w))-f_N(E(X(w)))+\varepsilon_NR(X(w))}{w^N}\ (\abs w\le1),\\ h_N(w)=\frac{f_N(Y(w))}{w^N}\ (\abs w\ge1). \end{gather*}
+$c_N$ is holomorphic in $\U$, also at $0$, because of \eqref{eq:f} and $X(0)=0$. $h_N$ is holomorphic for $\abs w>1$, also at $\infty$, because $\deg f_N\le N$ and $Y$ has a simple pole. By the maximum principle and (c)
+\begin{equation}\label{eq:ch} \abs{c_N}\le Cd^{-\kappa}\ (\abs w\le1),\qquad \abs{h_N}\le d^{-\kappa}\abs w^{2\kappa}\ (\abs w\ge1). \end{equation}
+
+\emph{Step 1: $f_N\to0$ locally uniformly on $\co$.} By \eqref{eq:f} $f_N$ is locally bounded on $\co$. Let $f$ be the limit of a subsequence. Since $w^Nc_N(w)\to0$ and $\varepsilon_N\to0$, $f\circ E=f$ on $X(\U)$. By Lemma \ref{lem:rigid} $f$ is constant, and $f(0)=0$.
+
+\emph{Step 2: the circle without $u,\conj u$.} On the arc through $-1$ and on the one through $1$ we have, near each point,
+\begin{align*} c_N&=h_N-\frac{f_N(E(X))-\varepsilon_NR(X)}{w^N}, &\quad c_N&=-h_N+\frac{f_N(X)+\varepsilon_NR(X)}{w^N}, \end{align*}
+respectively, and for $\abs w\ge1$ the fractions tend to $0$ uniformly, by (c) and step 1. So $c_N$ is bounded in a neighborhood of each such point, and for a subsequence $c_N\to c$ in $\U$ and $h_N\to h$ outside, with holomorphic continuations through the arcs, $c=h$ on the first and $c=-h$ on the second one. Hence $c^2$ and $h^2$ form one holomorphic function on $\hat\C\setminus\{u,\conj u\}$.
+At $u$ and $\conj u$ it is $O(d^{-2\kappa})$ with $2\kappa<1$, so the singularities are removable and the function is constant. Then $c$ and $h$ are constant, $c=h$ and $c=-h$. So $c=h=0$.
+
+By the maximum principle the maximum in \eqref{eq:f} is attained at some $w_N$ with $\abs{w_N}=1$, $w_N\ne u,\conj u$. If a subsequence of $w_N$ had a limit different from $u$ and $\conj u$, then there $c_N(w_N)\to0$, and one of the values $f_N(X(w_N))$, $f_N(E(X(w_N)))$ would tend to $0$ by step 1, hence both, in contradiction to \eqref{eq:f}. By symmetry we may assume $w_N\to u$.
+
+\emph{Step 3: enlargement at $u$.} Let $t_N=\abs{W(w_N)}\to0$. $W(w_N)$ is real. For $\zeta=x+\I y$ put
+\begin{gather*} P_N(\zeta)=t_N^\kappa f_N(Z(\log t_N+\zeta)),\quad Q_N(\zeta)=t_N^\kappa f_N(Z_*(\log t_N+\zeta)),\quad M_N(\zeta)=W(t_N\e^\zeta)^N,\\ \delta_N(\zeta)=t_N^\kappa\varepsilon_NR(Z(\log t_N+\zeta)),\quad C_N(\zeta)=\frac{P_N(\zeta)-P_N(\zeta-J_0)+\delta_N(\zeta)}{M_N(\zeta)},\quad H_N(\zeta)=\frac{P_N(\zeta)}{M_N(\zeta)}. \end{gather*}
+Each compact set is in the domain of these functions for large $N$. $\delta_N\to0$ locally uniformly, since $R\circ Z$ grows at most linearly in $x$. $Q_N$ has period $K$, and $P_N$, $Q_N$ differ only by a change of variables that tends to the identity; so bounds and limits can be transferred from one to the other. From \eqref{eq:f}, \eqref{eq:ch} and \eqref{eq:W}
+\begin{equation}\label{eq:bands} \abs{P_N(\zeta)}+\abs{P_N(\zeta-J_0)}+\abs{C_N(\zeta)}\le C\e^{-\kappa x}\ (0\le y\le\pi),\qquad \abs{H_N(\zeta)}\le C\e^{-\kappa x}\ (-\pi\le y\le0), \end{equation}
+and for a fixed $\zeta_0\in\{0,\pi\I\}$
+\begin{equation}\label{eq:peak} \max\{\abs{P_N(\zeta_0)},\abs{P_N(\zeta_0-J_0)}\}=\abs{w_N-\conj u}^{-2\kappa}\to\abs{u-\conj u}^{-2\kappa}>0. \end{equation}
+
+\emph{Case 1: $Nt_N$ is bounded.} Then $M_N$ and $1/M_N$ are locally bounded. So $P_N$ is locally bounded for $-2\pi<y<\pi$. This height $3\pi$ is greater than $\tau$, so $Q_N$ is locally bounded on $\C$. For a subsequence $P_N,Q_N\to Q$, an entire function with period $K$, and $Q\ne0$ by \eqref{eq:peak}. Being periodic, $Q(\zeta)=\tilde Q(\e^{\lambda\zeta})$ with $\tilde Q$ holomorphic on $\C\setminus\{0\}$. The functions
+$\xi\mapsto t_N^\kappa f_N(\psi(g(0)t_N^\lambda\xi))$ are holomorphic on $\abs\xi\le1$ for large $N$ because $\alpha>0$, and bounded on $\abs\xi=1$ independently of $N$. So $\tilde Q$ is holomorphic at $0$, and for $x\to-\infty$
+\begin{equation}\label{eq:left} Q(\zeta)=Q_0+O(\e^{\alpha x}),\qquad Q_0=\tilde Q(0), \end{equation}
+uniformly for bounded $y$. For $x\to\infty$ we have $Q=O(\e^{-\kappa x})$ on $0\le y\le\pi$ and $-2\pi\le y\le-\pi$, and by the period $K$ and $0<\tau-2\pi<\pi$ on $0\le y\le\tau-\pi$.
+
+Because of $M_N(\zeta)\conj{M_N(\conj\zeta)}=1$ we have
+$(P_N(\zeta)-P_N(\zeta-J_0)+\delta_N(\zeta))\,\conj{P_N(\conj\zeta)}=C_N(\zeta)\conj{H_N(\conj\zeta)}$. In the limit the entire function
+\[ \mathcal J(\zeta)=\bigl(Q(\zeta)-Q(\zeta-J_0)\bigr)\conj{Q(\conj\zeta)} \]
+is $O(\e^{-2\kappa x})$ for $x\to\infty$, $0\le y\le\pi$. For $x\to-\infty$ it is $O(\e^{\alpha x})$ by \eqref{eq:left}. So the integrals of $\mathcal J$ over $y=0$ and $y=\pi$ are equal. With $Q_y(x)=Q(x+\I y)$ and $\langle f,g\rangle=\int_\R f\conj g\di x$ this reads
+\begin{equation}\label{eq:energy} \langle Q_0^{}-Q_{-2\pi},Q_0^{}\rangle+\langle Q_{-\pi}-Q_\pi,Q_{-\pi}\rangle=0. \end{equation}
+(Here $Q_0^{}$ with a pair of brackets is the function with $y=0$.) We evaluate this with the Fourier transform. For $0<\Im k<\kappa$ let $S(k)=\int_\R Q(x)\e^{-\I kx}\di x$. By \eqref{eq:left} $S$ continues to a neighborhood of each bounded interval of $\R$ with at most a simple pole, at $k=0$. Shifting the line of integration, and using the period $K=\Re K+\I\tau$, we get the transforms
+\[ \widehat{Q_\pi}=\e^{-\pi k}S,\qquad \widehat{Q_{-2\pi}}=\e^{\I k\Delta}S,\qquad \widehat{Q_{-\pi}}=\e^{\I kK+\pi k}S=\e^{\I k\Delta-\pi k}S . \]
+We insert the factor $\e^{2\eta x}$, $0<\eta<\kappa$, into the integrals in \eqref{eq:energy}, apply Plancherel's formula on the line $\Im k=\eta$ and let $\eta\to0$. The integrand there is
+\[ \abs S^2\Bigl[\bigl(1-\e^{\I k\Delta}\bigr)+\abs{\e^{\I k\Delta-\pi k}}^2\bigl(1-\e^{-\I k\Delta}\bigr)\Bigr], \]
+and the bracket is $O(\abs k^2)$ at $k=0$, as the linear terms cancel. So the integrand is bounded near $0$, uniformly in $\eta$. For $\abs k\ge1$ the limit is allowed since each $Q_y$ here is the sum of $Q_0/(1+\e^x)$, whose transform is explicitly known and exponentially small for large $\abs k$, and of a function that is exponentially small at both ends. Taking real parts we get with
+$\theta=k\Re K$, $s_1=k(\tau-2\pi)$, $s_2=k(\tau-\pi)$
+\[ 0=\int_\R\abs{S(k)}^2m(k)\di k,\qquad m(k)=\bigl(1-\e^{-s_1}\cos\theta\bigr)+\e^{-2s_2}\bigl(1-\e^{s_1}\cos\theta\bigr). \]
+Since $\cos\theta\le1$ and $2s_2-s_1=k\tau$,
+\[ m(k)\ge1+\e^{-2s_2}-\e^{-s_1}-\e^{s_1-2s_2}=\bigl(1-\e^{-k(\tau-2\pi)}\bigr)\bigl(1-\e^{-k\tau}\bigr)>0\qquad(k\ne0). \]
+So $S=0$, $Q=0$ on $\R$, and $Q=0$, a contradiction.
+
+\emph{Case 2: $Nt_N\to\infty$} for a subsequence. By \eqref{eq:W} $M_N\to0$ locally uniformly on $0<y<\pi$. By \eqref{eq:bands} $P_N$ is locally bounded on $0<y<\pi$ and $-2\pi<y<-\pi$, hence $Q_N$ on $0<y<\tau-\pi$, by the period. For a subsequence $Q_N\to Q$ there, $\abs Q\le C\e^{-\kappa x}$. For $0<y<\pi$ we have $P_N(\zeta)-P_N(\zeta-J_0)+\delta_N(\zeta)=M_NC_N\to0$ and
+$P_N(\zeta-J_0)\to Q(\zeta-J_0+K)$, so $Q(\zeta+\Delta)=Q(\zeta)$. In Lemma \ref{lem:twist} with $\omega=\Delta$, $m=1$, we have $\kappa\abs\Delta^2/\Im\Delta=2\pi\kappa/\nu\in(0,2\pi)$, as $\nu=\Re(J_0/\Delta)=2\pi\Im\Delta/\abs\Delta^2$. So $Q=0$.
+
+Let $0<\epsilon<\frac12\min\{\tau-2\pi,\pi\}$. From $Q=0$ we get $P_N(\zeta-J_0)\to0$ for $\abs y<\epsilon$ and $P_N(\zeta)\to0$ for $\abs{y-\pi}<\epsilon$. For $-\epsilon<y\le0$ and for $\pi\le y<\pi+\epsilon$ we have $\abs{M_N}\ge1$ and
+\[ C_N(\zeta)=H_N(\zeta)-\frac{P_N(\zeta-J_0)-\delta_N(\zeta)}{M_N(\zeta)},\qquad C_N(\zeta)=\frac{P_N(\zeta)+\delta_N(\zeta)}{M_N(\zeta)}-H_N(\zeta-J_0), \]
+respectively. With \eqref{eq:bands} $C_N$ is locally bounded on $-\epsilon<y<\pi+\epsilon$. Let $C_N\to C_*$ there and $H_N\to H_*$ on $-\pi<y<0$. Then $C_*=H_*$ on $-\epsilon<y<0$, and $C_*(\zeta)=-H_*(\zeta-J_0)$ on $\pi<y<\pi+\epsilon$. So both are parts of one holomorphic function $F$ on $-\pi<y<\pi+\epsilon$ with $F(\zeta+J_0)=-F(\zeta)$ and
+$\abs F\le C\e^{-\kappa x}$. Lemma \ref{lem:twist} with $\omega=J_0$, $m=-1$ gives $F=0$, because $-\e^{2\pi\I\kappa}\ne1$ for $0<\kappa<\frac12$. In particular $C_N(\zeta_0)\to0$. Since $\abs{M_N(\zeta_0)}=1$ and one of $P_N(\zeta_0)$, $P_N(\zeta_0-J_0)$ tends to $0$, both do. This contradicts \eqref{eq:peak}.
+\end{proof}
+
+\section{Proof of the theorems}
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+By Proposition \ref{prop:bound} the $q_N$ are locally bounded on $\co$. Let $q$ be the limit of a subsequence. As $q_N\circ E-q_N-R$ has a zero of order $N$ at $0$, the function $(q_N\circ E\circ X-q_N\circ X-R\circ X)/w^N$ is $O(d^{-\kappa})$ on $\U$ by the maximum principle, and so $q\circ E\circ X=q\circ X+R\circ X$ on $\U$. Moreover $\abs{q(X(w))}\le Cd(w)^{-\kappa}$, and $q(0)=0$.
+
+If $R=1$, then by Lemma \ref{lem:rigid} $q=\Phi+\mathrm{const}$, and $q(0)=0$ gives $q=\Phi+1$ near $[0,1]$.
+
+With acceleration let $q^0$ be the limit in the case $R=1$. On $V$ take $g=q_V+s\circ X-(q^0)_V$, with the branch of $s\circ X$ given by $r$ in (d) and by the principal branch of $\log(X-\conj L)$. By (d) $g$ has equal values at the two points of a return. It is real on the real diameter and $O(d^{-\kappa}+\abs{\log d})$ at $u$. The proof of the first part of Lemma \ref{lem:rigid} applies to $g$: it uses only these properties and the period $\Delta$ near $u$, which follows from the invariance at the returns by analytic continuation. So $g$ is constant, and $q=q^0-(s-s(0))$ near $0$.
+
+In both cases the limit near $0$ does not depend on the subsequence. So the whole sequence converges locally uniformly on $\co$. Let $U$ be the component of $\co\cap D$ that contains $[0,1]$. On it the limit is as claimed, by the identity theorem. Convergence of the coefficients follows by Cauchy's formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:div}]
+We call a subsequence \emph{slow} on a set if for each $\epsilon>0$ it is $O(\e^{\epsilon N})$ there, uniformly. If the theorem is false, there is a subsequence that is slow on $\conj D$.
+
+Then it is slow in a neighborhood of $L$: there are arbitrarily small closed curves around $L$ whose part outside $D$ is a compact subset of $\co$ \cite[proof of Theorem 12, ``A neighborhood of $L$'']{Unal}. This is because $Z_*(\zeta)\in\co$ for $0<y<\tau-\pi$ and very negative $x$, while a half-plane at $L$ needs only an interval of $y$ of length $\tau/2<\tau-\pi$. On this part $q_N$ is bounded by Proposition \ref{prop:bound}, and we use the maximum principle inside the curve. So the subsequence is slow on $D\cup\{\abs{z-L}<r\}$ for some $r>0$.
+
+Put $r_N(z)=q_N(\e^z)-q_N(z)-1$. It is slow on a connected neighborhood of the segment $[0,L]$, since $\abs{\e^{tL}}=\e^{ta}<\e^a=\rho$ for $0\le t<1$. It has a zero of order $N$ at $0$, so by Schwarz's lemma it is $O(\e^{-\gamma N})$, $\gamma>0$, on a small disc around $0$. By Hadamard's three circles theorem, applied to a chain of discs along $[0,L]$, it tends to $0$ at $L$. But $\e^L=L$, and so $r_N(L)=-1$ for every $N$, a contradiction.
+
+If a subsequence converged locally uniformly on $D$, it would be bounded on $\abs z=r$ for each $r<\rho$. But $\max_{\abs z=\rho}\abs{q_N}\le(\rho/r)^N\max_{\abs z=r}\abs{q_N}$ because $\deg q_N\le N$, and for $r>\rho/c$ this is a contradiction.
+\end{proof}
+
+\section{Remarks}
+\begin{remark}[Other bases] In \eqref{eq:sys} one can take $b^z$ instead of $\e^z$ if $e^{1/e}<b<e^{\pi/2}$. The analytic part of the proof uses only Proposition \ref{prop:geo}, $2\pi<\tau<3\pi$ and $\nu>0$. But Unal constructs the charts for base $\e$ only, with numerical estimates for this base. So for $b\ne\e$ the convergence is not proved.
+\end{remark}
+\begin{remark}[Order of convergence] The proof gives no speed. Heuristically, an error of fixed size at the distance $1/N$ from $u$ is seen from inside only through the function $\e^{J_0\zeta/\Delta}$, $\zeta=\log(w-u)$, in the proof of Lemma \ref{lem:rigid}, i.e.\ with the size $N^{-\nu}$, $\nu=2\pi v/\rho^2-1\approx3.447$. This is the order $\sigma-1$ that had been found numerically \cite[section 7]{MN}. It also fits our computation for $N=80,160,320$: the first coefficient is
+\[0.915945846989,\quad 0.915946037608,\quad 0.915946055721,\]
+and the quotient of the differences is $10.5\approx2^{3.40}$. This is not a proof.
+\end{remark}
+\begin{remark}[The growth is not visible for small $N$] For $N\le320$ the coefficients satisfy $\abs{q_{N,m}}\rho^m<1.3$ for all $m$ in this computation. The constants $c$, $N_1$ in Theorem \ref{thm:div} are not known. So numerical observations that the solutions seem to be bounded on $D$, as in \cite{MN}, do not show the behavior for large $N$.
+\end{remark}
+
+\section*{Acknowledgement}
+The theorems, the proofs, the computations and the text were produced with Claude (Anthropic), an AI system, following the method of Enes Unal \cite{Unal}. The author takes full responsibility for the content. The text has not been checked by another person, and it is not formalized in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{Paulsen} W.~Paulsen, \emph{Finding the natural solution to $f(f(x))=\exp(x)$}, Korean J.\ Math.\ \textbf{24} (2016), no.~1, 81--106, \url{https://doi.org/10.11568/kjm.2016.24.1.81}.
+\bibitem{MN} H.~Trappmann, \emph{Convergence of a modified intuitive method for the superlogarithm}, draft, 2026, \code{minimal-norm-convergence.pdf} in the same directory.
+\bibitem{Unal} E.~Unal, \emph{Kneser's Tetration from Finite Julia Systems}, version 1.0.0, Zenodo, 17 December 2026, \url{https://doi.org/10.5281/zenodo.25332789}; text and Lean formalization: \url{https://github.com/enesunal/finite-julia-tetration}.
+\end{thebibliography}
+\end{document}

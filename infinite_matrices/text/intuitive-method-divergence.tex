@@ -26,7 +26,7 @@
 The intuitive method of Walker and Robbins computes the power series of an Abel function of $f$, $\alpha(f(x))=\alpha(x)+1$, at a non-fixed point by solving the first $n$ of infinitely many linear equations for $n$ unknowns and letting $n\to\infty$. For $f(x)=bx$ the expected result is the logarithm to base $b$, for $f(x)=b^x$ it is a superlogarithm.
 We show that the solutions do not converge for $bx$, for all $b>0$, $b\ne1$, nor for $b^x$, if $1<b<\e^{1/\e}$ and the development point is below the lower fixed point. In both cases they oscillate forever around the regular Abel function. We give the oscillation explicitly in terms of values $\Gamma(2\pi\I k/\ln\lambda)$, where $\lambda$ is the multiplier of the fixed point.
 It can be so small that numerical experiments suggest convergence: for $b=\sqrt2$ the superlogarithm oscillates by about $10^{-11}$. A logarithmic mean of the solutions does converge. More generally the method diverges at attracting fixed points with any multiplier, and at repelling ones, under a condition on the domain; this divergence is also verified in Lean.
-For $b>\e^{1/\e}$, in particular for $\e^x$, the convergence remains open.
+The case $b>\e^{1/\e}$ is different: for $\e^x$ the method converges near $[0,1]$, see \code{intuitive-method-convergence.pdf} in the same directory; for the other bases the convergence is open.
 Versions 1 and 2 of my article ``The Intuitive Logarithm'' (arXiv:1008.1409) claimed that the method converges for $bx$. This was wrong and is corrected in version 3; we explain the error.
 \end{abstract}
 
@@ -269,7 +269,7 @@ The reason lies at the fixed point on the boundary of the disc of convergence. L
 \item If $\lambda$ is real and positive, then $\sigma=0$. All perturbations are bounded near $p$ and nothing singles out one solution. This is the case for $bx$ with $p=0$ and $\lambda=b$, and for $b^x$ with $1<b<\e^{1/\e}$. Both oscillate.
 \item The exponential $b^x$ with $b>\e^{1/\e}$ has no real fixed point. The nearest ones are a conjugate pair $p,\bar p$ with non-real $\lambda$ and $\sigma\ne0$. The terms with $k$ of one sign are unbounded at $p$, those with $k$ of the other sign at $\bar p$. So each non-constant periodic perturbation grows at $p$ or at $\bar p$, and a growth condition can enforce uniqueness.
 \end{itemize}
-In this sense $bx$ and $b^x$ with small $b$ are not simple models for $\e^x$ but the bad case. The results of this article neither prove nor refute the convergence of the intuitive method for $\e^x$, which remains open. The uniqueness in the second case, in a space of power series with weighted square-summable coefficients, is worked out in the draft \cite{Infinite}, which has not been refereed but whose theorems are proved in Lean. There
+In this sense $bx$ and $b^x$ with small $b$ are not simple models for $\e^x$ but the bad case. The results of this article neither prove nor refute the convergence of the intuitive method for $\e^x$. It is proved in \code{intuitive-method-convergence.pdf} in the same directory. The uniqueness in the second case, in a space of power series with weighted square-summable coefficients, is worked out in the draft \cite{Infinite}, which has not been refereed but whose theorems are proved in Lean. There
 it implies the convergence of a modified method, and of the original one under the assumption that the solutions stay bounded in this space. Proposition \ref{prop:bounded} shows that for $bx$ boundedness would not suffice.
 
 \section{The error in versions 1 and 2 of ``The Intuitive Logarithm''}

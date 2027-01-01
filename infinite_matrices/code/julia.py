@@ -14,8 +14,9 @@ equations and sets all coefficients after the N-th to 0.  Then
 The method is due to William Paulsen, Finding the natural solution to
 f(f(x)) = exp(x), Korean J. Math. 24 (2016), 81-106, pp. 86-87, for b = e, x0 = 0
 and w = 0.  This is a new implementation; other bases and other x0 are not in his
-article.  There is no proof that the results converge.  Numerically they converge
-fast, and to Kneser's function; see --table.
+article.  For b = e Enes Unal proved that the results converge to Kneser's
+function (doi 10.5281/zenodo.25332789).  For other bases there is no proof.
+Numerically they converge fast, and to Kneser's function; see --table.
 
 minnorm_julia.py contains a modification for which convergence is proved.
 """

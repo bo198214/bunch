@@ -21,7 +21,7 @@ Notation: `f(z) = b^z`, `p` its fixed point in the upper half plane, `ρ = |p|`,
 degree at most `M(K)` with minimal norm, and these solutions converge for `K → ∞` to Kneser's superlogarithm, uniformly on compact subsets of `D`.
 
 **Theorem** (`square_systems`). Let `e^(1/e) < b < e^(π/2)` and `w₀ = 0`. If the solutions of the original systems with `N` equations and `N` unknowns
-are bounded in `H_β` for some `β > 1/2 - σ`, they converge to Kneser's superlogarithm in the same sense. *Whether they are bounded is open.*
+are bounded in `H_β` for some `β > 1/2 - σ`, they converge to Kneser's superlogarithm in the same sense. *Whether they are bounded is open for b ≠ e. For b = e without acceleration they are not ([draft](../text/intuitive-method-convergence.pdf), not in Lean), so there the theorem says nothing.*
 
 | Article | Lean |
 |---|---|
@@ -79,7 +79,7 @@ the first `K` equations have exactly one solution of degree at most `M(K)` with 
 integrals `slogJ` converge for `K → ∞` to Kneser's superlogarithm, uniformly on compact subsets of `D`.
 
 **Theorem** (`square_systems_julia`). Let `e^(1/e) < b < e^(π/2)` and `w₀ = 0`. If the solutions of Paulsen's systems with `N` equations and `N` unknowns are bounded in `H_β` for some `β > 3/2 - σ`,
-then `slogJ` converges to Kneser's superlogarithm in the same sense. *Whether they are bounded is open.*
+then `slogJ` converges to Kneser's superlogarithm in the same sense. *Whether they are bounded is open for b ≠ e. For b = e they are not, as [Enes Unal](https://github.com/enesunal/finite-julia-tetration) proved (in his own Lean project), so there the theorem says nothing; he also proved that the systems converge near [0, 1].*
 
 | Article | Lean |
 |---|---|

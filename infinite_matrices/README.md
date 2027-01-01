@@ -9,9 +9,11 @@ This directory is about when this converges, and how to cut the system such that
 |---|---|
 | **log**: f(z) = bz, b > 0, b ≠ 1 | **diverges**, for every development point ≠ 0 |
 | **slog**: f(z) = b^z, 1 < b < e^(1/e) ≈ 1.4447 | **diverges**, for every real development point below the lower fixed point |
-| **slog**: f(z) = b^z, b > e^(1/e), for example b = e | **open**; a modified method converges to Kneser's superlogarithm |
+| **slog**: f(z) = e^z, development point 0 | **converges** to Kneser's superlogarithm near [0, 1], but not on the whole disc up to the fixed points (draft, not checked independently) |
+| **slog**: f(z) = b^z, other b > e^(1/e) | **open**; a modified method converges to Kneser's superlogarithm |
 
 - [Divergence for log and slog](#divergence-for-log-and-slog)
+- [Convergence for base e](#convergence-for-base-e)
 - [A modified method that converges, for b > e^(1/e)](#a-modified-method-that-converges)
 - [The same for the Julia equation, for b > e^(1/e)](#the-same-for-the-julia-equation)
 
@@ -20,6 +22,7 @@ This directory is about when this converges, and how to cut the system such that
 | Path | Content |
 |---|---|
 | `text/intuitive-method-divergence.pdf` | article on the divergence for log and slog (draft) |
+| `text/intuitive-method-convergence.pdf` | article on the convergence of the intuitive method for base e (draft, not in Lean) |
 | `text/minimal-norm-convergence.pdf` | article on the modified method (draft) |
 | `text/minimal-norm-julia.pdf` | supplement: the modified method for the Julia equation (draft) |
 | [`lean`](lean/README.md) | Lean 4 proofs of the divergence and of the theorems on the modified method, also for the Julia equation |
@@ -49,6 +52,18 @@ For b > e^(1/e) this reason for divergence is missing, since b^z has no real fix
 
 The programs need `mpmath`, for slog also `python-flint`, and for the figures `matplotlib`.
 
+## Convergence for base e
+
+For b = e and development point 0 the following is proved in [`text/intuitive-method-convergence.pdf`](text/intuitive-method-convergence.pdf):
+
+1. For large N the N equations have exactly one solution. For N → ∞ the solutions converge to Kneser's superlogarithm, uniformly in a neighborhood of [0, 1], with and without Fox's acceleration.
+2. Without acceleration they do not converge on the whole disc |z| < |p|, p the fixed point of e^z. Their maximum on |z| = |p| grows exponentially. In computations with N up to 320 this is not yet visible.
+
+The method of proof is due to [Enes Unal](https://doi.org/10.5281/zenodo.25332789), who proved the same in December 2026 for Paulsen's truncated Julia equation, with a [Lean formalization](https://github.com/enesunal/finite-julia-tetration). The two systems are of the same kind: with g(z) = ∑ g_j z^j
+the coefficients of e^(kz) g(e^z) − g(z) are ∑_j ((j+k)^i/i! − δ_ij) g_j, with k = 0 for the intuitive method and k = −1 for the Julia equation. The proof for k = 0 uses his construction of two conformal charts, which exists only for base e. So for other bases the convergence is open.
+
+This is a draft. Nobody has checked it independently, and the part on the intuitive method is not formalized in Lean.
+
 ## A modified method that converges
 
 This part is about bases b > e^(1/e).
@@ -58,7 +73,7 @@ This part is about bases b > e^(1/e).
 | Finite system | the first N equations for the first N unknowns | the first K equations for M ≥ C·K unknowns, C a constant |
 | Solution | the solution of the square system | among the many solutions the one with the smallest norm |
 | Due to | Peter Walker (1991, for b = e) and Andrew Robbins (2005); accelerated by Jay D. Fox (2007) | introduced here, for the sake of the proof |
-| Convergence to Kneser's superlogarithm | **open** | proved for all b > e^(1/e) ≈ 1.4447 |
+| Convergence to Kneser's superlogarithm | near [0, 1] for b = e (see above), otherwise **open** | proved for all b > e^(1/e) ≈ 1.4447 |
 
 The original methods and Fox's acceleration are explained in [`jaydfox`](../jaydfox/README.md).
 
@@ -86,7 +101,7 @@ For exact arithmetic:
    The proof gives no speed of convergence.
 3. **Original methods**, e^(1/e) < b < e^(π/2): *if* the above sums stay bounded for N → ∞, then the solutions converge to Kneser's superlogarithm.
 
-Not proved is that the sums stay bounded for the original methods. Numerically they do, for b = 2, e, 4 and N up to 160.
+Numerically the sums stay bounded for b = 2, e, 4 and N up to 160. But for b = e without acceleration they do not stay bounded for N → ∞ (see [above](#convergence-for-base-e)), so statement 3 says nothing there. For the other cases it is open.
 
 The additional unknowns are what makes the proof work: with them the first K equations have a solution that is not much larger than Kneser's function itself. With as many unknowns as equations there is no such choice.
 
@@ -149,7 +164,10 @@ Proved in [`text/minimal-norm-julia.pdf`](text/minimal-norm-julia.pdf), for exac
 
 1. **The infinite system determines Kneser's function**, all b > e^(1/e): only one solution with j(0) = 1 has a finite infinite sum of this form, and it belongs to Kneser's superlogarithm.
 2. **The modified method converges to Kneser's superlogarithm** for K → ∞, all b > e^(1/e), if M ≥ C·K. C is not known explicitly, and there is no speed of convergence.
-3. **Paulsen's square systems**, e^(1/e) < b < e^(π/2): *if* these sums stay bounded for N → ∞, then the solutions converge to Kneser's superlogarithm. Numerically they do, for b = 2, e, 4 and N up to 160. **Whether they do, and so whether Paulsen's method converges, is open.**
+3. **Paulsen's square systems**, e^(1/e) < b < e^(π/2): *if* these sums stay bounded for N → ∞, then the solutions converge to Kneser's superlogarithm. Numerically they seem to, for b = 2, e, 4 and N up to 160. For b = e they do not in the long run, by the following result, so statement 3 says nothing there. For b ≠ e it is open.
+
+**Paulsen's method for b = e.** [Enes Unal](https://doi.org/10.5281/zenodo.25332789) proved, also [in Lean](https://github.com/enesunal/finite-julia-tetration), that Paulsen's solutions converge to the one of Kneser's superlogarithm in a neighborhood of [0, 1], and that no subsequence converges on the whole disc |z| < |p|, where their maximum grows exponentially.
+We have read his text except for the details of the charts, and have not rebuilt the Lean proof. For other bases the convergence of Paulsen's method is open.
 
 Statements 1 to 3 are [proved in Lean](lean/README.md#the-same-for-the-julia-equation). The numerical observations are not. The article has not been checked by another person.
 

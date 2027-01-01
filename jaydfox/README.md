@@ -121,10 +121,11 @@ differs from Kneser's function by up to 2·10⁻¹⁵. The difference is nearly 
 
 ## What is proved
 
-Nothing about the convergence of this method. (The [text](text/fox-system.pdf) only proves the form of the equations above and the type of the remaining singularity.) It is **open** whether the solutions converge for N → ∞, with or without the acceleration. The tables above suggest that they converge to Kneser's function.
+Nothing about the convergence of this method. (The [text](text/fox-system.pdf) only proves the form of the equations above and the type of the remaining singularity.) For b ≠ e it is **open** whether the solutions converge for N → ∞, with or without the acceleration. The tables above suggest that they converge to Kneser's function.
 
-Two related results are in the directory [`infinite_matrices`](../infinite_matrices/README.md):
+Related results are in the directory [`infinite_matrices`](../infinite_matrices/README.md):
 
+* For b = e the method converges to Kneser's superlogarithm near [0, 1], with and without the acceleration ([draft](../infinite_matrices/text/intuitive-method-convergence.pdf), not checked independently, not in Lean; the method of proof is due to Enes Unal).
 * A modified method, with more unknowns than equations, does converge to Kneser's superlogarithm for all b > e^(1/e).
 * For e^(1/e) < b < e^(π/2) the original method converges to Kneser's superlogarithm *if* its solutions stay bounded in a certain norm. Numerically they do for b = 2, e, 4 and N up to 160, but this is not proved.
 
