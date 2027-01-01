@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=2.6cm]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\slog}{slog}\DeclareMathOperator{\id}{id}
+\title{The change of base and the $2\sinh$ super-logarithm\\ are nowhere analytic}
+\author{Henryk Trappmann}\date{Draft, 1 January 2027. Not refereed.}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+We prove that the change of base function $\mu_{a,b}=\lim\log_a^{[n]}\circ\exp_b^{[n]}$, $1<a<b$, is not real analytic at any point.
+The same holds for the super-logarithms obtained from it (L\'evy, Walker, Fox) and for the $2\sinh$ super-logarithm (tommy1729,
+Paulsen), including Paulsen's version for all bases $b>e^{1/e}$. All these functions are $C^\infty$. In particular they differ
+from Kneser's super-logarithm by more than a constant.
+\end{abstract}
+
+\section{The main theorem}
+Let $b>1$, $\beta=\ln b$, $X_n=\exp_b^{[n]}$. ``Analytic at $x$'' means: equal to a convergent power series in a
+neighbourhood of $x$. Let $\kappa>0$, $q\ge 0$ and
+\[ f(y)=b^y-\kappa\,b^{-qy}. \]
+The case $q=0$ belongs to the change of base, $q=1$ to $2\sinh$.
+
+\begin{theorem}\label{main}
+Let $J\subseteq\R$ be an open interval, unbounded above, with $b^J\subseteq J$ and $X_n(x)\to\infty$ for all $x\in J$. Let $h:J\to\R$ satisfy
+\begin{equation}\label{conj} h(b^x)=f(h(x)),\qquad \delta(x):=h(x)-x\ge 0,\end{equation}
+and let $\delta$ be bounded on some interval $[x_1,\infty)$. Then $h$ is analytic at no point of $J$.
+\end{theorem}
+
+Theorem \ref{main} and Corollaries \ref{mu}, \ref{slogmu} and \ref{sinh}, except for the differentiability, are also proved in Lean 4, see the directory \texttt{lean}.
+
+The idea: $\delta$ is positive and decays about like $b^{-x}$. If $h$ were analytic at one point, then the functional equation
+would make $\delta$ holomorphic, without much growth, on regions around $X=X_n(x_0)$ which are large in the scale of $\log x$.
+But a holomorphic function of moderate size on a large disk cannot decay on the real axis as fast as $\exp(-X e^{u})$ in $u$
+while still being as large as $\exp(-CX)$ at $u=0$.
+
+\begin{lemma}\label{decay} There are $x_2,c_0,C_0>0$ with
+$c_0\,b^{-(q+1)x}\le\delta(x)\le C_0\,b^{-x}$ for $x\ge x_2$.
+\end{lemma}
+\begin{proof} Let $0\le\delta\le B$ on $[x_1,\infty)$, $x\ge\max(x_1,0)$ and $b^x\ge x_1$. By \eqref{conj},
+$b^{x}\bigl(b^{\delta(x)}-1\bigr)=\kappa b^{-qh(x)}+\delta(b^x)$.
+The right side lies between $\kappa b^{-q(x+B)}$ and $\kappa+B$. Moreover
+$\beta\delta\le b^{\delta}-1\le\beta b^{B}\delta$ for $0\le\delta\le B$. \end{proof}
+
+\begin{lemma}\label{two} Let $T>0$, let $g$ be holomorphic in a neighbourhood of the disk $\abs u\le9T$, $\abs g\le M$ there and $\abs g\le m$ on the real
+segment $[T,3T]$. Then $\abs{g(0)}^2\le mM$.
+\end{lemma}
+\begin{proof} Let $s>0$ with $\cosh s=2$, so $\cosh2s=7$, and $\varphi(w)=T(2+\cosh w)$. For $0\le\Re w\le2s$ we have $\abs{\varphi(w)}\le T(2+\cosh\Re w)\le9T$. The line $\Re w=0$ is mapped to
+$[T,3T]$, and $\varphi(s+\pi i)=0$. Hadamard's three-lines theorem for $g\circ\varphi$ on the strip $0\le\Re w\le2s$, in the middle of the strip, gives $\abs{g(0)}\le m^{1/2}M^{1/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Suppose $h$ is analytic at $x_0\in J$.
+
+\emph{Step 0, reduction to large $x_0$.} Since $h(X_m(y))=f^{[m]}(h(y))$ and $X_m$ is an analytic diffeomorphism onto its image,
+$h$ is analytic at $X_m(x_0)$ for each $m$. Hence we may assume that $x_0\ge\max(x_2,0)$, that $X_j:=X_j(x_0)$ is increasing in $j\ge0$ and that
+$\beta X_j\ge2$ for all $j\ge0$. Then $h$ is holomorphic in a disk $\abs{z-x_0}<R$, with $\abs{h(x_0+v)-h(x_0)}\le A\abs v$ for $\abs v\le R/2$.
+
+\emph{Step 1, the scale.} Let $D_n=\beta X_{n-1}'(x_0)$, so $D_n\to\infty$, and
+\[ \Delta_n(u)=f^{[n]}\bigl(h(x_0+u/D_n)\bigr)-X_n(x_0+u/D_n),\qquad \abs u<R D_n .\]
+As $f$ and $\exp_b$ are entire, $\Delta_n$ is holomorphic; no branch of a logarithm is involved. By \eqref{conj},
+\begin{equation}\label{real}\Delta_n(u)=\delta\bigl(X_n(x_0+u/D_n)\bigr)\quad\text{for real }u.\end{equation}
+
+\emph{Step 2, upper bound on disks.} We claim: for each $T>0$ there is $C_T$ such that for all big $n$
+\begin{equation}\label{upper}\abs{\Delta_n(u)}\le C_T X_n\qquad(\abs u\le 9T).\end{equation}
+Put $v=u/D_n$, $Y_j=f^{[j]}(h(x_0))=h(X_j)=X_j+\delta(X_j)$ and $E_j=\abs{f^{[j]}(h(x_0+v))-Y_j}$. With $r=\max(1,q)$ and $\abs{e^{s}-1}\le\abs s e^{\abs s}$ we get
+\[ E_{j+1}\le b^{Y_j}\,\beta E_j e^{\beta E_j}+\kappa b^{-qY_j}\,q\beta E_je^{q\beta E_j}
+\le \beta X_{j+1}\,b^{\delta(X_j)}\bigl(1+q\kappa b^{-(q+1)Y_j}\bigr)\,E_j\,e^{r\beta E_j}. \]
+Note $X_{j+1}'(x_0)=\beta X_{j+1}X_j'(x_0)$. By Lemma \ref{decay} and $Y_j\ge X_j$ the product
+$P=\prod_{j\ge0} b^{\delta(X_j)}(1+q\kappa b^{-(q+1)Y_j})$ is finite. Hence
+\begin{equation}\label{E} E_j\le PA\abs v\,X_j'(x_0)\,\exp\Bigl(r\beta\sum_{i<j}E_i\Bigr).\end{equation}
+Let $l_j=X_j'(x_0)/D_n$ for $j\le n-1$. Then $l_{n-1}=1/\beta$ and $l_{j}=l_{j+1}/(\beta X_{j+1})\le l_{j+1}/2$, so
+$\sum_{i\le n-2}l_i\le 2l_{n-2}=\frac{2}{\beta^2X_{n-1}}\to0$. For $n$ so big that $9T/D_n\le R/2$ and $r\beta\cdot18PAT\sum_{i\le n-2}l_i\le\ln2$,
+\eqref{E} gives by induction $E_j\le18PAT\,l_j$ for $0\le j\le n-1$. In particular $E_{n-1}\le 18PAT/\beta$, and
+\[ \bigl|f^{[n]}(h(x_0+v))\bigr|\le b^{Y_{n-1}+E_{n-1}}+\kappa b^{-q(Y_{n-1}-E_{n-1})}\le \text{const}_T\cdot X_n .\]
+The same computation with $\id$ and $\exp_b$ instead of $h$ and $f$ bounds $X_n(x_0+v)$. This proves \eqref{upper}.
+
+\emph{Step 3, bounds on the real axis.} From \eqref{real} and Lemma \ref{decay},
+$\abs{\Delta_n(0)}\ge c_0e^{-(q+1)\beta X_n}$.
+For $v=u/D_n\ge 0$ convexity of $X_{n-1}$ gives $X_{n-1}(x_0+v)\ge X_{n-1}+u/\beta$, hence $X_n(x_0+v)\ge X_ne^{u}$ and
+$\abs{\Delta_n(u)}\le C_0e^{-\beta X_n e^{u}}$ for $0\le u\le9T$.
+
+\emph{Step 4, contradiction.} By Lemma \ref{two}, with $M=C_TX_n$ and $m=C_0\exp(-\beta X_ne^T)$,
+\[ c_0^2\,e^{-2(q+1)\beta X_n}\le\abs{\Delta_n(0)}^2\le C_0C_TX_n\,e^{-\beta X_ne^{T}}.\]
+Choose $T$ with $e^T\ge2q+3$. Then $c_0^2\le C_0C_TX_n\,e^{-\beta X_n}\to0$ for $n\to\infty$, a contradiction.
+\end{proof}
+
+\section{Change of base}
+Let $1<a<b$, $\eta=e^{1/e}$, and $J=\R$ if $b>\eta$, $J=(b^+,\infty)$ if $b\le\eta$, where $b^+$ is the upper real fixed point of $b^x$. By
+the overview (Section ``Reduction to known iteration'', Walker's approach), $\mu_{a,b}=\tau\circ h$ on $J$ with an affine function $\tau$ and
+\[ h=\lim_{n\to\infty}L^{[n]}\circ X_n,\quad L(y)=\log_b(y+d),\quad d=\tfrac{\ln\ln b-\ln\ln a}{\ln b}>0, \]
+and $h$ is $C^\infty$ with $h'>0$.
+
+\begin{corollary}\label{mu} $\mu_{a,b}$ is analytic at no point of $J$, and $\mu_{b,a}=\mu_{a,b}^{-1}$ at no point of $\mu_{a,b}(J)$.\end{corollary}
+\begin{proof} $L^{-1}(y)=b^y-d$ is $f$ with $q=0$, $\kappa=d$, and $h(b^x)=f(h(x))$. As $L(y)\geq\log_b y$, $h\ge\id$. If $x$ is so big that $1+d\le(b-1)X_j(x)$ for $j\ge1$, then
+$\delta_{j-1}=\log_b\bigl(1+\frac{\delta_j+d}{X_j(x)}\bigr)$ and $\delta_n=0$ give $\delta_j\le1$ for all $j$, so $0\le h-\id\le1$ there. Apply Theorem \ref{main}. If the inverse were analytic at a
+point, then also in a neighbourhood; it is not constant, so its derivative has isolated zeros, and $\mu_{a,b}$ would be analytic somewhere.\end{proof}
+
+\begin{corollary}\label{slogmu} Let $A$ be a strictly increasing analytic Abel function of $a^x$ on an interval containing $\mu_{a,b}(J)$. Then the Abel function
+$A\circ\mu_{a,b}$ of $b^x$ is $C^\infty$, but analytic at no point of $J$. Its inverse is analytic at no point, either.
+\end{corollary}
+\begin{proof} If $A\circ\mu_{a,b}$ is analytic near $x$, choose $x'$ near $x$ with $A'(\mu_{a,b}(x'))\ne0$. Then $\mu_{a,b}=A^{-1}\circ(A\circ\mu_{a,b})$ is analytic at $x'$. For the inverse argue as before. \end{proof}
+
+This covers L\'evy's and Walker's function ($a=\eta$, $A$ the regular Abel function on the repelling side), and also Kneser's super-logarithm $A$ for $a>\eta$. So the change of
+base never leads from an analytic super-logarithm to an analytic one.
+
+\section{The $2\sinh$ method}
+Let $b>\eta$ and $f(y)=b^y-\kappa b^{-qy}$ with $\kappa,q>0$. Assume that $f$ has a fixed point $p$ with $f'>1$ on $[p,\infty)$. This includes
+\begin{itemize}
+\item $e^x-e^{-qx}$, $q>0$ (with $2\sinh$ for $q=1$): $p=0$, $f'(y)=e^y+qe^{-qy}>1$ for $y\ge0$;
+\item Paulsen's $b^x-\kappa b^{-x}$, $\kappa=\frac{1+\ln\ln b}{(\ln b)^2}>0$: $p=-\frac{\ln\ln b}{\ln b}$. With $s=b^y\ln b$, which is $\ge1$ for $y\ge p$, and $\ell=\ln\ln b>-1$ we have $f'(y)=s+\frac{1+\ell}{s}>1$.
+\end{itemize}
+Then $f(y)>y$ for $y>p$. Let $\alpha$ be the regular Abel function of $f$ at $p$. It is analytic on $(p,\infty)$ with $\alpha'>0$, since the inverse of the Schr\"oder function is
+entire and has positive derivative on $[0,\infty)$.
+
+\begin{proposition}\label{smooth} $L=f^{-1}:\R\to\R$ exists, $h=\lim L^{[n]}\circ X_n$ exists on $\R$, maps into $(p,\infty)$, is $C^\infty$ with $h'>0$, and satisfies the assumptions of
+Theorem \ref{main} with $J=\R$. Moreover $\slog(x):=\lim\alpha(X_n(x))-n=\alpha(h(x))$.\end{proposition}
+\begin{proof} $f$ is an increasing bijection of $\R$. As $f(y)<b^y$, $L(b^y)>y$, so $h_n=L^{[n]}\circ X_n$ is increasing in $n$ and $h_n\ge\id$. For $y_j=L^{[n-j]}(X_n(x))=X_j(x)+\delta_j$ we have
+$b^{y_{j-1}}=y_j+\kappa b^{-qy_{j-1}}$, thus $0\le\delta_{j-1}\le\log_b\bigl(1+\frac{\delta_j+\kappa b^{-qX_{j-1}(x)}}{X_j(x)}\bigr)$, $\delta_n=0$. For $x\ge x_1$ this gives $\delta_j\le1$. So $h$ exists for
+$x\ge x_1$ with $0\le h-\id\le1$, and then on $\R$ by $h_{n+m}=L^{[m]}\circ h_n\circ X_m$. Clearly $h(b^x)=f(h(x))$ and $h\geq\id$. From $f^{[n]}(h(x))=h(X_n(x))\to\infty$ follows $h(x)>p$. Finally
+$\alpha(X_n(x))-n=\alpha(L^{[n]}(X_n(x)))$ whenever $X_n(x)>p$, which holds for big $n$.
+
+\emph{Smoothness.} By $h=L^{[m]}\circ h\circ X_m$ it suffices to consider $x\ge W+1$ with a big $W$. For big $W$ the function $L$ extends holomorphically to $\Re w>W$ with
+\[ L(w)=\log_bw+O(\abs w^{-q-1}),\qquad \abs{L'(w)}\le\tfrac12, \]
+because $y\mapsto\log_b(w+\kappa b^{-qy})$ is a contraction of the disk $\abs{y-\log_bw}\le1$, depending holomorphically on $w$, and $L'=1/f'(L)$ with $\abs{f'(L(w))}\sim\beta\abs w$. As $L^{[j]}(X_n(x))\ge X_{n-j}(x)\ge W+1$ for $j\le n$, the
+functions $L^{[j]}$, $j\le n$, are holomorphic with Lipschitz constant $\le1$ on the disk of radius 1 about $X_n(x)$. Let $K\ge1$ with $\abs{b^s-1}\le K\abs s$ for $\abs s\le1$, $0<\varepsilon\le\frac14$ with $\beta\varepsilon\le1$ and
+$\rho_n=\varepsilon\prod_{j=1}^n(KX_j(x))^{-1}$. Inductively $\abs{X_j(z)-X_j(x)}\le\varepsilon$ for $\abs{z-x}\le\rho_n$, $j\le n$. There $w=X_{n+1}(z)$ has $\Re w\ge b^{-\varepsilon}\cos(1)X_{n+1}(x)>W$, and $L(X_{n+1}(z))=X_n(z)+O(X_{n+1}(x)^{-q-1})$. So
+$h_{n+1}-h_n=O(X_{n+1}(x)^{-1})$ on this disk, and by Cauchy's estimate its $k$-th derivative at $x$ is $O(\rho_n^{-k}X_{n+1}(x)^{-1})$. Since $\rho_n^{-1}=O(X_n(x)^2)$ and $X_{n+1}=b^{X_n}$, the series of the $k$-th
+derivatives converges locally uniformly for each $k$. For $k=1$ its sum tends to 0 for $x\to\infty$, so $h'(x)\to1$ (as $h_0=\id$), and $h'(x)\,(f^{[n]})'(h(x))=h'(X_n(x))X_n'(x)$ gives $h'>0$ everywhere.\end{proof}
+
+\begin{corollary}\label{sinh} The super-logarithm $\slog=\alpha\circ h$ of the $2\sinh$ method, and of its variants above, is $C^\infty$ on $\R$ with positive derivative and analytic at no real point. The same holds for its inverse, the super-exponential, at each point of its domain
+$\slog(\R)$.\end{corollary}
+\begin{proof} $\alpha^{-1}$ is analytic, so if $\slog$ were analytic at $x$, then so would be $h=\alpha^{-1}\circ\slog$, against Theorem \ref{main}. The inverse is treated as in Corollary \ref{mu}.\end{proof}
+
+\section{Consequences}
+\begin{corollary} Let $b>\eta$ and $F$ be one of the super-logarithms of Corollaries \ref{slogmu} and \ref{sinh}, and $\slog_b$ Kneser's super-logarithm. Then $F-\slog_b$ is not constant, it is analytic at no
+point, and the 1-periodic function $\theta=F\circ\slog_b^{-1}-\id$ is analytic at no point.\end{corollary}
+\begin{corollary} For all $1<a<b\le\eta$ the function $\operatorname{ruslog}_a\circ\mu_{a,b}-\operatorname{ruslog}_b$ is not constant, where $\operatorname{ruslog}$ is the regular super-logarithm at the upper fixed point.\end{corollary}
+The second one proves the ``no'' which the overview reads off a figure. The two conjectures there on the incompatibility with the intuitive and the Cauchy iteration reduce to their first halves: if the limit exists and is
+analytic at one point, then it is different from the change of base.
+
+\section{Numerical check}
+The proof does not use this. It predicts that the Taylor coefficients $a_k$ of $h$ at $x_0$ have $\abs{a_k}^{1/k}$ of the size $\text{const}\cdot X_{n-1}'(x_0)$ when $k$ has the size of $X_n(x_0)$. We took $b=e$,
+$x_0=\ln\ln\ln100\approx0.4234$. Then $X_1=1.53$, $X_2=4.61$, $X_3=100$, $X_1'=1.53$, $X_2'=7.03$. The table shows $\abs{a_k}^{1/k}$ for $h=\lim L^{[n]}\circ X_n$, computed with $n=4$ and 1400 digits.
+\begin{center}\begin{tabular}{l|rrrrrrrr}
+$k$&5&20&40&60&100&200&300&400\\\hline
+change of base $\eta\to e$&0.467&0.865&1.939&2.910&3.866&4.528&4.649&4.664\\
+$2\sinh$&0.311&0.925&1.010&1.448&2.712&4.066&4.493&4.675
+\end{tabular}\end{center}
+With $n=3$, that is without the influence of $X_3$, the values at $k=400$ are only $1.154$ and $1.204$. The next step up occurs only at $k\approx X_4=e^{100}$. So low order Taylor coefficients look like those of an
+analytic function, which explains why the effect is easily overlooked.
+
+\section{Relation to the literature}
+\begin{itemize}
+\item That the change of base function is nowhere analytic was a conjecture (Trappmann, Levenstein; see the overview and the Tetration Forum, threads 1286 and 1292).
+\item Levenstein mentions in thread 1286 (2021) a paper by ``Paulson'' that claims a proof for Walker's function, and doubts that it is complete. We did not find such a paper. \emph{This has to be clarified before
+claiming priority}; Paulsen--Cowgill (2017) and Paulsen (2018) were not accessible to us in full text.
+\item Paulsen, \emph{Finding the natural solution to $f(f(x))=\exp(x)$}, Korean J.\ Math.\ 24 (2016), p.~89, says the opposite about L\'evy's and Walker's function: ``We also find that this $\alpha$ is real analytic for real $x$'', without
+proof. By Corollary \ref{slogmu} this is wrong.
+\item For the $2\sinh$ method we found only the expectation in the forum that it is probably analytic. By Corollary \ref{sinh} it is not.
+\item Nixon's statement on his $\beta$ method is not covered. There the correction decays like $e^{-\lambda s}$ in the variable $s$ of the superfunction, much slower than here, so the proof does not apply directly. We neither used nor
+checked his proof.
+\end{itemize}
+\end{document}
