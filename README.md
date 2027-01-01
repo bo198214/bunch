@@ -42,6 +42,7 @@ Lean 4, and `code` programs.
 | [`kneser`](kneser/lean/README.md) | Kneser's construction of a real analytic Abel function, for all bases b > e^(1/e) |
 | [`kouznetsov`](kouznetsov/README.md) | The Cauchy integral method: Python version, and what can be proved about the convergence of its iteration |
 | [`levenstein`](levenstein/README.md) | Sheldon Levenstein's algorithms, which compute Kneser's function: Python versions and a convergence proof for one of them |
+| [`non_analytic`](non_analytic/README.md) | The change of base (Lévy, Walker, Fox) and the 2sinh method (tommy1729, Paulsen): proof (also in Lean) that the superlogarithms they give are real analytic at no point |
 | [`shishikura`](shishikura/lean/README.md) | Shishikura's existence theorem for Abel functions (perturbed Fatou coordinates), and existence and uniqueness between two fixed points |
 
 The linked READMEs say exactly what is proved, what is checked in Lean and what is not. To check a Lean proof
